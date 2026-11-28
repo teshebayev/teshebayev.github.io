@@ -163,6 +163,15 @@
           "articles": ["linear-regression-full-cycle"]
         },
         {
+          "group": "regularization",
+          "label": {
+            "ru": "Регуляризация",
+            "en": "Regularization",
+            "kk": "Регуляризация"
+          },
+          "articles": ["ridge-lasso-full-cycle"]
+        },
+        {
           "group": "logistic",
           "label": {
             "ru": "Логистическая регрессия",
@@ -566,6 +575,23 @@
   "draft": true,
   "content": {
     "ru": "content/articles/machine-learning/linear-regression-by-shapes.ru.md"
+  }
+},
+    {
+  "slug": "ridge-lasso-full-cycle",
+  "category": "machine-learning",
+  "title": {
+    "ru": "Регуляризация: переобучение, Ridge и Lasso на десяти домах"
+  },
+  "description": {
+    "ru": "Почему многочлен девятой степени на десяти домах даёт ноль ошибки на обучении и 8,5 на новых данных, смещение и разброс на двухстах выборках, Ridge как штраф на квадрат весов: формула в закрытом виде, затухание весов на шаге спуска и касание окружности, Lasso как штраф на модули: излом в нуле, мягкий порог и вершина ромба, пути коэффициентов, выбор λ кросс-валидацией, код на NumPy с координатным спуском, sklearn с пересчётом alpha и PyTorch. Каждая формула посчитана руками на домах из статьи про линейную регрессию; интерактивы: степень многочлена и λ для Ridge и Lasso."
+  },
+  "date": "2026-11-28",
+  "reading_time": 35,
+  "tags": ["ml-basics"],
+  "draft": false,
+  "content": {
+    "ru": "content/articles/machine-learning/ridge-lasso-full-cycle.ru.md"
   }
 },
     {
