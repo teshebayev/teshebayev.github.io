@@ -172,6 +172,15 @@
           "articles": ["logistic-regression-full-cycle"]
         },
         {
+          "group": "svm",
+          "label": {
+            "ru": "Метод опорных векторов",
+            "en": "Support vector machines",
+            "kk": "Тірек векторлар әдісі"
+          },
+          "articles": ["svm-full-cycle"]
+        },
+        {
           "group": "trees",
           "label": {
             "ru": "Деревья решений",
@@ -574,6 +583,23 @@
   "draft": false,
   "content": {
     "ru": "content/articles/machine-learning/logistic-regression-full-cycle.ru.md"
+  }
+},
+    {
+  "slug": "svm-full-cycle",
+  "category": "machine-learning",
+  "title": {
+    "ru": "Метод опорных векторов: полный цикл обучения от полосы до ядер"
+  },
+  "description": {
+    "ru": "Метод опорных векторов с нуля на тех же студентах, что в логистической регрессии: самая широкая полоса между классами, расстояние до прямой и ширина 2/||w||, hinge loss и штраф на длину весов, модель как один нейрон, прямой и обратный проход в формах и в числах с субградиентом hinge, шаг спуска и почему у hinge он короче, код на NumPy, в объектном стиле и на PyTorch со сверкой по sklearn, опорные векторы и параметр C, двойственная задача через множители Лагранжа, посчитанная руками, и ядра: от подъёма в параболу до RBF. Каждая формула посчитана руками; интерактивы: полоса с ползунками, параметр C на 150 студентах, ядро RBF на кольце."
+  },
+  "date": "2026-11-28",
+  "reading_time": 40,
+  "tags": ["ml-basics"],
+  "draft": false,
+  "content": {
+    "ru": "content/articles/machine-learning/svm-full-cycle.ru.md"
   }
 },
     {
