@@ -232,7 +232,7 @@
             "en": "Model evaluation",
             "kk": "Модельдерді бағалау"
           },
-          "articles": ["classification-metrics-full-cycle", "regression-metrics-full-cycle"]
+          "articles": ["classification-metrics-full-cycle", "regression-metrics-full-cycle", "validation-full-cycle"]
         }
       ]
     },
@@ -654,6 +654,25 @@
       "draft": false,
       "content": {
         "ru": "content/articles/machine-learning/softmax-regression-full-cycle.ru.md"
+      }
+    },
+    {
+      "slug": "validation-full-cycle",
+      "category": "machine-learning",
+      "title": {
+        "ru": "Валидация и подбор гиперпараметров: как честно выбрать k, глубину и C"
+      },
+      "description": {
+        "ru": "Как честно оценить модель и выбрать гиперпараметры на 150 студентах, для которых известна истинная точность (200 000 новых студентов из того же правила): параметры и гиперпараметры (k, глубина, C меняют форму границы), точность на обучении растёт, на новых падает после глубины 4 (переобучение и недообучение), отложенная выборка и её стандартная ошибка (от 70 до 94 % на 200 разбиениях), почему по тесту нельзя выбирать (91,8 % обещанных против 88,1 %), кросс-валидация руками на десяти студентах (k = 3 обходит k = 1, 9 из 10 против 8), кривые валидации для kNN, дерева и SVM (выбраны k = 21, глубина 4, C = 0,1), перебор по сетке глубина × min_samples_leaf (210 обучений), честный протокол и вложенная кросс-валидация, утечка данных (отбор признаков превращает шум в 83 %, дубликаты дают 96 %), код на NumPy и sklearn. Интерактивы: 200 разбиений отложенной выборки и ручка гиперпараметра с картой областей."
+      },
+      "date": "2026-11-29",
+      "reading_time": 40,
+      "tags": [
+        "ml-basics"
+      ],
+      "draft": false,
+      "content": {
+        "ru": "content/articles/machine-learning/validation-full-cycle.ru.md"
       }
     },
     {
