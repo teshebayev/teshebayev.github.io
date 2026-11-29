@@ -394,7 +394,7 @@
         {
           "group": "deep-training",
           "label": { "ru": "Глубокие сети: устойчивость и переобучение", "en": "Deep networks: stability and overfitting", "kk": "Терең желілер: тұрақтылық және шамадан тыс үйрену" },
-          "articles": ["batchnorm-layernorm-residual"]
+          "articles": ["batchnorm-layernorm-residual", "overfitting-dropout-regularization"]
         },
         {
           "group": "inside",
@@ -1062,6 +1062,23 @@
     "ru": "content/articles/deep-learning/mlp-by-shapes.ru.md"
   }
 },
+    {
+      "slug": "overfitting-dropout-regularization",
+      "category": "under-the-hood",
+      "title": {
+        "ru": "Переобучение сети: затухание весов, ранняя остановка, dropout и аугментация"
+      },
+      "description": {
+        "ru": "Сеть на 500 картинках цифр, у 151 из которых метка испорчена, заучивает все ошибки: совпадение с обучающими метками 100 %, тест 67,1 % против 96,4 % на чистых метках. Как это видно по кривым (лучшая проверка на эпохе 7, потом заучивание), затухание весов с шагом (1 − ηλ)w и узким окном около λ = 0,01 (тест 85,2 %), ранняя остановка с терпением (87,6 %, лучшая среди отдельных приёмов), dropout вперёд и назад на четырёх студентах, как ансамбль восьми подсетей (среднее выходов точно равно выходу без dropout, после сигмоиды 0,412 против 0,372), на digits при p = 0,5 (81,2 %, норма весов растёт, а не падает), сдвиги на пиксель (84,0 %), сглаживание меток, которое снижает уверенность, но не мешает заучиванию, почему приёмы не складываются (затухание со сдвигами 68,5 %), сдвиг дисперсии при dropout перед BatchNorm, код на NumPy, PyTorch и sklearn. Два живых виджета: ранняя остановка на пяти запусках и маски dropout."
+      },
+      "date": "2026-11-29",
+      "reading_time": 40,
+      "tags": ["ml-basics", "deep-learning"],
+      "draft": false,
+      "content": {
+        "ru": "content/articles/under-the-hood/overfitting-dropout-regularization.ru.md"
+      }
+    },
     {
       "slug": "batchnorm-layernorm-residual",
       "category": "under-the-hood",
