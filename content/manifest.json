@@ -178,7 +178,7 @@
             "en": "Logistic regression",
             "kk": "Логистикалық регрессия"
           },
-          "articles": ["logistic-regression-full-cycle"]
+          "articles": ["logistic-regression-full-cycle", "softmax-regression-full-cycle"]
         },
         {
           "group": "svm",
@@ -637,6 +637,25 @@
     "ru": "content/articles/machine-learning/svm-full-cycle.ru.md"
   }
 },
+    {
+      "slug": "softmax-regression-full-cycle",
+      "category": "machine-learning",
+      "title": {
+        "ru": "Softmax-регрессия: от трёх исходов до выходного слоя нейросети"
+      },
+      "description": {
+        "ru": "Многоклассовая классификация на тех же студентах, но с тремя исходами: не сдал, сдал, отлично. Почему не хватает трёх логистических регрессий (сумма сигмоид 1,2178, средний класс не отрезать одной прямой), softmax и сдвиг логитов, сигмоида как softmax на двух классах, кросс-энтропия из правдоподобия, модель как слой из трёх нейронов и в матрицах, прямой проход батча в числах, выпуклые области классов и границы между ними, якобиан softmax и вывод ŷ − y, обратный проход в матрицах, шаг и обучение на 150 студентах (130 из 150), численная устойчивость и log-sum-exp, код на NumPy, sklearn и PyTorch, мост к многослойной сети: шаблоны цифр 8 × 8 (96,2 % против 97,6 % у сети) и три кольца, где одного слоя не хватает. Интерактивы: логиты и температура, спуск с живыми областями классов."
+      },
+      "date": "2026-11-29",
+      "reading_time": 40,
+      "tags": [
+        "ml-basics"
+      ],
+      "draft": false,
+      "content": {
+        "ru": "content/articles/machine-learning/softmax-regression-full-cycle.ru.md"
+      }
+    },
     {
   "slug": "naive-bayes-full-cycle",
   "category": "machine-learning",
