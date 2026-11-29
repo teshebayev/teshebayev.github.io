@@ -1079,207 +1079,33 @@
 ### От полносвязного слоя к рекуррентной ячейке
 
 <p>
-  Та же идея ещё раз, крупной схемой: сначала обычный полносвязный слой, затем ячейка со
-  скрытым состоянием и матрицами <code>W<sub>xh</sub></code>, <code>W<sub>hh</sub></code>, <code>W<sub>hy</sub></code>, и наконец
-  развёртка этой ячейки на три такта сквозного примера. Развёрнутая сеть здесь та же, что в
-  сцене обратного прохода.
+  Та же идея одной схемой: обычный полносвязный слой, ячейка RNN, у которой к входу добавилась
+  память прошлого такта, и та же ячейка, развёрнутая на три такта сквозного примера.
 </p>
-<div class="stage" id="stageRnnCell" tabindex="0">
-  <div class="stage-figure">
-<svg id="rc" viewBox="0 0 960 680" role="img" aria-label="От полносвязного слоя к рекуррентной ячейке и её развёртке на три такта">
-  <style>
-    #rc { font-family: Helvetica, Arial, sans-serif; }
-    #rc text { dominant-baseline: alphabetic; }
-    #rc [data-key="fc"].is-focus text, #rc [data-key="cell"].is-focus text, #rc [data-key="mat"].is-focus text { font-weight: 400; }
-    #rc .is-focus .sub-title { font-weight: 400; }
-    #rc .svg-title { font-size: 28px; fill: #111; font-family: Georgia, 'Times New Roman', serif; }
-    #rc .sub-title { font-size: 24px; fill: #111; }
-    #rc .svg-word { font-size: 18px; fill: #111; }
-    #rc .svg-small { font-size: 15px; fill: #555; }
-    #rc .svg-form { font-size: 18px; fill: #111; font-style: italic; }
-    #rc .svg-form-sm { font-size: 20px; fill: #111; }
-    #rc .svg-big { font-size: 26px; fill: #111; font-style: italic; }
-    #rc .state-label { font-size: 21px; fill: #111; font-style: italic; }
-    #rc .out-label { font-size: 19px; font-style: italic; }
-    #rc .param { font-size: 18px; font-style: italic; font-weight: 700; }
-    #rc .step-tag { fill: #5E5850; font-size: 14px; font-weight: 700; }
-    #rc .axis-title { fill: #5E5850; font-size: 14px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
-    #rc .caption { font-size: 14px; font-weight: 700; letter-spacing: .04em; fill: #2A5E9B; }
-    #rc .target { font-size: 14px; fill: #5E5850; }
-    #rc .input-box { fill: #fff; stroke: #3576C0; stroke-width: 1.8; }
-    #rc .param-box { fill: #FFFBEB; stroke: #C29E08; stroke-width: 2; }
-    #rc .memory-box { fill: #F0F6FC; stroke: #3576C0; stroke-width: 2; }
-    #rc .output-chip { fill: #F0FAF0; stroke: #73B222; stroke-width: 1.8; }
-    #rc .layer-1 { fill: #F0F6FC; stroke: #3576C0; stroke-width: 2.2; }
-    #rc .layer-2 { fill: #FFFBEB; stroke: #C29E08; stroke-width: 2.2; }
-    #rc .layer-n { fill: #F0FAF0; stroke: #73B222; stroke-width: 2.2; }
-    #rc .node-in { fill: #f6d89f; stroke: #b18f57; stroke-width: 1.3; }
-    #rc .node-h { fill: #e7b7b7; stroke: #ad7d7d; stroke-width: 1.3; }
-    #rc .node-y { fill: #f0d9a8; stroke: #b89655; stroke-width: 1.3; }
-    #rc .connect { stroke: #8a8a8a; stroke-width: 1.3; }
-    #rc .state-t0 { fill: #F4F1EA; stroke: #8B857B; stroke-width: 2; }
-    #rc .state-blue { fill: #F0F6FC; stroke: #3576C0; stroke-width: 2.2; }
-    #rc .state-yellow { fill: #FFFBEB; stroke: #C29E08; stroke-width: 2.2; }
-    #rc .state-green { fill: #F0FAF0; stroke: #73B222; stroke-width: 2.2; }
-    #rc .input-vector { fill: #fff; stroke: #3576C0; stroke-width: 1.8; }
-    #rc .output-box { fill: #F0FAF0; stroke: #73B222; stroke-width: 1.8; }
-    #rc .head-box, #rc .loss-box { fill: #FFF4F4; stroke: #C30B0A; stroke-width: 2; }
-    #rc .flow-gray { stroke: #5E5850; stroke-width: 2.2; fill: none; }
-    #rc .flow-blue { stroke: #3576C0; stroke-width: 2.4; fill: none; }
-    #rc .flow-yellow { stroke: #C29E08; stroke-width: 2.4; fill: none; }
-    #rc .flow-green { stroke: #73B222; stroke-width: 2.4; fill: none; }
-    #rc .flow-red { stroke: #C30B0A; stroke-width: 2.4; fill: none; }
-    #rc .time-arrow { stroke: #5E5850; stroke-width: 2.1; fill: none; }
-    #rc .grad-arrow { stroke: #C30B0A; stroke-width: 3.2; fill: none; }
-    #rc .grad-frame { fill: none; stroke: #C30B0A; stroke-width: 3; }
-    #rc .grad-label { fill: #A30908; font-size: 18px; font-style: italic; font-family: Georgia, 'Times New Roman', serif; }
-  </style>
-  <defs>
-    <marker id="rc-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#5E5850"/></marker>
-    <marker id="rc-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#3576C0"/></marker>
-    <marker id="rc-yellow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#C29E08"/></marker>
-    <marker id="rc-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#73B222"/></marker>
-    <marker id="rc-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#C30B0A"/></marker>
-  </defs>
-<text class="svg-title" x="32" y="38">От полносвязного слоя к RNN</text>
-<g data-key="fc" data-only="1">
-<text class="sub-title" x="54" y="110">Полносвязный слой</text>
-<g transform="translate(0,50)">
-<rect class="input-box" x="260" y="265" width="84" height="70" rx="12"/>
-<text class="svg-big" style="fill:#3576C0" text-anchor="middle" x="302" y="309">x</text>
-<path class="flow-blue" d="M344 300 H422" marker-end="url(#rc-blue)"/>
-<rect class="param-box" x="436" y="246" width="112" height="108" rx="12"/>
-<text class="svg-form-sm" text-anchor="middle" x="492" y="295">линейный</text>
-<text class="svg-form-sm" text-anchor="middle" x="492" y="323">слой</text>
-<text class="svg-form" style="fill:#8C7106" text-anchor="middle" x="492" y="392">W, b</text>
-<path class="flow-green" d="M548 300 H626" marker-end="url(#rc-green)"/>
-<rect class="output-chip" x="640" y="265" width="84" height="70" rx="12"/>
-<text class="svg-big" style="fill:#5A8C1C" text-anchor="middle" x="682" y="309">y</text>
-</g></g>
-<g data-key="cell" data-only="1">
-<text class="sub-title" x="54" y="110">Рекуррентный слой</text>
-<g transform="translate(0,40)">
-<rect class="input-box" x="260" y="322" width="84" height="70" rx="12"/>
-<foreignObject x="277.0" y="334.4" width="50" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:21px;color:#3576C0;font-weight:400" data-tex="x^{t}"></div></foreignObject>
-<path class="flow-blue" d="M344 357 H422" marker-end="url(#rc-blue)"/>
-<rect class="memory-box" x="436" y="132" width="112" height="82" rx="12"/>
-<foreignObject x="454.0" y="149.4" width="76" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:21px;color:#111;font-weight:400" data-tex="h^{t-1}"></div></foreignObject>
-<text class="caption" x="572" y="178">память из прошлого</text>
-<path class="flow-blue" d="M492 214 V295" marker-end="url(#rc-blue)"/>
-<rect class="memory-box" x="436" y="309" width="112" height="96" rx="12"/>
-<foreignObject x="467.0" y="333.4" width="50" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:21px;color:#111;font-weight:400" data-tex="h^{t}"></div></foreignObject>
-<foreignObject x="362.8" y="418.5" width="258" height="42"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:18px;color:#8C7106;font-weight:400" data-tex="W_{xh},\ W_{hh},\ W_{hy},\ b_{h},\ b_{y}"></div></foreignObject>
-<path class="flow-green" d="M548 357 H626" marker-end="url(#rc-green)"/>
-<rect class="output-chip" x="640" y="322" width="84" height="70" rx="12"/>
-<foreignObject x="657.0" y="334.4" width="50" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:21px;color:#5A8C1C;font-weight:400" data-tex="y^{t}"></div></foreignObject>
-</g></g>
-<g data-key="mat" data-only="1">
-<text class="sub-title" x="54" y="110">Та же ячейка по нейронам</text>
-<g transform="translate(40,20)">
-<rect class="input-box" height="220" rx="10" width="52" x="72" y="332"/>
-<circle class="node-in" cx="98" cy="365" r="10"/><circle class="node-in" cx="98" cy="410" r="10"/>
-<circle class="node-in" cx="98" cy="455" r="10"/><circle class="node-in" cx="98" cy="520" r="10"/>
-<text class="svg-form" text-anchor="middle" x="98" y="492">…</text>
-<foreignObject x="73.0" y="558.4" width="50" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:21px;color:#3576C0;font-weight:400" data-tex="x^{t}"></div></foreignObject><text class="svg-small" x="98" y="614" text-anchor="middle">E</text>
-<rect class="layer-1" height="160" rx="10" width="56" x="296" y="160"/>
-<circle class="node-h" cx="324" cy="192" r="9"/><circle class="node-h" cx="324" cy="236" r="9"/><circle class="node-h" cx="324" cy="288" r="9"/>
-<text class="svg-form" text-anchor="middle" x="324" y="267">…</text>
-<foreignObject x="286.0" y="94.4" width="76" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:21px;color:#2A5E9B;font-weight:400" data-tex="h^{t-1}"></div></foreignObject><text class="svg-small" x="324" y="150" text-anchor="middle">H</text>
-<rect class="layer-2" height="194" rx="10" width="56" x="532" y="160"/>
-<circle class="node-h" cx="560" cy="192" r="9"/><circle class="node-h" cx="560" cy="238" r="9"/>
-<circle class="node-h" cx="560" cy="284" r="9"/><circle class="node-h" cx="560" cy="326" r="9"/>
-<text class="svg-form" text-anchor="middle" x="560" y="309">…</text>
-<foreignObject x="535.0" y="94.4" width="50" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:21px;color:#8C7106;font-weight:400" data-tex="h^{t}"></div></foreignObject><text class="svg-small" x="560" y="150" text-anchor="middle">H</text>
-<rect class="layer-n" height="168" rx="10" width="56" x="764" y="248"/>
-<circle class="node-y" cx="792" cy="282" r="10"/><circle class="node-y" cx="792" cy="326" r="10"/><circle class="node-y" cx="792" cy="382" r="10"/>
-<text class="svg-form" text-anchor="middle" x="792" y="359">…</text>
-<foreignObject x="767.0" y="182.4" width="50" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:21px;color:#5A8C1C;font-weight:400" data-tex="y^{t}"></div></foreignObject><text class="svg-small" x="792" y="238" text-anchor="middle">O</text>
-<g opacity=".75">
-<path class="connect" d="M108 365 L548 192"/><path class="connect" d="M108 365 L548 238"/>
-<path class="connect" d="M108 410 L548 238"/><path class="connect" d="M108 410 L548 284"/>
-<path class="connect" d="M108 455 L548 284"/><path class="connect" d="M108 520 L548 326"/>
-<path class="connect" d="M333 192 L551 192"/><path class="connect" d="M333 236 L551 238"/>
-<path class="connect" d="M333 288 L551 284"/>
-<path class="connect" d="M569 192 L782 282"/><path class="connect" d="M569 238 L782 326"/><path class="connect" d="M569 284 L782 382"/>
-</g>
-<foreignObject x="244.0" y="356.5" width="124" height="42"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:18px;color:#8C7106;font-weight:400"><span><span data-tex="W_{xh}"></span> (E×H)</span></div></foreignObject>
-<foreignObject x="410.0" y="148.5" width="124" height="42"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:18px;color:#2A5E9B;font-weight:400"><span><span data-tex="W_{hh}"></span> (H×H)</span></div></foreignObject>
-<foreignObject x="648.0" y="198.5" width="124" height="42"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:18px;color:#5A8C1C;font-weight:400"><span><span data-tex="W_{hy}"></span> (H×O)</span></div></foreignObject>
-<foreignObject x="552.0" y="361.5" width="46" height="42"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:18px;color:#8C7106;font-weight:400" data-tex="b_{h}"></div></foreignObject>
-<foreignObject x="768.8" y="420.5" width="46" height="42"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:18px;color:#5A8C1C;font-weight:400" data-tex="b_{y}"></div></foreignObject>
-</g>
-</g>
-<g data-key="axis" data-only="1"><path d="M22 150 V632" class="time-arrow" marker-end="url(#rc-gray)"/><text x="12" y="390" class="axis-title" text-anchor="middle" transform="rotate(-90 12 390)">время</text></g>
-<g data-key="h0" data-only="1"><rect x="315" y="64" width="92" height="60" rx="12" class="state-t0"/><foreignObject x="336.0" y="70.4" width="50" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:21px;color:#111;font-weight:400" data-tex="h^{0}"></div></foreignObject><text x="423" y="99" class="target">начальная память = 0</text></g>
-<g data-key="r1" data-only="1"><text x="40" y="212" class="svg-word" style="font-size:17px">&lt;BOS&gt;</text><text x="40" y="236" class="step-tag">t = 1</text><rect x="108" y="154" width="80" height="112" rx="18" class="input-vector"/><text x="148" y="180" text-anchor="middle" class="svg-small">1</text><text x="148" y="202" text-anchor="middle" class="svg-small">0</text><text x="148" y="224" text-anchor="middle" class="svg-small">0</text><text x="148" y="246" text-anchor="middle" class="svg-small">0</text><foreignObject x="185.0" y="186.4" width="50" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:21px;color:#3576C0;font-weight:400" data-tex="x^{1}"></div></foreignObject><path d="M226 210 H303" class="flow-blue" marker-end="url(#rc-blue)"/><rect x="315" y="168" width="92" height="84" rx="12" class="state-blue"/><foreignObject x="336.0" y="186.4" width="50" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:21px;color:#111;font-weight:400" data-tex="h^{1}"></div></foreignObject><path d="M407 210 H454" class="flow-blue" marker-end="url(#rc-blue)"/><rect x="466" y="178" width="76" height="64" rx="10" class="output-box"/><foreignObject x="480.2" y="189.2" width="48" height="44"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:19px;color:#2A5E9B;font-weight:400" data-tex="y^{1}"></div></foreignObject></g>
-<g data-key="u1" data-only="1"><path d="M361 124 V156" class="flow-gray" marker-end="url(#rc-gray)"/></g>
-<g data-key="p1" data-only="1"><foreignObject x="235.3" y="170.5" width="57" height="42"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:18px;color:#8C7106;font-weight:700" data-tex="W_{xh}"></div></foreignObject><foreignObject x="379.0" y="124.5" width="57" height="42"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:18px;color:#2A5E9B;font-weight:700" data-tex="W_{hh}"></div></foreignObject><foreignObject x="401.3" y="170.5" width="57" height="42"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:18px;color:#5A8C1C;font-weight:700" data-tex="W_{hy}"></div></foreignObject></g>
-<g data-key="r2" data-only="1"><text x="40" y="382" class="svg-word" style="font-size:17px">you</text><text x="40" y="406" class="step-tag">t = 2</text><rect x="108" y="324" width="80" height="112" rx="18" class="input-vector"/><text x="148" y="350" text-anchor="middle" class="svg-small">0</text><text x="148" y="372" text-anchor="middle" class="svg-small">1</text><text x="148" y="394" text-anchor="middle" class="svg-small">0</text><text x="148" y="416" text-anchor="middle" class="svg-small">0</text><foreignObject x="185.0" y="356.4" width="50" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:21px;color:#3576C0;font-weight:400" data-tex="x^{2}"></div></foreignObject><path d="M226 380 H303" class="flow-blue" marker-end="url(#rc-blue)"/><rect x="315" y="338" width="92" height="84" rx="12" class="state-yellow"/><foreignObject x="336.0" y="356.4" width="50" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:21px;color:#111;font-weight:400" data-tex="h^{2}"></div></foreignObject><path d="M407 380 H454" class="flow-yellow" marker-end="url(#rc-yellow)"/><rect x="466" y="348" width="76" height="64" rx="10" class="output-box"/><foreignObject x="480.2" y="359.2" width="48" height="44"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:19px;color:#8C7106;font-weight:400" data-tex="y^{2}"></div></foreignObject></g>
-<g data-key="u2" data-only="1"><path d="M361 252 V326" class="flow-blue" marker-end="url(#rc-blue)"/></g>
-<g data-key="p2" data-only="1"><foreignObject x="235.3" y="340.5" width="57" height="42"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:18px;color:#8C7106;font-weight:700" data-tex="W_{xh}"></div></foreignObject><foreignObject x="379.0" y="273.5" width="57" height="42"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:18px;color:#2A5E9B;font-weight:700" data-tex="W_{hh}"></div></foreignObject><foreignObject x="401.3" y="340.5" width="57" height="42"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:18px;color:#5A8C1C;font-weight:700" data-tex="W_{hy}"></div></foreignObject></g>
-<g data-key="r3" data-only="1"><text x="40" y="552" class="svg-word" style="font-size:17px">will</text><text x="40" y="576" class="step-tag">t = 3</text><rect x="108" y="494" width="80" height="112" rx="18" class="input-vector"/><text x="148" y="520" text-anchor="middle" class="svg-small">0</text><text x="148" y="542" text-anchor="middle" class="svg-small">0</text><text x="148" y="564" text-anchor="middle" class="svg-small">1</text><text x="148" y="586" text-anchor="middle" class="svg-small">0</text><foreignObject x="185.0" y="526.4" width="50" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:21px;color:#3576C0;font-weight:400" data-tex="x^{3}"></div></foreignObject><path d="M226 550 H303" class="flow-blue" marker-end="url(#rc-blue)"/><rect x="315" y="508" width="92" height="84" rx="12" class="state-green"/><foreignObject x="336.0" y="526.4" width="50" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:21px;color:#111;font-weight:400" data-tex="h^{3}"></div></foreignObject><path d="M407 550 H454" class="flow-green" marker-end="url(#rc-green)"/><rect x="466" y="518" width="76" height="64" rx="10" class="output-box"/><foreignObject x="480.2" y="529.2" width="48" height="44"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:19px;color:#5A8C1C;font-weight:400" data-tex="y^{3}"></div></foreignObject></g>
-<g data-key="u3" data-only="1"><path d="M361 422 V496" class="flow-yellow" marker-end="url(#rc-yellow)"/></g>
-<g data-key="p3" data-only="1"><foreignObject x="235.3" y="510.5" width="57" height="42"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:18px;color:#8C7106;font-weight:700" data-tex="W_{xh}"></div></foreignObject><foreignObject x="379.0" y="443.5" width="57" height="42"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:18px;color:#2A5E9B;font-weight:700" data-tex="W_{hh}"></div></foreignObject><foreignObject x="401.3" y="510.5" width="57" height="42"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:18px;color:#5A8C1C;font-weight:700" data-tex="W_{hy}"></div></foreignObject></g>
-<g data-key="head" data-only="1"><path d="M542 550 H578" class="flow-green" marker-end="url(#rc-green)"/><rect x="590" y="504" width="100" height="92" rx="12" class="head-box"/><text x="640" y="543" text-anchor="middle" class="svg-form-sm">FC</text><foreignObject x="583.4" y="544.5" width="113" height="42"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:18px;color:#A30908;font-weight:400" data-tex="W_{fc},\ b_{fc}"></div></foreignObject><path d="M690 550 H714" class="flow-red" marker-end="url(#rc-red)"/><rect x="726" y="518" width="64" height="64" rx="10" class="loss-box"/><foreignObject x="737.9" y="520.6" width="40" height="58"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:26px;color:#A30908;font-weight:400" data-tex="\hat y"></div></foreignObject><path d="M790 550 H814" class="flow-red" marker-end="url(#rc-red)"/><rect x="826" y="510" width="118" height="80" rx="12" class="loss-box"/><text x="885" y="542" text-anchor="middle" class="svg-form-sm">loss</text><foreignObject x="833.9" y="544.5" width="102" height="42"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:18px;color:#111;font-weight:400" data-tex="L(\hat y,\ y)"></div></foreignObject><text x="885" y="498" text-anchor="middle" class="target">цель: pass</text></g>
-</svg>
-  </div>
-  <div class="stage-bar">
-    <button type="button" data-nav="prev">← Назад</button>
-    <button type="button" data-nav="next">Далее →</button>
-    <div class="stage-progress"></div>
-    <div class="stage-counter"></div>
-  </div>
-  <div class="stage-notes">
-    <div class="step-panel" data-on="fc" data-focus="fc">
-      <div class="step-kicker">Шаг 1 · отправная точка</div>
-      <h4>Сначала вспоминаем обычный полносвязный слой</h4>
-      <p>Есть входной вектор <code>x</code>, слой с параметрами <code>W</code> и <code>b</code>, и на выходе получается вектор <code>y</code>. Памяти здесь нет: каждый объект обрабатывается сам по себе — пришёл вход, слой один раз выполнил преобразование и выдал ответ.</p><p>Для последовательности этого мало: сеть должна помнить, что было до текущего шага, а полносвязный слой этого не умеет.</p>
-      <div class="math-display" data-tex="y = f\left(x W + b\right)"></div>
-    </div>
-    <div class="step-panel" data-on="cell" data-focus="cell">
-      <div class="step-kicker">Шаг 2 · новая сущность</div>
-      <h4>У рекуррентного слоя появляется скрытое состояние</h4>
-      <p>Вход <code>xᵗ</code> и выход <code>yᵗ</code> остаются, но сверху приходит дополнительный вход — скрытое состояние прошлого такта <code>hᵗ⁻¹</code>. Это и есть память слоя: она переносит информацию из прошлого в текущий момент.</p><p>Здесь два вычисления. Сначала сеть обновляет память — из текущего входа и прошлой памяти собирает <code>hᵗ</code>. Потом из нового состояния строит выход.</p>
-      <div class="math-display" data-tex="h^{t}=\tanh\!\left(x^{t}W_{xh}+h^{t-1}W_{hh}+b_h\right),\qquad y^{t}=f\!\left(h^{t}W_{hy}+b_y\right)"></div>
-    </div>
-    <div class="step-panel" data-on="mat" data-focus="mat">
-      <div class="step-kicker">Шаг 3 · та же ячейка по нейронам</div>
-      <h4>Видно, какая матрица за что отвечает</h4>
-      <p>Вход <code>xᵗ</code> из <code>E</code> чисел умножается на <code>W<sub>xh</sub></code>, прошлая память <code>hᵗ⁻¹</code> из <code>H</code> чисел — на <code>W<sub>hh</sub></code>. Сигналы складываются, к ним добавляется <code>b<sub>h</sub></code>, и получается новое состояние <code>hᵗ</code> того же размера <code>H</code>. Затем <code>W<sub>hy</sub></code> переводит его в выход <code>yᵗ</code> размера <code>O</code>.</p><p>Поэтому <code>W<sub>hh</sub></code> обязана быть квадратной, а размер памяти не меняется от шага к шагу. В сквозном примере <code>E = 4</code>, <code>H = 2</code>, <code>O = 4</code>.</p>
-      <div class="math-display" data-tex="W_{xh}\in\mathbb R^{E\times H},\qquad W_{hh}\in\mathbb R^{H\times H},\qquad W_{hy}\in\mathbb R^{H\times O}"></div>
-    </div>
-    <div class="step-panel" data-on="axis h0 r1 u1 p1" data-focus="h0 r1">
-      <div class="step-kicker">Шаг 4 · первый такт</div>
-      <h4>Разворачиваем ячейку во времени: первый токен</h4>
-      <p>Теперь та же ячейка обрабатывает фразу по токенам. На первом такте приходит one-hot вектор <code>&lt;BOS&gt;</code>, а в роли прошлой памяти выступает <code>h⁰</code> — обычно нулевой вектор. Ячейка получает состояние <code>h¹</code> и выход <code>y¹</code>.</p>
-      <div class="math-display" data-tex="h^{1}=\tanh\!\left(x^{1}W_{xh}+h^{0}W_{hh}+b_h\right),\qquad h^{0}=0"></div>
-    </div>
-    <div class="step-panel" data-on="axis h0 r1 u1 p1 r2 u2 p2" data-focus="u2 r2">
-      <div class="step-kicker">Шаг 5 · второй такт</div>
-      <h4>Второй токен приходит уже не к пустой памяти</h4>
-      <p>Токен <code>you</code> обрабатывается той же ячейкой, но вместо <code>h⁰</code> в неё входит <code>h¹</code>. Вертикальная стрелка — это перенос памяти по времени, горизонтальные — вычисления внутри одного такта. Так в <code>h²</code> попадает информация о первом токене.</p>
-      <div class="math-display" data-tex="h^{2}=\tanh\!\left(x^{2}W_{xh}+h^{1}W_{hh}+b_h\right)"></div>
-    </div>
-    <div class="step-panel" data-on="axis h0 r1 u1 p1 r2 u2 p2 r3 u3 p3" data-focus="u3 r3">
-      <div class="step-kicker">Шаг 6 · третий такт</div>
-      <h4>Последнее состояние видело всю фразу</h4>
-      <p>На третьем такте приходит <code>will</code>. Состояние <code>h³</code> зависит от <code>x³</code> напрямую, от <code>x²</code> — через <code>h²</code>, от <code>x¹</code> — через цепочку <code>h¹ → h² → h³</code>. Вся прочитанная часть фразы сжата в <code>H</code> чисел.</p>
-      <div class="math-display" data-tex="h^{3}=\tanh\!\left(x^{3}W_{xh}+h^{2}W_{hh}+b_h\right)"></div>
-    </div>
-    <div class="step-panel" data-on="axis h0 r1 u1 p1 r2 u2 p2 r3 u3 p3" data-focus="p1 p2 p3">
-      <div class="step-kicker">Шаг 7 · общие параметры</div>
-      <h4>На всех тактах работают одни и те же <span class="math-inline" data-tex="W_{xh},\ W_{hh}"></span> и <span class="math-inline" data-tex="W_{hy}"></span></h4>
-      <p>Матриц не стало больше: на каждом такте стоят те же <code>W<sub>xh</sub></code>, <code>W<sub>hh</sub></code> и <code>W<sub>hy</sub></code>. Развёртка — это картинка цикла <code>for t in range(T)</code>, а не три разных слоя.</p><p>Отсюда главное следствие для обучения: каждый параметр использован <code>T</code> раз, и его градиент соберёт вклады со всех тактов.</p>
-    </div>
-    <div class="step-panel" data-on="axis h0 r1 u1 p1 r2 u2 p2 r3 u3 p3 head" data-focus="head">
-      <div class="step-kicker">Шаг 8 · ответ по всей последовательности</div>
-      <h4>Поверх последнего выхода ставят полносвязную голову</h4>
-      <p>Если нужен один ответ на всю фразу, выход последнего такта <code>y³</code> передают в обычный слой <code>FC</code> с параметрами <code>W<sub>fc</sub></code> и <code>b<sub>fc</sub></code>. Он превращает накопленный контекст в предсказание <code>ŷ</code>, а loss сравнивает его с целью — токеном <code>pass</code>.</p><p>RNN отвечает за накопление контекста, голова — за превращение контекста в ответ. С этой картинки начинается обратный проход.</p>
-      <div class="math-display" data-tex="\hat y=\operatorname{softmax}\!\left(y^{3}W_{fc}+b_{fc}\right)"></div>
-    </div>
-  </div>
-</div>
-<p class="stage-hint">Наведите фокус на сцену и используйте ← → для навигации.</p>
+
+<div class="stage-figure" style="margin-bottom:1.4em"><svg id="fig-cell" class="rnn-svg" viewBox="0 0 960 410" role="img" aria-label="Полносвязный слой, ячейка RNN с петлёй памяти и её развёртка на три такта"><style>#fig-cell text { font-family: Helvetica, Arial, sans-serif; }</style><defs><marker id="fa-g" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#73B222"/></marker><marker id="fa-r" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#C30B0A"/></marker><marker id="fa-y" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#C29E08"/></marker><marker id="fa-R" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="10" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 Z" fill="#C30B0A"/></marker></defs><text x="30" y="34" text-anchor="start" class="v-title">От полносвязного слоя к ячейке RNN и её развёртке</text><text x="30" y="56" text-anchor="start" class="v-small">Синий: данные, жёлтый: обучаемая операция, зелёный: выход. Пунктир: память, которая уходит на следующий такт.</text><path d="M232 84 V352" class="thin" stroke-dasharray="3 4"/><path d="M502 84 V352" class="thin" stroke-dasharray="3 4"/><text x="30" y="96" text-anchor="start" class="v-small" font-weight="700">1 · полносвязный слой</text><text x="250" y="96" text-anchor="start" class="v-small" font-weight="700">2 · ячейка RNN</text><text x="520" y="96" text-anchor="start" class="v-small" font-weight="700">3 · та же ячейка на трёх тактах</text><rect x="82" y="118" width="90" height="36" rx="10" class="box-green"/><foreignObject x="82" y="119" width="90" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:15px;color:#111;font-weight:400" data-tex="y"></div></foreignObject><path d="M127 208 L127 157" class="edge-green" marker-end="url(#fa-g)"/><rect x="57" y="208" width="140" height="70" rx="10" class="box-yellow"/><foreignObject x="57" y="210" width="140" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:15px;color:#8C7106;font-weight:700" data-tex="W,\ b"></div></foreignObject><foreignObject x="57" y="240" width="140" height="32"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#111;font-weight:400" data-tex="xW+b"></div></foreignObject><path d="M127 316 L127 281" class="edge-green" marker-end="url(#fa-g)"/><rect x="82" y="316" width="90" height="34" rx="10" class="box-blue"/><foreignObject x="82" y="316" width="90" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:15px;color:#2A5E9B;font-weight:400" data-tex="x"></div></foreignObject><rect x="305" y="118" width="90" height="36" rx="10" class="box-green"/><foreignObject x="305" y="119" width="90" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:15px;color:#111;font-weight:400" data-tex="y_t"></div></foreignObject><path d="M350 208 L350 157" class="edge-green" marker-end="url(#fa-g)"/><foreignObject x="354" y="164" width="80" height="30"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:13px;color:#8C7106;font-weight:700" data-tex="W_{hy},\ b_y"></div></foreignObject><rect x="275" y="208" width="150" height="70" rx="10" class="box-yellow"/><foreignObject x="275" y="210" width="150" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#8C7106;font-weight:700" data-tex="W_{xh}\ \cdot\ W_{hh}\ \cdot\ b_h"></div></foreignObject><foreignObject x="275" y="240" width="150" height="32"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:15px;color:#111;font-weight:400" data-tex="h_t"></div></foreignObject><path d="M425 226 H462 V262 H429" fill="none" stroke="#C29E08" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#fa-y)"/><foreignObject x="442" y="278" width="64" height="30"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:12px;color:#8C7106;font-weight:400" data-tex="h_t\to h_{t-1}"></div></foreignObject><path d="M350 316 L350 281" class="edge-green" marker-end="url(#fa-g)"/><rect x="305" y="316" width="90" height="34" rx="10" class="box-blue"/><foreignObject x="305" y="316" width="90" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:15px;color:#2A5E9B;font-weight:400" data-tex="x_t"></div></foreignObject><rect x="555" y="118" width="70" height="36" rx="10" class="box-green"/><foreignObject x="555" y="119" width="70" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#111;font-weight:400" data-tex="y_1"></div></foreignObject><path d="M590 208 L590 157" class="edge-green" marker-end="url(#fa-g)"/><rect x="540" y="208" width="100" height="70" rx="10" class="box-yellow"/><text x="590" y="228" text-anchor="middle" class="v-tlbl">t = 1</text><foreignObject x="540" y="238" width="100" height="32"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:15px;color:#111;font-weight:400" data-tex="h_1"></div></foreignObject><path d="M590 316 L590 281" class="edge-green" marker-end="url(#fa-g)"/><rect x="535" y="316" width="110" height="34" rx="10" class="box-blue"/><foreignObject x="535" y="316" width="110" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:13px;color:#2A5E9B;font-weight:400"><span><span data-tex="x_1"></span> · &lt;BOS&gt;</span></div></foreignObject><rect x="695" y="118" width="70" height="36" rx="10" class="box-green"/><foreignObject x="695" y="119" width="70" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#111;font-weight:400" data-tex="y_2"></div></foreignObject><path d="M730 208 L730 157" class="edge-green" marker-end="url(#fa-g)"/><rect x="680" y="208" width="100" height="70" rx="10" class="box-yellow"/><text x="730" y="228" text-anchor="middle" class="v-tlbl">t = 2</text><foreignObject x="680" y="238" width="100" height="32"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:15px;color:#111;font-weight:400" data-tex="h_2"></div></foreignObject><path d="M730 316 L730 281" class="edge-green" marker-end="url(#fa-g)"/><rect x="675" y="316" width="110" height="34" rx="10" class="box-blue"/><foreignObject x="675" y="316" width="110" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:13px;color:#2A5E9B;font-weight:400"><span><span data-tex="x_2"></span> · you</span></div></foreignObject><rect x="835" y="118" width="70" height="36" rx="10" class="box-green"/><foreignObject x="835" y="119" width="70" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#111;font-weight:400" data-tex="y_3"></div></foreignObject><path d="M870 208 L870 157" class="edge-green" marker-end="url(#fa-g)"/><rect x="820" y="208" width="100" height="70" rx="10" class="box-yellow"/><text x="870" y="228" text-anchor="middle" class="v-tlbl">t = 3</text><foreignObject x="820" y="238" width="100" height="32"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:15px;color:#111;font-weight:400" data-tex="h_3"></div></foreignObject><path d="M870 316 L870 281" class="edge-green" marker-end="url(#fa-g)"/><rect x="815" y="316" width="110" height="34" rx="10" class="box-blue"/><foreignObject x="815" y="316" width="110" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:13px;color:#2A5E9B;font-weight:400"><span><span data-tex="x_3"></span> · will</span></div></foreignObject><path d="M512 243 L538 243" class="edge-green" marker-end="url(#fa-g)"/><foreignObject x="506" y="210" width="34" height="30"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:12px;color:#111;font-weight:400" data-tex="h_0"></div></foreignObject><path d="M640 243 L678 243" class="edge-green" marker-end="url(#fa-g)"/><path d="M780 243 L818 243" class="edge-green" marker-end="url(#fa-g)"/><foreignObject x="651" y="210" width="40" height="30"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:12px;color:#111;font-weight:400" data-tex="h_1"></div></foreignObject><foreignObject x="791" y="210" width="40" height="30"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:12px;color:#111;font-weight:400" data-tex="h_2"></div></foreignObject><foreignObject x="30" y="368" width="194" height="32"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#111;font-weight:400" data-tex="y=f\left(xW+b\right)"></div></foreignObject><foreignObject x="240" y="368" width="256" height="32"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:13px;color:#111;font-weight:400" data-tex="h_t=\tanh\left(x_tW_{xh}+h_{t-1}W_{hh}+b_h\right)"></div></foreignObject><foreignObject x="512" y="368" width="430" height="32"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:13px;color:#8C7106;font-weight:400"><span>одни и те же <span data-tex="W_{xh},\ W_{hh},\ b_h,\ W_{hy},\ b_y"></span> на всех тактах</span></div></foreignObject></svg></div>
+
+<p>
+  У полносвязного слоя памяти нет: пришёл вход <span class="math-inline" data-tex="x"></span>, слой посчитал <span class="math-inline" data-tex="y=f(xW+b)"></span> и больше
+  об этом входе не помнит. У ячейки RNN входов два: токен <span class="math-inline" data-tex="x_t"></span> и состояние прошлого такта
+  <span class="math-inline" data-tex="h_{t-1}"></span>. Из них она собирает новое состояние <span class="math-inline" data-tex="h_t"></span>, а выходной слой с <span class="math-inline" data-tex="W_{hy},\ b_y"></span>
+  превращает <span class="math-inline" data-tex="h_t"></span> в выход <span class="math-inline" data-tex="y_t"></span>. Пунктирная петля во второй панели показывает, что
+  <span class="math-inline" data-tex="h_t"></span> на следующем такте становится <span class="math-inline" data-tex="h_{t-1}"></span>.
+</p>
+
+<p>
+  Третья панель изображает ту же петлю, развёрнутую по времени. На первом такте ячейка получает
+  <span class="math-inline" data-tex="x_1"></span> (токен &lt;BOS&gt;) и <span class="math-inline" data-tex="h_0=0"></span>, на втором <span class="math-inline" data-tex="x_2"></span> (you) и <span class="math-inline" data-tex="h_1"></span>, на третьем
+  <span class="math-inline" data-tex="x_3"></span> (will) и <span class="math-inline" data-tex="h_2"></span>. Поэтому <span class="math-inline" data-tex="h_3"></span> зависит от всех трёх токенов: от <span class="math-inline" data-tex="x_3"></span> напрямую,
+  от <span class="math-inline" data-tex="x_2"></span> через <span class="math-inline" data-tex="h_2"></span>, от <span class="math-inline" data-tex="x_1"></span> через цепочку <span class="math-inline" data-tex="h_1\to h_2\to h_3"></span>.
+</p>
+
+<p>
+  Матриц при этом не стало больше: на всех тактах работают одни и те же <span class="math-inline" data-tex="W_{xh}"></span>, <span class="math-inline" data-tex="W_{hh}"></span>,
+  <span class="math-inline" data-tex="b_h"></span>, <span class="math-inline" data-tex="W_{hy}"></span>, <span class="math-inline" data-tex="b_y"></span>. Развёртка рисует цикл <code>for t in range(T)</code>, а не три
+  разных слоя. Отсюда главное следствие для обучения: каждый параметр использован <span class="math-inline" data-tex="T"></span> раз, и его
+  градиент будет суммой <span class="math-inline" data-tex="T"></span> вкладов.
+</p>
 
 ---
 
@@ -1642,158 +1468,70 @@
 ## Часть 4. Backpropagation through time: развёрнутый граф и обратный путь ошибки
 
 <p>
-  Обучать нужно те же параметры, что работают в прямом проходе: матрицы <code>W<sub>xh</sub></code>,
-  <code>W<sub>hh</sub></code>, <code>W<sub>hy</sub></code> и сдвиги <code>b<sub>h</sub></code>, <code>b<sub>y</sub></code>.
-  Для каждого надо ответить на вопрос «на сколько изменится ошибка, если чуть шевельнуть
-  это число». Ответ собирается цепным правилом, но у цепочки появляется новое измерение —
-  время. Сцена ниже использует ту же развёрнутую сеть, что и во второй части, и читает её
-  справа налево: от ошибки к первому такту.
+  Обучать нужно те же параметры, что работают в прямом проходе: матрицы <span class="math-inline" data-tex="W_{xh}"></span>, <span class="math-inline" data-tex="W_{hh}"></span>,
+  <span class="math-inline" data-tex="W_{hy}"></span> и сдвиги <span class="math-inline" data-tex="b_h"></span>, <span class="math-inline" data-tex="b_y"></span>. Для каждого надо ответить на вопрос «на сколько
+  изменится ошибка, если чуть шевельнуть это число». Ответ собирается цепным правилом, но у цепочки
+  появляется новое измерение: время. Схема ниже повторяет развёртку из части 3 и читает её в обратную
+  сторону: сверху вниз, от общей ошибки к весам, и справа налево, от третьего такта к первому.
 </p>
-<div class="stage" id="stageBpttGraph" tabindex="0">
-  <div class="stage-figure">
-<svg id="bp" viewBox="0 0 960 680" role="img" aria-label="Обратный проход по развёрнутой RNN">
-  <style>
-    #bp { font-family: Helvetica, Arial, sans-serif; }
-    #bp text { dominant-baseline: alphabetic; }
-    #bp [data-key="fc"].is-focus text, #bp [data-key="cell"].is-focus text, #bp [data-key="mat"].is-focus text { font-weight: 400; }
-    #bp .is-focus .sub-title { font-weight: 400; }
-    #bp .svg-title { font-size: 28px; fill: #111; font-family: Georgia, 'Times New Roman', serif; }
-    #bp .sub-title { font-size: 24px; fill: #111; }
-    #bp .svg-word { font-size: 18px; fill: #111; }
-    #bp .svg-small { font-size: 15px; fill: #555; }
-    #bp .svg-form { font-size: 18px; fill: #111; font-style: italic; }
-    #bp .svg-form-sm { font-size: 20px; fill: #111; }
-    #bp .svg-big { font-size: 26px; fill: #111; font-style: italic; }
-    #bp .state-label { font-size: 21px; fill: #111; font-style: italic; }
-    #bp .out-label { font-size: 19px; font-style: italic; }
-    #bp .param { font-size: 18px; font-style: italic; font-weight: 700; }
-    #bp .step-tag { fill: #5E5850; font-size: 14px; font-weight: 700; }
-    #bp .axis-title { fill: #5E5850; font-size: 14px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
-    #bp .caption { font-size: 14px; font-weight: 700; letter-spacing: .04em; fill: #2A5E9B; }
-    #bp .target { font-size: 14px; fill: #5E5850; }
-    #bp .input-box { fill: #fff; stroke: #3576C0; stroke-width: 1.8; }
-    #bp .param-box { fill: #FFFBEB; stroke: #C29E08; stroke-width: 2; }
-    #bp .memory-box { fill: #F0F6FC; stroke: #3576C0; stroke-width: 2; }
-    #bp .output-chip { fill: #F0FAF0; stroke: #73B222; stroke-width: 1.8; }
-    #bp .layer-1 { fill: #F0F6FC; stroke: #3576C0; stroke-width: 2.2; }
-    #bp .layer-2 { fill: #FFFBEB; stroke: #C29E08; stroke-width: 2.2; }
-    #bp .layer-n { fill: #F0FAF0; stroke: #73B222; stroke-width: 2.2; }
-    #bp .node-in { fill: #f6d89f; stroke: #b18f57; stroke-width: 1.3; }
-    #bp .node-h { fill: #e7b7b7; stroke: #ad7d7d; stroke-width: 1.3; }
-    #bp .node-y { fill: #f0d9a8; stroke: #b89655; stroke-width: 1.3; }
-    #bp .connect { stroke: #8a8a8a; stroke-width: 1.3; }
-    #bp .state-t0 { fill: #F4F1EA; stroke: #8B857B; stroke-width: 2; }
-    #bp .state-blue { fill: #F0F6FC; stroke: #3576C0; stroke-width: 2.2; }
-    #bp .state-yellow { fill: #FFFBEB; stroke: #C29E08; stroke-width: 2.2; }
-    #bp .state-green { fill: #F0FAF0; stroke: #73B222; stroke-width: 2.2; }
-    #bp .input-vector { fill: #fff; stroke: #3576C0; stroke-width: 1.8; }
-    #bp .output-box { fill: #F0FAF0; stroke: #73B222; stroke-width: 1.8; }
-    #bp .head-box, #bp .loss-box { fill: #FFF4F4; stroke: #C30B0A; stroke-width: 2; }
-    #bp .flow-gray { stroke: #5E5850; stroke-width: 2.2; fill: none; }
-    #bp .flow-blue { stroke: #3576C0; stroke-width: 2.4; fill: none; }
-    #bp .flow-yellow { stroke: #C29E08; stroke-width: 2.4; fill: none; }
-    #bp .flow-green { stroke: #73B222; stroke-width: 2.4; fill: none; }
-    #bp .flow-red { stroke: #C30B0A; stroke-width: 2.4; fill: none; }
-    #bp .time-arrow { stroke: #5E5850; stroke-width: 2.1; fill: none; }
-    #bp .grad-arrow { stroke: #C30B0A; stroke-width: 3.2; fill: none; }
-    #bp .grad-frame { fill: none; stroke: #C30B0A; stroke-width: 3; }
-    #bp .grad-label { fill: #A30908; font-size: 18px; font-style: italic; font-family: Georgia, 'Times New Roman', serif; }
-  </style>
-  <defs>
-    <marker id="bp-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#5E5850"/></marker>
-    <marker id="bp-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#3576C0"/></marker>
-    <marker id="bp-yellow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#C29E08"/></marker>
-    <marker id="bp-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#73B222"/></marker>
-    <marker id="bp-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#C30B0A"/></marker>
-  </defs>
-<text class="svg-title" x="32" y="38">Обучение RNN: обратный проход</text>
-<g data-key="axis"><path d="M22 150 V632" class="time-arrow" marker-end="url(#bp-gray)"/><text x="12" y="390" class="axis-title" text-anchor="middle" transform="rotate(-90 12 390)">время</text></g>
-<g data-key="h0"><rect x="315" y="64" width="92" height="60" rx="12" class="state-t0"/><foreignObject x="336.0" y="70.4" width="50" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:21px;color:#111;font-weight:400" data-tex="h^{0}"></div></foreignObject><text x="423" y="99" class="target">начальная память = 0</text></g>
-<g data-key="r1"><text x="40" y="212" class="svg-word" style="font-size:17px">&lt;BOS&gt;</text><text x="40" y="236" class="step-tag">t = 1</text><rect x="108" y="154" width="80" height="112" rx="18" class="input-vector"/><text x="148" y="180" text-anchor="middle" class="svg-small">1</text><text x="148" y="202" text-anchor="middle" class="svg-small">0</text><text x="148" y="224" text-anchor="middle" class="svg-small">0</text><text x="148" y="246" text-anchor="middle" class="svg-small">0</text><foreignObject x="185.0" y="186.4" width="50" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:21px;color:#3576C0;font-weight:400" data-tex="x^{1}"></div></foreignObject><path d="M226 210 H303" class="flow-blue" marker-end="url(#bp-blue)"/><rect x="315" y="168" width="92" height="84" rx="12" class="state-blue"/><foreignObject x="336.0" y="186.4" width="50" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:21px;color:#111;font-weight:400" data-tex="h^{1}"></div></foreignObject><path d="M407 210 H454" class="flow-blue" marker-end="url(#bp-blue)"/><rect x="466" y="178" width="76" height="64" rx="10" class="output-box"/><foreignObject x="480.2" y="189.2" width="48" height="44"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:19px;color:#2A5E9B;font-weight:400" data-tex="y^{1}"></div></foreignObject></g>
-<g data-key="u1"><path d="M361 124 V156" class="flow-gray" marker-end="url(#bp-gray)"/></g>
-<g data-key="p1"><foreignObject x="235.3" y="170.5" width="57" height="42"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:18px;color:#8C7106;font-weight:700" data-tex="W_{xh}"></div></foreignObject><foreignObject x="379.0" y="124.5" width="57" height="42"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:18px;color:#2A5E9B;font-weight:700" data-tex="W_{hh}"></div></foreignObject><foreignObject x="401.3" y="170.5" width="57" height="42"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:18px;color:#5A8C1C;font-weight:700" data-tex="W_{hy}"></div></foreignObject></g>
-<g data-key="r2"><text x="40" y="382" class="svg-word" style="font-size:17px">you</text><text x="40" y="406" class="step-tag">t = 2</text><rect x="108" y="324" width="80" height="112" rx="18" class="input-vector"/><text x="148" y="350" text-anchor="middle" class="svg-small">0</text><text x="148" y="372" text-anchor="middle" class="svg-small">1</text><text x="148" y="394" text-anchor="middle" class="svg-small">0</text><text x="148" y="416" text-anchor="middle" class="svg-small">0</text><foreignObject x="185.0" y="356.4" width="50" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:21px;color:#3576C0;font-weight:400" data-tex="x^{2}"></div></foreignObject><path d="M226 380 H303" class="flow-blue" marker-end="url(#bp-blue)"/><rect x="315" y="338" width="92" height="84" rx="12" class="state-yellow"/><foreignObject x="336.0" y="356.4" width="50" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:21px;color:#111;font-weight:400" data-tex="h^{2}"></div></foreignObject><path d="M407 380 H454" class="flow-yellow" marker-end="url(#bp-yellow)"/><rect x="466" y="348" width="76" height="64" rx="10" class="output-box"/><foreignObject x="480.2" y="359.2" width="48" height="44"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:19px;color:#8C7106;font-weight:400" data-tex="y^{2}"></div></foreignObject></g>
-<g data-key="u2"><path d="M361 252 V326" class="flow-blue" marker-end="url(#bp-blue)"/></g>
-<g data-key="p2"><foreignObject x="235.3" y="340.5" width="57" height="42"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:18px;color:#8C7106;font-weight:700" data-tex="W_{xh}"></div></foreignObject><foreignObject x="379.0" y="273.5" width="57" height="42"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:18px;color:#2A5E9B;font-weight:700" data-tex="W_{hh}"></div></foreignObject><foreignObject x="401.3" y="340.5" width="57" height="42"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:18px;color:#5A8C1C;font-weight:700" data-tex="W_{hy}"></div></foreignObject></g>
-<g data-key="r3"><text x="40" y="552" class="svg-word" style="font-size:17px">will</text><text x="40" y="576" class="step-tag">t = 3</text><rect x="108" y="494" width="80" height="112" rx="18" class="input-vector"/><text x="148" y="520" text-anchor="middle" class="svg-small">0</text><text x="148" y="542" text-anchor="middle" class="svg-small">0</text><text x="148" y="564" text-anchor="middle" class="svg-small">1</text><text x="148" y="586" text-anchor="middle" class="svg-small">0</text><foreignObject x="185.0" y="526.4" width="50" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:21px;color:#3576C0;font-weight:400" data-tex="x^{3}"></div></foreignObject><path d="M226 550 H303" class="flow-blue" marker-end="url(#bp-blue)"/><rect x="315" y="508" width="92" height="84" rx="12" class="state-green"/><foreignObject x="336.0" y="526.4" width="50" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:21px;color:#111;font-weight:400" data-tex="h^{3}"></div></foreignObject><path d="M407 550 H454" class="flow-green" marker-end="url(#bp-green)"/><rect x="466" y="518" width="76" height="64" rx="10" class="output-box"/><foreignObject x="480.2" y="529.2" width="48" height="44"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:19px;color:#5A8C1C;font-weight:400" data-tex="y^{3}"></div></foreignObject></g>
-<g data-key="u3"><path d="M361 422 V496" class="flow-yellow" marker-end="url(#bp-yellow)"/></g>
-<g data-key="p3"><foreignObject x="235.3" y="510.5" width="57" height="42"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:18px;color:#8C7106;font-weight:700" data-tex="W_{xh}"></div></foreignObject><foreignObject x="379.0" y="443.5" width="57" height="42"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:18px;color:#2A5E9B;font-weight:700" data-tex="W_{hh}"></div></foreignObject><foreignObject x="401.3" y="510.5" width="57" height="42"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:18px;color:#5A8C1C;font-weight:700" data-tex="W_{hy}"></div></foreignObject></g>
-<g data-key="head"><path d="M542 550 H578" class="flow-green" marker-end="url(#bp-green)"/><rect x="590" y="504" width="100" height="92" rx="12" class="head-box"/><text x="640" y="543" text-anchor="middle" class="svg-form-sm">FC</text><foreignObject x="583.4" y="544.5" width="113" height="42"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:18px;color:#A30908;font-weight:400" data-tex="W_{fc},\ b_{fc}"></div></foreignObject><path d="M690 550 H714" class="flow-red" marker-end="url(#bp-red)"/><rect x="726" y="518" width="64" height="64" rx="10" class="loss-box"/><foreignObject x="737.9" y="520.6" width="40" height="58"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:26px;color:#A30908;font-weight:400" data-tex="\hat y"></div></foreignObject><path d="M790 550 H814" class="flow-red" marker-end="url(#bp-red)"/><rect x="826" y="510" width="118" height="80" rx="12" class="loss-box"/><text x="885" y="542" text-anchor="middle" class="svg-form-sm">loss</text><foreignObject x="833.9" y="544.5" width="102" height="42"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:18px;color:#111;font-weight:400" data-tex="L(\hat y,\ y)"></div></foreignObject><text x="885" y="498" text-anchor="middle" class="target">цель: pass</text></g>
-<g data-key="m2m" data-only="1"><path d="M542 210 H578" class="flow-green" marker-end="url(#bp-green)"/><rect x="590" y="164" width="100" height="92" rx="12" class="head-box"/><text x="640" y="203" text-anchor="middle" class="svg-form-sm">FC</text><foreignObject x="583.4" y="204.5" width="113" height="42"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:18px;color:#A30908;font-weight:400" data-tex="W_{fc},\ b_{fc}"></div></foreignObject><path d="M690 210 H714" class="flow-red" marker-end="url(#bp-red)"/><rect x="726" y="178" width="64" height="64" rx="10" class="loss-box"/><foreignObject x="729.9" y="180.6" width="56" height="58"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:26px;color:#A30908;font-weight:400" data-tex="\hat y^{1}"></div></foreignObject><path d="M790 210 H814" class="flow-red" marker-end="url(#bp-red)"/><rect x="826" y="170" width="118" height="80" rx="12" class="loss-box"/><text x="885" y="202" text-anchor="middle" class="svg-form-sm">loss</text><foreignObject x="822.8" y="204.5" width="124" height="42"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:18px;color:#111;font-weight:400" data-tex="L(\hat y^{1},\ y^{1})"></div></foreignObject><text x="885" y="158" text-anchor="middle" class="target">цель: you</text><path d="M542 380 H578" class="flow-green" marker-end="url(#bp-green)"/><rect x="590" y="334" width="100" height="92" rx="12" class="head-box"/><text x="640" y="373" text-anchor="middle" class="svg-form-sm">FC</text><foreignObject x="583.4" y="374.5" width="113" height="42"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:18px;color:#A30908;font-weight:400" data-tex="W_{fc},\ b_{fc}"></div></foreignObject><path d="M690 380 H714" class="flow-red" marker-end="url(#bp-red)"/><rect x="726" y="348" width="64" height="64" rx="10" class="loss-box"/><foreignObject x="729.9" y="350.6" width="56" height="58"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:26px;color:#A30908;font-weight:400" data-tex="\hat y^{2}"></div></foreignObject><path d="M790 380 H814" class="flow-red" marker-end="url(#bp-red)"/><rect x="826" y="340" width="118" height="80" rx="12" class="loss-box"/><text x="885" y="372" text-anchor="middle" class="svg-form-sm">loss</text><foreignObject x="822.8" y="374.5" width="124" height="42"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:18px;color:#111;font-weight:400" data-tex="L(\hat y^{2},\ y^{2})"></div></foreignObject><text x="885" y="328" text-anchor="middle" class="target">цель: will</text><rect x="726" y="518" width="64" height="64" rx="10" class="loss-box"/><foreignObject x="729.9" y="520.6" width="56" height="58"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:26px;color:#A30908;font-weight:400" data-tex="\hat y^{3}"></div></foreignObject><rect x="826" y="510" width="118" height="80" rx="12" class="loss-box"/><text x="885" y="542" text-anchor="middle" class="svg-form-sm">loss</text><foreignObject x="822.8" y="544.5" width="124" height="42"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:18px;color:#111;font-weight:400" data-tex="L(\hat y^{3},\ y^{3})"></div></foreignObject><foreignObject x="766.7" y="594.5" width="203" height="42"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:18px;color:#A30908;font-weight:400" data-tex="L"></div></foreignObject></g>
-<g data-key="ghead" data-only="1"><rect x="580" y="494" width="120" height="112" rx="14" class="grad-frame"/><path d="M885 590 V622 H504 V594" class="grad-arrow" marker-end="url(#bp-red)"/><foreignObject x="734.5" y="586.5" width="91" height="42"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:18px;color:#A30908;font-weight:400" data-tex="\partial L/\partial y^{3}"></div></foreignObject></g>
-<g data-key="gv" data-only="1"><rect x="416" y="516" width="28" height="30" rx="6" class="grad-frame"/><foreignObject x="378.9" y="478.5" width="102" height="42"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:18px;color:#A30908;font-weight:400" data-tex="\partial L/\partial W_{hy}"></div></foreignObject></g>
-<g data-key="gdh" data-only="1"><rect x="307" y="500" width="108" height="100" rx="16" class="grad-frame"/><foreignObject x="315.5" y="598.5" width="91" height="42"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:18px;color:#A30908;font-weight:400" data-tex="\partial L/\partial h^{3}"></div></foreignObject></g>
-<g data-key="gw1" data-only="1"><rect x="249" y="176" width="30" height="30" rx="6" class="grad-frame"/></g>
-<g data-key="gw2" data-only="1"><rect x="249" y="346" width="30" height="30" rx="6" class="grad-frame"/></g>
-<g data-key="gw3" data-only="1"><rect x="249" y="516" width="30" height="30" rx="6" class="grad-frame"/></g>
-<g data-key="gb32" data-only="1"><path d="M315 528 H284 V402 H311" class="grad-arrow" marker-end="url(#bp-red)"/><foreignObject x="171.9" y="443.5" width="102" height="42"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:18px;color:#A30908;font-weight:400;justify-content:flex-end" data-tex="\partial h^{3}/\partial h^{2}"></div></foreignObject></g>
-<g data-key="gb21" data-only="1"><path d="M315 358 H284 V232 H311" class="grad-arrow" marker-end="url(#bp-red)"/><foreignObject x="171.9" y="273.5" width="102" height="42"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:18px;color:#A30908;font-weight:400;justify-content:flex-end" data-tex="\partial h^{2}/\partial h^{1}"></div></foreignObject></g>
-</svg>
-  </div>
-  <div class="stage-bar">
-    <button type="button" data-nav="prev">← Назад</button>
-    <button type="button" data-nav="next">Далее →</button>
-    <div class="stage-progress"></div>
-    <div class="stage-counter"></div>
-  </div>
-  <div class="stage-notes">
-    <div class="step-panel" data-on="axis h0 r1 u1 p1 r2 u2 p2 r3 u3 p3 head" data-focus="head">
-      <div class="step-kicker">Шаг 1 · откуда начинается обучение</div>
-      <h4>Прямой проход сделан, ошибка посчитана</h4>
-      <p>Фраза прошла через ячейку: получены состояния <code>h¹</code>, <code>h²</code>, <code>h³</code>, последний выход передан в голову, а функция <code>L(ŷ, y)</code> измерила ошибку прогноза. Обучение должно ответить, как изменение каждого параметра изменит эту ошибку.</p>
-      <div class="math-display" data-tex="\frac{\partial L}{\partial W_{xh}},\;\frac{\partial L}{\partial W_{hh}},\;\frac{\partial L}{\partial W_{hy}},\;\frac{\partial L}{\partial b_h},\;\frac{\partial L}{\partial b_y}"></div>
-    </div>
-    <div class="step-panel" data-on="axis h0 r1 u1 p1 r2 u2 p2 r3 u3 p3 head ghead" data-focus="ghead">
-      <div class="step-kicker">Шаг 2 · выходная голова</div>
-      <h4>Сначала — знакомый backprop через FC</h4>
-      <p>У <code>W<sub>fc</sub></code> и <code>b<sub>fc</sub></code> нет рекуррентной зависимости: их градиенты считаются обычным цепным правилом. Заодно получаем сигнал для рекуррентной части — градиент по выходу последнего такта <code>∂L/∂y³</code>.</p>
-      <div class="math-display" data-tex="\frac{\partial L}{\partial W_{fc}},\qquad \frac{\partial L}{\partial b_{fc}},\qquad \frac{\partial L}{\partial y^{3}}"></div>
-    </div>
-    <div class="step-panel" data-on="axis h0 r1 u1 p1 r2 u2 p2 r3 u3 p3 head ghead" data-focus="r3 p3 u3">
-      <div class="step-kicker">Шаг 3 · возвращаемся в ячейку</div>
-      <h4>Последний такт зависит от входа и от прошлой памяти</h4>
-      <p>Подставим <code>t = 3</code> в формулы ячейки. <code>y³</code> зависит от <code>h³</code> через <code>W<sub>hy</sub></code>, а <code>h³</code> — от <code>x³</code> через <code>W<sub>xh</sub></code> и от <code>h²</code> через <code>W<sub>hh</sub></code>. Поэтому сначала считаем локальные выходные параметры, а потом раскрываем зависимость от прошлого.</p>
-      <div class="math-display" data-tex="h^{3}=\tanh\!\left(x^{3}W_{xh}+h^{2}W_{hh}+b_h\right),\qquad y^{3}=f\!\left(h^{3}W_{hy}+b_y\right)"></div>
-    </div>
-    <div class="step-panel" data-on="axis h0 r1 u1 p1 r2 u2 p2 r3 u3 p3 head ghead gv" data-focus="gv">
-      <div class="step-kicker">Шаг 4 · локальный участок</div>
-      <h4>Градиенты <span class="math-inline" data-tex="W_{hy}"></span> и <span class="math-inline" data-tex="b_y"></span> не требуют движения во времени</h4>
-      <p><code>W<sub>hy</sub></code> и <code>b<sub>y</sub></code> участвуют в вычислении <code>y³</code> напрямую. Их производная — произведение пришедшего градиента по выходу и локальной производной выхода по параметру. Рекурсии здесь нет.</p>
-      <div class="math-display" data-tex="\frac{\partial L}{\partial W_{hy}}=\frac{\partial L}{\partial y^{3}}\cdot\frac{\partial y^{3}}{\partial W_{hy}},\qquad \frac{\partial L}{\partial b_y}=\frac{\partial L}{\partial y^{3}}\cdot\frac{\partial y^{3}}{\partial b_y}"></div>
-    </div>
-    <div class="step-panel" data-on="axis h0 r1 u1 p1 r2 u2 p2 r3 u3 p3 head ghead gdh" data-focus="gdh">
-      <div class="step-kicker">Шаг 5 · переход к матрице W<sub>xh</sub></div>
-      <h4>Для <span class="math-inline" data-tex="W_{xh}"></span> сначала нужен градиент по последнему состоянию</h4>
-      <p>Матрица <code>W<sub>xh</sub></code> находится внутри формулы <code>h³</code>, поэтому ошибка доходит до неё через <code>∂L/∂h³</code>. Формула выглядит обычной, но множитель <code>dh³/dW<sub>xh</sub></code> скрывает несколько путей: <code>h³</code> зависит от <code>h²</code>, а <code>h²</code> считалось с той же матрицей <code>W<sub>xh</sub></code>.</p>
-      <div class="math-display" data-tex="\frac{dL}{dW_{xh}}=\frac{\partial L}{\partial h^{3}}\cdot\frac{dh^{3}}{dW_{xh}}"></div>
-    </div>
-    <div class="step-panel" data-on="axis h0 r1 u1 p1 r2 u2 p2 r3 u3 p3 head ghead gdh gw3 gb32" data-focus="gw3 gb32">
-      <div class="step-kicker">Шаг 6 · первый рекуррентный путь</div>
-      <h4>У <span class="math-inline" data-tex="h^3"></span> два пути зависимости от <span class="math-inline" data-tex="W_{xh}"></span></h4>
-      <p>Первое слагаемое — прямой вклад <code>W<sub>xh</sub></code> на третьем такте. Второе проходит через прошлое состояние: множитель <code>∂h³/∂h²</code> (красная стрелка) переносит ошибку с третьего такта на второй. Это первый собственно рекуррентный участок обратного прохода.</p>
-      <div class="math-display" data-tex="\frac{dh^{3}}{dW_{xh}}=\underbrace{\frac{\partial h^{3}}{\partial W_{xh}}}_{\text{прямой вклад}}+\underbrace{\frac{\partial h^{3}}{\partial h^{2}}\cdot\frac{dh^{2}}{dW_{xh}}}_{\text{через }h^{2}}"></div>
-    </div>
-    <div class="step-panel" data-on="axis h0 r1 u1 p1 r2 u2 p2 r3 u3 p3 head ghead gdh gw3 gb32 gw2 gb21" data-focus="gw2 gb21">
-      <div class="step-kicker">Шаг 7 · рекурсия повторяется</div>
-      <h4><span class="math-inline" data-tex="h^2"></span> тоже зависит от <span class="math-inline" data-tex="W_{xh}"></span> двумя путями</h4>
-      <p>Тот же аргумент для второго такта: прямой вклад <code>W<sub>xh</sub></code> и вклад через <code>h¹</code>. Градиент продолжает двигаться вверх по цепочке состояний — в сторону, обратную прямому проходу.</p>
-      <div class="math-display" data-tex="\frac{dh^{2}}{dW_{xh}}=\frac{\partial h^{2}}{\partial W_{xh}}+\frac{\partial h^{2}}{\partial h^{1}}\cdot\frac{dh^{1}}{dW_{xh}}"></div>
-    </div>
-    <div class="step-panel" data-on="axis h0 r1 u1 p1 r2 u2 p2 r3 u3 p3 head ghead gdh gw3 gb32 gw2 gb21 gw1" data-focus="gw1 gw2 gw3">
-      <div class="step-kicker">Шаг 8 · полное раскрытие</div>
-      <h4>Это и есть backpropagation through time</h4>
-      <p>Для трёх тактов получаем три слагаемых — по одному на каждое использование <code>W<sub>xh</sub></code>. Первое — прямой вклад последнего такта, второе проходит через <code>h²</code>, третье — через <code>h²</code> и <code>h¹</code>. Все они относятся к одной матрице и поэтому суммируются.</p><p>Нового вида производной нет: это обычное цепное правило на развёрнутом графе. Так же раскрываются градиенты по <code>W<sub>hh</sub></code> и <code>b<sub>h</sub></code>.</p>
-      <div class="math-display" data-tex="\frac{dL}{dW_{xh}}=\frac{\partial L}{\partial h^{3}}\left(\frac{\partial h^{3}}{\partial W_{xh}}+\frac{\partial h^{3}}{\partial h^{2}}\frac{\partial h^{2}}{\partial W_{xh}}+\frac{\partial h^{3}}{\partial h^{2}}\frac{\partial h^{2}}{\partial h^{1}}\frac{\partial h^{1}}{\partial W_{xh}}\right)"></div>
-    </div>
-    <div class="step-panel" data-on="axis h0 r1 u1 p1 r2 u2 p2 r3 u3 p3 head m2m" data-focus="m2m">
-      <div class="step-kicker">Шаг 9 · ответ на каждом такте</div>
-      <h4>Если выход нужен на каждом шаге, ошибки складываются</h4>
-      <p>В языковой модели голова стоит на каждом такте: по <code>&lt;BOS&gt;</code> предсказываем <code>you</code>, по <code>you</code> — <code>will</code>, по <code>will</code> — <code>pass</code>. Общая ошибка — сумма локальных, и каждая добавляет свой сигнал в тот же обратный граф: состояние <code>hᵗ</code> получает градиент и от своего выхода, и от будущих тактов.</p>
-      <div class="math-display" data-tex="L=\sum_{t=1}^{3}L\!\left(\hat y^{t},\,y^{t}\right)"></div>
-    </div>
-  </div>
-</div>
-<p class="stage-hint">Наведите фокус на сцену и используйте ← → для навигации.</p>
+
+<div class="stage-figure" style="margin-bottom:1.4em"><svg id="fig-bptt" class="rnn-svg" viewBox="0 0 960 552" role="img" aria-label="Обратный проход по развёрнутой RNN: градиент от ошибки к весам и от третьего такта к первому"><style>#fig-bptt text { font-family: Helvetica, Arial, sans-serif; }</style><defs><marker id="fb-g" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#73B222"/></marker><marker id="fb-r" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#C30B0A"/></marker><marker id="fb-y" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#C29E08"/></marker><marker id="fb-R" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="10" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 Z" fill="#C30B0A"/></marker></defs><text x="30" y="34" text-anchor="start" class="v-title">Тот же граф, обратный ход: градиент идёт сверху вниз и справа налево</text><text x="30" y="56" text-anchor="start" class="v-small">Блоки те же, что в развёртке части 3. Красные стрелки показывают путь градиента, формулы каждого ряда под схемой.</text><text x="24" y="101" text-anchor="start" class="v-small">итог</text><text x="24" y="164" text-anchor="start" class="v-small">ошибка</text><text x="24" y="226" text-anchor="start" class="v-small">softmax</text><text x="24" y="291" text-anchor="start" class="v-small">выход</text><text x="24" y="384" text-anchor="start" class="v-small">ячейка</text><text x="24" y="482" text-anchor="start" class="v-small">вход</text><rect x="410" y="78" width="220" height="36" rx="10" class="box-red"/><foreignObject x="410" y="79" width="220" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:15px;color:#A30908;font-weight:400" data-tex="\mathcal L"></div></foreignObject><path d="M460 114 L250 140" class="edge-red" marker-end="url(#fb-r)"/><rect x="165" y="142" width="170" height="34" rx="10" class="box-red"/><foreignObject x="165" y="142" width="170" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:13px;color:#A30908;font-weight:400"><span><span data-tex="\mathcal L_1"></span> · цель you</span></div></foreignObject><path d="M250 176 L250 202" class="edge-red" marker-end="url(#fb-r)"/><rect x="165" y="204" width="170" height="34" rx="10" class="box-green"/><foreignObject x="165" y="205" width="170" height="32"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#111;font-weight:400" data-tex="\hat y_1"></div></foreignObject><path d="M250 238 L250 264" class="edge-red" marker-end="url(#fb-r)"/><foreignObject x="260" y="236" width="60" height="28"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:13px;color:#A30908;font-weight:400" data-tex="dz_1"></div></foreignObject><rect x="165" y="266" width="170" height="40" rx="10" class="box-yellow"/><foreignObject x="165" y="270" width="170" height="32"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#111;font-weight:400" data-tex="z_1"></div></foreignObject><path d="M250 306 L250 334" class="edge-red" marker-end="url(#fb-r)"/><foreignObject x="260" y="302" width="80" height="30"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:13px;color:#A30908;font-weight:400" data-tex="dh^{\text{out}}_1"></div></foreignObject><rect x="165" y="336" width="170" height="86" rx="10" class="box-yellow"/><text x="250" y="356" text-anchor="middle" class="v-tlbl">t = 1</text><foreignObject x="165" y="359" width="170" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:13px;color:#8C7106;font-weight:700" data-tex="W_{xh}\ \cdot\ W_{hh}\ \cdot\ b_h"></div></foreignObject><foreignObject x="165" y="386" width="170" height="32"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#111;font-weight:400" data-tex="h_1"></div></foreignObject><path d="M250 460 L250 424" class="thin"/><foreignObject x="256" y="426" width="60" height="32"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:15px;color:#A30908;font-weight:400" data-tex="\delta_1"></div></foreignObject><rect x="180" y="460" width="140" height="34" rx="10" class="box-blue"/><foreignObject x="180" y="460" width="140" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:13px;color:#2A5E9B;font-weight:400"><span><span data-tex="x_1"></span> · &lt;BOS&gt;</span></div></foreignObject><path d="M520 114 L520 140" class="edge-red" marker-end="url(#fb-r)"/><rect x="435" y="142" width="170" height="34" rx="10" class="box-red"/><foreignObject x="435" y="142" width="170" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:13px;color:#A30908;font-weight:400"><span><span data-tex="\mathcal L_2"></span> · цель will</span></div></foreignObject><path d="M520 176 L520 202" class="edge-red" marker-end="url(#fb-r)"/><rect x="435" y="204" width="170" height="34" rx="10" class="box-green"/><foreignObject x="435" y="205" width="170" height="32"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#111;font-weight:400" data-tex="\hat y_2"></div></foreignObject><path d="M520 238 L520 264" class="edge-red" marker-end="url(#fb-r)"/><foreignObject x="530" y="236" width="60" height="28"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:13px;color:#A30908;font-weight:400" data-tex="dz_2"></div></foreignObject><rect x="435" y="266" width="170" height="40" rx="10" class="box-yellow"/><foreignObject x="435" y="270" width="170" height="32"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#111;font-weight:400" data-tex="z_2"></div></foreignObject><path d="M520 306 L520 334" class="edge-red" marker-end="url(#fb-r)"/><foreignObject x="530" y="302" width="80" height="30"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:13px;color:#A30908;font-weight:400" data-tex="dh^{\text{out}}_2"></div></foreignObject><rect x="435" y="336" width="170" height="86" rx="10" class="box-yellow"/><text x="520" y="356" text-anchor="middle" class="v-tlbl">t = 2</text><foreignObject x="435" y="359" width="170" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:13px;color:#8C7106;font-weight:700" data-tex="W_{xh}\ \cdot\ W_{hh}\ \cdot\ b_h"></div></foreignObject><foreignObject x="435" y="386" width="170" height="32"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#111;font-weight:400" data-tex="h_2"></div></foreignObject><path d="M520 460 L520 424" class="thin"/><foreignObject x="526" y="426" width="60" height="32"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:15px;color:#A30908;font-weight:400" data-tex="\delta_2"></div></foreignObject><rect x="450" y="460" width="140" height="34" rx="10" class="box-blue"/><foreignObject x="450" y="460" width="140" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:13px;color:#2A5E9B;font-weight:400"><span><span data-tex="x_2"></span> · you</span></div></foreignObject><path d="M580 114 L790 140" class="edge-red" marker-end="url(#fb-r)"/><rect x="705" y="142" width="170" height="34" rx="10" class="box-red"/><foreignObject x="705" y="142" width="170" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:13px;color:#A30908;font-weight:400"><span><span data-tex="\mathcal L_3"></span> · цель pass</span></div></foreignObject><path d="M790 176 L790 202" class="edge-red" marker-end="url(#fb-r)"/><rect x="705" y="204" width="170" height="34" rx="10" class="box-green"/><foreignObject x="705" y="205" width="170" height="32"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#111;font-weight:400" data-tex="\hat y_3"></div></foreignObject><path d="M790 238 L790 264" class="edge-red" marker-end="url(#fb-r)"/><foreignObject x="800" y="236" width="60" height="28"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:13px;color:#A30908;font-weight:400" data-tex="dz_3"></div></foreignObject><rect x="705" y="266" width="170" height="40" rx="10" class="box-yellow"/><foreignObject x="705" y="270" width="170" height="32"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#111;font-weight:400" data-tex="z_3"></div></foreignObject><path d="M790 306 L790 334" class="edge-red" marker-end="url(#fb-r)"/><foreignObject x="800" y="302" width="80" height="30"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:13px;color:#A30908;font-weight:400" data-tex="dh^{\text{out}}_3"></div></foreignObject><rect x="705" y="336" width="170" height="86" rx="10" class="box-yellow"/><text x="790" y="356" text-anchor="middle" class="v-tlbl">t = 3</text><foreignObject x="705" y="359" width="170" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:13px;color:#8C7106;font-weight:700" data-tex="W_{xh}\ \cdot\ W_{hh}\ \cdot\ b_h"></div></foreignObject><foreignObject x="705" y="386" width="170" height="32"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#111;font-weight:400" data-tex="h_3"></div></foreignObject><path d="M790 460 L790 424" class="thin"/><foreignObject x="796" y="426" width="60" height="32"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:15px;color:#A30908;font-weight:400" data-tex="\delta_3"></div></foreignObject><rect x="720" y="460" width="140" height="34" rx="10" class="box-blue"/><foreignObject x="720" y="460" width="140" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:13px;color:#2A5E9B;font-weight:400"><span><span data-tex="x_3"></span> · will</span></div></foreignObject><path d="M435 400 L337 400" class="edge-red" marker-end="url(#fb-r)"/><foreignObject x="345.0" y="366" width="80" height="30"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:12px;color:#A30908;font-weight:400" data-tex="\delta_2W_{hh}^{\top}"></div></foreignObject><path d="M705 400 L607 400" class="edge-red" marker-end="url(#fb-r)"/><foreignObject x="615.0" y="366" width="80" height="30"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:12px;color:#A30908;font-weight:400" data-tex="\delta_3W_{hh}^{\top}"></div></foreignObject><foreignObject x="881" y="384" width="60" height="30"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:12px;color:#5E5850;font-weight:400" data-tex="\delta_4=0"></div></foreignObject><foreignObject x="24" y="512" width="900" height="32"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:13px;color:#5E5850;font-weight:400"><span>Каждая <span data-tex="\delta_t"></span> собирает градиент от своей ошибки и от будущих тактов, поэтому счёт идёт от <span data-tex="t=3"></span> к <span data-tex="t=1"></span>.</span></div></foreignObject></svg></div>
+
+<p>
+  Пройдём схему ряд за рядом. В каждом ряду одно правило, и оно одинаково для всех трёх тактов.
+</p>
+
+<p>
+  <strong>Итог и ошибки тактов.</strong> Общая ошибка равна среднему трёх ошибок тактов. Производная
+  среднего по каждому слагаемому равна <span class="math-inline" data-tex="1/3"></span>: если <span class="math-inline" data-tex="\mathcal L_2"></span> вырастет на 0,3, то
+  <span class="math-inline" data-tex="\mathcal L"></span> вырастет на 0,1.
+</p>
+<div class="math-display" data-tex="\mathcal L=\tfrac13\left(\mathcal L_1+\mathcal L_2+\mathcal L_3\right),\qquad \frac{\partial\mathcal L}{\partial\mathcal L_t}=\frac13"></div>
+
+<p>
+  <strong>Softmax и логиты.</strong> Производные cross-entropy и softmax берут вместе, тогда градиент по
+  логитам <span class="math-inline" data-tex="z_t"></span> сводится к разности «предсказание минус правда». Здесь <span class="math-inline" data-tex="y_t"></span> означает one-hot
+  строку цели такта, а тройка в знаменателе пришла из усреднения.
+</p>
+<div class="math-display" data-tex="dz_t=\frac{\partial\mathcal L}{\partial z_t}=\frac{\hat y_t-y_t}{3}"></div>
+
+<p>
+  <strong>Выходной слой.</strong> Логиты считаются как <span class="math-inline" data-tex="z_t=h_tW_{hy}+b_y"></span>. Градиент идёт отсюда в двух
+  направлениях. В состояние <span class="math-inline" data-tex="h_t"></span> он возвращается через транспонированную матрицу, в параметры
+  выходного слоя собирается суммой по тактам, потому что одна и та же <span class="math-inline" data-tex="W_{hy}"></span> стоит на всех трёх.
+</p>
+<div class="math-display" data-tex="dh_t^{\text{out}}=dz_t\,W_{hy}^{\top},\qquad dW_{hy}=\sum_t h_t^{\top}dz_t,\qquad db_y=\sum_t dz_t"></div>
+
+<p>
+  <strong>Ячейка.</strong> Здесь появляется время. Состояние <span class="math-inline" data-tex="h_t"></span> использовано дважды: в своём выходе
+  <span class="math-inline" data-tex="z_t"></span> и в следующей ячейке <span class="math-inline" data-tex="h_{t+1}"></span>. Поэтому в градиент по <span class="math-inline" data-tex="h_t"></span> входят два слагаемых:
+  вертикальная стрелка <span class="math-inline" data-tex="dh_t^{\text{out}}"></span> и горизонтальная красная стрелка из будущего такта
+  <span class="math-inline" data-tex="\delta_{t+1}W_{hh}^{\top}"></span>. У третьего такта будущего нет, и <span class="math-inline" data-tex="\delta_4=0"></span>.
+</p>
+<div class="math-display" data-tex="dh_t=dh_t^{\text{out}}+\delta_{t+1}W_{hh}^{\top},\qquad \delta_4=0"></div>
+
+<p>
+  Затем градиент проходит через tanh. Состояние <span class="math-inline" data-tex="h_t=\tanh(a_t)"></span>, производная tanh равна
+  <span class="math-inline" data-tex="1-\tanh^2(a_t)=1-h_t^2"></span>, и каждая координата <span class="math-inline" data-tex="dh_t"></span> умножается на свой множитель. Так получается
+  <span class="math-inline" data-tex="\delta_t"></span>: градиент по предактивации <span class="math-inline" data-tex="a_t"></span>. Для <span class="math-inline" data-tex="\delta_2"></span> нужна <span class="math-inline" data-tex="\delta_3"></span>, для
+  <span class="math-inline" data-tex="\delta_1"></span> нужна <span class="math-inline" data-tex="\delta_2"></span>, поэтому счёт идёт с последнего такта.
+</p>
+<div class="math-display" data-tex="\delta_t=dh_t\odot\left(1-h_t^{2}\right)"></div>
+
+<p>
+  <strong>Веса ячейки.</strong> Предактивация <span class="math-inline" data-tex="a_t=x_tW_{xh}+h_{t-1}W_{hh}+b_h"></span>. Каждый такт даёт свой
+  вклад в градиент каждой матрицы, и вклады складываются. Вход <span class="math-inline" data-tex="x_t"></span> one-hot, поэтому
+  <span class="math-inline" data-tex="x_t^{\top}\delta_t"></span> кладёт <span class="math-inline" data-tex="\delta_t"></span> в строку <span class="math-inline" data-tex="W_{xh}"></span> своего токена, а остальные строки
+  этого вклада нулевые.
+</p>
+<div class="math-display" data-tex="dW_{xh}=\sum_t x_t^{\top}\delta_t,\qquad dW_{hh}=\sum_t h_{t-1}^{\top}\delta_t,\qquad db_h=\sum_t\delta_t"></div>
+
+<p>
+  Если раскрыть рекурсию, в <span class="math-inline" data-tex="\delta_1"></span> окажутся три слагаемых: от <span class="math-inline" data-tex="\mathcal L_1"></span> напрямую, от
+  <span class="math-inline" data-tex="\mathcal L_2"></span> через <span class="math-inline" data-tex="h_2"></span> и от <span class="math-inline" data-tex="\mathcal L_3"></span> через <span class="math-inline" data-tex="h_3"></span> и <span class="math-inline" data-tex="h_2"></span>. Каждый шаг
+  назад по горизонтальной стрелке умножает вклад на <span class="math-inline" data-tex="W_{hh}^{\top}"></span> и на <span class="math-inline" data-tex="1-h^2"></span>. К этому
+  произведению мы вернёмся в части 5, когда будем разбирать затухающий градиент.
+</p>
 
 <div class="callout">
   <strong>Главная мысль части:</strong> BPTT — это обычный backpropagation по
