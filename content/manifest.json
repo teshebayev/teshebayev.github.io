@@ -389,7 +389,7 @@
             "en": "How a network learns",
             "kk": "Нейрожелі қалай үйренеді"
           },
-          "articles": ["how-network-learns", "gradient-descent", "backprop", "network-math"]
+          "articles": ["how-network-learns", "gradient-descent", "optimizers-sgd-to-adam", "backprop", "network-math"]
         },
         {
           "group": "inside",
@@ -1057,6 +1057,23 @@
     "ru": "content/articles/deep-learning/mlp-by-shapes.ru.md"
   }
 },
+    {
+      "slug": "optimizers-sgd-to-adam",
+      "category": "under-the-hood",
+      "title": {
+        "ru": "От SGD до Adam: как оптимизаторы меняют одну строку спуска"
+      },
+      "description": {
+        "ru": "Все оптимизаторы меняют одну строку обучения: правило шага. На долине из статьи про спуск: почему обычный спуск упирается в κ = 47 (237 итераций, лучшая постоянная η даёт 117), почему SGD с постоянной η застревает на цикле 1,5238 ↔ 1,6190 и как его гасят расписания, инерция как сумма прошлых градиентов (48 итераций, 31 при оптимальных η = 4/9 и β = 5/9), Nesterov (18), AdaGrad на растянутом признаке (15 итераций против 304 у спуска при любом растяжении), RMSprop и его раскачка с постоянной η, Adam по шагам с поправкой смещения (без неё первый шаг в 3,16 раза длиннее), где адаптивные методы не помогают (совпадение старта, поворот долины, AdamW вместо L2), гонка шести методов на сети для цифр 8 × 8 (96,8–97,6 % после подбора η) и код на NumPy, PyTorch и sklearn. Два живых виджета: расписания SGD и любой метод на двух долинах."
+      },
+      "date": "2026-11-29",
+      "reading_time": 45,
+      "tags": ["ml-basics", "deep-learning"],
+      "draft": false,
+      "content": {
+        "ru": "content/articles/under-the-hood/optimizers-sgd-to-adam.ru.md"
+      }
+    },
     {
   "slug": "how-network-learns",
   "category": "under-the-hood",
