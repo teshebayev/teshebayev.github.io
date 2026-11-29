@@ -392,6 +392,11 @@
           "articles": ["how-network-learns", "gradient-descent", "optimizers-sgd-to-adam", "backprop", "network-math"]
         },
         {
+          "group": "deep-training",
+          "label": { "ru": "Глубокие сети: устойчивость и переобучение", "en": "Deep networks: stability and overfitting", "kk": "Терең желілер: тұрақтылық және шамадан тыс үйрену" },
+          "articles": ["batchnorm-layernorm-residual"]
+        },
+        {
           "group": "inside",
           "label": { "ru": "Обученная сеть изнутри", "en": "A trained network from inside", "kk": "Оқытылған желі іштен" },
           "articles": ["mnist-mlp-inside"]
@@ -1057,6 +1062,23 @@
     "ru": "content/articles/deep-learning/mlp-by-shapes.ru.md"
   }
 },
+    {
+      "slug": "batchnorm-layernorm-residual",
+      "category": "under-the-hood",
+      "title": {
+        "ru": "Почему глубокая сеть не учится: инициализация, BatchNorm, LayerNorm и остаточные связи"
+      },
+      "description": {
+        "ru": "Сеть из восьми слоёв на digits с инициализацией PyTorch по умолчанию не учится вообще (10 %), и вот почему и что это лечит. Мёртвый нейрон на четырёх студентах и стандартизация по батчу; сигнал через восемь слоёв ReLU при пяти инициализациях (от 3·10⁻¹² до 3·10⁴) и вывод He Var(w) = 2/n руками; градиенты по слоям, сигмоида гасит их в 12 тысяч раз даже с Xavier, обрезка градиента (при η = 1 с 10 до 94,7 %); BatchNorm вперёд и назад на матрице 4 × 3 с численной проверкой (сумма градиентов по батчу ноль, смещение перед BN не нужно); скользящие средние и три ловушки: батч из двух даёт только ±1, хвост из трёх картинок роняет сеть до 8,7 %, забытый eval при батчах по 4 даёт 58 %; на digits BatchNorm поднимает сеть до 97,3–97,6 % и расширяет окно η до 0,03–1; LayerNorm по строкам и почему он в трансформерах; остаточные связи на 20 слоях (10 % без них, 97,5 % с ними и BatchNorm); код на NumPy и PyTorch. Два живых виджета: сигнал через восемь слоёв и BatchNorm на выбранном составе батча."
+      },
+      "date": "2026-11-29",
+      "reading_time": 45,
+      "tags": ["ml-basics", "deep-learning"],
+      "draft": false,
+      "content": {
+        "ru": "content/articles/under-the-hood/batchnorm-layernorm-residual.ru.md"
+      }
+    },
     {
       "slug": "optimizers-sgd-to-adam",
       "category": "under-the-hood",
