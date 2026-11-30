@@ -287,7 +287,7 @@
             "en": "Attention and the transformer",
             "kk": "Зейін және трансформер"
           },
-          "articles": ["self-attention", "multi-head-attention", "transformer", "attention-is-all-you-need"]
+          "articles": ["self-attention", "multi-head-attention", "transformer"]
         }
       ]
     },
@@ -1426,7 +1426,7 @@
   "date": "2026-09-25",
   "reading_time": 60,
   "tags": ["ml-basics", "deep-learning"],
-  "draft": false,
+  "draft": true,
   "content": {
     "ru": "content/articles/deep-learning/attention-is-all-you-need.ru.md"
   }
