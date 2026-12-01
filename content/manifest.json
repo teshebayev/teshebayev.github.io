@@ -465,7 +465,7 @@
             "kk": "Негіздер"
           },
           "articles": ["language-models-intro", "gpt-pretraining-finetuning", "decoding-strategies"]
-        }, {"group": "agents", "label": {"ru": "Агенты"}, "articles": ["ai-agents-from-zero"]}
+        }, {"group": "agents", "label": {"ru": "Агенты"}, "articles": ["ai-agents-from-zero", "tool-calling-from-zero"]}
       ]
     }
   ],
@@ -1533,6 +1533,25 @@
     "ru": "content/articles/interactive-maps/rnn-map.ru.md"
   }
 },
+    {
+      "slug": "tool-calling-from-zero",
+      "category": "llm",
+      "title": {
+        "ru": "Инструменты LLM с нуля: как модель вызывает функции"
+      },
+      "description": {
+        "ru": "Как языковая модель пользуется инструментами, для новичков, по лекциям Грэма Нойбига (CMU) и Дийи Ян (Stanford) на одной задаче: поездка в Астану. Когда инструмент нужен (17 423 × 892 = 15 541 316), вызов как обычные токены, разные протоколы Qwen, Mistral и DeepSeek, диспетчер обвязки и три источника сбоев, JSON Schema и четыре проверки, маска токенов (C 0,692, F 0,308) и стек скобок, библиотека, REST и MCP с ключами, параллельные вызовы (2,8 с вместо 6,4), код как инструмент (2 вызова модели вместо 9), тесты BFCL, шесть поломок и надёжность (0,8³ = 0,512). 6 пошаговых интерактивов, 7 живых виджетов и ноутбук для Google Colab на Qwen3-0.6B."
+      },
+      "date": "2026-12-02",
+      "reading_time": 35,
+      "tags": [
+        "llm"
+      ],
+      "draft": false,
+      "content": {
+        "ru": "content/articles/llm/tool-calling-from-zero.ru.md"
+      }
+    },
     {
       "slug": "ai-agents-from-zero",
       "category": "llm",
