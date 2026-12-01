@@ -465,7 +465,7 @@
             "kk": "Негіздер"
           },
           "articles": ["language-models-intro", "gpt-pretraining-finetuning", "decoding-strategies"]
-        }
+        }, {"group": "agents", "label": {"ru": "Агенты"}, "articles": ["ai-agents-from-zero"]}
       ]
     }
   ],
@@ -1533,6 +1533,25 @@
     "ru": "content/articles/interactive-maps/rnn-map.ru.md"
   }
 },
+    {
+      "slug": "ai-agents-from-zero",
+      "category": "llm",
+      "title": {
+        "ru": "AI-агенты с нуля: от вызова LLM до агентного цикла"
+      },
+      "description": {
+        "ru": "Как устроен AI-агент, для новичков, по лекции «AI-агенты, хайп и как оно устроено» на одной задаче: за сколько дней в репозитории закрывают баги про авторизацию. Пределы одного вызова LLM, агент против RPA и шкала агентности, когда нужен агент, а когда workflow, эталонный агент (LLM, инструменты, память, действия, среда), вызов инструмента по сообщениям, окно контекста (переполнение на 11-м шаге), harness, ReAct (среднее 6 дней, медиана 4), Plan-Execute с перепланированием, условия выхода из агентного цикла и квадратичный рост токенов (422 100 за 12 шагов), агентный цикл на Python. 6 пошаговых интерактивов и 3 живых виджета."
+      },
+      "date": "2026-12-02",
+      "reading_time": 35,
+      "tags": [
+        "llm"
+      ],
+      "draft": false,
+      "content": {
+        "ru": "content/articles/llm/ai-agents-from-zero.ru.md"
+      }
+    },
     {
       "slug": "decoding-strategies",
       "category": "llm",
