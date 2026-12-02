@@ -465,7 +465,7 @@
             "kk": "Негіздер"
           },
           "articles": ["language-models-intro", "gpt-pretraining-finetuning", "decoding-strategies"]
-        }, {"group": "agents", "label": {"ru": "Агенты"}, "articles": ["ai-agents-from-zero", "tool-calling-from-zero", "mcp-server-from-zero", "context-memory-from-zero"]}, {"group": "rag", "label": {"ru": "Поиск и RAG"}, "articles": ["text-embeddings-from-zero"]}
+        }, {"group": "agents", "label": {"ru": "Агенты"}, "articles": ["ai-agents-from-zero", "tool-calling-from-zero", "mcp-server-from-zero", "context-memory-from-zero"]}, {"group": "rag", "label": {"ru": "Поиск и RAG"}, "articles": ["word-vectors-count-based", "word2vec-from-zero"]}
       ]
     }
   ],
@@ -1533,14 +1533,15 @@
     "ru": "content/articles/interactive-maps/rnn-map.ru.md"
   }
 },
+    
     {
-      "slug": "text-embeddings-from-zero",
+      "slug": "word-vectors-count-based",
       "category": "llm",
       "title": {
-        "ru": "Как текст становится вектором: от мешка слов до эмбеддингов"
+        "ru": "Векторы слов: как смысл превращается в числа"
       },
       "description": {
-        "ru": "Первая статья маршрута к RAG, для новичков, на справочнике путешественника из 12 абзацев и 27 вопросах к нему. Подготовка текста (регистр, леммы pymorphy3, стоп-слова), мешок слов (матрица 12 × 56, 73 ненулевых клетки), TF-IDF руками на трёх абзацах (idf ln 3, ln 1,5 и 0, косинус 0,602 у верного абзаца) и сглаженный вариант scikit-learn, где счёт слов ломается (10 верных из 27, в 10 вопросах ни одного общего слова), слово по соседям и идея word2vec (косинус «сумка» и «кладь» 0,894 без общих фраз), контекстные векторы слова «салон» по 28 слоям, пулинг mean, первый и последний токен (11, 3 и 22 верных), языковая модель Qwen3-0.6B против Qwen3-Embedding-0.6B того же размера (4 против 22) и контрастная потеря InfoNCE руками, справочник на карте, выбор модели и обрезка вектора до 128 чисел. 10 пошаговых интерактивов, 2 живых виджета и ноутбук для Google Colab."
+        "ru": "Счётные векторы слов на корпусе из двенадцати предложений (11 слов, 66 токенов): словарь, индекс и таблица эмбеддингов, one-hot (расстояние √2 и косинус 0 у любой пары), дистрибутивная гипотеза, матрица «слово × контекст» 11 × 11 при окне ±2 (192 пары, 63 нуля, cos(cat, dog) 0,9853), частые слова и PPMI (mat–on 2,0, cat–the 0,83), усечённый SVD до трёх направлений (72,8 % разброса, fish и bone с 0,8078 до 1,0000), LSA и tf-idf, геометрия аналогий king − man + woman и предел счётных векторов. 17 пошаговых интерактивов, код на NumPy и ноутбук для Google Colab."
       },
       "date": "2026-12-02",
       "reading_time": 40,
@@ -1549,7 +1550,26 @@
       ],
       "draft": false,
       "content": {
-        "ru": "content/articles/llm/text-embeddings-from-zero.ru.md"
+        "ru": "content/articles/llm/word-vectors-count-based.ru.md"
+      }
+    },
+    {
+      "slug": "word2vec-from-zero",
+      "category": "llm",
+      "title": {
+        "ru": "word2vec: вектор слова как параметр, а не как статистика"
+      },
+      "description": {
+        "ru": "word2vec насквозь на фразе из десяти токенов (V = 8, N = 3, 18 пар): разметка окном, прямой проход skip-gram (0,1204 и 0,1295, потеря 2,0803 ≈ ln 8), градиент «предсказание минус правда», CBOW, две архитектуры и формы, обучение до границы 0,9092, negative sampling, контрастная оценка и иерархический softmax, аналогия король − мужчина + женщина (0,9944), GloVe на матрице счётчиков, word2vec как разложение PMI − ln k (векторы длины 11 совпали с точностью 0,0002), тесты векторов, затем векторы текстов: контекстные векторы слова «салон», пулинг (22, 11 и 3 верных из 27), языковая модель против эмбеддера Qwen3 (4 против 22, InfoNCE руками) и поиск по справочнику против TF-IDF (22 против 10). 21 пошаговый интерактив, живой виджет и ноутбук для Google Colab."
+      },
+      "date": "2026-12-02",
+      "reading_time": 55,
+      "tags": [
+        "llm"
+      ],
+      "draft": false,
+      "content": {
+        "ru": "content/articles/llm/word2vec-from-zero.ru.md"
       }
     },
     {
