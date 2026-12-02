@@ -465,7 +465,7 @@
             "kk": "Негіздер"
           },
           "articles": ["language-models-intro", "gpt-pretraining-finetuning", "decoding-strategies"]
-        }, {"group": "agents", "label": {"ru": "Агенты"}, "articles": ["ai-agents-from-zero", "tool-calling-from-zero"]}
+        }, {"group": "agents", "label": {"ru": "Агенты"}, "articles": ["ai-agents-from-zero", "tool-calling-from-zero", "mcp-server-from-zero"]}
       ]
     }
   ],
@@ -1533,6 +1533,25 @@
     "ru": "content/articles/interactive-maps/rnn-map.ru.md"
   }
 },
+    {
+      "slug": "mcp-server-from-zero",
+      "category": "llm",
+      "title": {
+        "ru": "MCP-сервер с нуля: протокол руками, SDK и агент"
+      },
+      "description": {
+        "ru": "Как написать MCP-сервер, для новичков, по лекциям Антона Будняка и Алёны Зайцевой и уроку End-to-End AI Engineering Bootcamp, на одной задаче: поездка в Астану. Зачем протокол (12 адаптеров против 7), host, клиент и сервер, три примитива (инструменты, ресурсы, промпты), сообщение JSON-RPC и _meta, разговор по спецификации 2026-07-28 без рукопожатия (6 строк вместо 7), сервер без библиотек на 57 строк, тот же сервер на SDK mcp 2.3 (TypedDict и ToolError), ресурсы и промпты, stdio и Streamable HTTP, агент на Qwen3-0.6B поверх сервера (схемы двух инструментов добавили 330 токенов), четыре уровня ошибок и повтор с паузой (3,5 с), каталог из 120 методов (10 569 токенов) против фасада из трёх действий (384), бронь в два шага и идемпотентный повтор. 11 пошаговых интерактивов, 2 живых виджета и ноутбук для Google Colab."
+      },
+      "date": "2026-12-02",
+      "reading_time": 40,
+      "tags": [
+        "llm"
+      ],
+      "draft": false,
+      "content": {
+        "ru": "content/articles/llm/mcp-server-from-zero.ru.md"
+      }
+    },
     {
       "slug": "tool-calling-from-zero",
       "category": "llm",
