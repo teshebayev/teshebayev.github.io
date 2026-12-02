@@ -465,7 +465,7 @@
             "kk": "Негіздер"
           },
           "articles": ["language-models-intro", "gpt-pretraining-finetuning", "decoding-strategies"]
-        }, {"group": "agents", "label": {"ru": "Агенты"}, "articles": ["ai-agents-from-zero", "tool-calling-from-zero", "mcp-server-from-zero"]}
+        }, {"group": "agents", "label": {"ru": "Агенты"}, "articles": ["ai-agents-from-zero", "tool-calling-from-zero", "mcp-server-from-zero", "context-memory-from-zero"]}
       ]
     }
   ],
@@ -1533,6 +1533,25 @@
     "ru": "content/articles/interactive-maps/rnn-map.ru.md"
   }
 },
+    {
+      "slug": "context-memory-from-zero",
+      "category": "llm",
+      "title": {
+        "ru": "Контекст и память агента с нуля"
+      },
+      "description": {
+        "ru": "Контекст и память агента для новичков, по лекциям Кирилла Мищенко (Agents Week 2026), Дэниела Фрида (CMU), Diyi Yang (Stanford), курсу Balun.Courses и уроку End-to-End AI Engineering Bootcamp, на помощнике по поездкам и настоящих ответах Qwen3-0.6B. Модель ничего не помнит между разговорами, окно контекста из кусков (57 + 284 + 60 + 280 + 4 + 500 = 1 185 токенов из бюджета 2 000), примеры в промпте и их порядок (бюджет 100 000 без примеров, 40 000 с ними, дата 2027-05-05 при обратном порядке), шаблон промпта в YAML и Jinja2, виды памяти, три способа разгрузить окно и конспект модели, файл памяти между разговорами (в системном сообщении рейс за 52 000 при бюджете 40 000, у вопроса и с фильтром в коде верный 11:15), рост файла (584 факта на окно 8 000), обновление памяти ADD, UPDATE, DELETE, NOOP с проверкой выдуманного, отравленная память. 8 пошаговых интерактивов, 2 живых виджета и ноутбук для Google Colab."
+      },
+      "date": "2026-12-02",
+      "reading_time": 35,
+      "tags": [
+        "llm"
+      ],
+      "draft": false,
+      "content": {
+        "ru": "content/articles/llm/context-memory-from-zero.ru.md"
+      }
+    },
     {
       "slug": "mcp-server-from-zero",
       "category": "llm",
