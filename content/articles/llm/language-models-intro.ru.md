@@ -1,3 +1,6 @@
+<style>
+  .prose .stage-figure .is-focus .svg-math > span:not(.katex) { font-weight: 700; }
+</style>
 <p class="lead">
 Языковая модель — это полезное упрощение языка, которое сохраняет от него одно
 умение: по уже написанному тексту оценить, какое слово может идти дальше. Всё
@@ -15,25 +18,6 @@
 того самого цикла. Математики почти нет: нужны логарифм в паре мест и понимание,
 что такое вероятность.
 </p>
-<div class="reading-contract">
-<div class="contract-card">
-<span>На входе</span>
-<strong>Ничего специального</strong>
-<p>Достаточно знать, что вероятности неотрицательны и в сумме дают единицу.</p>
-</div>
-<div class="contract-card">
-<span>Сквозные примеры</span>
-<strong>Поезд, оторванный диалог и одна фраза</strong>
-<p>Игрушечный поезд объясняет, что такое модель; обрывок диалога с ассистентом —
-как работает чат; фраза «Я добавил молоко в кофе.» — как текст рождается по токену.</p>
-</div>
-<div class="contract-card">
-<span>На выходе</span>
-<strong>Вы сможете объяснить</strong>
-<p>Что именно моделирует языковая модель, почему один вопрос даёт разные ответы
-и как из предсказания одного слова получается целый текст.</p>
-</div>
-</div>
 <div class="semantic-key" aria-label="Цветовые обозначения статьи">
 <span><i style="background:#3576C0"></i>текст и данные</span>
 <span><i style="background:#C29E08"></i>модель, параметры, операция</span>
@@ -65,12 +49,10 @@
 <svg id="md" viewBox="0 0 960 560" role="img" aria-label="Что такое модель: упрощение, выбор под задачу, эксперимент, вероятности исходов и переход к языку">
   <style>
     #md { font-family: Helvetica, Arial, sans-serif; }
-    #md .title { font-size:24px; font-weight:700; fill:#111111; }
     #md .h { font-size:17px; font-weight:700; fill:#111111; }
     #md .text { font-size:16px; fill:#111111; }
     #md .cap { font-size:14px; fill:#111111; }
     #md .small { font-size:13px; fill:#5E5850; }
-    #md .tiny { font-size:12px; fill:#5E5850; }
     #md .mid { text-anchor:middle; }
     #md .blue { fill:#3576C0; } #md .yellow { fill:#C29E08; } #md .green { fill:#73B222; } #md .red { fill:#C30B0A; }
     #md .box-blue { fill:#F0F6FC; stroke:#3576C0; stroke-width:1.6; }
@@ -81,14 +63,12 @@
     #md .bar-bg { fill:#ECEAE5; }
     #md .bar-blue { fill:#3576C0; } #md .bar-green { fill:#73B222; } #md .bar-red { fill:#C30B0A; }
     #md .arrow { fill:none; stroke:#C29E08; stroke-width:3; marker-end:url(#md-ay); }
-    #md .arrow-blue { fill:none; stroke:#3576C0; stroke-width:2.5; marker-end:url(#md-ab); }
     #md .rail { stroke:#5E5850; stroke-width:2; fill:none; }
     #md .shape-gray { fill:#FFFFFF; stroke:#5E5850; stroke-width:2; }
     #md .shape-blue { fill:#FFFFFF; stroke:#3576C0; stroke-width:2; }
     #md .screen { fill:#F7FAFD; stroke:#3576C0; stroke-width:1.2; }
     #md .chip { fill:#FFFFFF; stroke:#D8D4CC; stroke-width:1.3; }
     #md .chip-on { fill:#FFFBEB; stroke:#C29E08; stroke-width:2.2; }
-    #md .loop { fill:none; stroke:#5E5850; stroke-width:1.8; stroke-dasharray:6 4; marker-end:url(#md-ag); }
   </style>
 <defs>
 <marker id="md-ay" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#C29E08"/></marker>
@@ -2090,8 +2070,8 @@ L 80 292 L 60 270 L 40 292 Z"/>
 <div class="step-panel" data-on="sheet tear machine feed pred pw1 strip w1" data-focus="w1">
 <div class="step-kicker">Шаг 5 · приписываем</div>
 <h4>Слово уходит в конец ответа</h4>
-<p>Теперь ответ на одно слово длиннее. Больше на этом шаге
-ничего не произошло: текст стал длиннее ровно на одно слово.</p>
+<p>Теперь ответ на одно слово длиннее: «…semiconductor device used».
+Модель на этом шаге не запускается, слово просто дописывается в конец строки.</p>
 </div>
 <div class="step-panel" data-on="sheet tear machine feed pred pw1 strip w1 loop" data-focus="loop">
 <div class="step-kicker">Шаг 6 · цикл</div>
@@ -2257,9 +2237,10 @@ L 80 292 L 60 270 L 40 292 Z"/>
 <div class="step-panel" data-on="sent model arrow bars top1" data-focus="top1">
 <div class="step-kicker">Шаг 4 · лидер</div>
 <h4>Даже лидер не выглядит уверенным</h4>
-<p>У <code>France</code> всего 17 %. Модель не «знает ответ» — она
-распределяет уверенность, и большая её часть уходит на служебные
-продолжения вроде <code>and</code> и <code>the</code>.</p>
+<p>У <code>France</code> всего 17 %. Почти столько же получают служебные
+продолжения: <code>and</code> 15 %, <code>the</code> 9 %. В текстах фраза
+«Paris is a city in» продолжается по-разному, и вероятность делится между
+всеми этими продолжениями.</p>
 </div>
 <div class="step-panel" data-on="sent model arrow bars top1 tail" data-focus="tail">
 <div class="step-kicker">Шаг 5 · хвост</div>
@@ -2277,17 +2258,24 @@ L 80 292 L 60 270 L 40 292 Z"/>
 <div class="worked-label">Насколько распределение размазано</div>
 <div class="worked-grid">
 <div class="worked-cell">
-<span>Считаем энтропию по показанным словам</span>
-<div class="math-display worked-math" data-tex="H = -\sum_i p_i \log_2 p_i = 2{,}2743\ \text{бита}"></div>
+<span>Энтропия одиннадцати показанных слов</span>
+<div class="math-display worked-math" data-tex="-\sum_{i=1}^{11} p_i \log_2 p_i = 2{,}2743\ \text{бита}"></div>
 </div>
-<div class="worked-cell worked-result">
+<div class="worked-cell">
+<span>Хвост: 36 %, каждое слово меньше 1 %</span>
+<div class="math-display worked-math" data-tex="\begin{gathered}-\sum_{\text{хвост}} p_i \log_2 p_i \\ \ge 0{,}36 \cdot \log_2 100 = 2{,}3918\end{gathered}"></div>
+</div>
+<div class="worked-cell worked-result" style="grid-column: 1 / -1">
 <span>Эффективное число вариантов</span>
-<div class="math-display worked-math" data-tex="2^{H} = 4{,}84"></div>
+<div class="math-display worked-math" data-tex="H \ge 4{,}6661,\qquad 2^{H} \ge 25{,}4"></div>
 </div>
 </div>
-<p class="worked-reading"><strong>Как это прочитать:</strong> хотя вариантов
-формально пятьдесят тысяч, распределение ведёт себя примерно как честный
-выбор из пяти равновероятных слов.</p>
+<p class="worked-reading"><strong>Как это прочитать:</strong> слово хвоста
+получает меньше 1 %, иначе оно стояло бы в списке, поэтому его вклад
+<span class="math-inline" data-tex="-p\log_2 p"></span> не меньше
+<span class="math-inline" data-tex="p\log_2 100"></span>. Неопределённость модели
+на этом шаге не меньше, чем у честного выбора из 25 равновероятных слов; точное
+число зависит от того, как 36 % распределены по хвосту.</p>
 </div>
 </div>
 <div class="step-panel" data-on="sent model arrow bars top1 tail sum sample" data-focus="sample">
@@ -2302,12 +2290,10 @@ L 80 292 L 60 270 L 40 292 Z"/>
 <p class="stage-hint">Наведите фокус на сцену и используйте стрелки ← → для навигации.</p>
 <div class="callout-blue">
 <strong>Отсюда следует одна практическая вещь.</strong> Один и тот же запрос
-даёт разные ответы не потому, что модель «в настроении», и не потому, что она
-меняется между запусками. Функция та же и числа те же — разным оказывается
-результат броска кости на каждом из сотни шагов. При эффективных ~4,84
-вариантах на шаг ответ из двадцати слов имеет порядка
-<span class="math-inline" data-tex="4{,}84^{20} \approx 4{,}9\cdot10^{13}"></span>
-правдоподобных вариантов.
+даёт разные ответы, хотя функция и её числа между запусками не меняются: на
+каждом из сотни шагов слово заново выбирается случайно. Если на каждом шаге
+не меньше 25,4 эффективных вариантов, у ответа из двадцати слов их больше
+<span class="math-inline" data-tex="25{,}4^{20} \approx 1{,}2\cdot10^{28}"></span>.
 </div>
 <div class="callout">
 <strong>Главная мысль части:</strong> модель отвечает не словом, а полным
@@ -2328,7 +2314,7 @@ L 80 292 L 60 270 L 40 292 Z"/>
 И дальше модель раз за разом дописывает реплику воображаемого ассистента.
 </p>
 <div class="callout-blue">
-<strong>Почему это работает.</strong> Модель не «понимает роль». Она
+<strong>Почему это работает.</strong> Модель
 продолжает текст так, как продолжались похожие тексты в обучающих данных.
 Абзац, начинающийся словами «полезный и очень знающий ассистент ответил»,
 статистически продолжается полезным и знающим ответом — этого достаточно.
@@ -2341,7 +2327,6 @@ L 80 292 L 60 270 L 40 292 Z"/>
     #ch .gb  { fill: #F0FAF0; stroke: #73B222; stroke-width: 1.6; }
     #ch .bb  { fill: #F0F6FC; stroke: #3576C0; stroke-width: 1.6; }
     #ch .yb  { fill: #FFFBEB; stroke: #C29E08; stroke-width: 1.6; }
-    #ch .tx  { font-size: 13px; fill: #111111; }
     #ch .tg  { font-size: 13px; fill: #5A8C1C; }
     #ch .tb  { font-size: 13px; fill: #2A5E9B; }
     #ch .ty  { font-size: 13px; fill: #8C7106; }
@@ -2474,9 +2459,10 @@ L 80 292 L 60 270 L 40 292 Z"/>
 <div class="step-panel" data-on="sys usr ai comb model out bars pick" data-focus="pick">
 <div class="step-kicker">Шаг 5 · выбор</div>
 <h4>Выбрано третье по вероятности слово</h4>
-<p>Сэмплер взял <code>option</code> с его 19 %, а не лидера. Ничего не
-сломалось: так и задумано, иначе ответы получались бы одинаковыми и
-плоскими.</p>
+<p>Сэмплер взял <code>option</code> с его 19 %, а не лидера <code>popular</code>
+с 45 %. Слово выбирается случайно с вероятностями из распределения, так что
+<code>option</code> выпадает примерно в каждом пятом запуске. Если всегда брать
+лидера, на один и тот же запрос получался бы один и тот же ответ.</p>
 </div>
 <div class="step-panel" data-on="sys usr ai comb model out bars pick note" data-focus="note">
 <div class="step-kicker">Шаг 6 · важная оговорка</div>
@@ -2511,7 +2497,7 @@ L 80 292 L 60 270 L 40 292 Z"/>
 чтения. Возьмём объём обучающего текста GPT-3 — порядка 300 миллиардов слов — и
 разделим на скорость чтения 220 слов в минуту:
 </p>
-<div class="math-display" data-tex="\frac{3\cdot10^{11}}{220 \cdot 60 \cdot 24 \cdot 365} \approx 2\,595\ \text{лет}"></div>
+<div class="math-display" data-tex="\frac{3\cdot10^{11}}{220 \cdot 60 \cdot 24 \cdot 365} \approx 2\,594\ \text{года}"></div>
 <div class="stage" id="stageDt" tabindex="0">
 <div class="stage-figure">
 <svg id="dt" viewBox="0 0 960 490" role="img" aria-label="Разрозненные куски текста стекаются в модель, логарифмическая шкала показывает объём корпуса">
@@ -2525,7 +2511,6 @@ L 80 292 L 60 270 L 40 292 Z"/>
     #dt .tick{ stroke: #3576C0; stroke-width: 1.6; }
     #dt .cap { font-size: 13px; fill: #5E5850; }
     #dt .capg{ font-size: 13px; fill: #5A8C1C; font-weight: 700; }
-    #dt .num { font-size: 15px; fill: #111111; }
     #dt .big { font-size: 20px; fill: #5A8C1C; font-weight: 700; }
     #dt .red { font-size: 13px; fill: #C30B0A; }
     #dt .edge{ stroke: #A9A399; stroke-width: 1.3; fill: none; }
@@ -2578,13 +2563,13 @@ L 80 292 L 60 270 L 40 292 Z"/>
 <text x="60"  y="322" class="cap">шкала логарифмическая: шаг вправо — это ×100</text>
 </g>
 <g data-key="calc">
-<text x="60" y="404" class="num">300 000 000 000 слов ÷ (220 слов/мин × 60 × 24 × 365)</text>
-<text x="60" y="428" class="num">= 2 595 лет чтения без единого перерыва</text>
+<foreignObject x="60" y="380.6" width="640" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:15px;color:#111111;font-weight:400" data-tex="3\cdot10^{11}\ \text{слов} \div (220\ \text{слов/мин} \times 60 \times 24 \times 365)"></div></foreignObject>
+<foreignObject x="60" y="404.6" width="640" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:15px;color:#111111;font-weight:400"><span><span data-tex="\approx 2\,594"></span> года чтения без единого перерыва</span></div></foreignObject>
 </g>
 <g data-key="human">
 <circle cx="742" cy="392" r="14" class="body"/>
 <path class="body" d="M 714 432 Q 714 410 742 410 Q 770 410 770 432 Z"/>
-<text x="786" y="404" class="big">2 595 лет</text>
+<text x="786" y="404" class="big">2 594 года</text>
 <text x="786" y="426" class="cap">24 часа в сутки, без сна</text>
 </g>
 <g data-key="note" data-only="1">
@@ -2619,7 +2604,7 @@ L 80 292 L 60 270 L 40 292 Z"/>
 оси первые четыре отметки слились бы в точку у левого края.</p>
 </div>
 <div class="step-panel" data-on="frags feed model scale calc" data-focus="calc">
-<div class="step-kicker">Шаг 4 · перевод в время</div>
+<div class="step-kicker">Шаг 4 · перевод во время</div>
 <h4>Переводим объём в часы чтения</h4>
 <p>Средний темп чтения — около 220 слов в минуту. Делим объём корпуса на
 этот темп и получаем время, которое понадобилось бы человеку.</p>
@@ -2627,7 +2612,7 @@ L 80 292 L 60 270 L 40 292 Z"/>
 <div class="step-panel" data-on="frags feed model scale calc human" data-focus="human">
 <div class="step-kicker">Шаг 5 · результат</div>
 <h4>Двадцать шесть веков подряд</h4>
-<p>2 595 лет непрерывного чтения — это дольше, чем существует письменная
+<p>2 594 года непрерывного чтения — это дольше, чем существует письменная
 история большинства стран. И это разовый проход по данным.</p>
 </div>
 <div class="step-panel" data-on="frags feed model scale calc human note" data-focus="note">
@@ -2949,8 +2934,6 @@ L 80 292 L 60 270 L 40 292 Z"/>
     #tr .cedge{ stroke: #C29E08; stroke-width: 1.8; fill: none; }
     #tr .redge{ stroke: #C30B0A; stroke-width: 2.4; fill: none; }
     #tr .ringr{ fill: none; stroke: #C30B0A; stroke-width: 2.2; }
-    #tr .red { font-size: 15px; fill: #C30B0A; font-weight: 700; }
-    #tr .grn { font-size: 15px; fill: #5A8C1C; font-weight: 700; }
     #tr .rsm { font-size: 13px; fill: #C30B0A; }
     #tr .ylw { font-size: 13px; fill: #8C7106; font-weight: 700; }
     #tr .legend { font-size: 13px; fill: #5E5850; }
@@ -3049,10 +3032,10 @@ L 80 292 L 60 270 L 40 292 Z"/>
 <text x="583" y="391" class="pv">0,6 %</text>
 </g>
 <g data-key="loss0" data-only="1">
-<text x="60" y="404" class="red">потеря = −ln 0,1000 = 2,3026</text>
+<foreignObject x="60" y="380.6" width="500" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:15px;color:#C30B0A;font-weight:700"><span>потеря <span data-tex="= -\ln 0{,}1000 = 2{,}3026"></span></span></div></foreignObject>
 </g>
 <g data-key="loss1" data-only="1">
-<text x="60" y="404" class="grn">потеря = −ln 0,7000 = 0,3567</text>
+<foreignObject x="60" y="380.6" width="500" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:15px;color:#5A8C1C;font-weight:700"><span>потеря <span data-tex="= -\ln 0{,}7000 = 0{,}3567"></span></span></div></foreignObject>
 </g>
 <g data-key="back">
 <path class="redge" d="M 900 442 L 140 442" marker-end="url(#tr-arwr)"/>
@@ -3185,7 +3168,7 @@ L 80 292 L 60 270 L 40 292 Z"/>
 <text x="148" y="108" class="num">1 000 000 000 операций в секунду</text>
 </g>
 <g data-key="calc">
-<text x="60" y="168" class="num">GPT-3: 6 × 175·10⁹ × 300·10⁹ ≈ 3,15·10²³ операций</text>
+<foreignObject x="60" y="144.6" width="820" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:15px;color:#111111;font-weight:400"><span>GPT-3: <span data-tex="6 \times 175\cdot10^{9} \times 300\cdot10^{9} \approx 3{,}15\cdot10^{23}"></span> операций</span></div></foreignObject>
 </g>
 <g data-key="axis">
 <line x1="60" y1="300" x2="910" y2="300" class="ax"/>
@@ -3201,7 +3184,7 @@ L 80 292 L 60 270 L 40 292 Z"/>
 <text x="554" y="328" class="cap" text-anchor="middle">1000 лет</text>
 <text x="692" y="328" class="cap" text-anchor="middle">1 млн лет</text>
 <text x="831" y="328" class="cap" text-anchor="middle">1 млрд лет</text>
-<text x="60"  y="284" class="cap">шкала логарифмическая: шаг вправо — это ×10</text>
+<text x="60"  y="284" class="cap">шкала логарифмическая: от года до 1000 лет и дальше каждая отметка — ×1000</text>
 </g>
 <g data-key="gpt3">
 <line x1="738" y1="248" x2="738" y2="294" class="mk"/>
@@ -3238,19 +3221,21 @@ L 80 292 L 60 270 L 40 292 Z"/>
 <div class="step-panel" data-on="you axis" data-focus="axis">
 <div class="step-kicker">Шаг 2 · шкала</div>
 <h4>От секунды до миллиарда лет</h4>
-<p>Между соседними отметками — не равные промежутки, а умножение на десять.
-Иначе всё интересное сжалось бы в правый край.</p>
+<p>Шкала логарифмическая: одинаковое расстояние по оси означает одинаковый
+множитель. От года до тысячи лет, от тысячи до миллиона и от миллиона до
+миллиарда — каждый раз ×1000. На линейной оси секунда, час, год и даже
+10 миллионов лет GPT-3 слились бы в точку у левого края.</p>
 </div>
 <div class="step-panel" data-on="you axis calc gpt3" data-focus="gpt3">
 <div class="step-kicker">Шаг 3 · GPT-3</div>
 <h4>Десять миллионов лет</h4>
-<p>3,15·10²³ операций, поделённые на миллиард в секунду, дают 3,15·10¹⁴
+<p><span class="math-inline" data-tex="3{,}15\cdot10^{23}"></span> операций, поделённые на миллиард в секунду, дают <span class="math-inline" data-tex="3{,}15\cdot10^{14}"></span>
 секунд — это 10,0 миллиона лет непрерывного счёта.</p>
 </div>
 <div class="step-panel" data-on="you axis calc gpt3 gpt4" data-focus="gpt4">
 <div class="step-kicker">Шаг 4 · то, что крупнее</div>
 <h4>Больше ста миллионов лет</h4>
-<p>Для моделей уровня GPT-4 публичные оценки дают около 2·10²⁵ операций.
+<p>Для моделей уровня GPT-4 публичные оценки дают около <span class="math-inline" data-tex="2\cdot10^{25}"></span> операций.
 В том же пересчёте это примерно 634 миллиона лет.</p>
 </div>
 <div class="step-panel" data-on="you axis calc gpt3 gpt4 univ" data-focus="univ">
@@ -3270,9 +3255,9 @@ L 80 292 L 60 270 L 40 292 Z"/>
 </div>
 <p class="stage-hint">Наведите фокус на сцену и используйте стрелки ← → для навигации.</p>
 <div class="callout-blue">
-<strong>Откуда числа.</strong> 3,15·10²³ — это оценка по правилу
+<strong>Откуда числа.</strong> <span class="math-inline" data-tex="3{,}15\cdot10^{23}"></span> — это оценка по правилу
 <span class="math-inline" data-tex="6ND"></span> для опубликованных
-характеристик GPT-3. Оценка 2·10²⁵ для следующего поколения — публичная
+характеристик GPT-3. Оценка <span class="math-inline" data-tex="2\cdot10^{25}"></span> для следующего поколения — публичная
 реконструкция, а не официальная цифра: точных значений компании не сообщают.
 </div>
 <div class="callout">
@@ -3946,8 +3931,8 @@ L 80 292 L 60 270 L 40 292 Z"/>
 <div class="step-panel" data-on="toks arrows vecs why att mean ffn rep" data-focus="rep">
 <div class="step-kicker">Шаг 7 · повтор</div>
 <h4>Две операции чередуются десятки раз</h4>
-<p>С каждым проходом векторы вбирают всё больше контекста. Никакой новой
-механики дальше не появится — только повторение этих двух шагов.</p>
+<p>С каждым проходом векторы вбирают всё больше контекста. Дальше в стопке
+повторяется та же пара операций: у GPT-3 — 96 раз.</p>
 </div>
 </div>
 </div>
@@ -3960,8 +3945,8 @@ L 80 292 L 60 270 L 40 292 Z"/>
 в голове.
 </div>
 <div class="callout">
-<strong>Главная мысль части:</strong> внимание не «ищет смысл» — оно смешивает
-векторы, и после смешивания одно и то же слово в разных предложениях
+<strong>Главная мысль части:</strong> внимание смешивает векторы слов с весами,
+которые вычисляются по контексту, и после смешивания одно и то же слово в разных предложениях
 представлено разными числами.
 </div>
 <hr>
@@ -4087,8 +4072,8 @@ L 80 292 L 60 270 L 40 292 Z"/>
 <div class="step-panel" data-on="sent blocks" data-focus="blocks">
 <div class="step-kicker">Шаг 2 · блок</div>
 <h4>Внимание и feedforward идут парой</h4>
-<p>Это и есть трансформерный блок. Внутри него ничего принципиально нового
-по сравнению с частью 11 нет.</p>
+<p>Это и есть трансформерный блок: те же две операции из части 11 идут
+друг за другом, сначала внимание, затем feedforward.</p>
 </div>
 <div class="step-panel" data-on="sent blocks rep" data-focus="rep">
 <div class="step-kicker">Шаг 3 · стопка</div>
@@ -4132,7 +4117,6 @@ L 80 292 L 60 270 L 40 292 Z"/>
 собирается снаружи, повторными запусками.
 </div>
 <hr>
-<hr>
 <h2 id="part-13">Часть 13. Авторегрессионный вывод: как модель становится генератором текста</h2>
 <p>
 Во время обучения (части 5–7) правильное продолжение всегда стояло справа от
@@ -4147,7 +4131,7 @@ L 80 292 L 60 270 L 40 292 Z"/>
 его: слова становятся векторами, внимание смешивает их с контекстом, стопка блоков
 выдаёт распределение. Здесь снова посмотрим на этот блок снаружи — как на один
 вызов внутри цикла. На схеме он снова нарисован стопкой, как в начале статьи, и
-назван просто <strong>Модель θ</strong>: внутри — трансформер, снаружи — вход и выход.
+назван просто <strong>Модель <span class="math-inline" data-tex="\theta"></span></strong>: внутри — трансформер, снаружи — вход и выход.
 </p>
 <p>
 Одна и та же модель с теми же параметрами вызывается снова и снова.
@@ -4169,29 +4153,13 @@ L 80 292 L 60 270 L 40 292 Z"/>
 <svg id="ag" viewBox="0 0 960 790" role="img" aria-label="Три последовательных вызова одной модели: выход каждого вызова дописывается к входу следующего">
   <style>
     #ag { font-family: Helvetica, Arial, sans-serif; }
-    #ag .title { font-size:24px; font-weight:700; fill:#111111; }
-    #ag .h { font-size:17px; font-weight:700; fill:#111111; }
-    #ag .text { font-size:16px; fill:#111111; }
-    #ag .cap { font-size:14px; fill:#111111; }
-    #ag .small { font-size:13px; fill:#5E5850; }
-    #ag .tiny { font-size:12px; fill:#5E5850; }
     #ag .mid { text-anchor:middle; }
-    #ag .blue { fill:#3576C0; } #ag .yellow { fill:#C29E08; } #ag .green { fill:#73B222; } #ag .red { fill:#C30B0A; }
+    #ag .blue { fill:#3576C0; } #ag .yellow { fill:#C29E08; } #ag .green { fill:#73B222; }
     #ag .box-blue { fill:#F0F6FC; stroke:#3576C0; stroke-width:1.6; }
     #ag .box-yellow { fill:#FFFBEB; stroke:#C29E08; stroke-width:1.6; }
     #ag .box-green { fill:#F0FAF0; stroke:#73B222; stroke-width:1.6; }
-    #ag .box-red { fill:#FFF2F2; stroke:#C30B0A; stroke-width:1.6; }
-    #ag .box-gray { fill:#FAFAF9; stroke:#B9B4AB; stroke-width:1.3; }
-    #ag .bar-bg { fill:#ECEAE5; }
-    #ag .bar-blue { fill:#3576C0; } #ag .bar-green { fill:#73B222; } #ag .bar-red { fill:#C30B0A; }
     #ag .arrow { fill:none; stroke:#C29E08; stroke-width:3; marker-end:url(#ag-ay); }
     #ag .arrow-blue { fill:none; stroke:#3576C0; stroke-width:2.5; marker-end:url(#ag-ab); }
-    #ag .rail { stroke:#5E5850; stroke-width:2; fill:none; }
-    #ag .shape-gray { fill:#FFFFFF; stroke:#5E5850; stroke-width:2; }
-    #ag .shape-blue { fill:#FFFFFF; stroke:#3576C0; stroke-width:2; }
-    #ag .screen { fill:#F7FAFD; stroke:#3576C0; stroke-width:1.2; }
-    #ag .chip { fill:#FFFFFF; stroke:#D8D4CC; stroke-width:1.3; }
-    #ag .chip-on { fill:#FFFBEB; stroke:#C29E08; stroke-width:2.2; }
     #ag .loop { fill:none; stroke:#5E5850; stroke-width:1.8; stroke-dasharray:6 4; marker-end:url(#ag-ag); }
     #ag .lbl { font-size:18px; fill:#111111; }
     #ag .big { font-size:21px; font-weight:700; }
@@ -4199,22 +4167,21 @@ L 80 292 L 60 270 L 40 292 Z"/>
     #ag .pl { fill:#E9E7E0; stroke:#A9A399; stroke-width:1; }
     #ag .plf { fill:#F4F2EC; stroke:#5E5850; stroke-width:1.4; }
     #ag .legend { font-size:13px; fill:#5E5850; }
-    #ag .blue { fill:#3576C0; } #ag .yellow { fill:#C29E08; } #ag .green { fill:#73B222; }
   </style>
 <defs>
 <marker id="ag-ay" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#C29E08"/></marker>
 <marker id="ag-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#3576C0"/></marker>
 <marker id="ag-ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#5E5850"/></marker>
 </defs>
-<text text-anchor="middle" x="480" y="44" class="lbl mid" font-weight="700">Три вызова одной и той же модели: θ не меняется, растёт только вход</text>
+<foreignObject x="30" y="15.92" width="900" height="43.2"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:18px;color:#111111;font-weight:700"><span>Три вызова одной и той же модели: <span data-tex="\theta"></span> не меняется, растёт только вход</span></div></foreignObject>
 <g data-key="in1"><rect x="20" y="406" width="236" height="80" rx="10" class="box-blue"/><text text-anchor="middle" x="138" y="432" class="cap mid">вход — весь текст слева</text><text text-anchor="middle" x="138" y="465" class="lbl mid blue" font-weight="700">Я</text></g>
-<g data-key="tf1"><path d="M138 400 L138 340" class="arrow-blue"/><rect x="8" y="200" width="190" height="96" rx="3" class="pl"/><rect x="13" y="205" width="190" height="96" rx="3" class="pl"/><rect x="18" y="210" width="190" height="96" rx="3" class="pl"/><rect x="23" y="215" width="190" height="96" rx="3" class="pl"/><rect x="28" y="220" width="190" height="96" rx="3" class="pl"/><rect x="33" y="225" width="190" height="96" rx="3" class="pl"/><rect x="38" y="230" width="190" height="96" rx="3" class="pl"/><rect x="43" y="235" width="190" height="96" rx="3" class="plf"/><text text-anchor="middle" x="138" y="283" class="lbl mid" font-weight="700">Модель θ</text><text text-anchor="middle" x="138" y="307" class="cap mid">те же параметры</text></g>
+<g data-key="tf1"><path d="M138 400 L138 340" class="arrow-blue"/><rect x="8" y="200" width="190" height="96" rx="3" class="pl"/><rect x="13" y="205" width="190" height="96" rx="3" class="pl"/><rect x="18" y="210" width="190" height="96" rx="3" class="pl"/><rect x="23" y="215" width="190" height="96" rx="3" class="pl"/><rect x="28" y="220" width="190" height="96" rx="3" class="pl"/><rect x="33" y="225" width="190" height="96" rx="3" class="pl"/><rect x="38" y="230" width="190" height="96" rx="3" class="pl"/><rect x="43" y="235" width="190" height="96" rx="3" class="plf"/><foreignObject x="43" y="254.92" width="190" height="43.2"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:18px;color:#111111;font-weight:700"><span>Модель <span data-tex="\theta"></span></span></div></foreignObject><text text-anchor="middle" x="138" y="307" class="cap mid">те же параметры</text></g>
 <g data-key="out1"><text text-anchor="middle" x="138" y="88" class="cap mid" font-weight="700">ВЫЗОВ 1</text><path d="M138 196 L138 168" class="arrow-blue"/><rect x="38" y="100" width="200" height="60" rx="8" class="box-green"/><text text-anchor="middle" x="138" y="138" class="big mid green">добавил</text></g>
 <g data-key="in2"><rect x="362" y="406" width="236" height="80" rx="10" class="box-blue"/><text text-anchor="middle" x="480" y="432" class="cap mid">вход — весь текст слева</text><text text-anchor="middle" x="480" y="465" class="lbl mid blue" font-weight="700">Я добавил</text></g>
-<g data-key="tf2"><path d="M480 400 L480 340" class="arrow-blue"/><rect x="350" y="200" width="190" height="96" rx="3" class="pl"/><rect x="355" y="205" width="190" height="96" rx="3" class="pl"/><rect x="360" y="210" width="190" height="96" rx="3" class="pl"/><rect x="365" y="215" width="190" height="96" rx="3" class="pl"/><rect x="370" y="220" width="190" height="96" rx="3" class="pl"/><rect x="375" y="225" width="190" height="96" rx="3" class="pl"/><rect x="380" y="230" width="190" height="96" rx="3" class="pl"/><rect x="385" y="235" width="190" height="96" rx="3" class="plf"/><text text-anchor="middle" x="480" y="283" class="lbl mid" font-weight="700">Модель θ</text><text text-anchor="middle" x="480" y="307" class="cap mid">те же параметры</text></g>
+<g data-key="tf2"><path d="M480 400 L480 340" class="arrow-blue"/><rect x="350" y="200" width="190" height="96" rx="3" class="pl"/><rect x="355" y="205" width="190" height="96" rx="3" class="pl"/><rect x="360" y="210" width="190" height="96" rx="3" class="pl"/><rect x="365" y="215" width="190" height="96" rx="3" class="pl"/><rect x="370" y="220" width="190" height="96" rx="3" class="pl"/><rect x="375" y="225" width="190" height="96" rx="3" class="pl"/><rect x="380" y="230" width="190" height="96" rx="3" class="pl"/><rect x="385" y="235" width="190" height="96" rx="3" class="plf"/><foreignObject x="385" y="254.92" width="190" height="43.2"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:18px;color:#111111;font-weight:700"><span>Модель <span data-tex="\theta"></span></span></div></foreignObject><text text-anchor="middle" x="480" y="307" class="cap mid">те же параметры</text></g>
 <g data-key="out2"><text text-anchor="middle" x="480" y="88" class="cap mid" font-weight="700">ВЫЗОВ 2</text><path d="M480 196 L480 168" class="arrow-blue"/><rect x="380" y="100" width="200" height="60" rx="8" class="box-green"/><text text-anchor="middle" x="480" y="138" class="big mid green">молоко</text></g>
 <g data-key="in3"><rect x="704" y="406" width="236" height="80" rx="10" class="box-blue"/><text text-anchor="middle" x="822" y="432" class="cap mid">вход — весь текст слева</text><text text-anchor="middle" x="822" y="465" class="lbl mid blue" font-weight="700">Я добавил молоко</text></g>
-<g data-key="tf3"><path d="M822 400 L822 340" class="arrow-blue"/><rect x="692" y="200" width="190" height="96" rx="3" class="pl"/><rect x="697" y="205" width="190" height="96" rx="3" class="pl"/><rect x="702" y="210" width="190" height="96" rx="3" class="pl"/><rect x="707" y="215" width="190" height="96" rx="3" class="pl"/><rect x="712" y="220" width="190" height="96" rx="3" class="pl"/><rect x="717" y="225" width="190" height="96" rx="3" class="pl"/><rect x="722" y="230" width="190" height="96" rx="3" class="pl"/><rect x="727" y="235" width="190" height="96" rx="3" class="plf"/><text text-anchor="middle" x="822" y="283" class="lbl mid" font-weight="700">Модель θ</text><text text-anchor="middle" x="822" y="307" class="cap mid">те же параметры</text></g>
+<g data-key="tf3"><path d="M822 400 L822 340" class="arrow-blue"/><rect x="692" y="200" width="190" height="96" rx="3" class="pl"/><rect x="697" y="205" width="190" height="96" rx="3" class="pl"/><rect x="702" y="210" width="190" height="96" rx="3" class="pl"/><rect x="707" y="215" width="190" height="96" rx="3" class="pl"/><rect x="712" y="220" width="190" height="96" rx="3" class="pl"/><rect x="717" y="225" width="190" height="96" rx="3" class="pl"/><rect x="722" y="230" width="190" height="96" rx="3" class="pl"/><rect x="727" y="235" width="190" height="96" rx="3" class="plf"/><foreignObject x="727" y="254.92" width="190" height="43.2"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:18px;color:#111111;font-weight:700"><span>Модель <span data-tex="\theta"></span></span></div></foreignObject><text text-anchor="middle" x="822" y="307" class="cap mid">те же параметры</text></g>
 <g data-key="out3"><text text-anchor="middle" x="822" y="88" class="cap mid" font-weight="700">ВЫЗОВ 3</text><path d="M822 196 L822 168" class="arrow-blue"/><rect x="722" y="100" width="200" height="60" rx="8" class="box-green"/><text text-anchor="middle" x="822" y="138" class="big mid green">в</text></g>
 <g data-key="ar1"><path d="M242 130 H309 V446 H358" class="arrow"/><rect x="271" y="350" width="76" height="26" rx="8" fill="#FFFFFF"/><text text-anchor="middle" x="309" y="368" class="cap mid yellow" font-weight="700">дописать</text></g>
 <g data-key="ar2"><path d="M584 130 H651 V446 H700" class="arrow"/><rect x="613" y="350" width="76" height="26" rx="8" fill="#FFFFFF"/><text text-anchor="middle" x="651" y="368" class="cap mid yellow" font-weight="700">дописать</text></g>
@@ -4248,7 +4215,7 @@ L 80 292 L 60 270 L 40 292 Z"/>
 <div class="step-panel" data-on="in1 tf1 out1 ar1 in2 tf2 out2" data-focus="out2">
 <div class="step-kicker">Шаг 3 · второе слово</div>
 <h4>Тот же механизм даёт следующее слово</h4>
-<p>По контексту «Я добавил» модель выбирает «молоко». Ничего нового не произошло: снова распределение, снова выбор одного токена.</p>
+<p>По контексту «Я добавил» модель выбирает «молоко». Модель снова выдала распределение по всему словарю, и правило выбора снова взяло из него один токен.</p>
 <div class="math-display" data-tex="\hat y_2 \sim p_\theta(\cdot \mid \text{Я добавил})"></div>
 </div>
 <div class="step-panel" data-on="in1 tf1 out1 ar1 in2 tf2 out2 ar2 in3 tf3 out3" data-focus="ar2 in3 out3">
@@ -4258,9 +4225,9 @@ L 80 292 L 60 270 L 40 292 Z"/>
 <div class="math-display" data-tex="\hat y_3 \sim p_\theta(\cdot \mid \text{Я добавил молоко})"></div>
 </div>
 <div class="step-panel" data-on="in1 tf1 out1 ar1 in2 tf2 out2 ar2 in3 tf3 out3" data-focus="tf1 tf2 tf3">
-<div class="step-kicker">Шаг 5 · тот же θ</div>
+<div class="step-kicker">Шаг 5 · тот же <span class="math-inline" data-tex="\theta"></span></div>
 <h4>Три стопки — одна и та же модель</h4>
-<p>Это не три разные нейросети, а три последовательных вызова одной обученной модели с одинаковыми параметрами θ. Меняется не модель, а текст на её входе. Именно это и называется авторегрессией: предыдущий выход становится частью следующего входа.</p>
+<p>Это не три разные нейросети, а три последовательных вызова одной обученной модели с одинаковыми параметрами <span class="math-inline" data-tex="\theta"></span>. Меняется не модель, а текст на её входе. Именно это и называется авторегрессией: предыдущий выход становится частью следующего входа.</p>
 <div class="math-display" data-tex="p_\theta(y_t \mid y_{&lt;t}) \quad \text{с тем же } \theta \text{ на каждом шаге}"></div>
 </div>
 <div class="step-panel" data-on="in1 tf1 out1 ar1 in2 tf2 out2 ar2 in3 tf3 out3 phrase" data-focus="phrase">
@@ -4281,7 +4248,7 @@ L 80 292 L 60 270 L 40 292 Z"/>
 <div class="callout">
 <strong>Главная мысль части:</strong> авторегрессия — это внешний цикл
 «контекст → распределение → выбор → более длинный контекст»; модель
-отвечает только за один проход внутри этого цикла, и его параметры θ между
+отвечает только за один проход внутри этого цикла, и его параметры <span class="math-inline" data-tex="\theta"></span> между
 вызовами не меняются.
 </div>
 <hr>
@@ -4309,7 +4276,7 @@ L 80 292 L 60 270 L 40 292 Z"/>
 раз; распределение строится по последнему вектору.</li>
 <li><strong>Генерация — авторегрессионный цикл.</strong>
 <span class="math-inline" data-tex="\hat y_t \sim p_\theta(\cdot \mid y_{<t})"></span>,
-токен дописывается к входу, и тот же трансформер с тем же θ запускается заново.</li>
+токен дописывается к входу, и тот же трансформер с тем же <span class="math-inline" data-tex="\theta"></span> запускается заново.</li>
 <li><strong>Поведение эмерджентно.</strong> Почему модель выдала конкретный
 ответ, из устройства вывести нельзя.</li>
 </ol>
@@ -4330,11 +4297,10 @@ the best of times…», «jumped into the…») иллюстративны — �
 <span class="math-inline" data-tex="z = \ln p"></span>, сделан один шаг
 <span class="math-inline" data-tex="z \leftarrow z - \eta(p-y)"></span> с
 <span class="math-inline" data-tex="\eta = 1{,}7854"></span>, подобранным так, чтобы
-вероятность правильного слова стала ровно 70 %. Оценка 2 595 лет чтения получена
-делением 3·10¹¹ слов на темп 220 слов в минуту. Оценки вычислений — по правилу
+вероятность правильного слова стала ровно 70 %. Оценка 2 594 года чтения получена
+делением <span class="math-inline" data-tex="3\cdot10^{11}"></span> слов на темп 220 слов в минуту. Оценки вычислений — по правилу
 <span class="math-inline" data-tex="6ND"></span> для опубликованных характеристик
 GPT-3 (175 млрд параметров, 300 млрд токенов) и по публичной реконструкции
-2·10²⁵ операций для следующего поколения. Округление везде до четырёх знаков,
-проценты — до одного. Иллюстрации настоящего поезда в первой части —
+<span class="math-inline" data-tex="2\cdot10^{25}"></span> операций для следующего поколения. Иллюстрации настоящего поезда в первой части —
 <a href="http://www.freepik.com">Designed by Freepik</a>.
 </p>
