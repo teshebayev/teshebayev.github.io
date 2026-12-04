@@ -1218,6 +1218,12 @@ for name, cfg in [("BERT-base", BertConfig()),
 ```
 
 
+<p>
+  Те же вещи на настоящих моделях собраны в <a href="https://colab.research.google.com/github/teshebayev/teshebayev.github.io/blob/main/content/articles/llm/notebooks/bert-pretraining-finetuning.ipynb">ноутбуке для Google Colab</a>:
+  вход <code>[CLS] A [SEP] B [SEP]</code> с сегментами у русского BERT-base (ai-forever/ruBert-base), пропуск при разной правой части, две маски подряд, веса внимания [MASK],
+  счёт параметров по формуле части 7 и вопрос-ответ английским BERT, дообученным на SQuAD 2.0, включая вопрос без ответа в тексте.
+</p>
+
 <p>Соответствие формул и кода:</p>
 
 
