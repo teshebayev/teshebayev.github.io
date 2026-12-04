@@ -464,7 +464,7 @@
             "en": "Basics",
             "kk": "Негіздер"
           },
-          "articles": ["language-models-intro", "gpt-pretraining-finetuning", "decoding-strategies"]
+          "articles": ["language-models-intro", "gpt-pretraining-finetuning", "decoding-strategies", "bert-pretraining-finetuning"]
         }, {"group": "agents", "label": {"ru": "Агенты"}, "articles": ["ai-agents-from-zero", "tool-calling-from-zero", "mcp-server-from-zero", "context-memory-from-zero"]}, {"group": "rag", "label": {"ru": "Поиск и RAG"}, "articles": ["word-vectors-count-based", "word2vec-from-zero"]}
       ]
     }
@@ -1534,6 +1534,25 @@
   }
 },
     
+    {
+      "slug": "bert-pretraining-finetuning",
+      "category": "llm",
+      "title": {
+        "ru": "BERT: двунаправленный энкодер, MLM, NSP и дообучение"
+      },
+      "description": {
+        "ru": "BERT на крошечной модели из 2078 параметров, обученной на том же игрушечном языке, что GPT: почему энкодер (на «я [MASK] люблю кофе» GPT даёт «не» 0,3952, BERT 0,9983), задача MLM и допущение о независимых масках (произведение двух распределений отдаёт 0,2562 несуществующим фразам), почему прятать вход, а не веса внимания (модель с маской во внимании доводит потерю до 0,0002 и просто копирует вход), потеря по отобранным позициям и схема 80/10/10 с опытом (подменённое слово восстанавливается в 89,4 % случаев против 37,6 % у модели «всегда [MASK]»), NSP с [CLS], [SEP] и суммой трёх эмбеддингов в числах, предобучение с разогревом шага, откуда у BERT-base 109 482 240 параметров (сверено с transformers), заморозка против дообучения на двух задачах, вопрос-ответ двумя векторами S и E (5 из 6 проверочных вопросов), SpanBERT, RoBERTa, ALBERT, дистилляция и ELECTRA, код на NumPy и PyTorch; виджеты: испорченное слово у двух моделей, счётчик параметров, вопрос-ответ на всех фразах."
+      },
+      "date": "2026-12-04",
+      "reading_time": 45,
+      "tags": [
+        "llm"
+      ],
+      "draft": false,
+      "content": {
+        "ru": "content/articles/llm/bert-pretraining-finetuning.ru.md"
+      }
+    },
     {
       "slug": "word-vectors-count-based",
       "category": "llm",
