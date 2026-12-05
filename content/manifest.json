@@ -278,7 +278,7 @@
             "en": "Recurrent networks",
             "kk": "Рекуррентті желілер"
           },
-          "articles": ["rnn-from-zero", "lstm-from-zero"]
+          "articles": ["rnn-from-zero", "lstm-from-zero", "seq2seq-attention-from-zero"]
         },
         {
           "group": "attention",
@@ -1028,6 +1028,26 @@
     "ru": "content/articles/computer-science/programming-languages.ru.md"
   }
 },
+    {
+      "slug": "seq2seq-attention-from-zero",
+      "category": "deep-learning",
+      "title": {
+        "ru": "Seq2seq и внимание: от двух RNN к softmax(QKᵀ)V"
+      },
+      "description": {
+        "ru": "Перевод «я видел котю на мате» → «I saw a cat on a mat» на двух маленьких RNN (H = 4) с условными числами, как в лекционных примерах: условная языковая модель, кодировщик и декодировщик, первые шаги RNN руками, обучение с подсказкой правильных слов и кросс-энтропия, exposure bias, узкое место одного вектора (интерактив с кривыми точности по длине фразы), один шаг внимания на числах (оценки, softmax, контекст, предсказание: вероятность «cat» 0,138 без контекста и 0,879 с ним), живой запрос с ползунками, три функции оценки (скалярная, билинейная, сеть) с формами матриц, варианты Bahdanau и Luong, двунаправленный кодировщик, матрицы выравнивания для переставленных фраз, матричная форма softmax(H Sᵀ) S как мост к Q, K, V, код на NumPy и PyTorch."
+      },
+      "date": "2026-12-05",
+      "reading_time": 40,
+      "tags": [
+        "ml-basics",
+        "deep-learning"
+      ],
+      "draft": false,
+      "content": {
+        "ru": "content/articles/deep-learning/seq2seq-attention-from-zero.ru.md"
+      }
+    },
     {
   "slug": "mlp-full-cycle",
   "category": "deep-learning",
