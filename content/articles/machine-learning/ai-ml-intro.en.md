@@ -429,8 +429,8 @@ Inside machine learning sits deep learning, which uses multi-layer neural networ
       <text x="450" y="416" class="explain-small center">Expert systems can work by rules set in advance.</text>
     </g>
     <g data-key="exp6" data-only="1">
-      <text x="450" y="392" class="explain center">AI ⊃ Machine learning ⊃ Deep learning ⊃ LLM / CNN / speech</text>
-      <text x="450" y="414" class="explain-small center">LLMs are not all of AI, just one branch inside deep learning.</text>
+      <text x="450" y="404" class="explain center">AI ⊃ Machine learning ⊃ Deep learning ⊃ LLM / CNN / speech</text>
+      <text x="450" y="426" class="explain-small center">LLMs are not all of AI, just one branch inside deep learning.</text>
     </g>
   </g>
 </svg>
@@ -878,10 +878,10 @@ This is where machine learning begins. We show the model many examples of the fo
       <text x="520" y="246" class="code-title">Python</text>
       <text x="520" y="280" class="code">def travel_time(S, v):</text>
       <text x="548" y="310" class="code">return S / v</text>
-      <path d="M760 263 L790 263" class="arrow" />
-      <rect x="802" y="226" width="58" height="74" class="node-green" />
-      <text x="831" y="252" class="node-bold center">Answer</text>
-      <text x="831" y="278" class="formula-small center">10 h</text>
+      <path d="M760 263 L780 263" class="arrow" />
+      <rect x="788" y="226" width="74" height="74" class="node-green" />
+      <text x="825" y="252" class="node-bold center">Answer</text>
+      <text x="825" y="278" class="formula-small center">10 h</text>
       <text x="584" y="388" class="left-text center">There is no learning here. The computer just runs a function</text>
       <text x="584" y="418" class="left-text center">that a person wrote in advance.</text>
     </g>
@@ -950,9 +950,9 @@ This is where machine learning begins. We show the model many examples of the fo
       <text x="637" y="223" class="node-bold center">Model</text>
       <text x="637" y="253" class="small center">finds the link</text>
       <path d="M714 245 L760 245" class="arrow" />
-      <rect x="772" y="196" width="44" height="98" class="node-green" />
-      <text x="794" y="223" class="node-bold center">t</text>
-      <text x="794" y="253" class="small center">answer</text>
+      <rect x="772" y="196" width="70" height="98" class="node-green" />
+      <text x="807" y="223" class="node-bold center">t</text>
+      <text x="807" y="253" class="small center">answer</text>
       <text x="584" y="380" class="formula-small center">After training the model roughly knows:</text>
       <text x="584" y="410" class="formula center">t = f(S, v)</text>
     </g>
@@ -1370,10 +1370,10 @@ After thousands, millions, or billions of such steps, the model gets better at g
       <rect x="558" y="198" width="140" height="90" class="node-yellow" />
       <text x="628" y="230" class="node-bold center">Model</text>
       <text x="628" y="258" class="small center">makes a forecast</text>
-      <path d="M710 243 L760 243" class="arrow" />
-      <rect x="772" y="205" width="80" height="76" class="node-green" />
-      <text x="812" y="233" class="node-bold center">Forecast</text>
-      <text x="812" y="260" class="formula-small center">11</text>
+      <path d="M710 243 L744 243" class="arrow" />
+      <rect x="756" y="205" width="100" height="76" class="node-green" />
+      <text x="806" y="233" class="node-bold center">Forecast</text>
+      <text x="806" y="260" class="formula-small center">11</text>
       <text x="584" y="358" class="formula-small center">Model forecast: 11</text>
       <text x="584" y="398" class="left-text center">But in the training data the correct answer for this row is 14.</text>
     </g>
@@ -1400,10 +1400,10 @@ After thousands, millions, or billions of such steps, the model gets better at g
       <text x="633" y="220" class="node-bold center">Model</text>
       <text x="633" y="248" class="small center">slightly adjusts</text>
       <text x="633" y="270" class="small center">its rule</text>
-      <path d="M720 243 L775 243" class="arrow" />
-      <rect x="788" y="200" width="64" height="86" class="node-green" />
-      <text x="820" y="228" class="node-bold center">Better</text>
-      <text x="820" y="255" class="small center">forecast</text>
+      <path d="M720 243 L758 243" class="arrow" />
+      <rect x="770" y="200" width="88" height="86" class="node-green" />
+      <text x="814" y="228" class="node-bold center">Better</text>
+      <text x="814" y="255" class="small center">forecast</text>
       <text x="584" y="365" class="formula-small center">Before: t ≈ 11 → after: t ≈ 12</text>
       <text x="584" y="405" class="left-text center">It is not perfect yet, but the error has become smaller.</text>
     </g>
@@ -1448,10 +1448,10 @@ After thousands, millions, or billions of such steps, the model gets better at g
       <rect x="558" y="198" width="145" height="96" class="node-yellow" />
       <text x="630.5" y="228" class="node-bold center">Trained</text>
       <text x="630.5" y="253" class="node-bold center">model</text>
-      <path d="M716 246 L775 246" class="arrow" />
-      <rect x="788" y="205" width="64" height="82" class="node-green" />
-      <text x="820" y="232" class="node-bold center">t</text>
-      <text x="820" y="257" class="small center">forecast</text>
+      <path d="M716 246 L766 246" class="arrow" />
+      <rect x="778" y="205" width="78" height="82" class="node-green" />
+      <text x="817" y="232" class="node-bold center">t</text>
+      <text x="817" y="257" class="small center">forecast</text>
       <text x="584" y="360" class="formula-small center">New data + trained model → forecast</text>
       <text x="584" y="405" class="left-text center">This is how ML replaces a large number of hand-written rules.</text>
     </g>
@@ -1937,10 +1937,10 @@ At first the line sits almost at random, so the error is large. Then the model c
       <text x="637" y="230" class="node-bold center">Model</text>
       <text x="637" y="258" class="small center">finds the link</text>
       <text x="637" y="278" class="small center">between factors</text>
-      <path d="M724 248 L780 248" class="arrow" />
-      <rect x="792" y="210" width="60" height="76" class="node-green" />
-      <text x="822" y="238" class="node-bold center">t</text>
-      <text x="822" y="264" class="small center">answer</text>
+      <path d="M724 248 L772 248" class="arrow" />
+      <rect x="784" y="210" width="74" height="76" class="node-green" />
+      <text x="821" y="238" class="node-bold center">t</text>
+      <text x="821" y="264" class="small center">answer</text>
       <text x="584" y="360" class="formula-small center">ML: data + answers → model</text>
       <text x="584" y="400" class="left-text center">The model fits the dependence from examples by itself.</text>
     </g>
@@ -1953,10 +1953,10 @@ At first the line sits almost at random, so the error is large. Then the model c
       <rect x="562" y="200" width="150" height="96" class="node-yellow" />
       <text x="637" y="230" class="node-bold center">Model</text>
       <text x="637" y="258" class="small center">already trained</text>
-      <path d="M724 248 L780 248" class="arrow" />
-      <rect x="792" y="210" width="60" height="76" class="node-green" />
-      <text x="822" y="238" class="node-bold center">t</text>
-      <text x="822" y="264" class="small center">forecast</text>
+      <path d="M724 248 L772 248" class="arrow" />
+      <rect x="784" y="210" width="74" height="76" class="node-green" />
+      <text x="821" y="238" class="node-bold center">t</text>
+      <text x="821" y="264" class="small center">forecast</text>
       <text x="584" y="360" class="formula-small center">New data + model → forecast</text>
       <text x="584" y="400" class="left-text center">The model does not know the future, but estimates it from past experience.</text>
     </g>
