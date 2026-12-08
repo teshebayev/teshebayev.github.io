@@ -2380,10 +2380,11 @@ $$0 \le P(Y = k) \le 1, \qquad \sum_{k} P(Y = k) = 1$$
     for (var k = 0; k < 6; k++) {
       bars[k].setAttribute('y', sy(p[k])); bars[k].setAttribute('height', P.b - sy(p[k]));
       var f = fr(k), on = n > 0;
-      fLine[k].setAttribute('y1', sy(f)); fLine[k].setAttribute('y2', sy(f));
+      var fy = sy(Math.min(f, P.top));   // доля выше 0.6 (1.00 после первого броска) прижата к верху графика
+      fLine[k].setAttribute('y1', fy); fLine[k].setAttribute('y2', fy);
       fLine[k].setAttribute('visibility', on ? 'visible' : 'hidden');
       fLab[k].setAttribute('visibility', on ? 'visible' : 'hidden');
-      fLab[k].setAttribute('y', sy(f) - 8);
+      fLab[k].setAttribute('y', f > P.top ? fy + 14 : fy - 8);
       pLab[k].setAttribute('y', P.b + 42);
       pLab[k].textContent = p[k].toFixed(2);
       fLab[k].textContent = f.toFixed(2);
