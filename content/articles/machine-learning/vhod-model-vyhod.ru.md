@@ -3145,10 +3145,10 @@ Softmax для цифры можно покрутить самому. Сверх
     <line x1="443" y1="94" x2="443" y2="133" stroke="#C30B0A" stroke-width="2.5"/>
     <text x="443" y="55" text-anchor="middle" font-size="18" font-weight="800" fill="#C30B0A">172.43856… см</text>
 
-    <text x="480" y="225" class="lbl" text-anchor="middle" font-weight="700">Увеличим маленький участок между 172 и 173 см</text>
+    <text x="480" y="225" class="lbl" text-anchor="middle" font-weight="700" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round">Увеличим маленький участок между 172 и 173 см</text>
     <line x1="360" y1="249" x2="600" y2="249" stroke="#5E5850" stroke-width="1.6" stroke-dasharray="5 5"/>
-    <line x1="443" y1="133" x2="360" y2="249" stroke="#5E5850" stroke-width="1.2" stroke-dasharray="5 5"/>
-    <line x1="458" y1="133" x2="600" y2="249" stroke="#5E5850" stroke-width="1.2" stroke-dasharray="5 5"/>
+    <line x1="443" y1="184" x2="360" y2="249" stroke="#5E5850" stroke-width="1.2" stroke-dasharray="5 5"/>
+    <line x1="458" y1="184" x2="600" y2="249" stroke="#5E5850" stroke-width="1.2" stroke-dasharray="5 5"/>
 
     <rect x="300" y="270" width="360" height="24" fill="#F0FAF0" stroke="#73B222" stroke-width="1.5" rx="6"/>
     <g stroke="#73B222" stroke-width="1.6">
