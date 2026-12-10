@@ -353,7 +353,8 @@
             "kk": "Кіріспе"
           },
           "articles": ["python-computer-intro"]
-        }
+        },
+        {"group": "basics", "label": {"ru": "Первые программы", "en": "First programs", "kk": "Алғашқы бағдарламалар"}, "articles": ["print-function", "print-sep-end"]}
       ]
     },
     {
@@ -1262,6 +1263,46 @@
       "draft": true,
       "content": {
         "ru": "content/articles/under-the-hood/mnist-mlp-inside.ru.md"
+      }
+    },
+    {
+      "slug": "print-sep-end",
+      "category": "python",
+      "title": {
+        "ru": "sep и end: что print добавляет к вашим данным"
+      },
+      "description": {
+        "ru": "Продолжение статьи про print(). Три потока программы (stdin, stdout, stderr) и перенаправление > out.txt, подпись print(*args, sep=' ', end='\\n', file=None, flush=False), sep между аргументами (заменяет пробел, а не добавляется), end после последнего аргумента и прилипшее приглашение терминала, цепочка из четырёх команд и модель курсора, задача из пяти вызовов: 15 букв + 10 разделителей + 13 символов хвостов = 38. Восемь пошаговых сцен с лентой символов, сборщик вывода из аргументов, sep и end, учебный терминал и пять заданий с ответами."
+      },
+      "date": "2026-12-10",
+      "reading_time": 25,
+      "tags": [
+        "programming",
+        "python-basics"
+      ],
+      "draft": false,
+      "content": {
+        "ru": "content/articles/python/print-sep-end.ru.md"
+      }
+    },
+    {
+      "slug": "print-function",
+      "category": "python",
+      "title": {
+        "ru": "print(): как текст из кода попадает на экран"
+      },
+      "description": {
+        "ru": "Первая программа на Python и функция print для новичков. Как строка print(\"Сәлем, әлем!\") попадает в терминал (21 символ в коде, 12 на экране), почему кавычки не печатаются, что меняют пробелы снаружи и внутри кавычек, как читать SyntaxError снизу вверх и почему из-за одной ошибки в 11-й строке не печатается ни одна, как напечатать кавычки внутри текста, что делает запятая между аргументами и откуда берётся перенос строки (end и \\n). Семь пошаговых сцен, подсчёты символов, учебный терминал с примерами и пять заданий с ответами."
+      },
+      "date": "2026-12-10",
+      "reading_time": 25,
+      "tags": [
+        "programming",
+        "python-basics"
+      ],
+      "draft": false,
+      "content": {
+        "ru": "content/articles/python/print-function.ru.md"
       }
     },
     {
