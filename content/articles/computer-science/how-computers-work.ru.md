@@ -5339,7 +5339,7 @@
             <text x="630" y="310" text-anchor="middle" class="small">внутри CPU</text>
 
             <rect x="220" y="370" width="540" height="140" class="box-blue"/>
-            <text x="490" y="415" text-anchor="middle" class="text" font-weight="700">CU — Control Unit</text>
+            <text x="490" y="415" text-anchor="middle" class="text" font-weight="700">CU: Control Unit</text>
             <text x="490" y="440" text-anchor="middle" class="small">управляющее устройство, «дирижёр»</text>
             <text x="490" y="465" text-anchor="middle" class="small">говорит ALU и регистрам, что делать</text>
 

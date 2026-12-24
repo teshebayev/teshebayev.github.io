@@ -494,7 +494,7 @@
     svg.appendChild(el('circle', {cx: cx(ang), cy: cy(sv), r: 5, fill: '#73B222', stroke: '#FFFFFF', 'stroke-width': 1.5}));
     svg.appendChild(el('text', {x: gx, y: gy - gh - 10, 'font-size': 12, fill: '#5E5850'}, 'разброс теней от угла'));
     svg.appendChild(el('text', {x: gx + gw / 2, y: gy + 30, 'text-anchor': 'middle', 'font-size': 12, fill: '#5E5850'}, 'угол прямой'));
-    document.getElementById('dirA').textContent = fmt(ang, 1) + '°' + (Math.abs(ang - st.a1) < 0.3 ? ' — PC1' : '');
+    document.getElementById('dirA').textContent = fmt(ang, 1) + '°' + (Math.abs(ang - st.a1) < 0.3 ? ' (PC1)' : '');
     document.getElementById('dirT').textContent = fmt(st.tr, 1);
     document.getElementById('dirV').textContent = fmt(sv, 1);
     document.getElementById('dirR').textContent = fmt(sr, 1);

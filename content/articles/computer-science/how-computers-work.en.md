@@ -5339,7 +5339,7 @@ We already know that a CPU is built from transistors and gates. Now let's look a
             <text x="630" y="310" text-anchor="middle" class="small">inside the CPU</text>
 
             <rect x="220" y="370" width="540" height="140" class="box-blue"/>
-            <text x="490" y="415" text-anchor="middle" class="text" font-weight="700">CU — Control Unit</text>
+            <text x="490" y="415" text-anchor="middle" class="text" font-weight="700">CU: Control Unit</text>
             <text x="490" y="440" text-anchor="middle" class="small">the control unit, the “conductor”</text>
             <text x="490" y="465" text-anchor="middle" class="small">tells the ALU and registers what to do</text>
 
