@@ -1137,34 +1137,46 @@
   "slug": "operating-system",
   "category": "computer-science",
   "title": {
-    "ru": "Зачем нужна операционная система и как она работает"
+    "ru": "Зачем нужна операционная система и как она работает",
+    "en": "Why we need an operating system and how it works",
+    "kk": "Операциялық жүйе не үшін керек және қалай жұмыс істейді"
   },
   "description": {
-    "ru": "ОС — единственный код в машине, которому процессор разрешает трогать железо; всё остальное может только попросить через одни и те же ворота. Режимы процессора, системные вызовы, планировщик, IPC, файловая система, менеджер памяти и устройства — с настоящими интерактивными терминалами вместо статичных скриншотов."
+    "ru": "ОС это единственный код в машине, которому процессор разрешает трогать железо; всё остальное может только попросить через одни и те же ворота. Режимы процессора, системные вызовы, планировщик, IPC, файловая система, менеджер памяти и устройства, с настоящими интерактивными терминалами вместо статичных скриншотов.",
+    "en": "The OS is the only code in the machine that the processor allows to touch the hardware; everything else can only ask, through the same gate. Processor modes, system calls, the scheduler, IPC, the file system, the memory manager, and devices, with real interactive terminals instead of static screenshots.",
+    "kk": "ОЖ машинадағы процессор жабдыққа тиюге рұқсат беретін жалғыз код; қалғандарының бәрі бір ғана қақпа арқылы тек сұрай алады. Процессор режимдері, жүйелік шақырулар, жоспарлағыш, IPC, файлдық жүйе, жад менеджері және құрылғылар, статикалық скриншоттардың орнына нақты интерактивті терминалдармен."
   },
   "date": "2026-09-21",
   "reading_time": 26,
   "tags": ["computer-basics"],
   "draft": false,
   "content": {
-    "ru": "content/articles/computer-science/operating-system.ru.md"
+    "ru": "content/articles/computer-science/operating-system.ru.md",
+    "en": "content/articles/computer-science/operating-system.en.md",
+    "kk": "content/articles/computer-science/operating-system.kk.md"
   }
 },
     {
   "slug": "programming-languages",
   "category": "computer-science",
   "title": {
-    "ru": "Как появились языки программирования"
+    "ru": "Как появились языки программирования",
+    "en": "How programming languages appeared",
+    "kk": "Бағдарламалау тілдері қалай пайда болды"
   },
   "description": {
-    "ru": "Язык программирования — работающая программа-переводчик, написанная на языке этажом ниже. От 21 байта машинного кода через ассемблер, EDSAC, Short Code и Fortran до компиляторов и интерпретаторов — один и тот же факториал на семи этажах абстракции, с настоящими байтами и замерами."
+    "ru": "Язык программирования работает благодаря программе-переводчику, написанной на языке этажом ниже. От 21 байта машинного кода через ассемблер, EDSAC, Short Code и Fortran до компиляторов и интерпретаторов: один и тот же факториал на семи этажах абстракции, с настоящими байтами и замерами.",
+    "en": "A programming language works thanks to a translator program written in a language one floor below. From 21 bytes of machine code through the assembler, EDSAC, Short Code, and Fortran to compilers and interpreters: one and the same factorial on seven floors of abstraction, with real bytes and measurements.",
+    "kk": "Бағдарламалау тілі бір қабат төмен тұрған тілде жазылған аударғыш бағдарламаның арқасында жұмыс істейді. 21 байт машиналық кодтан ассемблер, EDSAC, Short Code және Fortran арқылы компиляторлар мен интерпретаторларға дейін: абстракцияның жеті қабатындағы бір факториал, нақты байттармен және өлшеулермен."
   },
   "date": "2026-09-21",
   "reading_time": 27,
   "tags": ["computer-basics", "programming"],
   "draft": false,
   "content": {
-    "ru": "content/articles/computer-science/programming-languages.ru.md"
+    "ru": "content/articles/computer-science/programming-languages.ru.md",
+    "en": "content/articles/computer-science/programming-languages.en.md",
+    "kk": "content/articles/computer-science/programming-languages.kk.md"
   }
 },
     {
