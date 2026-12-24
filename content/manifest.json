@@ -1949,10 +1949,14 @@
       "slug": "word2vec-from-zero",
       "category": "llm",
       "title": {
-        "ru": "word2vec: вектор слова как параметр, а не как статистика"
+        "ru": "word2vec: вектор слова как параметр, а не как статистика",
+        "en": "word2vec: a word vector as a parameter instead of a statistic",
+        "kk": "word2vec: сөз векторы статистика емес, параметр ретінде"
       },
       "description": {
-        "ru": "word2vec насквозь на фразе из десяти токенов (V = 8, N = 3, 18 пар): разметка окном, прямой проход skip-gram (0,1204 и 0,1295, потеря 2,0803 ≈ ln 8), градиент «предсказание минус правда», CBOW, две архитектуры и формы, обучение до границы 0,9092, negative sampling, контрастная оценка и иерархический softmax, аналогия король − мужчина + женщина (0,9944), GloVe на матрице счётчиков, word2vec как разложение PMI − ln k (векторы длины 11 совпали с точностью 0,0002), тесты векторов, затем векторы текстов: контекстные векторы слова «салон», пулинг (22, 11 и 3 верных из 27), языковая модель против эмбеддера Qwen3 (4 против 22, InfoNCE руками) и поиск по справочнику против TF-IDF (22 против 10). 21 пошаговый интерактив, живой виджет и ноутбук для Google Colab."
+        "ru": "word2vec насквозь на фразе из десяти токенов (V = 8, N = 3, 18 пар): разметка окном, прямой проход skip-gram (0,1204 и 0,1295, потеря 2,0803 ≈ ln 8), градиент «предсказание минус правда», CBOW, две архитектуры и формы, обучение до границы 0,9092, negative sampling, контрастная оценка и иерархический softmax, аналогия король − мужчина + женщина (0,9944), GloVe на матрице счётчиков, word2vec как разложение PMI − ln k (векторы длины 11 совпали с точностью 0,0002), тесты векторов, затем векторы текстов: контекстные векторы слова «салон», пулинг (22, 11 и 3 верных из 27), языковая модель против эмбеддера Qwen3 (4 против 22, InfoNCE руками) и поиск по справочнику против TF-IDF (22 против 10). 21 пошаговый интерактив, живой виджет и ноутбук для Google Colab.",
+        "en": "word2vec from start to finish on a sentence of ten tokens (V = 8, N = 3, 18 pairs): labels from a window, the skip-gram forward pass (0,1204 and 0,1295, loss 2,0803 ≈ ln 8), the gradient “prediction minus truth”, CBOW, the two architectures and their shapes, training down to the limit 0,9092, negative sampling, contrastive estimation and hierarchical softmax, the analogy king − man + woman (0,9944), GloVe on the count matrix, word2vec as a factorization of PMI − ln k (vectors of length 11 matched to within 0,0002), tests of vectors, then text vectors: contextual vectors of the Russian word “салон”, pooling (22, 11 and 3 correct out of 27), a language model versus the Qwen3 embedder (4 versus 22, InfoNCE by hand) and search over a guide versus TF-IDF (22 versus 10). 21 step-by-step interactive scenes, a live widget and a Google Colab notebook.",
+        "kk": "он токендік сөйлемде (V = 8, N = 3, 18 жұп) басынан аяғына дейін word2vec: терезе арқылы белгілеу, skip-gram-ның тура өтуі (0,1204 және 0,1295, шығын 2,0803 ≈ ln 8), «болжам минус шындық» градиенті, CBOW, екі архитектура мен пішіндер, 0,9092 шегіне дейін оқыту, negative sampling, контрастты бағалау және иерархиялық softmax, king − man + woman аналогиясы (0,9944), санақ матрицасындағы GloVe, word2vec PMI − ln k жіктеуі ретінде (ұзындығы 11 векторлар 0,0002 дәлдікпен сәйкес келді), вектор тесттері, содан кейін мәтін векторлары: орысша «салон» сөзінің контекстік векторлары, пулинг (27-ден 22, 11 және 3 дұрыс), тілдік модель мен Qwen3 эмбеддері (4 және 22, қолмен InfoNCE) және анықтамалықтан TF-IDF-пен салыстырмалы іздеу (22 және 10). 21 қадамдық интерактив, жанды виджет және Google Colab ноутбугі."
       },
       "date": "2026-12-02",
       "reading_time": 55,
@@ -1961,7 +1965,9 @@
       ],
       "draft": false,
       "content": {
-        "ru": "content/articles/llm/word2vec-from-zero.ru.md"
+        "ru": "content/articles/llm/word2vec-from-zero.ru.md",
+        "en": "content/articles/llm/word2vec-from-zero.en.md",
+        "kk": "content/articles/llm/word2vec-from-zero.kk.md"
       }
     },
     {
