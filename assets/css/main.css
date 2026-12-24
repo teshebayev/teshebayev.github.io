@@ -1456,7 +1456,7 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 32px 0; }
   .prose .worked-trace-math { width: 100%; overflow-x: auto; padding: 3px 0 4px; }
   .prose .worked-trace-math .katex { font-size: .86em; }
   .prose .worked-trace-note { padding-bottom: 4px; }
-  .prose .shape-table { display: block; overflow-x: auto; }
+  .prose .shape-table { display: block; overflow-x: auto; position: relative; }
 }
 
 /* Long display formulas in the text scroll inside their line on phones instead of widening the page. */
