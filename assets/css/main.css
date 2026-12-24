@@ -1153,6 +1153,7 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 32px 0; }
   width: 100%;
   height: auto;
 }
+.prose .stage-figure .katex svg { display: block; width: 100%; max-width: none; height: inherit; } /* KaTeX draws roots and stretchy arrows with its own svg */
 /* Highlight states the driver script toggles on groups inside the SVG. */
 .prose .stage-figure [data-key] { transition: opacity var(--t-med) var(--ease); }
 .prose .stage-figure .is-dim { opacity: 0.13; }
@@ -1214,6 +1215,7 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 32px 0; }
   color: var(--text-muted);
 }
 .prose .math-display { margin: 14px 0; overflow-x: auto; }
+.prose .katex-display { padding-top: .25em; } /* tall fractions reach above the line box and were cut by overflow */
 
 /* Coloured callouts (used inside step panels). */
 .prose .callout,
@@ -1416,6 +1418,15 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 32px 0; }
 .prose .worked-trace-math .katex-display { margin: 0; text-align: left; }
 .prose .worked-trace-math .katex { font-size: .92em; }
 .prose .worked-trace-note { color: var(--text-muted); font-size: 13.5px; line-height: 1.42; }
+.prose .worked-trace-math .katex-display > .katex { white-space: normal; text-align: left; }
+@media (min-width: 821px) {
+  @supports (grid-template-columns: subgrid) {
+    .prose .worked-trace { display: grid; grid-template-columns: minmax(98px, max-content) minmax(240px, .95fr) minmax(160px, 1.05fr); column-gap: 12px; }
+    .prose .worked-trace > * { grid-column: 1 / -1; }
+    .prose .worked-trace-row { grid-template-columns: subgrid; }
+  }
+  .prose .worked-trace-row:has(> .worked-trace-note:empty) > .worked-trace-math { grid-column: 2 / -1; }
+}
 .prose .worked-reading {
   margin: 0 !important;
   padding: 10px 14px 12px;
@@ -1461,6 +1472,7 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 32px 0; }
 
 /* Long display formulas in the text scroll inside their line on phones instead of widening the page. */
 @media (max-width: 820px) {
+  .prose :not(pre) > code { overflow-wrap: anywhere; }
   .shell--article .main { min-width: 0; grid-template-columns: minmax(0, 1fr); }
   .prose > .katex-display, .prose > p > .katex-display, .prose > p > span > .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
 }
