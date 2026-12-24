@@ -1091,17 +1091,23 @@
   "slug": "cpu-what-processor-does",
   "category": "computer-science",
   "title": {
-    "ru": "Что делает процессор: двадцать байт от строчки на C до результата в регистре"
+    "ru": "Что делает процессор: двадцать байт от строчки на C до результата в регистре",
+    "en": "What the processor does: twenty bytes from a line of C to the result in a register",
+    "kk": "Процессор не істейді: C тіліндегі жолдан регистрдегі нәтижеге дейінгі жиырма байт"
   },
   "description": {
-    "ru": "Процессор не «выполняет программу» — он в цикле тянет из памяти по одному байту и обновляет один счётчик. Регистры, цикл Fetch–Decode–Execute–Store, путь строки на C в 20 байт машинного кода x86-16 и полвека надстроек — конвейер, кэши, векторные блоки — на сквозном числовом примере."
+    "ru": "Процессор в цикле тянет из памяти по одному байту и обновляет один счётчик. Регистры, цикл Fetch–Decode–Execute–Store, путь строки на C в 20 байт машинного кода x86-16 и полвека надстроек (конвейер, кэши, векторные блоки) на сквозном числовом примере.",
+    "en": "A processor works in a loop: it pulls one byte at a time from memory and updates a single counter. Registers, the Fetch–Decode–Execute–Store cycle, the path of a line of C into 20 bytes of x86-16 machine code, and half a century of additions (pipeline, caches, vector units), all on one running numeric example.",
+    "kk": "Процессор циклмен жадтан бір-бір байттан алып, бір санауышты жаңартады. Регистрлер, Fetch–Decode–Execute–Store циклі, C тіліндегі жолдың x86-16 машиналық кодының 20 байтына дейінгі жолы және жарты ғасырлық қондырмалар (конвейер, кэштер, векторлық блоктар) бір сандық мысалмен көрсетілген."
   },
   "date": "2026-09-21",
   "reading_time": 24,
   "tags": ["computer-basics", "hardware"],
   "draft": false,
   "content": {
-    "ru": "content/articles/computer-science/cpu-what-processor-does.ru.md"
+    "ru": "content/articles/computer-science/cpu-what-processor-does.ru.md",
+    "en": "content/articles/computer-science/cpu-what-processor-does.en.md",
+    "kk": "content/articles/computer-science/cpu-what-processor-does.kk.md"
   }
 },
     {
@@ -1564,17 +1570,23 @@
   "slug": "conv-arithmetic",
   "category": "deep-learning",
   "title": {
-    "ru": "Арифметика свёртки: от скользящего окна до транспонированной свёртки"
+    "ru": "Арифметика свёртки: от скользящего окна до транспонированной свёртки",
+    "en": "Convolution arithmetic: from the sliding window to transposed convolution",
+    "kk": "Орама арифметикасы: жылжымалы терезеден транспонирленген орамаға дейін"
   },
   "description": {
-    "ru": "Как размер входа, ядро, отступ, шаг и расширение определяют размер выхода свёртки, пулинга и транспонированной свёртки — с изометрическими схемами и сквозным числовым примером (карта 5×5, ядро 3×3), пересчитанным на NumPy. Три режима отступа, свёртка как матрица, дробный шаг и расширенная свёртка."
+    "ru": "Как размер входа, ядро, отступ, шаг и расширение определяют размер выхода свёртки, пулинга и транспонированной свёртки. Изометрические схемы и сквозной числовой пример (карта 5×5, ядро 3×3), пересчитанный на NumPy. Три режима отступа, свёртка как матрица, дробный шаг и расширенная свёртка.",
+    "en": "How input size, kernel, padding, stride and dilation determine the output size of convolution, pooling and transposed convolution. Isometric diagrams and a running numerical example (5×5 map, 3×3 kernel) recomputed in NumPy. Three padding modes, convolution as a matrix, fractional stride and dilated convolution.",
+    "kk": "Кіріс өлшемі, ядро, паддинг, қадам (stride) және кеңейту (dilation) ораманың, пулингтің және транспонирленген ораманың шығыс өлшемін қалай анықтайды. Изометриялық схемалар және NumPy-де қайта есептелген сандық мысал (5×5 карта, 3×3 ядро). Паддингтің үш режимі, орама матрица ретінде, бөлшек қадам және кеңейтілген орама."
   },
   "date": "2026-09-21",
   "reading_time": 32,
   "tags": ["ml-basics", "deep-learning"],
   "draft": false,
   "content": {
-    "ru": "content/articles/deep-learning/conv-arithmetic.ru.md"
+    "ru": "content/articles/deep-learning/conv-arithmetic.ru.md",
+    "en": "content/articles/deep-learning/conv-arithmetic.en.md",
+    "kk": "content/articles/deep-learning/conv-arithmetic.kk.md"
   }
 },
     {

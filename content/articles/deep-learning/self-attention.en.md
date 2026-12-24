@@ -2473,7 +2473,7 @@
 </script>
 
 <p class="stage-hint">Click a word to select a row, or any cell of S to see how it is computed; use the buttons or the ← → keys to change steps.</p><div class="callout-blue">
-<strong>Check on the running example:</strong> the row “I” of the matrix S is <code>(1; 4; 2; 2; 2; 1)</code>, the row of A is <code>(0,09; 0,39; 0,14; 0,14; 0,14; 0,09)</code>, and the row of O is <code>(0,23; 0,93; 0,58; 0,61)</code>. These are the same numbers we got element by element in Parts 7 and 8: the matrix form does not change the computation.
+<strong>Check on the running example:</strong> the row “I” of the matrix S is <code>(1, 4, 2, 2, 2, 1)</code>, the row of A is <code>(0.09, 0.39, 0.14, 0.14, 0.14, 0.09)</code>, and the row of O is <code>(0.23, 0.93, 0.58, 0.61)</code>. These are the same numbers we got element by element in Parts 7 and 8: the matrix form does not change the computation.
 </div><div class="callout-red">
 <strong>The price of parallelism:</strong> the matrices S and A have size n × n, where n is the sequence length. For 6 tokens this is 36 numbers, for 4096 almost 17 million per head. Memory and time grow quadratically, and this is the main limitation of self-attention on long texts.
 </div><div class="callout-yellow">
