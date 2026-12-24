@@ -522,10 +522,14 @@
       "slug": "gmm-full-cycle",
       "category": "machine-learning",
       "title": {
-        "ru": "Смеси гауссиан и EM-алгоритм"
+        "ru": "Смеси гауссиан и EM-алгоритм",
+        "en": "Gaussian mixtures and the EM algorithm",
+        "kk": "Гаусс қоспалары және EM-алгоритм"
       },
       "description": {
-        "ru": "Смесь гауссиан как мягкая версия k-means: доли вместо одного номера (точка 13 ближе к центру В, но смесь отдаёт её Б на 99,95 %), нормальная плотность и площадь, смесь двух колоколов на восьми числах, E-шаг по теореме Байеса (точка 5: 0,6731 и 0,3269), M-шаг как взвешенные среднее, дисперсия и вес с выводом через производные, цикл EM за 8 итераций (ln L от −19,17 до −14,88, как у sklearn) и почему ln L не убывает (граница Йенсена), ловушки: локальные максимумы (196 из 220 стартов находят лучшее) и вырождение компоненты на одной точке, матрица ковариаций и эллипсы в двух измерениях с расчётом плотности руками, k-means как предел при σ → 0, где смесь помогает (группы разного размера, вытянутые) и где нет (полумесяцы), типы ковариации, выбор K по BIC и как он ломается на 12 точках, плотность для выбросов и генерации, код на NumPy и sklearn; виджеты: EM по шагам с выбором старта и ползунок σ от мягких долей к k-means."
+        "ru": "Смесь гауссиан как мягкая версия k-means: доли вместо одного номера (точка 13 ближе к центру В, но смесь отдаёт её Б на 99,95 %), нормальная плотность и площадь, смесь двух колоколов на восьми числах, E-шаг по теореме Байеса (точка 5: 0,6731 и 0,3269), M-шаг как взвешенные среднее, дисперсия и вес с выводом через производные, цикл EM за 8 итераций (ln L от −19,17 до −14,88, как у sklearn) и почему ln L не убывает (граница Йенсена), ловушки: локальные максимумы (196 из 220 стартов находят лучшее) и вырождение компоненты на одной точке, матрица ковариаций и эллипсы в двух измерениях с расчётом плотности руками, k-means как предел при σ → 0, где смесь помогает (группы разного размера, вытянутые) и где нет (полумесяцы), типы ковариации, выбор K по BIC и как он ломается на 12 точках, плотность для выбросов и генерации, код на NumPy и sklearn; виджеты: EM по шагам с выбором старта и ползунок σ от мягких долей к k-means.",
+        "en": "The Gaussian mixture as a soft version of k-means: shares instead of a single number (point 13 is closer to center C, but the mixture gives it to B with probability 99,95 %), the normal density and area, a mixture of two bells on eight numbers, the E-step by Bayes’ theorem (point 5: 0,6731 and 0,3269), the M-step as a weighted mean, variance and weight with a derivation through derivatives, the EM loop in 8 iterations (ln L from −19,17 to −14,88, as in sklearn) and why ln L never decreases (the Jensen bound), the traps: local maxima (196 of 220 starts find the best solution) and a component collapsing onto one point, the covariance matrix and ellipses in two dimensions with the density worked out by hand, k-means as the limit as σ → 0, where a mixture helps (groups of different sizes, elongated ones) and where it does not (half-moons), covariance types, choosing K by BIC and how it breaks on 12 points, the density for outliers and generation, code in NumPy and sklearn; widgets: EM step by step with a choice of start, and a σ slider from soft shares to k-means.",
+        "kk": "Гаусс қоспасы k-means-тің жұмсақ нұсқасы ретінде: бір нөмірдің орнына үлестер (13-нүкте В орталығына жақынырақ, бірақ қоспа оны 99,95 % үлеспен Б тобына береді), қалыпты тығыздық және аудан, сегіз сандағы екі қоңыраудың қоспасы, Байес теоремасы бойынша E-қадам (5-нүкте: 0,6731 және 0,3269), салмақталған орташа, дисперсия және салмақ ретіндегі M-қадам және оны туынды арқылы қорытып шығару, 8 итерациялық EM циклі (ln L −19,17-ден −14,88-ге дейін, sklearn-дегідей) және ln L неге кемімейді (Йенсен шегі), тұзақтар: жергілікті максимумдар (220 бастаудың 196-сы ең жақсысын табады) және компонентаның бір нүктеге жиырылуы, екі өлшемдегі ковариация матрицасы мен эллипстер, тығыздықты қолмен есептеу, σ → 0 болғандағы шек ретіндегі k-means, қоспа қай жерде көмектеседі (өлшемі әртүрлі, созылған топтар) және қай жерде көмектеспейді (жарты айлар), ковариация түрлері, K-ны BIC бойынша таңдау және оның 12 нүктеде қалай бұзылатыны, шеткері нүктелер мен генерацияға арналған тығыздық, NumPy мен sklearn-дегі код; виджеттер: бастауын таңдауға болатын қадамдық EM және жұмсақ үлестерден k-means-ке апаратын σ жүгірткісі."
       },
       "date": "2026-11-29",
       "reading_time": 40,
@@ -534,7 +538,9 @@
       ],
       "draft": false,
       "content": {
-        "ru": "content/articles/machine-learning/gmm-full-cycle.ru.md"
+        "ru": "content/articles/machine-learning/gmm-full-cycle.ru.md",
+        "en": "content/articles/machine-learning/gmm-full-cycle.en.md",
+        "kk": "content/articles/machine-learning/gmm-full-cycle.kk.md"
       }
     },
     {
@@ -1159,10 +1165,14 @@
       "slug": "seq2seq-attention-from-zero",
       "category": "deep-learning",
       "title": {
-        "ru": "Seq2seq и внимание: от двух RNN к softmax(QKᵀ)V"
+        "ru": "Seq2seq и внимание: от двух RNN к softmax(QKᵀ)V",
+        "en": "Seq2seq and attention: from two RNNs to softmax(QKᵀ)V",
+        "kk": "Seq2seq және зейін: екі RNN-нен softmax(QKᵀ)V-ға дейін"
       },
       "description": {
-        "ru": "Перевод «я видел котю на мате» → «I saw a cat on a mat» на двух маленьких RNN (H = 4) с условными числами, как в лекционных примерах: условная языковая модель, кодировщик и декодировщик, первые шаги RNN руками, обучение с подсказкой правильных слов и кросс-энтропия, exposure bias, узкое место одного вектора (интерактив с кривыми точности по длине фразы), один шаг внимания на числах (оценки, softmax, контекст, предсказание: вероятность «cat» 0,138 без контекста и 0,879 с ним), живой запрос с ползунками, три функции оценки (скалярная, билинейная, сеть) с формами матриц, варианты Bahdanau и Luong, двунаправленный кодировщик, матрицы выравнивания для переставленных фраз, матричная форма softmax(H Sᵀ) S как мост к Q, K, V, код на NumPy и PyTorch."
+        "ru": "Перевод «я видел котю на мате» → «I saw a cat on a mat» на двух маленьких RNN (H = 4) с условными числами, как в лекционных примерах: условная языковая модель, кодировщик и декодировщик, первые шаги RNN руками, обучение с подсказкой правильных слов и кросс-энтропия, exposure bias, узкое место одного вектора, один шаг внимания на числах (оценки, softmax, контекст, предсказание: вероятность «cat» 0,138 без контекста и 0,879 с ним), живой запрос с ползунками, три функции оценки (скалярная, билинейная, сеть) с формами матриц, варианты Bahdanau и Luong, двунаправленный кодировщик, матрицы выравнивания для переставленных фраз, матричная форма softmax(H Sᵀ) S как мост к Q, K, V, код на NumPy и PyTorch.",
+        "en": "Translating “я видел котю на мате” → “I saw a cat on a mat” with two small RNNs (H = 4) and illustrative numbers, as in lecture examples: a conditional language model, encoder and decoder, the first RNN steps by hand, teacher forcing and cross-entropy, exposure bias, the bottleneck of a single vector, one attention step in numbers (scores, softmax, context, prediction: the probability of “cat” is 0,138 without context and 0,879 with it), a live query with sliders, three score functions (dot, bilinear, network) with matrix shapes, the Bahdanau and Luong variants, a bidirectional encoder, alignment matrices for reordered sentences, the matrix form softmax(H Sᵀ) S as a bridge to Q, K, V, code in NumPy and PyTorch.",
+        "kk": "«я видел котю на мате» → «I saw a cat on a mat» аудармасы екі шағын RNN-де (H = 4), лекциядағы мысалдар сияқты шартты сандармен: шартты тілдік модель, энкодер мен декодер, RNN-нің алғашқы қадамдары қолмен, дұрыс сөздер беріліп отыратын оқыту (teacher forcing) және кросс-энтропия, exposure bias, бір вектордың тар өткелі, зейіннің бір қадамы сандармен (бағалар, softmax, контекст, болжам: «cat» ықтималдығы контекстсіз 0,138, контекстпен 0,879), жүгірткілері бар тірі сұраныс, матрица пішіндерімен үш баға функциясы (скаляр, бисызықты, желі), Bahdanau және Luong нұсқалары, екі бағытты энкодер, орны ауысқан сөйлемдердің туралау матрицалары, Q, K, V-ға көпір болатын softmax(H Sᵀ) S матрицалық түрі, NumPy және PyTorch коды."
       },
       "date": "2026-12-05",
       "reading_time": 55,
@@ -1172,7 +1182,9 @@
       ],
       "draft": false,
       "content": {
-        "ru": "content/articles/deep-learning/seq2seq-attention-from-zero.ru.md"
+        "ru": "content/articles/deep-learning/seq2seq-attention-from-zero.ru.md",
+        "en": "content/articles/deep-learning/seq2seq-attention-from-zero.en.md",
+        "kk": "content/articles/deep-learning/seq2seq-attention-from-zero.kk.md"
       }
     },
     {
@@ -1354,17 +1366,23 @@
   "slug": "network-math",
   "category": "under-the-hood",
   "title": {
-    "ru": "Математика нейросети: весь цикл обучения, формула за формулой"
+    "ru": "Математика нейросети: весь цикл обучения, формула за формулой",
+    "en": "The math of a neural network: the whole training cycle, formula by formula",
+    "kk": "Нейрондық желі математикасы: бүкіл оқыту циклі, формуладан формулаға"
   },
   "description": {
-    "ru": "Весь цикл обучения на сети 2 → 3 → 2 с 17 параметрами, где каждое число считается на бумаге: прямой проход, кросс-энтропия, обратный проход и шаг. Каждая формула выводится по шагам из семи правил дифференцирования; сеть собрана из карточек операций (Linear, ReLU, softmax с кросс-энтропией), и вывод p − y, δhᵀ, Wᵀδ и маски ReLU показан шаг за шагом. Дальше батч в матрицах с числами, обучение на 12 точках с выбором скорости, код на NumPy и сверка с PyTorch. 14 пошаговых сцен и два живых блока."
+    "ru": "Весь цикл обучения на сети 2 → 3 → 2 с 17 параметрами, где каждое число считается на бумаге: прямой проход, кросс-энтропия, обратный проход и шаг. Каждая формула выводится по шагам из семи правил дифференцирования; сеть собрана из карточек операций (Linear, ReLU, softmax с кросс-энтропией), и вывод p − y, δhᵀ, Wᵀδ и маски ReLU показан шаг за шагом. Дальше батч в матрицах с числами, обучение на 12 точках с выбором скорости, код на NumPy и сверка с PyTorch. 14 пошаговых сцен и два живых блока.",
+    "en": "The whole training cycle on a 2 → 3 → 2 network with 17 parameters, where every number can be computed on paper: the forward pass, cross-entropy, the backward pass and the step. Each formula is derived step by step from seven differentiation rules; the network is assembled from operation cards (Linear, ReLU, softmax with cross-entropy), and the derivation of p − y, δhᵀ, Wᵀδ and the ReLU masks is shown step by step. Then a batch in matrices with numbers, training on 12 points with a choice of learning rate, NumPy code and a check against PyTorch. 14 step-by-step scenes and two live blocks.",
+    "kk": "17 параметрі бар 2 → 3 → 2 желісіндегі бүкіл оқыту циклі, мұнда әр санды қағазда есептеуге болады: тура өту, кросс-энтропия, кері өту және қадам. Әр формула дифференциалдаудың жеті ережесінен қадамдап шығарылады; желі амал карточкаларынан (Linear, ReLU, кросс-энтропиясы бар softmax) құралған, p − y, δhᵀ, Wᵀδ және ReLU маскаларының қорытылуы қадам-қадаммен көрсетілген. Әрі қарай сандары бар матрицалардағы батч, жылдамдығын таңдауға болатын 12 нүктедегі оқыту, NumPy-дағы код және PyTorch-пен салыстыру. 14 қадамдық көрініс және екі тірі блок."
   },
   "date": "2026-11-25",
   "reading_time": 40,
   "tags": ["ml-basics", "deep-learning"],
   "draft": false,
   "content": {
-    "ru": "content/articles/under-the-hood/network-math.ru.md"
+    "ru": "content/articles/under-the-hood/network-math.ru.md",
+    "en": "content/articles/under-the-hood/network-math.en.md",
+    "kk": "content/articles/under-the-hood/network-math.kk.md"
   }
 },
     {
@@ -1563,17 +1581,23 @@
   "slug": "rnn-from-zero",
   "category": "deep-learning",
   "title": {
-    "ru": "Рекуррентная нейронная сеть с нуля: RNN, forward и BPTT"
+    "ru": "Рекуррентная нейронная сеть с нуля: RNN, forward и BPTT",
+    "en": "A recurrent neural network from scratch: RNN, forward and BPTT",
+    "kk": "Нөлден рекуррентті нейрондық желі: RNN, forward және BPTT"
   },
   "description": {
-    "ru": "RNN — не новый тип нейрона, а тот же полносвязный слой, которому дали второй вход: собственный результат с предыдущего шага. Из этой одной добавки вырастают и память, и развёртка во времени, и вся сложность обратного прохода. Ячейка, скрытое состояние, forward и BPTT руками на фразе целиком, затухающий градиент на настоящем обучении и клиппинг, формы тензоров, три версии кода и короткий переход к LSTM."
+    "ru": "RNN: тот же полносвязный слой, которому дали второй вход, собственный результат с предыдущего шага. Из этой одной добавки получаются и память, и развёртка во времени, и более сложный обратный проход. Ячейка, скрытое состояние, forward и BPTT руками на фразе целиком, затухающий градиент на настоящем обучении и клиппинг, формы тензоров, три версии кода и короткий переход к LSTM.",
+    "en": "RNN: the same fully connected layer with a second input, its own result from the previous step. This one addition produces the memory, the unrolling in time, and a more complicated backward pass. The cell, the hidden state, forward and BPTT by hand on a whole sentence, the vanishing gradient in real training and clipping, tensor shapes, three versions of the code, and a short transition to LSTM.",
+    "kk": "RNN: сол баяғы толық байланысқан қабат, тек оған екінші кіріс берілген, ол алдыңғы қадамдағы өз нәтижесі. Жад та, уақыт бойынша жайылу да, күрделірек кері өту де осы бір қосымшадан шығады. Ұяшық, жасырын күй, бүкіл сөйлемде қолмен есептелген forward пен BPTT, нағыз оқытудағы өшетін градиент және клиппинг, тензор пішіндері, кодтың үш нұсқасы және LSTM-ге қысқаша көшу."
   },
   "date": "2026-09-21",
   "reading_time": 37,
   "tags": ["ml-basics", "deep-learning"],
   "draft": false,
   "content": {
-    "ru": "content/articles/deep-learning/rnn-from-zero.ru.md"
+    "ru": "content/articles/deep-learning/rnn-from-zero.ru.md",
+    "en": "content/articles/deep-learning/rnn-from-zero.en.md",
+    "kk": "content/articles/deep-learning/rnn-from-zero.kk.md"
   }
 },
     {
