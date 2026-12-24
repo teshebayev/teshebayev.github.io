@@ -4,7 +4,7 @@ We often say “artificial intelligence,” but this term mixes several ideas at
 
 When we recognize friends by their voice, read between the lines, drive a car, or solve a new problem for the first time, we use intelligence. In simple terms, intelligence is the ability to learn from experience, notice patterns, and make decisions in situations where no instruction has been written in advance.
 
-The key point is that we are not taught everything through explicit rules. Nobody gives a child an instruction on “how to recognize a cat.” The child sees a few cats, notices the features that repeat, and gradually learns to tell a cat from a dog, a toy, or a random blot in a picture.
+We are not taught everything through explicit rules. Nobody gives a child an instruction on “how to recognize a cat.” The child sees a few cats, notices the features that repeat, and gradually learns to tell a cat from a dog, a toy, or a random blot in a picture.
 
 ## Why is this intelligence called artificial?
 
@@ -204,7 +204,7 @@ AI brings together different approaches. In older systems, programmers described
 
 But most real-world problems are too complex to describe by hand. You cannot list every possible face, voice, traffic situation, writing style, or cat photo. That is why modern AI relies mostly on machine learning: instead of writing all the rules ourselves, we show the machine data so that it finds the patterns.
 
-Inside machine learning sits deep learning, which uses multi-layer neural networks. Deep learning is what powers large language models, computer vision, speech recognition, and many modern recommender systems.
+Inside machine learning sits deep learning, which uses multi-layer neural networks. It is the basis of large language models, computer vision, speech recognition, and many modern recommender systems.
 
 <div class="stage" id="stageAiHierarchy" tabindex="0">
   <div class="stage-figure">
@@ -478,7 +478,7 @@ Inside machine learning sits deep learning, which uses multi-layer neural networ
     <div class="step-panel" data-on="boxAI boxML boxDL boxMini boxSide exp6" data-focus="">
       <div class="step-kicker">Step 6 · summary</div>
       <h4>The full hierarchy</h4>
-      <p>Now the whole picture is visible: AI ⊃ machine learning ⊃ deep learning ⊃ LLM / CNN / speech.
+      <p>The full chain: AI ⊃ machine learning ⊃ deep learning ⊃ LLM / CNN / speech.
       LLMs are not all of AI, just one branch inside deep learning.</p>
     </div>
   </div>
@@ -1070,7 +1070,7 @@ But in real life the time depends on more than the distance and the average spee
 
 $$t = f(S, v, \text{traffic}, \text{weather}, \text{stops}, \ldots)$$
 
-The problem is that the function `f` is usually hard to write by hand. But we can collect many real trips and let the model approximate this relationship by itself.
+The function `f` is usually hard to write by hand. But we can collect many real trips and let the model approximate this relationship by itself.
 
 <div class="stage" id="stageRealFactorsQuestion" tabindex="0">
   <div class="stage-figure">
@@ -1508,7 +1508,7 @@ After thousands, millions, or billions of such steps, the model gets better at g
       <div class="step-kicker">Step 7 · trained model</div>
       <h4>After training the model understands the link</h4>
       <p>Not perfectly, but well enough to be useful in new situations: the model learned a dependence
-      rather than a single formula: with traffic and rain the trip usually takes longer. This knowledge came from
+      rather than a single formula. With traffic and rain the trip usually takes longer. This knowledge came from
       data, not from hand-written if-else.</p>
     </div>
     <div class="step-panel" data-on="step8" data-focus="step8">
@@ -2717,7 +2717,7 @@ Each layer turns the data into a new representation. In computer vision, the fir
 
 With text the idea is similar: early levels work with tokens and local connections, while deeper blocks help the model build more complex dependencies between words, phrases, and units of meaning in the text.
 
-This hierarchy of representations is what makes deep learning so powerful. The model is not given its features entirely by hand. It builds them gradually by itself, from simple to more abstract.
+Thanks to this hierarchy of representations, the features do not all have to be specified by hand: the model gradually builds them itself, from simple to more abstract.
 
 ## Summary
 
@@ -2729,4 +2729,4 @@ Putting it all together:
 - computer vision teaches a model to understand images as numeric matrices;
 - large language models work with text as a sequence of tokens and learn to predict the next token.
 
-Modern AI is strong not because a programmer wrote all the rules in advance, but because a model can find complex patterns in data and apply them to new situations.
+Modern AI mostly does not follow rules that a programmer wrote in advance: a model finds complex patterns in data and applies them to new situations.

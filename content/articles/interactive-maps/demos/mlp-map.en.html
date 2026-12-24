@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Map of a fully connected network</title>
+<style>
+:root{
+  --bg:#FFFFFF; --panel:#F4F5F7; --ink:#111111; --muted:#5E5850; --line:#D8D5CF; --grid:#BDB8B0; --dot:#E4E2DD;
+  --blue:#3576C0; --yellow:#C29E08; --red:#C30B0A; --green:#73B222; --violet:#8A4FB8; --neg:#6F6A62;
+  --btn:#1B1D26; --btnink:#FFFFFF; --tip:#1B1D26; --tipink:#FFFFFF;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16181D; --panel:#1E2127; --ink:#ECECEE; --muted:#A39D94; --line:#34373F; --grid:#555A63; --dot:#262930;
+    --blue:#5E9CE3; --yellow:#DDB832; --red:#EF5350; --green:#8FCB48; --violet:#AB80DD; --neg:#8A857D;
+    --btn:#ECECEE; --btnink:#16181D; --tip:#ECECEE; --tipink:#16181D;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16181D; --panel:#1E2127; --ink:#ECECEE; --muted:#A39D94; --line:#34373F; --grid:#555A63; --dot:#262930;
+  --blue:#5E9CE3; --yellow:#DDB832; --red:#EF5350; --green:#8FCB48; --violet:#AB80DD; --neg:#8A857D;
+  --btn:#ECECEE; --btnink:#16181D; --tip:#ECECEE; --tipink:#16181D;
+}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{height:100%;margin:0;background:var(--bg);color:var(--ink);font-family:Helvetica,Arial,sans-serif;overflow:hidden}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 400px;height:100%}
+#stage{position:relative;overflow:hidden;min-height:0;min-width:0}
+#map{display:block;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#map.dragging{cursor:grabbing}
+
+/* SVG content */
+#map .rtitle{font-size:28px;font-weight:800;fill:var(--ink)}
+#map .sent{font-size:20px;fill:var(--ink)}
+#map .lbl{font-size:13px;fill:var(--muted);text-anchor:middle}
+#map .lbl-l{font-size:13px;fill:var(--muted)}
+#map .mname{font-family:"Times New Roman",Times,serif;font-style:italic;font-size:19px;fill:var(--ink);text-anchor:middle}
+#map .mname .ss{font-size:13px}
+#map .shape{font-size:11px;fill:var(--muted);text-anchor:middle}
+#map .op{font-family:"Times New Roman",Times,serif;font-size:28px;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+#map .opl{font-size:14px;font-weight:700;text-anchor:middle}
+#map .c{stroke:var(--grid);stroke-width:.5}
+#map .cv{text-anchor:middle;dominant-baseline:central;pointer-events:none;font-family:Helvetica,Arial,sans-serif}
+#map .frame{fill:none;stroke:var(--ink);stroke-width:1.2;pointer-events:none}
+#map .sidel{font-family:"Times New Roman",Times,serif;font-style:italic;font-size:19px;fill:var(--ink);text-anchor:end;dominant-baseline:central}
+#map .chip{stroke-width:1.2}
+#map .chipt{font-size:12.5px;text-anchor:middle;dominant-baseline:central;fill:var(--ink);pointer-events:none}
+#map .conn{fill:none;stroke:var(--muted);stroke-width:1.6}
+#map .dash{stroke-dasharray:6 5}
+#map .edge{transition:opacity .15s}
+#map .ehit{stroke:transparent;stroke-width:9;cursor:default}
+#map .node circle{stroke:var(--ink);stroke-width:1.2}
+#map .nodev{font-size:10px;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+#map .nlab{font-size:14px;fill:var(--ink);dominant-baseline:central}
+#map .gcap{font-size:14px;fill:var(--muted);text-anchor:middle}
+#map .axis{stroke:var(--muted);stroke-width:1}
+#map [data-k]{transition:opacity .35s}
+#map .dim{opacity:.13}
+#map[data-hl] .c{opacity:.5}
+#map[data-hl] .edge{opacity:.12}
+#map .c.hot{opacity:1;stroke:var(--ink);stroke-width:1.5}
+#map .edge.hot{opacity:1;stroke-width:4px !important}
+#map .node.hot circle{stroke-width:3.5}
+#map .chip.hot{stroke-width:3}
+@media (prefers-reduced-motion: reduce){ #map [data-k],#map .edge{transition:none} }
+
+/* panel */
+aside{background:var(--panel);border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.progress{display:flex;gap:3px;padding:16px 22px 0}
+.progress button{flex:1;height:8px;border:0;border-radius:2px;background:var(--line);padding:0;cursor:pointer}
+.progress button.done{background:var(--muted)}
+.progress button.cur{background:var(--ink)}
+.scroll{flex:1;overflow:auto;padding:18px 22px 8px}
+.count{font-size:14px;color:var(--muted)}
+h1{font-size:25px;line-height:1.15;margin:6px 0 12px;font-weight:800}
+.text{font-size:15.5px;line-height:1.5;margin:0 0 14px;max-width:62ch}
+.text b{font-weight:700}
+.formula{font-family:"Times New Roman",Times,serif;font-size:21px;line-height:1.5;padding:12px 14px;background:var(--bg);border:1px solid var(--line);border-radius:10px;margin:0 0 14px;overflow-x:auto}
+.formula:empty{display:none}
+.formula .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.9em;margin:0 .15em}
+.formula .frac>span:first-child{border-bottom:1px solid currentColor;padding:0 .2em}
+.formula .note{display:block;font-family:Helvetica,Arial,sans-serif;font-size:13px;color:var(--muted);margin-top:4px}
+.live{font-size:14px;line-height:1.45;margin:0 0 10px;padding-left:12px;border-left:3px solid var(--blue)}
+.live:empty{display:none}
+.legend{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;font-size:13.5px;align-items:center;margin:4px 0 12px}
+.sw{width:18px;height:14px;border-radius:3px;display:inline-block}
+.sw.ramp{background:linear-gradient(90deg,color-mix(in srgb,var(--blue) 10%,transparent),var(--blue))}
+.controls{border-top:1px solid var(--line);padding:12px 22px;display:grid;gap:10px;font-size:14px}
+.crow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.crow .k{color:var(--muted);min-width:70px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{min-width:34px;height:30px;padding:0 9px;border-radius:7px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-weight:700;cursor:pointer;font-size:13.5px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+input[type=range]{flex:1;min-width:120px;accent-color:var(--green)}
+.ghost{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:7px;padding:6px 10px;font-size:13.5px;cursor:pointer}
+.ghost.go{border-color:var(--green);font-weight:700}
+.stat{color:var(--muted);font-size:13px}
+nav{display:flex;gap:10px;padding:12px 22px 18px;align-items:center}
+nav .prev{width:52px;height:48px;border-radius:12px;border:1.5px solid var(--btn);background:transparent;color:var(--ink);font-size:22px;font-weight:800;cursor:pointer}
+nav .next{flex:1;height:48px;border-radius:12px;border:0;background:var(--btn);color:var(--btnink);font-size:17px;font-weight:800;cursor:pointer}
+button:focus-visible,input:focus-visible,#map:focus-visible{outline:2.5px solid var(--blue);outline-offset:2px}
+#tip{position:absolute;pointer-events:none;background:var(--tip);color:var(--tipink);font-size:13px;padding:6px 9px;border-radius:7px;white-space:nowrap;opacity:0;transition:opacity .12s;z-index:5}
+#recenter{position:absolute;right:14px;top:14px;display:none;z-index:4}
+.hint{position:absolute;left:14px;bottom:12px;font-size:12.5px;color:var(--muted);background:color-mix(in srgb,var(--bg) 85%,transparent);padding:4px 8px;border-radius:6px;pointer-events:none}
+@media (max-width:860px){
+  .app{grid-template-columns:1fr;grid-template-rows:minmax(0,50%) minmax(0,50%)}
+  aside{border-left:0;border-top:1px solid var(--line)}
+  h1{font-size:21px}
+  .hint{display:none}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div id="stage">
+    <svg id="map" tabindex="0" aria-label="Map of a fully connected network: forward pass, backward pass and training step" viewBox="0 0 3400 1500" preserveAspectRatio="xMidYMid meet"></svg>
+    <div id="tip"></div>
+    <button id="recenter" class="ghost">Return camera to step</button>
+    <div class="hint">Drag to move, wheel to zoom, hover over a cell, neuron or connection to see its value</div>
+  </div>
+  <aside>
+    <div class="progress" id="progress"></div>
+    <div class="scroll">
+      <div class="count" id="count"></div>
+      <h1 id="title"></h1>
+      <div class="text" id="text"></div>
+      <div class="formula" id="formula"></div>
+      <p class="live" id="live"></p>
+    </div>
+    <div class="controls">
+      <div class="crow"><span class="k">Flower</span><div class="seg" id="samples"></div></div>
+      <div class="crow"><span class="k">Activation</span><div class="seg" id="acts"></div></div>
+      <div class="crow"><span class="k" id="etal">η = 0.50</span><input type="range" id="eta" min="0.05" max="3" step="0.05" value="0.5" aria-label="Learning rate η"></div>
+      <div class="crow">
+        <button class="ghost go" id="train1">Training step</button>
+        <button class="ghost go" id="train10">×10</button>
+        <button class="ghost" id="reseed">New weights</button>
+        <span class="stat" id="stat"></span>
+      </div>
+    </div>
+    <nav>
+      <button class="prev" id="prev" aria-label="Back">←</button>
+      <button class="next" id="next">Next</button>
+    </nav>
+  </aside>
+</div>
+
+<script>
+(function(){
+"use strict";
+/* ---------- data: 6 цветков из набора Iris (UCI), 2 каждого вида ---------- */
+const IDN=['#1','#51','#101','#2','#52','#102'];
+const CLS=[0,1,2,0,1,2];
+const CN=['setosa','versicolor','virginica'];
+const FEAT=['sepal length','sepal width','petal length','petal width'];
+const RAW=[[5.1,3.5,1.4,0.2],[7.0,3.2,4.7,1.4],[6.3,3.3,6.0,2.5],[4.9,3.0,1.4,0.2],[6.4,3.2,4.5,1.5],[5.8,2.7,5.1,1.9]];
+const MU=[5.843,3.057,3.758,1.199];      // средние по всем 150 цветкам
+const SG=[0.825,0.434,1.759,0.760];      // стандартные отклонения по 150 цветкам
+const DIMS=[4,8,5,3],N=6,C=22;
+const ACTS={
+  relu:{n:'ReLU',f:z=>Math.max(0,z),d:z=>z>0?1:0},
+  tanh:{n:'tanh',f:z=>Math.tanh(z),d:z=>{const t=Math.tanh(z);return 1-t*t;}},
+  sig:{n:'σ',f:z=>1/(1+Math.exp(-z)),d:z=>{const s=1/(1+Math.exp(-z));return s*(1-s);}}
+};
+const X=RAW.map(r=>r.map((v,j)=>(v-MU[j])/SG[j]));
+const Y=CLS.map(c=>[0,1,2].map(k=>k===c?1:0));
+const state={step:0,sample:1,act:'relu',eta:.5,seed:42,free:false,P:null,hist:[],iter:0};
+const svg=document.getElementById('map');
+
+/* ---------- math ---------- */
+function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function gauss(r){let u=0;while(!u)u=r();const v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+const randM=(r,n,m,s)=>Array.from({length:n},()=>Array.from({length:m},()=>gauss(r)*s));
+const mm=(A,B)=>A.map(row=>B[0].map((_,j)=>row.reduce((s,a,k)=>s+a*B[k][j],0)));
+const T=A=>A[0].map((_,j)=>A.map(r=>r[j]));
+const addRow=(A,b)=>A.map(r=>r.map((v,j)=>v+b[0][j]));
+const map2=(A,f)=>A.map(r=>r.map(f));
+const zip2=(A,B,f)=>A.map((r,i)=>r.map((v,j)=>f(v,B[i][j])));
+const colsum=A=>[A[0].map((_,j)=>A.reduce((s,r)=>s+r[j],0))];
+const mean=r=>r.reduce((s,v)=>s+v,0)/r.length;
+const norm=A=>Math.sqrt(A.flat().reduce((s,v)=>s+v*v,0));
+
+function init(){
+  const r=rng(state.seed);const P={W:[],b:[]};
+  for(let k=1;k<=3;k++){
+    const fin=DIMS[k-1];
+    const s=(state.act==='relu'&&k<3)?Math.sqrt(2/fin):Math.sqrt(1/fin);   // He для ReLU, LeCun для tanh/σ и выхода
+    P.W[k]=randM(r,fin,DIMS[k],s);
+    P.b[k]=randM(r,1,DIMS[k],.1);
+  }
+  state.P=P;state.iter=0;state.hist=[forward(P).L];
+}
+function forward(P){
+  const A=ACTS[state.act];
+  const Z1=addRow(mm(X,P.W[1]),P.b[1]),H1=map2(Z1,A.f);
+  const Z2=addRow(mm(H1,P.W[2]),P.b[2]),H2=map2(Z2,A.f);
+  const Z3=addRow(mm(H2,P.W[3]),P.b[3]);
+  const Pr=Z3.map(r=>{const m=Math.max(...r);const e=r.map(v=>Math.exp(v-m));const z=e.reduce((a,b)=>a+b,0);return e.map(v=>v/z);});
+  const l=Pr.map((r,i)=>[-Math.log(r[CLS[i]])]);
+  return {Z1,H1,Z2,H2,Z3,Pr,l,L:mean(l.map(r=>r[0]))};
+}
+function compute(){
+  const P=state.P,A=ACTS[state.act];
+  const f=forward(P);
+  const PmY=zip2(f.Pr,Y,(p,y)=>p-y);
+  const dZ3=map2(PmY,v=>v/N);
+  const dW3=mm(T(f.H2),dZ3),db3=colsum(dZ3);
+  const dH2=mm(dZ3,T(P.W[3]));
+  const F2=map2(f.Z2,A.d),dZ2=zip2(dH2,F2,(a,b)=>a*b);
+  const dW2=mm(T(f.H1),dZ2),db2=colsum(dZ2);
+  const dH1=mm(dZ2,T(P.W[2]));
+  const F1=map2(f.Z1,A.d),dZ1=zip2(dH1,F1,(a,b)=>a*b);
+  const dW1=mm(T(X),dZ1),db1=colsum(dZ1);
+  const dW=[null,dW1,dW2,dW3],db=[null,db1,db2,db3];
+  const U={W:[],b:[]};
+  for(let k=1;k<=3;k++){U.W[k]=zip2(P.W[k],dW[k],(w,g)=>w-state.eta*g);U.b[k]=zip2(P.b[k],db[k],(w,g)=>w-state.eta*g);}
+  const Lnext=forward(U).L;
+  return {...f,P,PmY,dZ3,dW3,db3,dH2,F2,dZ2,dW2,db2,dH1,F1,dZ1,dW1,db1,dW,db,U,Lnext};
+}
+function trainSteps(n){for(let t=0;t<n;t++){const d=compute();state.P=d.U;state.iter++;state.hist.push(d.Lnext);}}
+
+/* ---------- svg builders ---------- */
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function nm(s){
+  let out='',i=0;
+  while(i<s.length){
+    const ch=s[i];
+    if(ch==='_'||ch==='^'){
+      let t;
+      if(s[i+1]==='{'){const e=s.indexOf('}',i);t=s.slice(i+2,e);i=e+1;}else{t=s[i+1];i+=2;}
+      const dy=ch==='_'?5:-8;
+      out+=`<tspan class="ss" dy="${dy}">${esc(t)}</tspan><tspan dy="${-dy}">\u200a</tspan>`;
+    }else{
+      let j=i;while(j<s.length&&s[j]!=='_'&&s[j]!=='^')j++;
+      out+=`<tspan>${esc(s.slice(i,j))}</tspan>`;i=j;
+    }
+  }
+  return out;
+}
+function fmt(v){
+  const a=Math.abs(v);
+  let s=a<.995?a.toFixed(2).slice(1):(a<9.95?a.toFixed(1):a.toFixed(0));
+  if(s==='.00')return '0';
+  return (v<0?'−':'')+s;
+}
+const f2=v=>v.toFixed(2).replace('-','−');
+const f3=v=>v.toFixed(3).replace('-','−');
+const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;};
+const MATS={};
+const sKey=i=>'s'+i, nKey=(k,j)=>`n${k}-${j}`, eKey=(k,i,j)=>`e${k}-${i}-${j}`;
+const sDesc=i=>`flower ${IDN[i]} (${CN[CLS[i]]})`;
+const nDesc=(k,j)=>k===0?`“${FEAT[j]}”`:(k===3?`class ${CN[j]}`:`neuron ${j+1} of layer ${k}`);
+/* o: name,label,hue,max,rowK,colK,rowD,colD,edge(k) */
+function mat(key,id,M,x,yc,o){
+  const n=M.length,m=M[0].length,y=yc-n*C/2;
+  const mx=o.max||Math.max(1e-9,...M.flat().map(Math.abs));
+  MATS[id]={M,label:o.label||o.name,rowD:o.rowD,colD:o.colD};
+  let s=`<g data-k="${key}">`;
+  if(o.name)s+=`<text class="mname" x="${x+m*C/2}" y="${y-10}">${nm(o.name)}</text>`;
+  if(!o.noShape)s+=`<text class="shape" x="${x+m*C/2}" y="${y+n*C+14}">${n} × ${m}</text>`;
+  for(let i=0;i<n;i++)for(let j=0;j<m;j++){
+    const v=M[i][j];
+    const a=Math.min(1,Math.abs(v)/mx);
+    const fill=v<0?'var(--neg)':o.hue;
+    const op=isDark()?.14+.84*a:.07+.83*a;
+    const tc=op>.52?'#fff':'var(--ink)';
+    const X0=x+j*C,Y0=y+i*C;
+    const h=[o.rowK?o.rowK(i):'',o.colK?o.colK(j):'',o.edge?eKey(o.edge,i,j):''].filter(Boolean);
+    const trig=o.edge?[eKey(o.edge,i,j)]:h;
+    s+=`<rect class="c" x="${X0}" y="${Y0}" width="${C}" height="${C}" style="fill:${fill};fill-opacity:${op.toFixed(3)}" data-m="${id}" data-i="${i}" data-j="${j}" data-h="${h.join(' ')}" data-t="${trig.join(' ')}"/>`;
+    s+=`<text class="cv" x="${X0+C/2}" y="${Y0+C/2+.5}" style="fill:${tc};font-size:${(C*.34).toFixed(1)}px">${o.int?String(v):fmt(v)}</text>`;
+  }
+  s+=`<rect class="frame" x="${x}" y="${y}" width="${m*C}" height="${n*C}"/>`;
+  if(o.side)s+=`<text class="sidel" x="${x-8}" y="${yc}">${nm(o.side)}</text>`;
+  return s+'</g>';
+}
+const g=(key,inner)=>`<g data-k="${key}">${inner}</g>`;
+const op=(x,y,t,col)=>`<text class="op" x="${x}" y="${y}"${col?` style="fill:${col}"`:''}>${t}</text>`;
+const MK={red:'ar-red',green:'ar-green',yellow:'ar-yellow'};
+const mkFor=col=>{for(const k in MK)if(col.includes(k))return MK[k];return 'ar-gray';};
+function arrow(x1,y,x2,label,col,below){
+  col=col||'var(--muted)';
+  return `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" class="conn" style="stroke:${col}" marker-end="url(#${mkFor(col)})"/>`+
+    (label?`<text class="opl" x="${(x1+x2)/2}" y="${below?y+22:y-10}" style="fill:${col}">${label}</text>`:'');
+}
+const path=(d,col,cls)=>`<path d="${d}" class="conn ${cls||''}" style="stroke:${col}" marker-end="url(#${mkFor(col)})"/>`;
+
+/* ---------- layout ---------- */
+const LAY=(()=>{let x=60;const o={};
+  const put=(k,w,gap)=>{o[k]={x,w,c:x+w/2,r:x+w};x+=w+gap;};
+  put('chips',120,86); put('xraw',88,120); put('x',88,40);
+  put('w1',176,40); put('b1',176,90); put('z1',176,276); put('h1',176,40);
+  put('w2',110,40); put('b2',110,90); put('z2',110,210); put('h2',110,40);
+  put('w3',66,40);  put('b3',66,90);  put('z3',66,130); put('p',66,40); put('y',66,120);
+  put('l',22,100); put('L',22,0);
+  o.end=x;return o;})();
+const mid=(a,b)=>(LAY[a].r+LAY[b].x)/2;
+const YG=330,YF=760,YB=1080,YU=1430;
+const half=n=>n*C/2;
+
+function build(){
+  for(const k in MATS)delete MATS[k];
+  const d=compute();state.d=d;
+  const A=ACTS[state.act],s0=state.sample;
+  const BL='var(--blue)',YE='var(--yellow)',RE='var(--red)',GR='var(--green)',VI='var(--violet)';
+  let s=`<defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" style="fill:var(--dot)"/></pattern>
+    <marker id="ar-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" style="fill:var(--muted)"/></marker>
+    <marker id="ar-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" style="fill:var(--red)"/></marker>
+    <marker id="ar-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" style="fill:var(--green)"/></marker>
+    <marker id="ar-yellow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" style="fill:var(--yellow)"/></marker>
+  </defs>
+  <rect x="-3000" y="-3000" width="10000" height="8000" fill="url(#dots)"/>`;
+  const sK=sKey, rowS={rowK:sK,rowD:sDesc};
+  const colN=k=>({colK:j=>nKey(k,j),colD:j=>nDesc(k,j)});
+
+  /* ===== G. Граф ===== */
+  s+=g('titleG',`<text class="rtitle" x="60" y="80">Network 4 → 8 → 5 → 3</text><text class="sent" x="60" y="118">every neuron is connected to all neurons of the adjacent layer</text>`);
+  const GX=[380,680,980,1280];
+  const ny=(k,j)=>YG+(j-(DIMS[k]-1)/2)*46;
+  const actv=[X[s0],d.H1[s0],d.H2[s0],d.Pr[s0]];
+  for(let k=1;k<=3;k++){
+    const W=d.P.W[k],mx=Math.max(...W.flat().map(Math.abs));
+    let e='';
+    for(let i=0;i<DIMS[k-1];i++)for(let j=0;j<DIMS[k];j++){
+      const w=W[i][j],a=Math.abs(w)/mx,ek=eKey(k,i,j);
+      const x1=GX[k-1]+18,y1=ny(k-1,i),x2=GX[k]-18,y2=ny(k,j);
+      e+=`<line class="edge" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:${w<0?'var(--neg)':YE};stroke-width:${(.5+3*a).toFixed(2)};opacity:${(.2+.65*a).toFixed(2)}" data-h="${ek}"/>`;
+      e+=`<line class="ehit" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" data-edge="${k},${i},${j}" data-t="${ek}"/>`;
+    }
+    s+=g('g-e'+k,e);
+  }
+  for(let k=0;k<=3;k++){
+    const mx=k===3?1:Math.max(1e-9,...(k===0?X.flat():(k===1?d.H1:d.H2).flat()).map(Math.abs));
+    let t='';
+    for(let j=0;j<DIMS[k];j++){
+      const v=actv[k][j],a=Math.min(1,Math.abs(v)/mx),o=isDark()?.14+.84*a:.07+.83*a;
+      const col=v<0?'var(--neg)':(k===3?GR:BL);
+      const edges=[];
+      if(k>0)for(let i=0;i<DIMS[k-1];i++)edges.push(eKey(k,i,j));
+      if(k<3)for(let i=0;i<DIMS[k+1];i++)edges.push(eKey(k+1,j,i));
+      t+=`<g class="node" data-node="${k},${j}" data-h="${nKey(k,j)} ${edges.join(' ')}" data-t="${nKey(k,j)}"><circle cx="${GX[k]}" cy="${ny(k,j)}" r="17" style="fill:${col};fill-opacity:${o.toFixed(3)}"/><text class="nodev" x="${GX[k]}" y="${ny(k,j)+.5}" style="fill:${o>.52?'#fff':'var(--ink)'}">${fmt(v)}</text></g>`;
+      if(k===0)t+=`<text class="nlab" x="${GX[0]-26}" y="${ny(0,j)}" text-anchor="end">${FEAT[j]}</text>`;
+      if(k===3)t+=`<text class="nlab" x="${GX[3]+26}" y="${ny(3,j)}">${CN[j]} ${(v*100).toFixed(0)}%</text>`;
+    }
+    s+=g('g-n'+k,t);
+  }
+  const capY=YG+half(0)+46*4+34;
+  s+=g('gcap',[`input · 4`,`hidden 1 · 8 · ${A.n}`,`hidden 2 · 5 · ${A.n}`,`output · 3 · softmax`].map((c,k)=>`<text class="gcap" x="${GX[k]}" y="${capY}">${c}</text>`).join('')+
+    `<text class="lbl-l" x="${GX[3]+26}" y="${ny(3,0)-40}" style="font-weight:700;fill:var(--ink)">flower ${IDN[s0]}, true class ${CN[CLS[s0]]}</text>`);
+
+  /* ===== F. Прямой проход ===== */
+  s+=g('titleF',`<text class="rtitle" x="60" y="560">Forward pass</text>`);
+  let t=`<text class="lbl" x="${LAY.chips.c}" y="${YF-half(6)-10}">flower</text>`;
+  const clsCol=['var(--violet)','var(--blue)','var(--green)'];
+  IDN.forEach((w,i)=>{t+=`<rect class="chip" data-h="${sK(i)}" data-t="${sK(i)}" x="${LAY.chips.x}" y="${YF-half(6)+i*C+2}" width="120" height="18" rx="5" style="fill:var(--bg);stroke:${i===s0?'var(--ink)':'var(--grid)'};stroke-width:${i===s0?2:1.2}"/><text class="chipt" x="${LAY.chips.c}" y="${YF-half(6)+i*C+11.5}">${w} ${CN[CLS[i]]}</text>`;});
+  s+=g('chips',t);
+  s+=mat('musig','MU',[MU],LAY.xraw.x,628,{hue:'var(--neg)',noShape:1,side:'μ',label:'μ (over 150 flowers)',colK:j=>nKey(0,j),colD:j=>nDesc(0,j)})
+    .replace('</g>','')+mat('musig','SG',[SG],LAY.xraw.x,662,{hue:'var(--neg)',noShape:1,side:'σ',label:'σ (over 150 flowers)',colK:j=>nKey(0,j),colD:j=>nDesc(0,j)}).replace('<g data-k="musig">','');
+  s+=mat('xraw','XR',RAW,LAY.xraw.x,YF,{name:'X_{cm}',hue:BL,label:'features, cm',...rowS,...colN(0),max:7});
+  s+=g('std',arrow(LAY.xraw.r+6,YF,LAY.x.x-8,'(x − μ) / σ'));
+  s+=mat('x','X',X,LAY.x.x,YF,{name:'X',hue:BL,label:'X (standardized)',...rowS,...colN(0)});
+  const LNAME=k=>k===1?'X':'H_'+(k-1);
+  const Zs=[null,d.Z1,d.Z2,d.Z3],Hs=[null,d.H1,d.H2];
+  for(let k=1;k<=3;k++){
+    const w='w'+k,b='b'+k,z='z'+k;
+    s+=g(w,op((LAY[k===1?'x':'h'+(k-1)].r+LAY[w].x)/2,YF,'·'));
+    s+=mat(w,'W'+k,d.P.W[k],LAY[w].x,YF,{name:'W_'+k,hue:YE,label:'W'+'₁₂₃'[k-1],rowK:j=>nKey(k-1,j),rowD:j=>'from '+nDesc(k-1,j),colK:j=>nKey(k,j),colD:j=>'to '+nDesc(k,j),edge:k});
+    s+=g(b,op(mid(w,b),YF,'+'));
+    s+=mat(b,'b'+k,d.P.b[k],LAY[b].x,YF,{name:'b_'+k,hue:YE,label:'b'+'₁₂₃'[k-1],...colN(k),rowD:()=>'one row for all flowers'});
+    s+=g(z,op(mid(b,z),YF,'='));
+    s+=mat(z,'Z'+k,Zs[k],LAY[z].x,YF,{name:k===3?'Z_3 (logits)':'Z_'+k,hue:BL,label:k===3?'logits Z₃':'Z'+'₁₂'[k-1],...rowS,...colN(k)});
+    if(k<3){
+      s+=g('f'+k,arrow(LAY[z].r+6,YF,LAY['h'+k].x-8,A.n,YE)+`<text class="lbl" x="${(LAY[z].r+LAY['h'+k].x)/2}" y="${YF+22}">elementwise</text>`);
+      s+=mat('h'+k,'H'+k,Hs[k],LAY['h'+k].x,YF,{name:'H_'+k,hue:BL,label:'H'+'₁₂'[k-1],...rowS,...colN(k)});
+    }
+  }
+  s+=g('sm',arrow(LAY.z3.r+6,YF,LAY.p.x-8,'softmax',YE)+`<text class="lbl" x="${mid('z3','p')}" y="${YF+22}">row by row</text>`);
+  s+=mat('p','P',d.Pr,LAY.p.x,YF,{name:'P',hue:GR,label:'probabilities P',max:1,...rowS,...colN(3)});
+  s+=mat('y','Y',Y,LAY.y.x,YF,{name:'Y',int:1,hue:VI,label:'target Y (one-hot)',max:1,...rowS,...colN(3)});
+  s+=g('ce',arrow(LAY.y.r+6,YF,LAY.l.x-8,'−log P[y]',RE));
+  s+=mat('l','l',d.l,LAY.l.x,YF,{name:'ℓ',hue:RE,label:'loss per flower ℓ',...rowS,colD:()=>'−log p of the true class'});
+  s+=g('mean',arrow(LAY.l.r+6,YF,LAY.L.x-8,'mean',RE));
+  s+=mat('L','L',[[d.L]],LAY.L.x,YF,{name:'L',hue:RE,label:'loss L',rowD:()=>'mean over 6 flowers',colD:()=>''});
+
+  /* ===== B. Обратный проход ===== */
+  s+=g('titleB',`<text class="rtitle" x="60" y="950" style="fill:var(--red)">Backward pass</text>`);
+  s+=g('nodx',`<text class="lbl" x="${LAY.x.c}" y="${YB-10}">dX is not needed:</text><text class="lbl" x="${LAY.x.c}" y="${YB+8}">X is data,</text><text class="lbl" x="${LAY.x.c}" y="${YB+26}">it is not trained</text>`);
+  s+=mat('start','ONE',[[1]],LAY.L.x,YB,{name:'∂L/∂L',int:1,hue:RE,label:'∂L/∂L',noShape:1,rowD:()=>'start',colD:()=>''});
+  s+=g('pmy',path(`M${LAY.L.x-6},${YB} H${LAY.p.r+8}`,RE)+`<text class="opl" x="${(LAY.L.x+LAY.p.r)/2}" y="${YB-10}" style="fill:var(--red)">softmax + CE</text>`);
+  s+=mat('pmy','PmY',d.PmY,LAY.p.x,YB,{name:'P − Y',hue:RE,label:'P − Y',...rowS,...colN(3)});
+  s+=g('dz3',`<text class="op" x="${mid('z3','p')}" y="${YB}" style="font-size:22px">= ⅙ ·</text>`);
+  const dZs=[null,d.dZ1,d.dZ2,d.dZ3],dHs=[null,d.dH1,d.dH2],Fs=[null,d.F1,d.F2];
+  for(let k=3;k>=1;k--){
+    const z=LAY['z'+k],b=LAY['b'+k],w=LAY['w'+k];
+    s+=mat('dz'+k,'dZ'+k,dZs[k],z.x,YB,{name:'dZ_'+k,hue:RE,label:'dZ'+'₁₂₃'[k-1]+' = ∂L/∂Z',...rowS,...colN(k)});
+    if(k<3){
+      const fx=z.r+50;
+      s+=g('fp'+k,op((z.r+fx)/2,YB,'=')+op((fx+z.w+LAY['h'+k].x)/2,YB,'⊙'));
+      s+=mat('fp'+k,'F'+k,Fs[k],fx,YB,{name:`f′(Z_${k})`,hue:YE,int:state.act==='relu'?1:0,label:`${A.n}′(Z${'₁₂'[k-1]})`,max:state.act==='relu'?1:(state.act==='sig'?.25:1),...rowS,...colN(k)});
+      s+=mat('dh'+k,'dH'+k,dHs[k],LAY['h'+k].x,YB,{name:'dH_'+k,hue:RE,label:'dH'+'₁₂'[k-1]+' = ∂L/∂H',...rowS,...colN(k)});
+    }
+    s+=g('db'+k,arrow(z.x-6,YB,b.r+8,'Σ',RE));
+    s+=mat('db'+k,'db'+k,d.db[k],b.x,YB,{name:'db_'+k,hue:RE,label:'db'+'₁₂₃'[k-1],...colN(k),rowD:()=>'sum over flowers'});
+    const ry=YB+40;
+    s+=g('r-dw'+k,path(`M${z.x},${ry} H${w.r+8}`,RE)+`<text class="opl" x="${b.c}" y="${ry+20}" style="fill:var(--red)">${k===1?'X':'H'+'₁₂'[k-2]}ᵀ · dZ${'₁₂₃'[k-1]}</text>`);
+    s+=mat('dw'+k,'dW'+k,d.dW[k],w.x,YB,{name:'dW_'+k,hue:RE,label:'dW'+'₁₂₃'[k-1],rowK:j=>nKey(k-1,j),rowD:j=>'from '+nDesc(k-1,j),colK:j=>nKey(k,j),colD:j=>'to '+nDesc(k,j),edge:k});
+    if(k>1){
+      const hp=LAY['h'+(k-1)],sx=z.x+12,by=YB+132;
+      s+=g('r-dh'+(k-1),path(`M${sx},${YB+half(6)} V${by} H${hp.c} V${YB+half(6)+22}`,RE)+`<text class="opl" x="${(sx+hp.c)/2}" y="${by+20}" style="fill:var(--red)">dZ${'₁₂₃'[k-1]} · W${'₁₂₃'[k-1]}ᵀ</text>`);
+    }
+  }
+
+  /* ===== U. Шаг градиентного спуска ===== */
+  s+=g('titleU',`<text class="rtitle" x="60" y="${YU-70}" style="fill:var(--green)">Gradient descent step</text><text class="sent" x="60" y="${YU-34}">η = ${state.eta.toFixed(2)}</text>`);
+  for(let k=1;k<=3;k++){
+    const w=LAY['w'+k],b=LAY['b'+k];
+    const hw=half(DIMS[k-1]);
+    s+=g('ua'+k,path(`M${w.c},${YB+hw+22} V${YU-hw-30}`,GR,'dash')+path(`M${b.c},${YB+half(1)+22} V${YU-half(1)-30}`,GR,'dash')+
+      `<text class="opl" x="${w.c+8}" y="${(YB+hw+YU-hw)/2+26}" style="fill:var(--green);text-anchor:start">− η·</text>`);
+    s+=mat('u'+k,'U'+k,d.U.W[k],w.x,YU,{name:`W′_${k}`,hue:GR,label:`W${'₁₂₃'[k-1]} − η·dW${'₁₂₃'[k-1]}`,rowK:j=>nKey(k-1,j),rowD:j=>'from '+nDesc(k-1,j),colK:j=>nKey(k,j),colD:j=>'to '+nDesc(k,j),edge:k});
+    s+=mat('ub'+k,'Ub'+k,d.U.b[k],b.x,YU,{name:`b′_${k}`,hue:GR,label:`b${'₁₂₃'[k-1]} − η·db${'₁₂₃'[k-1]}`,...colN(k),rowD:()=>'updated bias'});
+  }
+  // график потерь
+  const cx0=LAY.z3.x,cx1=LAY.end-10,cy0=YU-90,cy1=YU+80;
+  const H=state.hist,ymax=Math.max(Math.log(3),...H)*1.08;
+  const px=i=>cx0+(H.length<2?0:i/(H.length-1))*(cx1-cx0),py=v=>cy1-v/ymax*(cy1-cy0);
+  let ch=`<text class="mname" x="${cx0}" y="${cy0-24}" style="text-anchor:start">L by iteration</text>`;
+  ch+=`<line class="axis" x1="${cx0}" y1="${cy1}" x2="${cx1}" y2="${cy1}"/><line class="axis" x1="${cx0}" y1="${cy0}" x2="${cx0}" y2="${cy1}"/>`;
+  ch+=`<line x1="${cx0}" y1="${py(Math.log(3))}" x2="${cx1}" y2="${py(Math.log(3))}" style="stroke:var(--muted);stroke-dasharray:4 4"/><text class="lbl-l" x="${cx1}" y="${py(Math.log(3))-6}" text-anchor="end">ln 3: random guessing</text>`;
+  ch+=`<text class="lbl-l" x="${cx0-6}" y="${cy1}" text-anchor="end">0</text><text class="lbl-l" x="${cx0-6}" y="${cy0+10}" text-anchor="end">${ymax.toFixed(1)}</text>`;
+  ch+=`<text class="lbl-l" x="${cx1}" y="${cy1+18}" text-anchor="end">iteration ${state.iter}</text>`;
+  ch+=`<polyline points="${H.map((v,i)=>px(i).toFixed(1)+','+py(v).toFixed(1)).join(' ')}" style="fill:none;stroke:var(--red);stroke-width:2.2"/>`;
+  ch+=`<circle cx="${px(H.length-1)}" cy="${py(H[H.length-1])}" r="4.5" style="fill:var(--red)"/><text class="lbl-l" x="${px(H.length-1)-8}" y="${py(H[H.length-1])-10}" text-anchor="${H.length<2?'start':'end'}" style="fill:var(--red);font-weight:700">${f3(H[H.length-1])}</text>`;
+  s+=g('chart',ch);
+
+  svg.innerHTML=s;
+  indexHover();
+}
+
+/* ---------- steps ---------- */
+const q=w=>`“${w}”`;
+const SN=()=>`<b>${IDN[state.sample]}</b> (${CN[CLS[state.sample]]})`;
+const AN=()=>ACTS[state.act].n;
+const argmax=r=>r.indexOf(Math.max(...r));
+const acc=()=>state.d.Pr.filter((r,i)=>argmax(r)===CLS[i]).length;
+const FWD=['x','w1','b1','z1','f1','h1','w2','b2','z2','f2','h2','w3','b3','z3','sm','p','y','ce','l','mean','L'];
+const BWD=['start','pmy','dz3','db3','r-dw3','dw3','r-dh2','dh2','fp2','dz2','db2','r-dw2','dw2','r-dh1','dh1','fp1','dz1','db1','r-dw1','dw1','nodx'];
+const UPD=['ua1','ua2','ua3','u1','ub1','u2','ub2','u3','ub3'];
+const GRAPH=['g-e1','g-e2','g-e3','g-n0','g-n1','g-n2','g-n3','gcap'];
+const SH=()=>[sKey(state.sample)];
+const actFormula=()=>({relu:'ReLU(z) = max(0, z)',tanh:'tanh(z) = <span class="frac"><span>e<sup>z</sup> − e<sup>−z</sup></span><span>e<sup>z</sup> + e<sup>−z</sup></span></span>',sig:'σ(z) = <span class="frac"><span>1</span><span>1 + e<sup>−z</sup></span></span>'})[state.act];
+const derFormula=()=>({relu:'ReLU′(z) = 1 if z &gt; 0, otherwise 0',tanh:'tanh′(z) = 1 − tanh<sup>2</sup>(z)',sig:'σ′(z) = σ(z)(1 − σ(z)) ≤ 0.25'})[state.act];
+
+const STEPS=[
+ {t:'The whole fully connected network',cam:null,focus:[],
+  text:()=>`The map shows one full training step of a small network on 6 iris flowers: <b>4 features → 8 → 5 → 3 species</b>. At the top the network is drawn as the usual circles and lines, and below it the same computation is written with matrices. There are three rows: <b>forward pass</b>, <b>backward pass</b> and <b>weight update</b>. Every gradient sits right below the variable it is taken with respect to.
+  <div class="legend">
+   <span class="sw ramp"></span><span>color intensity: absolute value</span> <span class="sw" style="background:var(--blue)"></span><span>blue: data and activations</span> <span class="sw" style="background:var(--yellow)"></span><span>yellow: weights, biases and activation functions</span> <span class="sw" style="background:var(--green)"></span><span>green: output probabilities and updated weights</span> <span class="sw" style="background:var(--red)"></span><span>red: loss and gradients</span> <span class="sw" style="background:var(--violet)"></span><span>violet: correct answers</span> <span class="sw" style="background:var(--neg)"></span><span>gray: negative values</span>
+  </div>
+  Hover over a cell: its flower (row) and its neuron (column) light up across the whole map. Hover over a weight cell and its line in the graph lights up.`,
+  formula:()=>'',live:()=>`The weights are random (seed ${state.seed}), and the numbers are recomputed right in the browser. After the tour, press “Training step” and watch the whole map change.`},
+ {t:'Data: 6 irises',cam:['chips','xraw','musig'],focus:['chips','xraw'],
+  text:()=>`This is Fisher’s dataset: 4 measurements in centimeters for each flower, plus its known species: setosa, versicolor or virginica. We take two flowers of each species. The network processes all of them at once: <b>each row of the matrix holds one flower, each column holds one feature</b>. Such a group of examples is called a batch.`,
+  formula:()=>`X<sub>cm</sub> ∈ ℝ<sup>N × d<sub>in</sub></sup> = ℝ<sup>6 × 4</sup>`,
+  live:()=>{const r=RAW[state.sample];return `Flower ${SN()}: `+FEAT.map((f,j)=>`${f} ${r[j]}`).join(', ')+' cm.';}},
+ {t:'Standardization',cam:['musig','xraw','std','x'],focus:['musig','xraw','std','x'],
+  text:()=>`From each column we subtract its mean and divide by its standard deviation. μ and σ are computed over all 150 flowers of the dataset and never change after that. Now all features are on the same scale: around zero, with a spread of about 1. Otherwise petal length (up to 7 cm) would drown out petal width (up to 2.5 cm) from the very start, when the weights are random.`,
+  formula:()=>`x̃<sub>ij</sub> = <span class="frac"><span>x<sub>ij</sub> − μ<sub>j</sub></span><span>σ<sub>j</sub></span></span>`,
+  live:()=>{const j=2,i=state.sample;return `${IDN[i]}, petal length: (${RAW[i][j]} − ${MU[j]}) / ${SG[j]} = ${f2(X[i][j])}.`;}},
+ {t:'The network as a graph',cam:['titleG',...GRAPH],focus:GRAPH,
+  text:()=>`The familiar picture: circles are neurons, lines are weights. “Fully connected” means that every neuron in a layer receives a signal from <b>all</b> neurons of the previous layer. Line thickness shows the absolute value of the weight; yellow lines are positive weights, gray lines are negative. The circles show the values for the selected flower (switch it at the bottom). Biases are not drawn on the graph, but every neuron has one.`,
+  formula:()=>`4 → 8 → 5 → 3<span class="note">parameters: (4·8 + 8) + (8·5 + 5) + (5·3 + 3) = 40 + 45 + 18 = 103</span>`,
+  live:()=>{const p=state.d.Pr[state.sample];return `Right now the network thinks that ${IDN[state.sample]} is ${CN[argmax(p)]} (${(Math.max(...p)*100).toFixed(0)}%). It is actually ${CN[CLS[state.sample]]}.`;}},
+ {t:'One neuron',hl:()=>[nKey(1,0),sKey(state.sample),...[0,1,2,3].map(i=>eKey(1,i,0))],cam:['x','w1','b1','z1','g-n0','g-n1','g-e1'],focus:['x','w1','b1','z1','g-n0','g-n1','g-e1'],
+  text:()=>`A neuron takes all its inputs, multiplies each one by its own weight, adds the products and then adds the bias. The four lines entering neuron 1 of the first layer are stored in the <b>first column of W₁</b>. Row i of W₁ holds all the lines leaving input i. Hover over a cell of W₁ and find its line in the graph.`,
+  formula:()=>`z<sub>j</sub> = x<sub>1</sub>w<sub>1j</sub> + x<sub>2</sub>w<sub>2j</sub> + x<sub>3</sub>w<sub>3j</sub> + x<sub>4</sub>w<sub>4j</sub> + b<sub>j</sub>`,
+  live:()=>{const i=state.sample,W=state.d.P.W[1],b=state.d.P.b[1][0][0];const terms=X[i].map((x,k)=>`${f2(x)}·(${f2(W[k][0])})`).join(' + ');return `${IDN[i]}, neuron 1: ${terms} + ${f2(b)} = <b>${f2(state.d.Z1[i][0])}</b>`;}},
+ {t:'A layer as one matrix multiplication',cam:['x','w1','b1','z1'],focus:['x','w1','b1','z1'],
+  text:()=>`Put the 8 neurons side by side as columns and you get W₁ of size 4 × 8. Stack the 6 flowers as rows and you get X. Now a single multiplication computes all 8 neurons for all 6 flowers at once. Cell (i, j) of Z₁ is row i of X multiplied by column j of W₁. This is why a GPU computes a layer so quickly.`,
+  formula:()=>`Z<sub>1</sub> = XW<sub>1</sub> + b<sub>1</sub><span class="note">(6 × 4) · (4 × 8) = 6 × 8. In PyTorch, nn.Linear stores the weight as 8 × 4 and computes X·Wᵀ: it is the same matrix, transposed.</span>`,
+  live:()=>''},
+ {t:'Bias and broadcasting',hl:()=>[nKey(1,0)],cam:['w1','b1','z1'],focus:['b1','z1'],
+  text:()=>`The bias b₁ is a single 1 × 8 row, while XW₁ has six rows. The same row is added to every flower; this is called broadcasting. The bias shifts the neuron’s threshold, that is, how large the weighted sum must be for the neuron to “switch on”. Usually b is initialized with zeros; here we use small random numbers so that you can see the addition.`,
+  formula:()=>`Z<sub>1</sub>[i, :] = X[i, :]W<sub>1</sub> + b<sub>1</sub>, &nbsp; i = 1…6`,
+  live:()=>`Column 1: the same b = ${f2(state.d.P.b[1][0][0])} is added to all 6 flowers.`},
+ {t:'Activation',cam:['z1','f1','h1'],focus:['z1','f1','h1'],
+  text:()=>`The function is applied to each cell separately. Without it, depth gives the network nothing: X·W₁·W₂·W₃ equals multiplication by a single matrix, which is an ordinary linear model. Nonlinearity between layers lets the network build curved boundaries between classes. Switch the activation at the bottom and compare H₁.`,
+  formula:()=>actFormula(),
+  live:()=>{const H=state.d.H1.flat();if(state.act==='relu')return `ReLU set ${H.filter(v=>v===0).length} of ${H.length} values in H₁ to zero: these neurons are “silent” on these flowers.`;return `All values of H₁ are squeezed into (${state.act==='tanh'?'−1':'0'}, 1): from ${f2(Math.min(...H))} to ${f2(Math.max(...H))}.`;}},
+ {t:'The second hidden layer',cam:['h1','w2','b2','z2','f2','h2'],focus:['h1','w2','b2','z2','f2','h2','g-e2','g-n2'],
+  text:()=>`The computation is the same, the weights are different: the output of one layer becomes the input of the next. Each flower is now described not by 4 measurements but by 8 features that the network computed itself, and they are compressed to 5. The inner sizes in a product always match: H₁ has 8 columns and W₂ has 8 rows.`,
+  formula:()=>`H<sub>2</sub> = ${AN()}(H<sub>1</sub>W<sub>2</sub> + b<sub>2</sub>)<span class="note">(6 × 8) · (8 × 5) = 6 × 5</span>`,live:()=>''},
+ {t:'Output layer: logits',hl:SH,cam:['h2','w3','b3','z3'],focus:['h2','w3','b3','z3','g-e3','g-n3'],
+  text:()=>`The last layer gives one number per class; these numbers are called <b>logits</b>. There is no activation here: logits can have any sign and do not have to add up to 1. They are scores for “how much this looks like setosa, versicolor, virginica”.`,
+  formula:()=>`Z<sub>3</sub> = H<sub>2</sub>W<sub>3</sub> + b<sub>3</sub><span class="note">(6 × 5) · (5 × 3) = 6 × 3</span>`,
+  live:()=>{const z=state.d.Z3[state.sample];return `Logits for ${IDN[state.sample]}: `+CN.map((c,j)=>`${c} ${f2(z[j])}`).join(', ')+'.';}},
+ {t:'Softmax',hl:SH,cam:['z3','sm','p'],focus:['z3','sm','p','g-n3'],
+  text:()=>`Softmax turns each row of logits into a probability distribution: the exponential makes every number positive, and after division by their sum they add up to 1. The order is preserved: a larger logit gives a larger probability. If you add the same number to all logits in a row, P does not change.`,
+  formula:()=>`p<sub>c</sub> = <span class="frac"><span>e<sup>z<sub>c</sub></sup></span><span>Σ<sub>c′</sub> e<sup>z<sub>c′</sub></sup></span></span>`,
+  live:()=>{const p=state.d.Pr[state.sample];return `P for ${IDN[state.sample]}: `+CN.map((c,j)=>`${c} ${p[j].toFixed(2)}`).join(', ')+`. Correct: ${acc()} of 6 flowers.`;}},
+ {t:'Loss function',cam:['p','y','ce','l','mean','L'],focus:['p','y','ce','l','mean','L'],
+  text:()=>`The correct answer is written as one-hot: a one in the column of the true species. The cross-entropy for a flower is minus the logarithm of the probability the network gave to the <b>correct</b> class. If the network is confident and right, the loss is near 0; if it is confident and wrong, the loss is very large. We average over the batch and get a single number L, which we are going to reduce.`,
+  formula:()=>`ℓ<sub>i</sub> = −log P[i, y<sub>i</sub>], &nbsp; L = <span class="frac"><span>1</span><span>N</span></span> Σ<sub>i</sub> ℓ<sub>i</sub>`,
+  live:()=>`L = <b>${f3(state.d.L)}</b>. If the network gave every class 1/3, it would be ln 3 ≈ 1.099.`},
+ {t:'Backward pass',cam:BWD,focus:BWD,
+  text:()=>`The goal is to find ∂L/∂w for each of the 103 parameters: in which direction and by how much the loss changes if we nudge this parameter. We go from the end to the beginning using the chain rule and reuse values from the forward pass, so X, Z and H stay in memory until the step is finished. The main shape rule: <b>a gradient has the same shape as its variable</b>, so dW₁ sits exactly below W₁.`,
+  formula:()=>`<span class="frac"><span>∂L</span><span>∂L</span></span> = 1 &nbsp; (start at the right end)`,live:()=>''},
+ {t:'Gradient with respect to the logits',hl:SH,cam:['p','y','start','pmy','dz3','z3'],focus:['p','y','start','pmy','dz3'],
+  text:()=>`For softmax + cross-entropy the derivative turns out very simple: <b>P − Y</b>. The column of the true class holds p − 1 < 0: this logit must go up. The other columns hold p > 0: these logits must go down. The division by N comes from the mean in L.`,
+  formula:()=>`dZ<sub>3</sub> = <span class="frac"><span>∂L</span><span>∂Z<sub>3</sub></span></span> = <span class="frac"><span>1</span><span>N</span></span>(P − Y)`,
+  live:()=>{const r=state.d.PmY[state.sample];return `${IDN[state.sample]}: P − Y = [${r.map(f2).join(', ')}]. The ${CN[CLS[state.sample]]} logit must go up, the others down.`;}},
+ {t:'Gradients of the output layer',cam:['h2','w3','b3','z3','dw3','db3','dz3','r-dw3'],focus:['h2','dw3','db3','dz3','r-dw3'],
+  text:()=>`The weight w<sub>ij</sub> connects neuron i to output j, so its gradient is the product “activity of i × error of j” summed over the flowers. In matrix form: H₂ᵀ · dZ₃. In the forward pass the bias was added to every row, so in the backward pass its gradients are <b>summed</b> over the rows: this is broadcasting in reverse.`,
+  formula:()=>`dW<sub>3</sub> = H<sub>2</sub><sup>T</sup> dZ<sub>3</sub>, &nbsp; db<sub>3</sub> = Σ<sub>i</sub> dZ<sub>3</sub>[i, :]<span class="note">(5 × 6) · (6 × 3) = 5 × 3, the same shape as W₃</span>`,
+  live:()=>`The largest gradient in dW₃ by absolute value: ${(()=>{const M=state.d.dW3;let b=[0,0,0];M.forEach((r,i)=>r.forEach((v,j)=>{if(Math.abs(v)>Math.abs(b[0]))b=[v,i,j];}));return `neuron ${b[1]+1} → ${CN[b[2]]}, ${f3(b[0])}`;})()}.`},
+ {t:'The gradient moves back',cam:['w3','dh2','dw3','db3','dz3','r-dh2'],focus:['w3','dh2','r-dh2','dz3'],
+  text:()=>`To train the earlier layers we need the gradient with respect to their output H₂. Each hidden neuron receives the output errors weighted by <b>the same weights</b> it used to send its signal forward. The signal travels along the same lines of the graph in the opposite direction, which is why W₃ is transposed.`,
+  formula:()=>`dH<sub>2</sub> = dZ<sub>3</sub>W<sub>3</sub><sup>T</sup><span class="note">(6 × 3) · (3 × 5) = 6 × 5, the same shape as H₂</span>`,live:()=>''},
+ {t:'Through the activation',cam:['z2','f2','h2','dz2','fp2','dh2'],focus:['z2','fp2','dh2','dz2'],
+  text:()=>`The activation was applied elementwise, so the gradient passes through it elementwise too: we multiply by the slope of the function at the point where Z₂ was. For ReLU the slope is 0 or 1: where the neuron was silent, the gradient <b>does not pass at all</b>. For σ the slope is at most 0.25, and in deep networks the gradient fades from layer to layer.`,
+  formula:()=>`dZ<sub>2</sub> = dH<sub>2</sub> ⊙ f′(Z<sub>2</sub>)<span class="note">${derFormula()}</span>`,
+  live:()=>{const F=state.d.F2.flat();if(state.act==='relu')return `${F.filter(v=>v===0).length} of ${F.length} cells of f′(Z₂) are 0: the gradient is blocked there.`;return `Slopes f′(Z₂): from ${f2(Math.min(...F))} to ${f2(Math.max(...F))}, so the gradient shrinks a little everywhere.`;}},
+ {t:'The same pattern two more times',cam:['nodx','dw1','db1','dz1','fp1','dh1','dw2','db2','dz2','r-dh1'],focus:['dw1','db1','dz1','fp1','dh1','dw2','db2','dz2','r-dw1','r-dw2','r-dh1','nodx'],
+  text:()=>`Then the same thing repeats: from dZ we get dW, db and the gradient for the layer below, pass through the activation, and start again. We stop at the first layer: dX is not needed, because the inputs are data, not parameters. If there were a trainable layer before the network, such as embeddings, we would have to compute dX.`,
+  formula:()=>`dW<sub>2</sub> = H<sub>1</sub><sup>T</sup>dZ<sub>2</sub>, &nbsp; dH<sub>1</sub> = dZ<sub>2</sub>W<sub>2</sub><sup>T</sup><br>dZ<sub>1</sub> = dH<sub>1</sub> ⊙ f′(Z<sub>1</sub>), &nbsp; dW<sub>1</sub> = X<sup>T</sup>dZ<sub>1</sub>`,
+  live:()=>`Gradient norms: ‖dW₁‖ = ${f3(norm(state.d.dW1))}, ‖dW₂‖ = ${f3(norm(state.d.dW2))}, ‖dW₃‖ = ${f3(norm(state.d.dW3))}.`},
+ {t:'Gradient descent step',cam:['w3','b3','dw3','db3','ua3','u3','ub3'],focus:['w3','b3','dw1','db1','dw2','db2','dw3','db3',...UPD],
+  text:()=>`The gradient shows where the loss grows fastest, so we move in the opposite direction. The output layer is shown up close: W₃ at the top, dW₃ below it, and the new W₃′ below that, cell under cell. W₁, W₂ and all the biases are updated in the same way at the same time, 103 parameters in total. <b>η</b> is the learning rate; you can change it with the slider at the bottom.`,
+  formula:()=>`W ← W − η·dW, &nbsp; b ← b − η·db`,
+  live:()=>{const d=state.d;return `With η = ${state.eta.toFixed(2)} the loss after the step: ${f3(d.L)} → <b>${f3(d.Lnext)}</b>${d.Lnext>d.L?' (it went up: the step is too large)':''}.`;}},
+ {t:'Training repeats this step',cam:['z3','p','y','chart','u3','ub3'],focus:['chart','p','y','u3','ub3'],
+  text:()=>`Press “Training step” or “×10”: each time the map runs the forward pass, the backward pass and the update again. Watch P get closer to Y while the L curve goes down. Try η = 3: the loss will start to jump. Here the 6 flowers are the entire “dataset”, so this is full-batch gradient descent; with the real 150 flowers we would take random mini-batches, and that method is called SGD.`,
+  formula:()=>`forward pass → L → backward → W ← W − η·dW<span class="note">and around again while L keeps falling</span>`,
+  live:()=>`Iteration ${state.iter}: L = <b>${f3(state.d.L)}</b>, correct: ${acc()} of 6. Press ↻ to return to the full map.`}
+];
+const NS=STEPS.length;
+
+/* ---------- camera ---------- */
+let vb={x:0,y:0,w:3400,h:1500};
+function setVB(b){vb=b;svg.setAttribute('viewBox',`${b.x} ${b.y} ${b.w} ${b.h}`);}
+function bboxKeys(keys){
+  let x1=1e9,y1=1e9,x2=-1e9,y2=-1e9;
+  const els=keys?keys.flatMap(k=>[...svg.querySelectorAll(`[data-k="${k}"]`)]):[...svg.querySelectorAll('[data-k]')];
+  els.forEach(el=>{const b=el.getBBox();if(!b.width&&!b.height)return;x1=Math.min(x1,b.x);y1=Math.min(y1,b.y);x2=Math.max(x2,b.x+b.width);y2=Math.max(y2,b.y+b.height);});
+  return {x:x1,y:y1,w:x2-x1,h:y2-y1};
+}
+function fit(b){
+  const r=svg.getBoundingClientRect();const ar=r.width/Math.max(1,r.height);
+  const pad=Math.max(b.w,b.h)*.05+36;
+  let x=b.x-pad,y=b.y-pad,w=b.w+2*pad,h=b.h+2*pad;
+  if(w<600){x-=(600-w)/2;w=600;}
+  if(w/h>ar){const nh=w/ar;y-=(nh-h)/2;h=nh;}else{const nw=h*ar;x-=(nw-w)/2;w=nw;}
+  return {x,y,w,h};
+}
+let anim=null;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function flyTo(t){
+  if(anim)cancelAnimationFrame(anim);
+  if(reduce){setVB(t);return;}
+  const f={...vb},t0=performance.now(),dur=750;
+  const ease=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
+  const tick=now=>{const u=Math.min(1,(now-t0)/dur),e=ease(u);
+    setVB({x:f.x+(t.x-f.x)*e,y:f.y+(t.y-f.y)*e,w:f.w+(t.w-f.w)*e,h:f.h+(t.h-f.h)*e});
+    if(u<1)anim=requestAnimationFrame(tick);};
+  anim=requestAnimationFrame(tick);
+}
+const val=v=>typeof v==='function'?v():v;
+function camera(){const st=STEPS[state.step];flyTo(fit(bboxKeys(val(st.cam))));}
+
+/* ---------- render ---------- */
+const $=id=>document.getElementById(id);
+function applyFocus(){
+  const F=new Set(val(STEPS[state.step].focus)||[]);
+  svg.querySelectorAll('[data-k]').forEach(el=>{const k=el.dataset.k;el.classList.toggle('dim',F.size>0&&!F.has(k)&&!k.startsWith('title'));});
+  hl(null);
+}
+function panel(){
+  const st=STEPS[state.step];
+  $('count').textContent=`${state.step+1} of ${NS}`;
+  $('title').textContent=st.t;
+  $('text').innerHTML=st.text();
+  $('formula').innerHTML=st.formula();
+  $('live').innerHTML=st.live();
+  $('prev').style.visibility=state.step===0?'hidden':'visible';
+  $('next').textContent=state.step===NS-1?'↻':'Next';
+  $('next').setAttribute('aria-label',state.step===NS-1?'Back to start':'Next');
+  [...$('progress').children].forEach((b,i)=>{b.className=i===state.step?'cur':(i<state.step?'done':'');});
+  [...$('samples').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===state.sample)));
+  [...$('acts').children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.a===state.act)));
+  $('etal').textContent=`η = ${state.eta.toFixed(2)}`;
+  $('stat').textContent=`iteration ${state.iter} · seed ${state.seed}`;
+}
+function go(i){state.step=(i+NS)%NS;state.free=false;$('recenter').style.display='none';panel();applyFocus();camera();}
+function rebuild(){build();applyFocus();panel();}
+
+STEPS.forEach((s,i)=>{const b=document.createElement('button');b.title=`${i+1}. ${s.t}`;b.setAttribute('aria-label',`Step ${i+1}: ${s.t}`);b.onclick=()=>go(i);$('progress').appendChild(b);});
+IDN.forEach((n,i)=>{const b=document.createElement('button');b.textContent=i+1;b.title=`${n} ${CN[CLS[i]]}`;b.setAttribute('aria-label',`Flower ${n}, ${CN[CLS[i]]}`);b.onclick=()=>{state.sample=i;rebuild();};$('samples').appendChild(b);});
+Object.keys(ACTS).forEach(a=>{const b=document.createElement('button');b.textContent=ACTS[a].n;b.dataset.a=a;b.onclick=()=>{if(state.act===a)return;state.act=a;init();rebuild();};$('acts').appendChild(b);});
+$('prev').onclick=()=>go(state.step-1);
+$('next').onclick=()=>go(state.step+1);
+$('eta').oninput=e=>{state.eta=+e.target.value;rebuild();};
+$('train1').onclick=()=>{trainSteps(1);rebuild();};
+$('train10').onclick=()=>{trainSteps(10);rebuild();};
+$('reseed').onclick=()=>{state.seed=1+Math.floor(Math.random()*9999);init();rebuild();};
+$('recenter').onclick=()=>go(state.step);
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT')return;
+  if(e.key==='ArrowRight'){go(state.step+1);e.preventDefault();}
+  if(e.key==='ArrowLeft'&&state.step>0){go(state.step-1);e.preventDefault();}
+});
+
+/* ---------- hover ---------- */
+const tip=$('tip'),stage=$('stage');
+let IDX=new Map(),hot=[];
+function indexHover(){
+  IDX=new Map();hot=[];
+  svg.querySelectorAll('[data-h]').forEach(el=>{el.dataset.h.split(' ').forEach(k=>{if(!k)return;if(!IDX.has(k))IDX.set(k,[]);IDX.get(k).push(el);});});
+}
+function hl(keys){
+  hot.forEach(el=>el.classList.remove('hot'));hot=[];
+  if(!keys)keys=val(STEPS[state.step].hl)||null;
+  if(!keys||!keys.length){delete svg.dataset.hl;return;}
+  svg.dataset.hl='1';
+  keys.forEach(k=>(IDX.get(k)||[]).forEach(el=>{el.classList.add('hot');hot.push(el);}));
+}
+function showTip(e,html){
+  tip.innerHTML=html;
+  const r=stage.getBoundingClientRect();let x=e.clientX-r.left+14,y=e.clientY-r.top+14;
+  tip.style.opacity=1;const tw=tip.offsetWidth;if(x+tw>r.width-8)x=e.clientX-r.left-tw-14;
+  tip.style.left=x+'px';tip.style.top=y+'px';
+}
+svg.addEventListener('pointermove',e=>{
+  if(drag)return;
+  let el=e.target;
+  if(el.closest&&el.closest('.node'))el=el.closest('.node');
+  const cls=el.classList;
+  if(cls&&cls.contains('c')){
+    const m=MATS[el.dataset.m],i=+el.dataset.i,j=+el.dataset.j,v=m.M[i][j];
+    const rn=m.rowD?m.rowD(i):`row ${i+1}`,cn=m.colD?m.colD(j):`column ${j+1}`;
+    showTip(e,`${esc(m.label)} · ${esc(rn)}${cn?', '+esc(cn):''} = <b>${f3(v)}</b>`);
+    hl(el.dataset.t.split(' ').filter(Boolean));
+  }else if(cls&&cls.contains('ehit')){
+    const [k,i,j]=el.dataset.edge.split(',').map(Number),w=state.d.P.W[k][i][j];
+    showTip(e,`W${'₁₂₃'[k-1]}[${i+1}, ${j+1}] = <b>${f3(w)}</b> · ${esc(nDesc(k-1,i))} → ${esc(nDesc(k,j))}`);
+    hl([eKey(k,i,j)]);
+  }else if(cls&&cls.contains('node')){
+    const [k,j]=el.dataset.node.split(',').map(Number);
+    const v=[X,state.d.H1,state.d.H2,state.d.Pr][k][state.sample][j];
+    const nmv=k===0?'x̃':(k===3?'p':'h');
+    showTip(e,`${esc(k===0?'input '+nDesc(0,j):nDesc(k,j))}: ${nmv} = <b>${f3(v)}</b> for ${IDN[state.sample]}`);
+    hl([nKey(k,j)]);
+  }else if(cls&&cls.contains('chip')){tip.style.opacity=0;hl([el.dataset.t]);}
+  else{tip.style.opacity=0;hl(null);}
+});
+svg.addEventListener('pointerleave',()=>{tip.style.opacity=0;hl(null);});
+
+/* ---------- pan / zoom ---------- */
+let drag=null;
+function toFree(){if(!state.free){state.free=true;$('recenter').style.display='block';}}
+svg.addEventListener('pointerdown',e=>{if(e.button!==0)return;if(anim)cancelAnimationFrame(anim);drag={x:e.clientX,y:e.clientY,vb:{...vb},moved:false};svg.setPointerCapture(e.pointerId);});
+svg.addEventListener('pointermove',e=>{
+  if(!drag)return;const r=svg.getBoundingClientRect();
+  const s=Math.max(drag.vb.w/r.width,drag.vb.h/r.height);
+  const dx=(e.clientX-drag.x)*s,dy=(e.clientY-drag.y)*s;
+  if(Math.abs(dx)+Math.abs(dy)>3){drag.moved=true;svg.classList.add('dragging');toFree();tip.style.opacity=0;hl(null);}
+  if(drag.moved)setVB({...drag.vb,x:drag.vb.x-dx,y:drag.vb.y-dy});
+});
+const end=()=>{drag=null;svg.classList.remove('dragging');};
+svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
+/* Встроенная в статью карта не должна перехватывать прокрутку страницы:
+   масштаб там только с Ctrl/⌘ (щипок на тачпаде тоже приходит с ctrlKey). */
+const embedded=window.self!==window.top;
+if(embedded)document.querySelector('.hint').textContent='Drag to move, Ctrl + wheel to zoom, hover over a cell, neuron or connection to see its value';
+svg.addEventListener('wheel',e=>{
+  if(embedded&&!e.ctrlKey&&!e.metaKey)return;
+  e.preventDefault();if(anim)cancelAnimationFrame(anim);
+  const r=svg.getBoundingClientRect();const s=Math.max(vb.w/r.width,vb.h/r.height);
+  const ox=vb.x+(vb.w-r.width*s)/2,oy=vb.y+(vb.h-r.height*s)/2;
+  const px=ox+(e.clientX-r.left)*s,py=oy+(e.clientY-r.top)*s;
+  const k=Math.min(4,Math.max(.25,Math.pow(1.0018,e.deltaY)));
+  const nw=Math.min(8000,Math.max(200,vb.w*k)),kk=nw/vb.w;
+  setVB({x:px-(px-vb.x)*kk,y:py-(py-vb.y)*kk,w:vb.w*kk,h:vb.h*kk});toFree();
+},{passive:false});
+let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(!state.free)camera();},120);});
+
+/* ---------- theme ----------
+   Сайт хранит выбранную тему в localStorage.theme; iframe того же origin
+   читает её при загрузке и ловит переключение через событие storage.
+   Цвета клеток считаются в build() через isDark(), поэтому нужен rebuild(). */
+function siteTheme(){try{return localStorage.getItem('theme');}catch(e){return null;}}
+function applyTheme(t){if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme;}
+applyTheme(siteTheme());
+window.addEventListener('storage',e=>{if(e.key==='theme'){applyTheme(e.newValue);rebuild();}});
+
+/* ---------- start ---------- */
+init();build();panel();applyFocus();
+setVB(fit(bboxKeys(null)));
+})();
+</script>
+</body>
+</html>

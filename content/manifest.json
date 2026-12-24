@@ -542,13 +542,13 @@
   "category": "machine-learning",
   "title": {
     "ru": "Что такое ИИ, машинное и глубокое обучение",
-    "kk": "Жасанды интеллект, машиналық оқыту және терең оқыту деген не?",
-    "en": "What are AI, machine learning, and deep learning?"
+    "en": "What are AI, machine learning, and deep learning?",
+    "kk": "Жасанды интеллект, машиналық оқыту және терең оқыту деген не?"
   },
   "description": {
     "ru": "Простое объяснение ИИ, ML, DL, компьютерного зрения и LLM через интерактивные SVG-визуализации.",
-    "kk": "AI, ML, DL, компьютерлік көру және LLM туралы интерактивті SVG-визуализациялар арқылы қарапайым түсіндіру.",
-    "en": "A simple explanation of AI, ML, DL, computer vision, and LLMs through interactive SVG visualizations."
+    "en": "A simple explanation of AI, ML, DL, computer vision, and LLMs through interactive SVG visualizations.",
+    "kk": "ЖИ, ML, DL, компьютерлік көру және LLM туралы интерактивті SVG-визуализациялар арқылы қарапайым түсіндірме."
   },
   "date": "2026-05-13",
   "reading_time": 12,
@@ -556,8 +556,8 @@
   "draft": false,
   "content": {
     "ru": "content/articles/machine-learning/ai-ml-intro.ru.md",
-    "kk": "content/articles/machine-learning/ai-ml-intro.kk.md",
-    "en": "content/articles/machine-learning/ai-ml-intro.en.md"
+    "en": "content/articles/machine-learning/ai-ml-intro.en.md",
+    "kk": "content/articles/machine-learning/ai-ml-intro.kk.md"
   }
 },
     {
@@ -721,102 +721,138 @@
   "slug": "decision-tree-full-cycle",
   "category": "machine-learning",
   "title": {
-    "ru": "Дерево решений: как оно строится на десяти студентах"
+    "ru": "Дерево решений: как оно строится на десяти студентах",
+    "en": "Decision tree: how it is built on ten students",
+    "kk": "Шешім ағашы: он студентте қалай құрылады"
   },
   "description": {
-    "ru": "Дерево решений с нуля на десяти студентах: как два порога делят плоскость на прямоугольники, как дерево отвечает новому студенту, энтропия и прирост информации с живыми виджетами, перебор всех 16 порогов, рекурсивное построение и условия остановки, индекс Gini через квадрат пар и перебор порогов по Gini, переобучение на одном шумном студенте и неустойчивость к смене одной метки, код с нуля в функциях и в классе с интерфейсом sklearn, проверка на sklearn. 10 частей и 7 пошаговых схем."
+    "ru": "Дерево решений с нуля на десяти студентах: как два порога делят плоскость на прямоугольники, как дерево отвечает новому студенту, энтропия и прирост информации с живыми виджетами, перебор всех 16 порогов, рекурсивное построение и условия остановки, индекс Gini через квадрат пар и перебор порогов по Gini, переобучение на одном шумном студенте и неустойчивость к смене одной метки, код с нуля в функциях и в классе с интерфейсом sklearn, проверка на sklearn. 10 частей и 7 пошаговых схем.",
+    "en": "A decision tree from scratch on ten students: how two thresholds divide the plane into rectangles, how the tree answers for a new student, entropy and information gain with live widgets, a search over all 16 thresholds, recursive building and stopping conditions, the Gini index through a square of pairs and a threshold search by Gini, overfitting to one noisy student and instability when one label changes, code from scratch as functions and as a class with an sklearn interface, a check in sklearn. 10 parts and 7 step-by-step diagrams.",
+    "kk": "Он студенттің мысалында нөлден құрылған шешім ағашы: екі шек жазықтықты тіктөртбұрыштарға қалай бөледі, ағаш жаңа студентке қалай жауап береді, интерактив виджеттері бар энтропия мен ақпарат өсімі, барлық 16 шекті тексеру, рекурсивті құру және тоқтау шарттары, жұптар квадраты арқылы Gini индексі және шектерді Gini бойынша тексеру, бір шулы студентке шамадан тыс үйрену және бір белгілеменің өзгеруіне тұрақсыздық, функциялар түрінде және sklearn интерфейсі бар класс түрінде нөлден жазылған код, sklearn-мен тексеру. 10 бөлім және 7 қадамдық сызба."
   },
   "date": "2026-11-26",
   "reading_time": 25,
   "tags": ["ml-basics"],
   "draft": false,
   "content": {
-    "ru": "content/articles/machine-learning/decision-tree-full-cycle.ru.md"
+    "ru": "content/articles/machine-learning/decision-tree-full-cycle.ru.md",
+    "en": "content/articles/machine-learning/decision-tree-full-cycle.en.md",
+    "kk": "content/articles/machine-learning/decision-tree-full-cycle.kk.md"
   }
 },
     {
   "slug": "random-forest-full-cycle",
   "category": "machine-learning",
   "title": {
-    "ru": "Случайный лес: как неустойчивые деревья дают устойчивый ответ"
+    "ru": "Случайный лес: как неустойчивые деревья дают устойчивый ответ",
+    "en": "Random forest: how unstable trees give a stable answer",
+    "kk": "Кездейсоқ орман: тұрақсыз ағаштар қалай тұрақты жауап береді"
   },
   "description": {
-    "ru": "Случайный лес с нуля на тех же десяти студентах: теорема Кондорсе о голосовании, бутстрэп-выборки и 63,2 %, разные деревья на разных выборках, случайные признаки в узлах, голосование и вероятность, OOB-оценка, эксперимент на синтетических данных, дисперсия среднего, важность признаков, код с нуля и на sklearn."
+    "ru": "Случайный лес с нуля на тех же десяти студентах: теорема Кондорсе о голосовании, бутстрэп-выборки и 63,2 %, разные деревья на разных выборках, случайные признаки в узлах, голосование и вероятность, OOB-оценка, эксперимент на синтетических данных, дисперсия среднего, важность признаков, код с нуля и на sklearn.",
+    "en": "A random forest from scratch on the same ten students: Condorcet’s theorem on voting, bootstrap samples and 63,2 %, different trees on different samples, random features in the nodes, voting and probability, the OOB estimate, an experiment on synthetic data, the variance of an average, feature importance, code from scratch and in sklearn.",
+    "kk": "Сол баяғы он студенттегі нөлден кездейсоқ орман: дауыс беру туралы Кондорсе теоремасы, бутстрэп-таңдамалар және 63,2 %, әртүрлі таңдамалардағы әртүрлі ағаштар, түйіндердегі кездейсоқ белгілер, дауыс беру және ықтималдық, OOB-баға, синтетикалық деректердегі эксперимент, орташаның дисперсиясы, белгілердің маңыздылығы, нөлден және sklearn-де жазылған код."
   },
   "date": "2026-11-26",
   "reading_time": 25,
   "tags": ["ml-basics"],
   "draft": false,
   "content": {
-    "ru": "content/articles/machine-learning/random-forest-full-cycle.ru.md"
+    "ru": "content/articles/machine-learning/random-forest-full-cycle.ru.md",
+    "en": "content/articles/machine-learning/random-forest-full-cycle.en.md",
+    "kk": "content/articles/machine-learning/random-forest-full-cycle.kk.md"
   }
 },
     {
   "slug": "gradient-boosting-full-cycle",
   "category": "machine-learning",
   "title": {
-    "ru": "Градиентный бустинг: деревья, которые исправляют ошибки друг друга"
+    "ru": "Градиентный бустинг: деревья, которые исправляют ошибки друг друга",
+    "en": "Gradient boosting: trees that correct each other’s errors",
+    "kk": "Градиенттік бустинг: бірінің қатесін бірі түзететін ағаштар"
   },
   "description": {
-    "ru": "Градиентный бустинг с нуля на тех же десяти студентах: пни по очереди исправляют ошибки суммы предыдущих, логит и остатки y − p, шаг Ньютона в листьях на оси логита, бустинг на плоскости с остатками-кружками, бустинг как градиентный спуск по прогнозам, переобучение и ранняя остановка, честное сравнение со случайным лесом, AdaBoost и XGBoost, код с нуля и проверка на sklearn."
+    "ru": "Градиентный бустинг с нуля на тех же десяти студентах: пни по очереди исправляют ошибки суммы предыдущих, логит и остатки y − p, шаг Ньютона в листьях на оси логита, бустинг на плоскости с остатками-кружками, бустинг как градиентный спуск по прогнозам, переобучение и ранняя остановка, сравнение со случайным лесом, AdaBoost и XGBoost, код с нуля и проверка на sklearn.",
+    "en": "Gradient boosting from scratch on the same ten students: stumps take turns correcting the errors of the previous sum, the logit and the residuals y − p, the Newton step in the leaves on the logit axis, boosting on a plane with residuals as circles, boosting as gradient descent over predictions, overfitting and early stopping, a comparison with a random forest, AdaBoost and XGBoost, code from scratch and a check in sklearn.",
+    "kk": "Сол баяғы он студентте нөлден құрылған градиенттік бустинг: томарлар кезекпен алдыңғы қосындының қателерін түзетеді, логит және y − p қалдықтары, жапырақтардағы Ньютон қадамы логит осінде, қалдықтары дөңгелекпен көрсетілген жазықтықтағы бустинг, болжамдар бойынша градиенттік түсу ретіндегі бустинг, шамадан тыс үйрену және ерте тоқтату, кездейсоқ орманмен салыстыру, AdaBoost пен XGBoost, нөлден жазылған код және sklearn-де тексеру."
   },
   "date": "2026-11-26",
   "reading_time": 25,
   "tags": ["ml-basics"],
   "draft": false,
   "content": {
-    "ru": "content/articles/machine-learning/gradient-boosting-full-cycle.ru.md"
+    "ru": "content/articles/machine-learning/gradient-boosting-full-cycle.ru.md",
+    "en": "content/articles/machine-learning/gradient-boosting-full-cycle.en.md",
+    "kk": "content/articles/machine-learning/gradient-boosting-full-cycle.kk.md"
   }
 },
     {
   "slug": "regression-tree-full-cycle",
   "category": "machine-learning",
   "title": {
-    "ru": "Дерево регрессии: как оно строится на баллах десяти студентов"
+    "ru": "Дерево регрессии: как оно строится на баллах десяти студентов",
+    "en": "Regression tree: how it is built on the scores of ten students",
+    "kk": "Регрессия ағашы: он студенттің балдарында қалай құрылады"
   },
   "description": {
-    "ru": "Дерево регрессии с нуля: почему в листе среднее, сумма квадратов как мера неоднородности, перебор порогов по уменьшению SSE, рекурсия и ступенчатый прогноз, переобучение на новых студентах, обрезка по стоимости сложности, код с нуля и на sklearn."
+    "ru": "Дерево регрессии с нуля: почему в листе среднее, сумма квадратов как мера неоднородности, перебор порогов по уменьшению SSE, рекурсия и ступенчатый прогноз, переобучение на новых студентах, обрезка по стоимости сложности, код с нуля и на sklearn.",
+    "en": "A regression tree from scratch: why a leaf holds the mean, the sum of squares as a measure of heterogeneity, trying thresholds by SSE reduction, recursion and the step-shaped prediction, overfitting on new students, cost-complexity pruning, and code from scratch and in sklearn.",
+    "kk": "Нөлден регрессия ағашы: жапырақта неге орташа мән тұрады, біртексіздік өлшемі ретінде квадраттар қосындысы, шектерді SSE кемуі бойынша тексеру, рекурсия және баспалдақ болжам, жаңа студенттердегі шамадан тыс үйрену, күрделілік құны бойынша бұтау, нөлден және sklearn-де жазылған код."
   },
   "date": "2026-11-26",
   "reading_time": 20,
   "tags": ["ml-basics"],
   "draft": false,
   "content": {
-    "ru": "content/articles/machine-learning/regression-tree-full-cycle.ru.md"
+    "ru": "content/articles/machine-learning/regression-tree-full-cycle.ru.md",
+    "en": "content/articles/machine-learning/regression-tree-full-cycle.en.md",
+    "kk": "content/articles/machine-learning/regression-tree-full-cycle.kk.md"
   }
 },
     {
   "slug": "classification-metrics-full-cycle",
   "category": "machine-learning",
   "title": {
-    "ru": "Метрики классификации: от матрицы ошибок до ROC и калибровки на десяти студентах"
+    "ru": "Метрики классификации: от матрицы ошибок до ROC и калибровки на десяти студентах",
+    "en": "Classification metrics: from the confusion matrix to ROC and calibration on ten students",
+    "kk": "Классификация метрикалары: он студентте қателер матрицасынан ROC пен калибрлеуге дейін"
   },
   "description": {
-    "ru": "Метрики классификации на ответах случайного леса: почему accuracy обманывает при редком классе, матрица ошибок, precision и recall, порог, F1 и F-бета, ROC-кривая и AUC как доля верных пар, PR-кривая и AP при дисбалансе, log loss, Brier и калибровка, несколько классов, код с нуля и на sklearn."
+    "ru": "Метрики классификации на ответах случайного леса: почему accuracy обманывает при редком классе, матрица ошибок, precision и recall, порог, F1 и F-бета, ROC-кривая и AUC как доля верных пар, PR-кривая и AP при дисбалансе, log loss, Brier и калибровка, несколько классов, код с нуля и на sklearn.",
+    "en": "Classification metrics on the answers of a random forest: why accuracy misleads when a class is rare, the confusion matrix, precision and recall, the threshold, F1 and F-beta, the ROC curve and AUC as the share of correctly ordered pairs, the PR curve and AP under class imbalance, log loss, Brier score and calibration, multiple classes, code from scratch and in sklearn.",
+    "kk": "Кездейсоқ орман жауаптарындағы классификация метрикалары: класс сирек болғанда accuracy неге алдайды, қателер матрицасы, precision мен recall, шекті мән, F1 және F-бета, ROC қисығы мен дұрыс жұптар үлесі ретіндегі AUC, теңгерімсіз деректердегі PR қисығы мен AP, log loss, Brier және калибрлеу, бірнеше класс, нөлден және sklearn-де жазылған код."
   },
   "date": "2026-11-27",
   "reading_time": 30,
   "tags": ["ml-basics"],
   "draft": false,
   "content": {
-    "ru": "content/articles/machine-learning/classification-metrics-full-cycle.ru.md"
+    "ru": "content/articles/machine-learning/classification-metrics-full-cycle.ru.md",
+    "en": "content/articles/machine-learning/classification-metrics-full-cycle.en.md",
+    "kk": "content/articles/machine-learning/classification-metrics-full-cycle.kk.md"
   }
 },
     {
   "slug": "regression-metrics-full-cycle",
   "category": "machine-learning",
   "title": {
-    "ru": "Метрики регрессии: MAE, RMSE, R² и остатки на четырёх квартирах"
+    "ru": "Метрики регрессии: MAE, RMSE, R² и остатки на четырёх квартирах",
+    "en": "Regression metrics: MAE, RMSE, R² and residuals on four apartments",
+    "kk": "Регрессия метрикалары: төрт пәтердегі MAE, RMSE, R² және қалдықтар"
   },
   "description": {
-    "ru": "Метрики регрессии на линейной регрессии из статьи по формам: остатки и почему смещение на обучении равно нулю, MAE, MSE и RMSE на квадратах с разложениями MSE = смещение² + дисперсия и RMSE² = MAE² + Var(|e|), опечатка в цене, лучший постоянный прогноз для каждой метрики, R² и почему он бывает отрицательным, честная проверка leave-one-out, MAPE и WAPE, квантильная потеря, графики остатков, выбросы и выбор функции потерь, код с нуля и на sklearn."
+    "ru": "Метрики регрессии на линейной регрессии из статьи по формам: остатки и почему смещение на обучении равно нулю, MAE, MSE и RMSE на квадратах с разложениями MSE = смещение² + дисперсия и RMSE² = MAE² + Var(|e|), опечатка в цене, лучший постоянный прогноз для каждой метрики, R² и почему он бывает отрицательным, честная проверка leave-one-out, MAPE и WAPE, квантильная потеря, графики остатков, выбросы и выбор функции потерь, код с нуля и на sklearn.",
+    "en": "Regression metrics on the linear regression from the shapes article: residuals and why the bias is zero on training data; MAE, MSE and RMSE as squares, with the decompositions MSE = bias² + variance and RMSE² = MAE² + Var(|e|); a typo in a price; the best constant prediction for each metric; R² and why it can be negative; an honest leave-one-out check; MAPE and WAPE; the pinball loss; residual plots; outliers and the choice of loss function; code from scratch and in sklearn.",
+    "kk": "Пішіндер туралы мақаладағы сызықтық регрессияның метрикалары: қалдықтар және оқытуда ығысудың неге нөлге тең болатыны, квадраттармен көрсетілген MAE, MSE және RMSE, MSE = ығысу² + дисперсия және RMSE² = MAE² + Var(|e|) жіктеулері, бағадағы теру қатесі, әр метрика үшін ең жақсы тұрақты болжам, R² және оның неге теріс болатыны, leave-one-out әділ тексеруі, MAPE және WAPE, квантиль шығыны, қалдықтар графиктері, шектен тыс мәндер және шығын функциясын таңдау, нөлден және sklearn-де жазылған код."
   },
   "date": "2026-11-27",
   "reading_time": 25,
   "tags": ["ml-basics"],
   "draft": false,
   "content": {
-    "ru": "content/articles/machine-learning/regression-metrics-full-cycle.ru.md"
+    "ru": "content/articles/machine-learning/regression-metrics-full-cycle.ru.md",
+    "en": "content/articles/machine-learning/regression-metrics-full-cycle.en.md",
+    "kk": "content/articles/machine-learning/regression-metrics-full-cycle.kk.md"
   }
 },
     {
@@ -1164,17 +1200,23 @@
   "slug": "gradient-descent",
   "category": "under-the-hood",
   "title": {
-    "ru": "Градиентный спуск на двух точках"
+    "ru": "Градиентный спуск на двух точках",
+    "en": "Gradient descent on two points",
+    "kk": "Екі нүктедегі градиенттік түсу"
   },
   "description": {
-    "ru": "Считаем ошибку, смотрим, в какую сторону она растёт, и немного сдвигаем параметры в обратную. Производная и касательная, градиент и карта высот, цикл обучения с SGD и инерцией, шаг спуска для сети и код на NumPy. В большинстве частей есть ползунки."
+    "ru": "Считаем ошибку, смотрим, в какую сторону она растёт, и немного сдвигаем параметры в обратную. Производная и касательная, градиент и карта высот, цикл обучения с SGD и инерцией, шаг спуска для сети и код на NumPy. В большинстве частей есть ползунки.",
+    "en": "We compute the error, see in which direction it grows, and move the parameters slightly the opposite way. The derivative and the tangent, the gradient and the height map, the training loop with SGD and momentum, a descent step for a network, and NumPy code. Most parts have sliders.",
+    "kk": "Қатені есептейміз, оның қай бағытта өсетінін көреміз де, параметрлерді кері бағытқа сәл жылжытамыз. Туынды мен жанама, градиент пен биіктік картасы, SGD мен инерциясы бар оқыту циклі, желіге арналған түсу қадамы және NumPy коды. Бөлімдердің көбінде жүгірткілер бар."
   },
   "date": "2026-09-21",
   "reading_time": 24,
   "tags": ["ml-basics", "deep-learning"],
   "draft": false,
   "content": {
-    "ru": "content/articles/under-the-hood/gradient-descent.ru.md"
+    "ru": "content/articles/under-the-hood/gradient-descent.ru.md",
+    "en": "content/articles/under-the-hood/gradient-descent.en.md",
+    "kk": "content/articles/under-the-hood/gradient-descent.kk.md"
   }
 },
     {
@@ -1542,17 +1584,23 @@
   "slug": "mlp-map",
   "category": "interactive-maps",
   "title": {
-    "ru": "Карта полносвязной сети"
+    "ru": "Карта полносвязной сети",
+    "en": "Map of a Fully Connected Network",
+    "kk": "Толық байланысқан желінің картасы"
   },
   "description": {
-    "ru": "Один полный шаг обучения сети 4 → 8 → 5 → 3 на шести ирисах, на одном холсте: стандартизация, нейрон и слой как умножение матриц, смещение, активация, логиты, softmax, потеря, обратный проход слой за слоем и шаг градиентного спуска. Двадцать шагов; любое число можно навести и посмотреть, активацию и скорость обучения — поменять, а обучение — прокрутить вперёд и увидеть, как падает потеря."
+    "ru": "Один полный шаг обучения сети 4 → 8 → 5 → 3 на шести ирисах, на одном холсте: стандартизация, нейрон и слой как умножение матриц, смещение, активация, логиты, softmax, потеря, обратный проход слой за слоем и шаг градиентного спуска. Двадцать шагов; на любое число можно навести курсор и увидеть его точное значение, активацию и скорость обучения можно поменять, а обучение прокрутить вперёд и увидеть, как падает потеря.",
+    "en": "One full training step of a 4 → 8 → 5 → 3 network on six irises, on a single canvas: standardization, a neuron and a layer as matrix multiplication, bias, activation, logits, softmax, loss, the backward pass layer by layer and a gradient descent step. Twenty steps; you can hover over any number to see its exact value, change the activation and the learning rate, and run training forward to see the loss go down.",
+    "kk": "4 → 8 → 5 → 3 желісін алты иристе оқытудың бір толық қадамы бір кенепте: стандарттау, нейрон мен қабат матрицаларды көбейту ретінде, ығысу, активация, логиттер, softmax, шығын, қабат-қабатымен кері өту және градиенттік түсу қадамы. Жиырма қадам; кез келген санға меңзерді апарып, дәл мәнін көруге, активация мен оқыту жылдамдығын өзгертуге, оқытуды алға жүргізіп, шығынның қалай төмендейтінін байқауға болады."
   },
   "date": "2026-09-25",
   "reading_time": 15,
   "tags": ["deep-learning", "ml-basics"],
   "draft": false,
   "content": {
-    "ru": "content/articles/interactive-maps/mlp-map.ru.md"
+    "ru": "content/articles/interactive-maps/mlp-map.ru.md",
+    "en": "content/articles/interactive-maps/mlp-map.en.md",
+    "kk": "content/articles/interactive-maps/mlp-map.kk.md"
   }
 },
     {
@@ -1576,17 +1624,23 @@
   "slug": "cnn-map",
   "category": "interactive-maps",
   "title": {
-    "ru": "Карта свёрточной сети"
+    "ru": "Карта свёрточной сети",
+    "en": "Map of a Convolutional Network",
+    "kk": "Орама желісінің картасы"
   },
   "description": {
-    "ru": "Один полный шаг обучения свёрточной сети на шести рукописных цифрах 8 × 8, на одном холсте: ядро и скользящее окно, несколько фильтров, ReLU, вторая свёртка во всю глубину, max pooling, flatten, Dense и softmax, затем обратный проход — градиент ядра как сумма по всем позициям — и шаг градиентного спуска. Двадцать шагов; окно свёртки можно прокрутить, любую клетку — навести и увидеть, из какого окна она посчитана, а обучение — прогнать вперёд."
+    "ru": "Один полный шаг обучения свёрточной сети на шести рукописных цифрах 8 × 8, на одном холсте: ядро и скользящее окно, несколько фильтров, ReLU, вторая свёртка во всю глубину, max pooling, flatten, Dense и softmax, затем обратный проход с градиентом ядра как суммой по всем позициям и шаг градиентного спуска. Двадцать шагов; окно свёртки можно прокрутить, на любую клетку навести курсор и увидеть, из какого окна она посчитана, а обучение прогнать вперёд.",
+    "en": "One full training step of a convolutional network on six handwritten digits of size 8 × 8, on a single canvas: the kernel and the sliding window, several filters, ReLU, a second convolution through the full depth, max pooling, flatten, Dense and softmax, then the backward pass with the kernel gradient as a sum over all positions, and a gradient descent step. Twenty steps; you can scroll the convolution window, hover over any cell to see which window it was computed from, and run training forward.",
+    "kk": "8 × 8 өлшемді алты қолжазба цифрда орама желісін оқытудың бір толық қадамы бір кенепте: ядро мен жылжымалы терезе, бірнеше фильтр, ReLU, бүкіл тереңдікті қамтитын екінші орама, max pooling, flatten, Dense және softmax, содан кейін ядро градиенті барлық позиция бойынша қосынды болатын кері өту және градиенттік түсу қадамы. Жиырма қадам; орама терезесін жылжытуға, кез келген ұяшыққа меңзерді апарып, оның қай терезеден есептелгенін көруге, оқытуды алға жүргізуге болады."
   },
   "date": "2026-09-25",
   "reading_time": 15,
   "tags": ["deep-learning", "computer-vision"],
   "draft": false,
   "content": {
-    "ru": "content/articles/interactive-maps/cnn-map.ru.md"
+    "ru": "content/articles/interactive-maps/cnn-map.ru.md",
+    "en": "content/articles/interactive-maps/cnn-map.en.md",
+    "kk": "content/articles/interactive-maps/cnn-map.kk.md"
   }
 },
     {
