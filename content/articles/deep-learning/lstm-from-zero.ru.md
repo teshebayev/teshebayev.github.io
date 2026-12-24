@@ -19,7 +19,7 @@
   .prose .lstm-table table { margin: 0; }
   .prose .lstm-table td:not(:first-child) { white-space: nowrap; }
   .prose .worked-trace-note:empty { display: none; }
-  .prose .worked-trace-row:has(.worked-trace-note:empty) { grid-template-columns: 84px minmax(0, 1fr); }
+  @media (min-width: 761px) and (max-width: 820px) { .prose .worked-trace-row:has(.worked-trace-note:empty) { grid-template-columns: max-content minmax(0, 1fr); } }
   .prose .math-display { width: 0; min-width: 100%; box-sizing: border-box; }
   .prose .stage, .prose .slider-stage, .prose .worked-example, .prose .lstm-chart { width: 0; min-width: 100%; box-sizing: border-box; }
   .prose .stage-figure .is-focus .svg-math > span:not(.katex) { font-weight: 700; }
@@ -88,7 +88,7 @@
 <div class="worked-trace-row"><div class="worked-trace-name">такт 3</div><div class="math-display worked-trace-math" data-tex="1-h_3^2=\left(0{,}9245;\ 0{,}8995\right),\qquad (1;\,0)\odot\left(0{,}9245;\ 0{,}8995\right)=\left(0{,}9245;\ 0{,}0000\right)"></div><div class="worked-trace-note">производная tanh на третьем такте</div></div>
 <div class="worked-trace-row"><div class="worked-trace-name">в h₂</div><div class="math-display worked-trace-math" data-tex="dh_2=\left(0{,}9245;\ 0{,}0000\right)\,W_{hh}^{\top}=\left(0{,}3698;\ 0{,}0924\right)"></div><div class="worked-trace-note">строка на матрицу: <span class="math-inline" data-tex="0{,}9245\cdot0{,}4 = 0{,}3698"></span> и <span class="math-inline" data-tex="0{,}9245\cdot0{,}1 = 0{,}0924"></span></div></div>
 <div class="worked-trace-row"><div class="worked-trace-name">такт 2</div><div class="math-display worked-trace-math" data-tex="1-h_2^2=\left(0{,}8090;\ 0{,}8140\right),\qquad dh_2\odot(1-h_2^2)=\left(0{,}2992;\ 0{,}0752\right)"></div><div class="worked-trace-note"></div></div>
-<div class="worked-trace-row"><div class="worked-trace-name">в h₁</div><div class="math-display worked-trace-math" data-tex="dh_1=\left(0{,}2992;\ 0{,}0752\right)\,W_{hh}^{\top}=\left(0{,}1046;\ 0{,}0675\right)"></div><div class="worked-trace-note">от единицы осталось <span class="math-inline" data-tex="0{,}1046"></span>, в 9,6 раз меньше</div></div>
+<div class="worked-trace-row"><div class="worked-trace-name">в h₁</div><div class="math-display worked-trace-math" data-tex="dh_1=\left(0{,}2992;\ 0{,}0752\right)\,W_{hh}^{\top}=\left(0{,}1046;\ 0{,}0675\right)"></div><div class="worked-trace-note">от единицы осталось <span class="math-inline" data-tex="0{,}1046"></span>, в 9,6 раза меньше</div></div>
 </div>
 </div>
 
@@ -143,10 +143,7 @@
 <figure class="lstm-chart"><svg viewBox="0 0 680 420" role="img" aria-label="Кривые обучения RNN и LSTM на задаче с памятью длины 50"><line x1="70" y1="360" x2="650" y2="360" class="ls-grid"/><text x="62" y="364" text-anchor="end" class="ls-tick">0,0</text><line x1="70" y1="280" x2="650" y2="280" class="ls-grid"/><text x="62" y="284" text-anchor="end" class="ls-tick">0,2</text><line x1="70" y1="200" x2="650" y2="200" class="ls-grid"/><text x="62" y="204" text-anchor="end" class="ls-tick">0,4</text><line x1="70" y1="120" x2="650" y2="120" class="ls-grid"/><text x="62" y="124" text-anchor="end" class="ls-tick">0,6</text><line x1="70" y1="40" x2="650" y2="40" class="ls-grid"/><text x="62" y="44" text-anchor="end" class="ls-tick">0,8</text><text x="70" y="380" text-anchor="middle" class="ls-tick">0</text><text x="166.67" y="380" text-anchor="middle" class="ls-tick">500</text><text x="263.33" y="380" text-anchor="middle" class="ls-tick">1000</text><text x="360" y="380" text-anchor="middle" class="ls-tick">1500</text><text x="456.67" y="380" text-anchor="middle" class="ls-tick">2000</text><text x="553.33" y="380" text-anchor="middle" class="ls-tick">2500</text><text x="650" y="380" text-anchor="middle" class="ls-tick">3000</text><line x1="70" y1="82.74" x2="650" y2="82.74" stroke="#5E5850" stroke-width="1.4" stroke-dasharray="6 5"/><text x="646" y="74.74" text-anchor="end" class="ls-tick">ln 2 = 0,693: угадывание наугад</text><line x1="70" y1="360" x2="650" y2="360" class="ls-axis"/><line x1="70" y1="40" x2="70" y2="360" class="ls-axis"/><text x="650" y="404" text-anchor="end" class="ls-cap">шаг обучения</text><text x="70" y="26" class="ls-cap">ошибка на батче, T = 50</text><path d="M70 84.78 L74.83 84.89 L79.67 83.89 L84.5 83.18 L89.33 83.08 L94.17 83.43 L99 83.19 L103.83 83.7 L108.67 83.51 L113.5 83.02 L118.33 83.35 L123.17 83.58 L128 83.92 L132.83 83.33 L137.67 83.25 L142.5 83.03 L147.33 83.23 L152.17 83.33 L157 83.51 L161.83 83.55 L166.67 82.66 L171.5 82.48 L176.33 82.59 L181.17 82.95 L186 83.12 L190.83 83.94 L195.67 84.17 L200.5 83.48 L205.33 82.46 L210.17 81.93 L215 81.44 L219.83 81.27 L224.67 81.71 L229.5 81.67 L234.33 81.55 L239.17 81.94 L244 82.48 L248.83 82.42 L253.67 81.98 L258.5 81.66 L263.33 82.08 L268.17 82.18 L273 83.26 L277.83 83.56 L282.67 83.19 L287.5 83.08 L292.33 82.65 L297.17 82.94 L302 82.2 L306.83 82.34 L311.67 82.23 L316.5 81.88 L321.33 82.55 L326.17 82.71 L331 82.8 L335.83 82.86 L340.67 82.73 L345.5 81.95 L350.33 82.17 L355.17 81.94 L360 82.28 L364.83 82.7 L369.67 82.71 L374.5 82.88 L379.33 82.73 L384.17 82.96 L389 82.53 L393.83 82.27 L398.67 81.89 L403.5 81.84 L408.33 82.18 L413.17 82.97 L418 83.58 L422.83 83.47 L427.67 83.16 L432.5 82.65 L437.33 82.23 L442.17 82.76 L447 83.06 L451.83 82.88 L456.67 83.47 L461.5 83.08 L466.33 83.77 L471.17 83.76 L476 83.11 L480.83 82.47 L485.67 81.83 L490.5 81.94 L495.33 82.57 L500.17 83.17 L505 83.21 L509.83 83.18 L514.67 82.56 L519.5 81.85 L524.33 81.8 L529.17 81.74 L534 81.95 L538.83 82.52 L543.67 82.47 L548.5 82.72 L553.33 83.37 L558.17 83.09 L563 83 L567.83 82.9 L572.67 82.09 L577.5 82.68 L582.33 82.65 L587.17 82.65 L592 82.69 L596.83 82.33 L601.67 82.21 L606.5 82.22 L611.33 82.4 L616.17 82.05 L621 82.85 L625.83 83.2 L630.67 82.96 L635.5 83.2 L640.33 82.05 L645.17 81.8" fill="none" stroke="#C30B0A" stroke-width="3" stroke-linejoin="round"/><path d="M70 67.23 L74.83 76.44 L79.67 78.96 L84.5 79.67 L89.33 84.45 L94.17 84.53 L99 84.14 L103.83 84.56 L108.67 83.78 L113.5 83.41 L118.33 83.62 L123.17 83.74 L128 84.17 L132.83 83.72 L137.67 83.27 L142.5 82.98 L147.33 83.13 L152.17 83.19 L157 83.62 L161.83 83.81 L166.67 82.9 L171.5 82.65 L176.33 82.46 L181.17 82.38 L186 82.67 L190.83 83.2 L195.67 83.25 L200.5 83.07 L205.33 82.25 L210.17 81.96 L215 81.77 L219.83 81.61 L224.67 82.06 L229.5 82.07 L234.33 82.07 L239.17 82.25 L244 82.61 L248.83 82.55 L253.67 82.41 L258.5 82.42 L263.33 82.66 L268.17 82.97 L273 83.68 L277.83 83.73 L282.67 83.48 L287.5 83.08 L292.33 82.63 L297.17 82.79 L302 82.26 L306.83 82.15 L311.67 82.16 L316.5 81.9 L321.33 82.35 L326.17 82.59 L331 82.7 L335.83 82.78 L340.67 82.68 L345.5 82.52 L350.33 82.64 L355.17 82.68 L360 82.98 L364.83 83.09 L369.67 83.1 L374.5 83.03 L379.33 82.87 L384.17 82.95 L389 82.48 L393.83 82.24 L398.67 81.81 L403.5 81.74 L408.33 82.1 L413.17 82.82 L418 83.5 L422.83 83.06 L427.67 83.03 L432.5 82.52 L437.33 82.22 L442.17 83.16 L447 83.17 L451.83 83.19 L456.67 83.55 L461.5 83.18 L466.33 83.79 L471.17 83.67 L476 83.23 L480.83 82.82 L485.67 81.99 L490.5 82.04 L495.33 82.6 L500.17 82.91 L505 83.11 L509.83 83.23 L514.67 82.78 L519.5 82.43 L524.33 82.46 L529.17 82.23 L534 82.19 L538.83 82.41 L543.67 82.35 L548.5 82.58 L553.33 83.23 L558.17 83.47 L563 83.49 L567.83 83.39 L572.67 82.66 L577.5 82.71 L582.33 82.63 L587.17 82.69 L592 82.72 L596.83 82.39 L601.67 82.31 L606.5 82.37 L611.33 82.5 L616.17 82.3 L621 82.62 L625.83 82.52 L630.67 82.17 L635.5 82.47 L640.33 82.28 L645.17 82.4" fill="none" stroke="#8FB3DC" stroke-width="3" stroke-linejoin="round"/><path d="M70 71.15 L74.83 78.3 L79.67 80.03 L84.5 80.16 L89.33 83.71 L94.17 83.43 L99 81.84 L103.83 82.51 L108.67 82.51 L113.5 82.37 L118.33 83.51 L123.17 83.78 L128 83.67 L132.83 83.25 L137.67 83.01 L142.5 82.65 L147.33 82.56 L152.17 82.64 L157 82.99 L161.83 82.96 L166.67 82.38 L171.5 81.62 L176.33 82.04 L181.17 82.63 L186 82.61 L190.83 84.03 L195.67 84.05 L200.5 83.27 L205.33 82.07 L210.17 81.55 L215 81.05 L219.83 80.76 L224.67 81.52 L229.5 81.39 L234.33 81.12 L239.17 81.64 L244 82.4 L248.83 82.41 L253.67 81.57 L258.5 81.1 L263.33 81.51 L268.17 81.44 L273 83.31 L277.83 83.71 L282.67 83.15 L287.5 109.58 L292.33 177.82 L297.17 246.98 L302 316.17 L306.83 359.06 L311.67 359.51 L316.5 359.61 L321.33 359.64 L326.17 359.68 L331 359.72 L335.83 359.75 L340.67 359.77 L345.5 359.79 L350.33 359.81 L355.17 359.83 L360 359.85 L364.83 359.86 L369.67 359.87 L374.5 359.87 L379.33 359.88 L384.17 359.88 L389 359.9 L393.83 359.9 L398.67 359.91 L403.5 359.91 L408.33 359.91 L413.17 359.92 L418 359.92 L422.83 359.92 L427.67 359.93 L432.5 359.93 L437.33 359.94 L442.17 359.94 L447 359.94 L451.83 359.94 L456.67 359.94 L461.5 359.95 L466.33 359.95 L471.17 359.95 L476 359.95 L480.83 359.95 L485.67 359.96 L490.5 359.96 L495.33 359.96 L500.17 359.96 L505 359.96 L509.83 359.96 L514.67 359.96 L519.5 359.97 L524.33 359.97 L529.17 359.97 L534 359.97 L538.83 359.97 L543.67 359.97 L548.5 359.97 L553.33 359.97 L558.17 359.97 L563 359.97 L567.83 359.97 L572.67 359.97 L577.5 359.97 L582.33 359.98 L587.17 359.98 L592 359.98 L596.83 359.98 L601.67 359.98 L606.5 359.98 L611.33 359.98 L616.17 359.98 L621 359.98 L625.83 359.98 L630.67 359.98 L635.5 359.98 L640.33 359.98 L645.17 359.98" fill="none" stroke="#3576C0" stroke-width="3" stroke-linejoin="round"/><rect x="430" y="220" width="22" height="5" fill="#C30B0A"/><foreignObject x="460" y="212" width="200" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:14px;color:#111111;font-weight:400"><span>RNN</span></div></foreignObject><rect x="430" y="246" width="22" height="5" fill="#8FB3DC"/><foreignObject x="460" y="238" width="200" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:14px;color:#111111;font-weight:400"><span>LSTM, <span data-tex="b_f=1"></span></span></div></foreignObject><rect x="430" y="272" width="22" height="5" fill="#3576C0"/><foreignObject x="460" y="264" width="200" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:14px;color:#111111;font-weight:400"><span>LSTM, <span data-tex="b_f=3"></span></span></div></foreignObject></svg></figure>
 
 <p>
-  Почему так, видно по множителю градиента. У RNN за такт он равен примерно <span class="math-inline" data-tex="\gamma"></span>, норме якобиана, а у памяти LSTM равен значению
-  ворот забывания <span class="math-inline" data-tex="f"></span>. Подвигайте оба. При <span class="math-inline" data-tex="\gamma = 0{,}9"></span> до 1 % сигнал доживает за 44 такта, при <span class="math-inline" data-tex="f = 0{,}95"></span> за 90,
-  при <span class="math-inline" data-tex="f = 0{,}99"></span> за 459. Важно, кто выбирает это число: <span class="math-inline" data-tex="\gamma"></span> складывается из весов и состояний и не управляется
-  напрямую, а <span class="math-inline" data-tex="f"></span> считает отдельный обучаемый слой, и сеть может поставить его близко к единице только там, где нужно помнить.
+  Почему так, видно по множителю градиента. У RNN за такт он равен примерно <span class="math-inline" data-tex="\gamma"></span>, норме якобиана, а у памяти LSTM равен значению ворот забывания <span class="math-inline" data-tex="f"></span>. Подвигайте оба. При <span class="math-inline" data-tex="\gamma = 0{,}9"></span> до 1 % сигнал доживает за 44 такта, при <span class="math-inline" data-tex="f = 0{,}95"></span> за 90, при <span class="math-inline" data-tex="f = 0{,}99"></span> за 459. Эти числа получаются по-разному: <span class="math-inline" data-tex="\gamma"></span> складывается из весов и состояний и не управляется напрямую, а <span class="math-inline" data-tex="f"></span> считает отдельный обучаемый слой, и сеть может поставить его близко к единице только там, где нужно помнить.
 </p>
 
 <div class="slider-stage" id="decayLive">
@@ -193,8 +190,7 @@
 ## Часть 2. Вторая линия: память, которая обновляется сложением
 
 <p>
-  Соберём LSTM из ячейки RNN по одной детали. Каждая деталь отвечает на конкретную проблему предыдущей версии, поэтому
-  ни одна из них не выглядит случайной.
+  Соберём LSTM из ячейки RNN по одной детали. Каждая деталь решает конкретную проблему предыдущей версии.
 </p>
 
 <div class="stage" id="stageMorph" tabindex="0">
@@ -226,7 +222,7 @@
     <div class="step-panel" data-on="cell hin cand rnnpath" data-focus="cand">
       <div class="step-kicker">Шаг 1 · ячейка RNN</div>
       <h4>Начинаем с обычной ячейки RNN</h4>
-      <div class="math-display" data-tex="h_t=\tanh\left(x_tW_{xh}+h_{t-1}W_{hh}+b_h\right)"></div><p>Нарисуем ячейку RNN в той же раскладке, в которой дальше будет LSTM. Блок <span class="math-inline" data-tex="g"></span> и есть вся старая ячейка: склейка входа и памяти, умножение на матрицы и <span class="math-inline" data-tex="\tanh"></span>. Его результат и есть новое состояние <span class="math-inline" data-tex="h_t"></span>. Остальные детали пока бледные: их мы добавим по одной.</p>
+      <div class="math-display" data-tex="h_t=\tanh\left(x_tW_{xh}+h_{t-1}W_{hh}+b_h\right)"></div><p>Нарисуем ячейку RNN в той же раскладке, в которой дальше будет LSTM. Блок <span class="math-inline" data-tex="g"></span> и есть вся старая ячейка: склейка входа и памяти, умножение на матрицы и <span class="math-inline" data-tex="\tanh"></span>. Его результат становится новым состоянием <span class="math-inline" data-tex="h_t"></span>. Остальные детали пока бледные: их мы добавим по одной.</p>
     </div>
     <div class="step-panel" data-on="cell hin cand rnnpath redpath" data-focus="redpath">
       <div class="step-kicker">Шаг 2 · где теряется градиент</div>
@@ -236,7 +232,7 @@
     <div class="step-panel" data-on="cell hin cline cand plus tanhc hout" data-focus="cline plus">
       <div class="step-kicker">Шаг 3 · вторая линия</div>
       <h4>Добавим память, которая обновляется сложением</h4>
-      <div class="math-display" data-tex="\begin{gathered}c_t=c_{t-1}+g_t,\qquad h_t=\tanh(c_t)\\g_t=\tanh\left(x_tW_{xg}+h_{t-1}W_{hg}+b_g\right)\end{gathered}"></div><p>Протянем через ячейку вторую линию, вектор <span class="math-inline" data-tex="c_t"></span> той же длины <span class="math-inline" data-tex="H"></span>. Ячейка не перезаписывает его, а прибавляет к нему результат старой ячейки: <span class="math-inline" data-tex="c_t = c_{t-1} + g_t"></span>. Производная суммы по <span class="math-inline" data-tex="c_{t-1}"></span> равна единице, поэтому градиент по этой линии идёт назад без ослабления. Наружу пока выдаём <span class="math-inline" data-tex="h_t = \tanh(c_t)"></span>.</p><p>У такой памяти беда: она только копится. Через сотню тактов в <span class="math-inline" data-tex="c"></span> лежит сумма ста векторов, и стереть старое нечем.</p>
+      <div class="math-display" data-tex="\begin{gathered}c_t=c_{t-1}+g_t,\qquad h_t=\tanh(c_t)\\g_t=\tanh\left(x_tW_{xg}+h_{t-1}W_{hg}+b_g\right)\end{gathered}"></div><p>Протянем через ячейку вторую линию, вектор <span class="math-inline" data-tex="c_t"></span> той же длины <span class="math-inline" data-tex="H"></span>. Ячейка не перезаписывает его, а прибавляет к нему результат старой ячейки: <span class="math-inline" data-tex="c_t = c_{t-1} + g_t"></span>. Производная суммы по <span class="math-inline" data-tex="c_{t-1}"></span> равна единице, поэтому градиент по этой линии идёт назад без ослабления. Наружу пока выдаём <span class="math-inline" data-tex="h_t = \tanh(c_t)"></span>.</p><p>У такой памяти есть недостаток: она только копится. Через сотню тактов в <span class="math-inline" data-tex="c"></span> лежит сумма ста векторов, и стереть старое нечем.</p>
     </div>
     <div class="step-panel" data-on="cell hin cline cand plus tanhc hout forget" data-focus="forget">
       <div class="step-kicker">Шаг 4 · ворота забывания</div>
@@ -256,7 +252,7 @@
     <div class="step-panel" data-on="cell hin cline cand plus tanhc hout forget input ogate yout" data-focus="hout cline">
       <div class="step-kicker">Шаг 7 · вся ячейка</div>
       <h4>В следующий такт идут два вектора</h4>
-      <div class="math-display" data-tex="(c_{t-1},\,h_{t-1},\,x_t)\;\longrightarrow\;(c_t,\,h_t),\qquad z_t=h_tW_{hy}+b_y"></div><p>Ячейка собрана: четыре слоя (три ворот и кандидат) смотрят на один и тот же вход <span class="math-inline" data-tex="[x_t, h_{t-1}]"></span>, а два поэлементных умножения и одно сложение соединяют их результаты. Между тактами передаются <span class="math-inline" data-tex="c_t"></span> и <span class="math-inline" data-tex="h_t"></span>. Выходной слой, softmax и кросс-энтропия остаются такими же, как в RNN: они смотрят только на <span class="math-inline" data-tex="h_t"></span>.</p>
+      <div class="math-display" data-tex="(c_{t-1},\,h_{t-1},\,x_t)\;\longrightarrow\;(c_t,\,h_t),\qquad z_t=h_tW_{hy}+b_y"></div><p>Ячейка собрана: четыре слоя (трое ворот и кандидат) смотрят на один и тот же вход <span class="math-inline" data-tex="[x_t, h_{t-1}]"></span>, а два поэлементных умножения и одно сложение соединяют их результаты. Между тактами передаются <span class="math-inline" data-tex="c_t"></span> и <span class="math-inline" data-tex="h_t"></span>. Выходной слой, softmax и кросс-энтропия остаются такими же, как в RNN: они смотрят только на <span class="math-inline" data-tex="h_t"></span>.</p>
     </div>
     <div class="step-panel" data-on="cell hin cline cand plus tanhc hout forget input ogate yout cpath" data-focus="cline">
       <div class="step-kicker">Шаг 8 · зачем всё это</div>
@@ -299,8 +295,7 @@ h_t&=o_t\odot\tanh(c_t)&&\text{выход}
 ## Часть 3. Ворота по одному: первый такт на числах
 
 <p>
-  Ворота устроены как обычный полносвязный слой с сигмоидой на выходе. Именно сигмоида делает из слоя «ворота»: её значения лежат
-  между 0 и 1, и их можно понимать как долю, которую нужно пропустить.
+  Ворота устроены как обычный полносвязный слой с сигмоидой на выходе. Воротами слой делает сигмоида: её значения лежат между 0 и 1, и их можно понимать как долю, которую нужно пропустить.
 </p>
 
 <div class="callout-blue">
@@ -361,9 +356,7 @@ h_t&=o_t\odot\tanh(c_t)&&\text{выход}
 <div class="callout-blue">
 <p><strong>Справка: поэлементное произведение ⊙</strong></p>
 <p>
-  Запись <span class="math-inline" data-tex="u \odot v"></span> значит, что векторы той же длины перемножаются по координатам: <span class="math-inline" data-tex="(0{,}5;\,2) \odot (4;\,0{,}1) = (2;\,0{,}2)"></span>.
-  Это не скалярное произведение (там результат состоит из одного числа) и не умножение на матрицу. Когда ворота
-  <span class="math-inline" data-tex="f = (1;\,0)"></span> умножаются на память <span class="math-inline" data-tex="c = (0{,}7;\,-0{,}3)"></span>, первая координата сохраняется, вторая обнуляется: <span class="math-inline" data-tex="(0{,}7;\,0)"></span>.
+  Запись <span class="math-inline" data-tex="u \odot v"></span> значит, что векторы одинаковой длины перемножаются по координатам: <span class="math-inline" data-tex="(0{,}5;\,2) \odot (4;\,0{,}1) = (2;\,0{,}2)"></span>. Это не скалярное произведение (там результат состоит из одного числа) и не умножение на матрицу. Когда ворота <span class="math-inline" data-tex="f = (1;\,0)"></span> умножаются на память <span class="math-inline" data-tex="c = (0{,}7;\,-0{,}3)"></span>, первая координата сохраняется, вторая обнуляется: <span class="math-inline" data-tex="(0{,}7;\,0)"></span>.
 </p>
 </div>
 
@@ -416,7 +409,7 @@ h_t&=o_t\odot\tanh(c_t)&&\text{выход}
     <div class="step-panel" data-on="cell hin cline forget input cand" data-focus="cand">
       <div class="step-kicker">Шаг 4 · кандидат</div>
       <h4><span class="math-inline" data-tex="g_1"></span> и есть старая ячейка RNN</h4>
-      <div class="math-display" data-tex="\begin{gathered}g_1=\tanh\left(x_1W_{xg}+h_0W_{hg}+b_g\right)\\a_g=\left(0{,}5;\ -0{,}4\right)+\left(0{,}1;\ -0{,}1\right)=\left(0{,}6;\ -0{,}5\right)\\g_1=\tanh(a_g)=\left(0{,}5370;\ -0{,}4621\right)\end{gathered}"></div><p>Веса кандидата мы взяли из статьи про RNN: <span class="math-inline" data-tex="W_{xg}=W_{xh}"></span>, <span class="math-inline" data-tex="W_{hg}=W_{hh}"></span>, <span class="math-inline" data-tex="b_g=b_h"></span>. Поэтому <span class="math-inline" data-tex="g_1"></span> совпадает с <span class="math-inline" data-tex="h_1"></span> из той статьи до последней цифры: <span class="math-inline" data-tex="(0{,}5370;\,-0{,}4621)"></span>. LSTM не выбрасывает ячейку RNN, она оставляет её внутри и окружает тремя воротами.</p>
+      <div class="math-display" data-tex="\begin{gathered}g_1=\tanh\left(x_1W_{xg}+h_0W_{hg}+b_g\right)\\a_g=\left(0{,}5;\ -0{,}4\right)+\left(0{,}1;\ -0{,}1\right)=\left(0{,}6;\ -0{,}5\right)\\g_1=\tanh(a_g)=\left(0{,}5370;\ -0{,}4621\right)\end{gathered}"></div><p>Веса кандидата мы взяли из статьи про RNN: <span class="math-inline" data-tex="W_{xg}=W_{xh}"></span>, <span class="math-inline" data-tex="W_{hg}=W_{hh}"></span>, <span class="math-inline" data-tex="b_g=b_h"></span>. Поэтому <span class="math-inline" data-tex="g_1"></span> совпадает с <span class="math-inline" data-tex="h_1"></span> из той статьи до последней цифры: <span class="math-inline" data-tex="(0{,}5370;\,-0{,}4621)"></span>. LSTM оставляет ячейку RNN внутри и окружает её тремя воротами.</p>
     </div>
     <div class="step-panel" data-on="cell hin cline forget input cand plus" data-focus="plus input">
       <div class="step-kicker">Шаг 5 · обновление памяти</div>
@@ -501,7 +494,7 @@ h_t&=o_t\odot\tanh(c_t)&&\text{выход}
 <div class="worked-trace-row"><div class="worked-trace-name">вероятность</div><div class="math-display worked-trace-math" data-tex="\hat y_1(\text{you})=\frac{0{,}9184}{4{,}0004}=0{,}2296"></div><div class="worked-trace-note"></div></div>
 <div class="worked-trace-row"><div class="worked-trace-name">ошибка</div><div class="math-display worked-trace-math" data-tex="l_1=-\ln 0{,}2296=1{,}4715"></div><div class="worked-trace-note">у RNN на этом такте было 1,9253</div></div>
 </div>
-<p class="worked-reading">Логиты почти равны, и вероятности близки к 1/4: малое <span class="math-inline" data-tex="h_1"></span> мало сдвигает выход. Обучение как раз и должно сделать <span class="math-inline" data-tex="h"></span> информативным.</p>
+<p class="worked-reading">Логиты почти равны, и вероятности близки к 1/4: малое <span class="math-inline" data-tex="h_1"></span> мало сдвигает выход. Информативным <span class="math-inline" data-tex="h"></span> должно сделать обучение.</p>
 </div>
 
 ## Часть 4. Forward на всей фразе
@@ -658,8 +651,8 @@ h_t&=o_t\odot\tanh(c_t)&&\text{выход}
 </p>
 
 <div class="math-display" data-tex="\begin{aligned}
-dh_t&amp;=dz_tW_{hy}^{\top}+\textstyle\sum_{k}da_{k,t+1}W_{hk}^{\top}&amp;&amp;\text{своё + из такта }t+1\\
-dc_t&amp;=dh_t\odot o_t\odot\left(1-\tanh^2c_t\right)+dc_{t+1}\odot f_{t+1}&amp;&amp;\text{через }h_t\text{ + по линии памяти}\\
+dh_t&amp;=dz_tW_{hy}^{\top}+\textstyle\sum_{k}da_{k,t+1}W_{hk}^{\top}&amp;&amp;\text{своё + из }t+1\\
+dc_t&amp;=dh_t\odot o_t\odot\left(1-\tanh^2c_t\right)+dc_{t+1}\odot f_{t+1}&amp;&amp;\text{через }h_t\text{ + память}\\
 da_{o,t}&amp;=dh_t\odot\tanh c_t\odot o_t(1-o_t)\\
 da_{f,t}&amp;=dc_t\odot c_{t-1}\odot f_t(1-f_t)\\
 da_{i,t}&amp;=dc_t\odot g_t\odot i_t(1-i_t)\\
@@ -745,12 +738,12 @@ da_{g,t}&amp;=dc_t\odot i_t\odot\left(1-g_t^2\right)
     <div class="step-panel" data-on="lines cell1 cell2 cell3 out1 out2 out3 v1 v2 v3" data-focus="cell1 cell2 cell3">
       <div class="step-kicker">Шаг 7 · градиенты весов</div>
       <h4>Веса общие, поэтому вклады тактов складываются</h4>
-      <div class="math-display" data-tex="\begin{gathered}dW_{xk}=\sum_t x_t^{\top}da_{k,t},\qquad dW_{hk}=\sum_t h_{t-1}^{\top}da_{k,t},\qquad db_k=\sum_t da_{k,t}\\db_f=\left(-0{,}0065;\ 0{,}0022\right),\quad db_i=\left(0{,}0012;\ 0{,}0053\right)\\db_g=\left(-0{,}0286;\ -0{,}1169\right),\quad db_o=\left(-0{,}0042;\ 0{,}0124\right)\end{gathered}"></div><p>Все такты используют одни и те же матрицы, поэтому градиент каждой матрицы равен сумме вкладов тактов. Формула та же, что у RNN, только повторяется для четырёх слоёв: вход такта, транспонированный, умножить на градиент предактивации. Для сдвигов достаточно сложить <span class="math-inline" data-tex="da"></span> по тактам: это суммы строк таблиц выше.</p>
+      <div class="math-display" data-tex="\begin{gathered}dW_{xk}=\sum_t x_t^{\top}da_{k,t},\qquad dW_{hk}=\sum_t h_{t-1}^{\top}da_{k,t},\qquad db_k=\sum_t da_{k,t}\\db_f=\left(-0{,}0065;\ 0{,}0022\right),\quad db_i=\left(0{,}0012;\ 0{,}0053\right)\\db_g=\left(-0{,}0286;\ -0{,}1169\right),\quad db_o=\left(-0{,}0042;\ 0{,}0124\right)\end{gathered}"></div><p>Все такты используют одни и те же матрицы, поэтому градиент каждой матрицы равен сумме вкладов тактов. Формула та же, что у RNN, только повторяется для четырёх слоёв: вход такта, транспонированный, умножить на градиент предактивации. Для сдвигов достаточно сложить <span class="math-inline" data-tex="da"></span> по тактам: это суммы строк таблицы после сцены.</p>
     </div>
     <div class="step-panel" data-on="lines cell1 cell2 cell3 out1 out2 out3 v1 v2 v3" data-focus="lines v1 v2">
       <div class="step-kicker">Шаг 8 · два пути назад</div>
       <h4>По верхней линии остаётся только произведение <span class="math-inline" data-tex="f"></span></h4>
-      <div class="math-display" data-tex="\begin{gathered}dc_3\odot f_3\odot f_2\\=\left(-0{,}0063;\ -0{,}0579\right)\odot\left(0{,}8401;\ 0{,}7543\right)\odot\left(0{,}6650;\ 0{,}8155\right)\\=\left(-0{,}0035;\ -0{,}0356\right)\end{gathered}"></div><p>Проследим, как ошибка третьего такта доходит до памяти первого по верхней линии: <span class="math-inline" data-tex="dc_3"></span> умножается на <span class="math-inline" data-tex="f_3"></span>, потом на <span class="math-inline" data-tex="f_2"></span>. Никаких матриц, никаких производных <span class="math-inline" data-tex="\tanh"></span>: только значения ворот забывания, которые сеть выбирает сама. В нашем примере они 0,67–0,84, и за два такта сигнал ослабевает примерно вдвое. Если ворота держат 0,99, за сто тактов остаётся <span class="math-inline" data-tex="0{,}99^{100}\approx0{,}37"></span>.</p>
+      <div class="math-display" data-tex="\begin{gathered}dc_3\odot f_3\odot f_2\\=\left(-0{,}0063;\ -0{,}0579\right)\odot\left(0{,}8401;\ 0{,}7543\right)\odot\left(0{,}6650;\ 0{,}8155\right)\\=\left(-0{,}0035;\ -0{,}0356\right)\end{gathered}"></div><p>Проследим, как ошибка третьего такта доходит до памяти первого по верхней линии: <span class="math-inline" data-tex="dc_3"></span> умножается на <span class="math-inline" data-tex="f_3"></span>, потом на <span class="math-inline" data-tex="f_2"></span>. Матриц и производных <span class="math-inline" data-tex="\tanh"></span> на этом пути нет, есть только значения ворот забывания, которые сеть выбирает сама. В нашем примере они 0,67–0,84, и за два такта сигнал ослабевает примерно вдвое. Если ворота держат 0,99, за сто тактов остаётся <span class="math-inline" data-tex="0{,}99^{100}\approx0{,}37"></span>.</p>
     </div>
   </div>
 </div>
@@ -866,11 +859,7 @@ da_{g,t}&amp;=dc_t\odot i_t\odot\left(1-g_t^2\right)
 ## Часть 6. Почему градиент доходит до начала
 
 <p>
-  Посмотрим ещё раз на переход памяти из такта в такт. Если бы ворота не зависели от прошлого, было бы
-  <span class="math-inline" data-tex="\partial c_t/\partial c_{t-1} = \operatorname{diag}(f_t)"></span>, диагональная матрица со значениями ворот. На самом деле
-  <span class="math-inline" data-tex="c_{t-1}"></span> влияет на <span class="math-inline" data-tex="c_t"></span> ещё и окольным путём: через <span class="math-inline" data-tex="h_{t-1} = o_{t-1}\odot\tanh c_{t-1}"></span>, от которого зависят все
-  четверо слоёв. Эти окольные слагаемые устроены как у RNN: в них есть <span class="math-inline" data-tex="W_{h\cdot}"></span> и производные активаций, и они затухают
-  так же быстро. Прямой путь остаётся, и на нём за <span class="math-inline" data-tex="k"></span> тактов градиент умножается на произведение <span class="math-inline" data-tex="k"></span> векторов <span class="math-inline" data-tex="f"></span>.
+  Посмотрим ещё раз на переход памяти из такта в такт. Если бы ворота не зависели от прошлого, было бы <span class="math-inline" data-tex="\partial c_t/\partial c_{t-1} = \operatorname{diag}(f_t)"></span>, диагональная матрица со значениями ворот. На самом деле <span class="math-inline" data-tex="c_{t-1}"></span> влияет на <span class="math-inline" data-tex="c_t"></span> ещё и окольным путём: через <span class="math-inline" data-tex="h_{t-1} = o_{t-1}\odot\tanh c_{t-1}"></span>, от которого зависят все четыре слоя. Эти окольные слагаемые устроены как у RNN: в них есть <span class="math-inline" data-tex="W_{h\cdot}"></span> и производные активаций, и они затухают так же быстро. Прямой путь остаётся, и на нём за <span class="math-inline" data-tex="k"></span> тактов градиент умножается на произведение <span class="math-inline" data-tex="k"></span> векторов <span class="math-inline" data-tex="f"></span>.
 </p>
 
 <div class="math-display" data-tex="\frac{\partial c_T}{\partial c_k}\Big|_{\text{прямой путь}}=\operatorname{diag}\left(f_T\odot f_{T-1}\odot\cdots\odot f_{k+1}\right)"></div>
@@ -1305,10 +1294,10 @@ class CharLSTM(nn.Module):
         self.out = nn.Linear(hidden_size, vocab_size)
 
     def forward(self, x):                 # x: (B, T, V)
-        h, (h_T, c_T) = self.lstm(x)      # h: (B, T, H) — выходы всех тактов
-        return self.out(h)                # (B, T, V) — логиты
+        h, (h_T, c_T) = self.lstm(x)      # h: (B, T, H), выходы всех тактов
+        return self.out(h)                # (B, T, V), логиты
 
-# Наши склеенные веса (E, 4H) и (H, 4H), блоки i, f, g, o — как в версии 2.
+# Наши склеенные веса (E, 4H) и (H, 4H), блоки i, f, g, o, как в версии 2.
 Wx = torch.tensor([[0.3, 0.6, 0.2, -0.3, 0.5, -0.4, 0.4, 0.2],
                    [0.5, -0.2, -0.4, 0.5, 0.2, 0.9, 0.1, -0.3],
                    [0.4, 0.1, 0.6, 0.1, -0.6, 0.3, -0.2, 0.5],
@@ -1418,9 +1407,7 @@ h_t&=(1-z_t)\odot h_{t-1}+z_t\odot\hat h_t
 \end{aligned}"></div>
 
 <p>
-  Последняя строка повторяет идею <span class="math-inline" data-tex="c_t = f\odot c_{t-1} + i\odot g"></span>, только доли забывания и записи связаны:
-  <span class="math-inline" data-tex="f = 1-z"></span>, <span class="math-inline" data-tex="i = z"></span>. Сколько стёрли, столько и записали. Ворота сброса <span class="math-inline" data-tex="r_t"></span> решают, какую часть прошлого состояния
-  кандидат вообще видит. В PyTorch роли <span class="math-inline" data-tex="z"></span> и <span class="math-inline" data-tex="1-z"></span> в последней строке поменяны местами; формулы эквивалентны.
+  Последняя строка повторяет идею <span class="math-inline" data-tex="c_t = f\odot c_{t-1} + i\odot g"></span>, только доли забывания и записи связаны: <span class="math-inline" data-tex="f = 1-z"></span>, <span class="math-inline" data-tex="i = z"></span>, то есть какую долю стёрли, такую и записали. Ворота сброса <span class="math-inline" data-tex="r_t"></span> решают, какую часть прошлого состояния кандидат вообще видит. В PyTorch роли <span class="math-inline" data-tex="z"></span> и <span class="math-inline" data-tex="1-z"></span> в последней строке поменяны местами; формулы эквивалентны.
 </p>
 
 <div class="lstm-table"><table class="shape-table">

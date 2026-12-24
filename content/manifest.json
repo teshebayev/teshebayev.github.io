@@ -1645,17 +1645,23 @@
   "slug": "lstm-from-zero",
   "category": "deep-learning",
   "title": {
-    "ru": "LSTM с нуля: память, ворота, forward и BPTT руками"
+    "ru": "LSTM с нуля: память, ворота, forward и BPTT руками",
+    "en": "LSTM from scratch: memory, gates, forward and BPTT by hand",
+    "kk": "Нөлден LSTM: жад, қақпалар, қолмен forward және BPTT"
   },
   "description": {
-    "ru": "LSTM — ячейка RNN, к которой добавили вектор памяти c и три сигмоидных слоя-ворот. Память меняется только поэлементно, поэтому градиент по ней между тактами умножается на значения ворот забывания, а не на матрицу весов. Ячейка по деталям, прямой и обратный проход руками на той же фразе, что в статье про RNN, опыт с памятью на 50 тактов, сдвиг ворот забывания, формы тензоров, три версии кода и GRU."
+    "ru": "LSTM: ячейка RNN, к которой добавили вектор памяти c и три сигмоидных слоя-ворот. Память меняется только поэлементно, поэтому градиент по ней между тактами умножается на значения ворот забывания, а не на матрицу весов. Ячейка по деталям, прямой и обратный проход руками на той же фразе, что в статье про RNN, опыт с памятью на 50 тактов, сдвиг ворот забывания, формы тензоров, три версии кода и GRU.",
+    "en": "LSTM is an RNN cell with a memory vector c and three sigmoid gate layers added. The memory changes only elementwise, so between time steps the gradient along it is multiplied by the forget gate values instead of a weight matrix. The cell piece by piece, the forward and backward passes by hand on the same sentence as in the RNN article, a memory experiment over 50 time steps, the forget gate bias, tensor shapes, three versions of the code, and GRU.",
+    "kk": "LSTM: c жад векторы мен үш сигмоидалы қақпа қабаты қосылған RNN ұяшығы. Жад тек элемент бойынша өзгереді, сондықтан тактілер арасында ол бойынша градиент салмақ матрицасына емес, ұмыту қақпасының мәндеріне көбейтіледі. Бөлшектеп жиналған ұяшық, RNN туралы мақаладағы сөйлемде қолмен есептелген тура және кері өту, 50 тактілік жад тәжірибесі, ұмыту қақпасының ығысуы, тензор пішіндері, кодтың үш нұсқасы және GRU."
   },
   "date": "2026-11-28",
   "reading_time": 40,
   "tags": ["ml-basics", "deep-learning"],
   "draft": false,
   "content": {
-    "ru": "content/articles/deep-learning/lstm-from-zero.ru.md"
+    "ru": "content/articles/deep-learning/lstm-from-zero.ru.md",
+    "en": "content/articles/deep-learning/lstm-from-zero.en.md",
+    "kk": "content/articles/deep-learning/lstm-from-zero.kk.md"
   }
 },
     {
@@ -1975,10 +1981,14 @@
       "slug": "mcp-server-from-zero",
       "category": "llm",
       "title": {
-        "ru": "MCP-сервер с нуля: протокол руками, SDK и агент"
+        "ru": "MCP-сервер с нуля: протокол руками, SDK и агент",
+        "en": "An MCP server from scratch: the protocol by hand, the SDK and an agent",
+        "kk": "Нөлден MCP-сервер: протокол қолмен, SDK және агент"
       },
       "description": {
-        "ru": "Как написать MCP-сервер, для новичков, на одной задаче: поездка в Астану. Зачем протокол (12 адаптеров против 7), host, клиент и сервер, три примитива (инструменты, ресурсы, промпты), сообщение JSON-RPC и _meta, разговор по спецификации 2026-07-28 без рукопожатия (6 строк вместо 7), сервер без библиотек на 57 строк, тот же сервер на SDK mcp 2.3 (TypedDict и ToolError), ресурсы и промпты, stdio и Streamable HTTP, агент на Qwen3-0.6B поверх сервера (схемы двух инструментов добавили 330 токенов), четыре уровня ошибок и повтор с паузой (3,5 с), каталог из 120 методов (10 569 токенов) против фасада из трёх действий (384), бронь в два шага и идемпотентный повтор. 11 пошаговых интерактивов, 2 живых виджета и ноутбук для Google Colab."
+        "ru": "Как написать MCP-сервер, для новичков, на одной задаче: поездка в Астану. Зачем протокол (12 адаптеров против 7), host, клиент и сервер, три примитива (инструменты, ресурсы, промпты), сообщение JSON-RPC и _meta, разговор по спецификации 2026-07-28 без рукопожатия (6 строк вместо 7), сервер без библиотек на 57 строк, тот же сервер на SDK mcp 2.3 (TypedDict и ToolError), ресурсы и промпты, stdio и Streamable HTTP, агент на Qwen3-0.6B поверх сервера (схемы двух инструментов добавили 330 токенов), четыре уровня ошибок и повтор с паузой (3,5 с), каталог из 120 методов (10 569 токенов) против фасада из трёх действий (384), бронь в два шага и идемпотентный повтор. 11 пошаговых интерактивов, 2 живых виджета и ноутбук для Google Colab.",
+        "en": "How to write an MCP server, for beginners, on one task: a trip to Astana. Why a protocol is needed (12 adapters versus 7), host, client and server, three primitives (tools, resources, prompts), the JSON-RPC message and _meta, a conversation under the 2026-07-28 specification with no handshake (6 lines instead of 7), a 57-line server without libraries, the same server on the mcp SDK 2.3 (TypedDict and ToolError), resources and prompts, stdio and Streamable HTTP, an agent on Qwen3-0.6B on top of the server (the schemas of two tools added 330 tokens), four levels of errors and retries with a pause (3,5 s), a catalog of 120 methods (10 569 tokens) versus a facade of three actions (384), two-step booking and idempotent retries. 11 step-by-step interactives, 2 live widgets and a Google Colab notebook.",
+        "kk": "MCP-серверді қалай жазуға болады, жаңадан бастаушыларға арналған, бір тапсырма бойынша: Астанаға сапар. Протокол не үшін керек (7 қосылымға қарсы 12 адаптер), host, клиент және сервер, үш примитив (құралдар, ресурстар, промпттар), JSON-RPC хабарламасы және _meta, 2026-07-28 спецификациясы бойынша handshake-сіз әңгіме (7 жолдың орнына 6), кітапханасыз 57 жолдық сервер, сол сервердің mcp 2.3 SDK-сіндегі нұсқасы (TypedDict және ToolError), ресурстар мен промпттар, stdio және Streamable HTTP, сервер үстіндегі Qwen3-0.6B агенті (екі құралдың схемасы 330 токен қосты), қатенің төрт деңгейі және кідіріспен қайталау (3,5 с), 120 әдісті каталог (10 569 токен) пен үш әрекетті фасад (384), екі қадамды бронь және идемпотентті қайталау. 11 қадамдық интерактив, 2 тірі виджет және Google Colab ноутбугы."
       },
       "date": "2026-12-02",
       "reading_time": 40,
@@ -1987,7 +1997,9 @@
       ],
       "draft": false,
       "content": {
-        "ru": "content/articles/llm/mcp-server-from-zero.ru.md"
+        "ru": "content/articles/llm/mcp-server-from-zero.ru.md",
+        "en": "content/articles/llm/mcp-server-from-zero.en.md",
+        "kk": "content/articles/llm/mcp-server-from-zero.kk.md"
       }
     },
     {
