@@ -600,6 +600,7 @@ function renderDataTexMath(root) {
 const STAGE_LABELS = {
   ru: { of: "из", next: "Далее →", restart: "Сначала ↺" },
   en: { of: "of", next: "Next →", restart: "Start over ↺" },
+  kk: { of: "/", next: "Келесі →", restart: "Басынан ↺" },
 };
 
 function initStageScenes(root) {

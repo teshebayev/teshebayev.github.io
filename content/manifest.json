@@ -466,7 +466,7 @@
             "kk": "Негіздер"
           },
           "articles": ["language-models-intro", "gpt-pretraining-finetuning", "decoding-strategies", "bert-pretraining-finetuning"]
-        }, {"group": "agents", "label": {"ru": "Агенты"}, "articles": ["ai-agents-from-zero", "tool-calling-from-zero", "mcp-server-from-zero", "context-memory-from-zero"]}, {"group": "rag", "label": {"ru": "Поиск и RAG"}, "articles": ["word-vectors-count-based", "word2vec-from-zero"]}
+        }, {"group": "agents", "label": {"ru": "Агенты", "en": "Agents", "kk": "Агенттер"}, "articles": ["ai-agents-from-zero", "tool-calling-from-zero", "mcp-server-from-zero", "context-memory-from-zero"]}, {"group": "rag", "label": {"ru": "Поиск и RAG", "en": "Search and RAG", "kk": "Іздеу және RAG"}, "articles": ["word-vectors-count-based", "word2vec-from-zero"]}
       ]
     }
   ],
@@ -823,17 +823,23 @@
   "slug": "knn-full-cycle",
   "category": "machine-learning",
   "title": {
-    "ru": "Метод ближайших соседей (kNN) на десяти студентах"
+    "ru": "Метод ближайших соседей (kNN) на десяти студентах",
+    "en": "k-nearest neighbors (kNN) on ten students",
+    "kk": "Он студенттегі жақын көршілер әдісі (kNN)"
   },
   "description": {
-    "ru": "kNN с нуля на десяти студентах: соседи нового студента на плоскости, евклидово и манхэттенское расстояние, голосование, ничьи и веса по расстоянию, почему без стандартизации ответ зависит от единиц измерения, выбор k и граница решений, регрессия соседями, проклятие размерности, скорость поиска, код с нуля и на sklearn."
+    "ru": "kNN с нуля на десяти студентах: соседи нового студента на плоскости, евклидово и манхэттенское расстояние, голосование, ничьи и веса по расстоянию, почему без стандартизации ответ зависит от единиц измерения, выбор k и граница решений, регрессия соседями, проклятие размерности, скорость поиска, код с нуля и на sklearn.",
+    "en": "kNN from scratch on ten students: the neighbors of a new student on a plane, Euclidean and Manhattan distance, voting, ties and distance weights, why the answer depends on units without standardization, choosing k and the decision boundary, regression by neighbors, the curse of dimensionality, search speed, and code from scratch and in sklearn.",
+    "kk": "Он студентпен нөлден kNN: жазықтықтағы жаңа студенттің көршілері, евклидтік және манхэттендік қашықтық, дауыс беру, дауыстардың тең түсуі және қашықтық бойынша салмақтар, стандарттаусыз жауап неге өлшем бірлігіне байланысты, k таңдау және шешім шекарасы, көршілер регрессиясы, өлшемділік қарғысы, іздеу жылдамдығы, нөлден және sklearn-де жазылған код."
   },
   "date": "2026-11-27",
   "reading_time": 20,
   "tags": ["ml-basics"],
   "draft": false,
   "content": {
-    "ru": "content/articles/machine-learning/knn-full-cycle.ru.md"
+    "ru": "content/articles/machine-learning/knn-full-cycle.ru.md",
+    "en": "content/articles/machine-learning/knn-full-cycle.en.md",
+    "kk": "content/articles/machine-learning/knn-full-cycle.kk.md"
   }
 },
     {
