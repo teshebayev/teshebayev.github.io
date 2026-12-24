@@ -2,11 +2,7 @@
   .prose .stage-figure .is-focus .svg-math > span:not(.katex) { font-weight: 700; }
 </style>
 <p class="lead">
-  A library is someone else's code that sits as an ordinary folder in <code>site-packages</code>
-  and, after <code>import</code>, becomes an object with attributes and methods. A framework is
-  the same kind of library that also takes over part of your program and calls your code itself.
-  I will show this on a single operation, matrix multiplication, and go from three nested loops
-  to <code>model.fit(X, y)</code> in scikit-learn.
+  A library is someone else’s code that sits as an ordinary folder in <code>site-packages</code> and, after <code>import</code>, becomes an object with attributes and methods. A framework is built the same way, but it also takes over part of your program and calls your code itself. I will show this on one operation, matrix multiplication, and go from three nested loops to <code>model.fit(X, y)</code> in scikit-learn.
 </p>
 
 <p>
@@ -23,7 +19,7 @@
   a scikit-learn object, to see what work the library takes over and how its object is built.
 </p>
 
-<div class="semantic-key" aria-label="Color legend of the article">
+<div class="semantic-key" aria-label="Color key of the article">
   <span><i style="background:#3576C0"></i>data, files, your code</span>
   <span><i style="background:#C29E08"></i>operation and parameter</span>
   <span><i style="background:#73B222"></i>result, ready-made from the library</span>
@@ -31,9 +27,7 @@
 </div>
 
 <div class="callout-blue">
-  <strong>How to use the interactive scenes:</strong> press "Next" and look only at the highlighted part.
-  The layout of the blocks does not change from step to step. Each step is explained below the buttons. The ← → arrow keys
-  work when a scene has focus.
+  <strong>How to use the interactive scenes:</strong> press “Next” and look only at the bright part. The layout of the blocks does not change from step to step. Each step is explained below the buttons. The ← → arrow keys work when a scene has focus.
 </div>
 
 <h2 id="part-1">Part 1. Matrix multiplication by hand</h2>
@@ -147,7 +141,7 @@
     <foreignObject x="504" y="156.8" width="50" height="42"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:20px;color:#111111;font-weight:400" data-tex="3"></div></foreignObject>
     <rect x="445" y="206" width="56" height="56" class="cg"/>
     <foreignObject x="448" y="212.8" width="50" height="42"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:20px;color:#111111;font-weight:400" data-tex="8"></div></foreignObject>
-    <foreignObject x="40" y="420.5" width="852" height="29"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:14px;color:#5E5850;font-weight:400"><span><span data-tex="n \cdot p \cdot m = 2 \cdot 2 \cdot 3 = 12"></span> products in total — three for each of the four cells of <span data-tex="C"></span></span></div></foreignObject>
+    <foreignObject x="40" y="420.5" width="852" height="29"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:14px;color:#5E5850;font-weight:400"><span><span data-tex="n \cdot p \cdot m = 2 \cdot 2 \cdot 3 = 12"></span> products in total, three for each of the four cells of <span data-tex="C"></span></span></div></foreignObject>
   </g>
   <rect x="605" y="90" width="335" height="252" rx="8" class="codebox"/>
   <g data-key="kline" data-only="1">
@@ -170,7 +164,7 @@
     <text x="620" y="307" class="code">            C[i][j] = s</text>
     <text x="620" y="328" class="code">    return C</text>
   </g>
-  <text x="40" y="486" class="legend">blue — data · yellow frame — the row and column being multiplied · green — a finished cell of C</text>
+  <text x="40" y="486" class="legend">blue: data · yellow frame: the row and column being multiplied · green: a finished cell of C</text>
 </svg>
   </div>
   <div class="stage-bar">
@@ -182,9 +176,8 @@
   <div class="stage-notes">
     <div class="step-panel" data-on="mats" data-focus="mats">
       <div class="step-kicker">Step 1 · data</div>
-      <h4>Two matrices are just lists of lists</h4>
-      <p>Python has no built-in "matrix" type. <code>A = [[1, 2, 0], [3, -1, 2]]</code> is a
-      list of two rows with three numbers each. The empty dashed <code>C</code> on the right is what we are about to fill.</p>
+      <h4>Two matrices are stored as lists of lists</h4>
+      <p>Python has no built-in “matrix” type. <code>A = [[1, 2, 0], [3, -1, 2]]</code> is a list of two rows with three numbers each. The empty dashed <code>C</code> on the right is what we are about to fill.</p>
     </div>
     <div class="step-panel" data-on="mats shape" data-focus="shape">
       <div class="step-kicker">Step 2 · shape rule</div>
@@ -242,13 +235,11 @@
     <div class="step-panel" data-on="mats c00 c11 crest code kline" data-focus="code kline">
       <div class="step-kicker">Step 6 · code</div>
       <h4>The rule becomes three nested loops</h4>
-      <p>The outer loops over <code>i</code> and <code>j</code> pick a cell of <code>C</code>.
-      The inner loop over <code>k</code> (yellow highlight) is the dot product from step 3: it
-      walks along the row and the column and accumulates the sum in <code>s</code>.</p>
+      <p>The outer loops over <code>i</code> and <code>j</code> pick a cell of <code>C</code>. The inner loop over <code>k</code> (yellow highlight) computes the dot product from step 3: it walks along the row and the column and accumulates the sum in <code>s</code>.</p>
     </div>
     <div class="step-panel" data-on="mats c00 c11 crest code fn" data-focus="code fn">
       <div class="step-kicker">Step 7 · packaging</div>
-      <h4>A function is the seed of a library</h4>
+      <h4>A library is made of functions like this one</h4>
       <p>The line <code>def matmul(A, B):</code> gave all of this a name. Now you do not have to remember
       the three loops: writing <code>matmul(A, B)</code> is enough. A library is built the same way:
       a set of functions and classes whose names hide loops, shape checks and memory handling.</p>
@@ -277,23 +268,18 @@ B = [[2, 1], [0, 1], [1, -1]]
 print(matmul(A, B))</code></pre>
 
 <p>
-  Running it means asking the <code>python</code> interpreter to read the file and execute it
-  from top to bottom:
+  When you run it, the <code>python</code> interpreter reads the file and executes it from top to bottom:
 </p>
 
 <pre><code>C:\Users\work\proj&gt; python matmul.py
 [[2, 3], [8, 0]]</code></pre>
 
 <div class="callout-yellow">
-  <strong>What is missing here:</strong> the function does not check shapes. If you pass a
-  <code>B</code> with two rows instead of three, it fails with an <code>IndexError</code>
-  somewhere inside the loops, and the message does not tell you what is wrong. Shape checks with a
-  clear error are one of the boring things a library does for you.
+  <strong>What is missing here:</strong> the function does not check shapes. If you pass a <code>B</code> with two rows instead of three, it fails with an <code>IndexError</code> somewhere inside the loops, and the message does not tell you what is wrong. A library checks the shapes for you and raises a clear error.
 </div>
 
 <div class="callout">
-  <strong>Key idea of this part:</strong> matrix multiplication is three nested loops,
-  and everything else in the article is different ways of not writing them yourself.
+  <strong>Key point of this part:</strong> matrix multiplication is three nested loops, and the rest of the article goes through different ways of not writing them yourself.
 </div>
 
 <hr>
@@ -321,11 +307,7 @@ print(type(mylinalg))       # &lt;class 'module'&gt;
 print(mylinalg.__file__)    # C:\Users\work\proj\mylinalg.py</code></pre>
 
 <p>
-  A Python file that is connected with <code>import</code> is called a <strong>module</strong>.
-  A folder with modules and an <code>__init__.py</code> file is a <strong>package</strong>.
-  A <strong>library</strong> is not a separate language concept: it is simply a package written by
-  someone else that solves some common task. For the interpreter there is no difference between
-  my <code>mylinalg</code> and someone else's <code>numpy</code>.
+  A Python file that is connected with <code>import</code> is called a <strong>module</strong>. A folder with modules and an <code>__init__.py</code> file is a <strong>package</strong>. The language has no separate concept of a <strong>library</strong>: this is what we call a package that was written by someone else and solves some common task. For the interpreter there is no difference between my <code>mylinalg</code> and someone else’s <code>numpy</code>.
 </p>
 
 <p>
@@ -370,7 +352,7 @@ print(mylinalg.__file__)    # C:\Users\work\proj\mylinalg.py</code></pre>
   </g>
   <g data-key="syspath">
     <rect x="370" y="80" width="260" height="210" rx="8" class="bx"/>
-    <text x="384" y="106" class="ttl">sys.path — where to look</text>
+    <text x="384" y="106" class="ttl">sys.path: where to look</text>
     <rect x="378" y="122" width="244" height="30" rx="4" class="row"/>
     <rect x="378" y="158" width="244" height="30" rx="4" class="row"/>
     <rect x="378" y="194" width="244" height="30" rx="4" class="row"/>
@@ -413,21 +395,21 @@ print(mylinalg.__file__)    # C:\Users\work\proj\mylinalg.py</code></pre>
   </g>
   <g data-key="cache">
     <rect x="370" y="380" width="260" height="80" rx="8" class="by"/>
-    <text x="384" y="406" class="ttl">sys.modules — cache</text>
+    <text x="384" y="406" class="ttl">sys.modules: cache</text>
     <text x="384" y="438" class="mono">'mylinalg' → module object</text>
     <path d="M 760 390 L 760 420 L 634 420" class="edge" marker-end="url(#im-arw)"/>
     <text x="646" y="446" class="elbl">stored</text>
   </g>
   <g data-key="sp" data-only="1">
     <rect x="376" y="228" width="248" height="34" rx="5" class="spr"/>
-    <text x="40" y="418" class="spt">[3] site-packages — this is where pip</text>
+    <text x="40" y="418" class="spt">[3] site-packages: this is where pip</text>
     <text x="40" y="440" class="spt">puts installed libraries</text>
   </g>
   <g data-key="err" data-only="1">
     <text x="188" y="272" class="err">not in any folder →</text>
     <text x="188" y="294" class="err">ModuleNotFoundError</text>
   </g>
-  <text x="40" y="506" class="legend">blue — files and paths · green — the created object · yellow — the interpreter's internal table</text>
+  <text x="40" y="506" class="legend">blue: files and paths · green: the created object · yellow: the interpreter’s internal table</text>
 </svg>
   </div>
   <div class="stage-bar">
@@ -439,7 +421,7 @@ print(mylinalg.__file__)    # C:\Users\work\proj\mylinalg.py</code></pre>
   <div class="stage-notes">
     <div class="step-panel" data-on="main" data-focus="main">
       <div class="step-kicker">Step 1 · request</div>
-      <h4>import is a command, not a declaration</h4>
+      <h4>import runs as an ordinary command</h4>
       <p>The interpreter executes <code>main.py</code> from top to bottom. When it reaches
       <code>import mylinalg</code>, it stops: the next line will not run until the module is loaded.</p>
     </div>
@@ -453,9 +435,7 @@ print(mylinalg.__file__)    # C:\Users\work\proj\mylinalg.py</code></pre>
     <div class="step-panel" data-on="main syspath a1 hit file" data-focus="hit file">
       <div class="step-kicker">Step 3 · found</div>
       <h4>The first match wins</h4>
-      <p>The file is found already in folder <code>[0]</code>, next to the script. The search stops there.
-      This rule will bite in part 3: a file named like someone else's library next to your script
-      shadows the library itself.</p>
+      <p>The file is found already in folder <code>[0]</code>, next to the script. The search stops there. We will need this rule in Part 3: a file named like someone else’s library next to your script shadows the library itself.</p>
     </div>
     <div class="step-panel" data-on="main syspath a1 hit file module" data-focus="module">
       <div class="step-kicker">Step 4 · execution</div>
@@ -468,30 +448,24 @@ print(mylinalg.__file__)    # C:\Users\work\proj\mylinalg.py</code></pre>
     <div class="step-panel" data-on="main syspath a1 hit file module bind" data-focus="bind main">
       <div class="step-kicker">Step 5 · binding</div>
       <h4>The name mylinalg in main.py points to the object</h4>
-      <p>After the import, <code>mylinalg</code> is an ordinary variable, like <code>A</code> or <code>B</code>.
-      The dot in <code>mylinalg.matmul</code> means "get an attribute of the object". The same
-      mechanism will later give us <code>np.array</code>, <code>A.shape</code> and <code>model.fit</code>.</p>
+      <p>After the import, <code>mylinalg</code> is an ordinary variable, like <code>A</code> or <code>B</code>. The dot in <code>mylinalg.matmul</code> means “get an attribute of the object”. The same mechanism will later give us <code>np.array</code>, <code>A.shape</code> and <code>model.fit</code>.</p>
     </div>
     <div class="step-panel" data-on="main syspath a1 hit file module bind cache" data-focus="cache">
       <div class="step-kicker">Step 6 · cache</div>
       <h4>A second import does not reread the file</h4>
-      <p>The finished module is written into the dictionary <code>sys.modules</code>. If any other
-      file of the program says <code>import mylinalg</code> again, Python hands back the object from
-      the cache right away: a module's code runs once per program run.</p>
+      <p>The finished module is written into the dictionary <code>sys.modules</code>. If any other file of the program says <code>import mylinalg</code> again, Python hands back the object from the cache right away: a module’s code runs once per program run.</p>
     </div>
     <div class="step-panel" data-on="main syspath a1 hit file module bind cache sp err" data-focus="sp err">
-      <div class="step-kicker">Step 7 · someone else's code</div>
+      <div class="step-kicker">Step 7 · someone else’s code</div>
       <h4>If the file is not nearby, the search reaches site-packages</h4>
-      <p>For <code>import numpy</code> nothing is found next to the script or in the standard
-      library. The last hope is <code>site-packages</code>: that is exactly where
-      <code>pip</code> puts installed packages. Not there either — <code>ModuleNotFoundError</code>.</p>
+      <p>For <code>import numpy</code> nothing is found next to the script or in the standard library. What remains is <code>site-packages</code>: this is where <code>pip</code> puts installed packages. If the package is not there either, you get a <code>ModuleNotFoundError</code>.</p>
     </div>
   </div>
 </div>
 <p class="stage-hint">Focus the scene and use the ← → arrow keys to step through it.</p>
 
 <p>
-  You can see all of this with your own eyes instead of taking my word for it:
+  You can check all of this yourself:
 </p>
 
 <pre><code>&gt;&gt;&gt; import sys, mylinalg
@@ -503,24 +477,15 @@ True
 ['matmul']</code></pre>
 
 <div class="callout-blue">
-  <strong>Where the __pycache__ folder comes from:</strong> after the first import, the file
-  <code>__pycache__\mylinalg.cpython-312.pyc</code> appears next to the module. It is not machine code but
-  bytecode: already parsed Python text that the interpreter saves so it does not have to parse the file again
-  on the next run. It is safe to delete.
+  <strong>Where the __pycache__ folder comes from:</strong> after the first import, the file <code>__pycache__\mylinalg.cpython-312.pyc</code> appears next to the module. It holds bytecode: already parsed Python text (not machine code yet) that the interpreter saves so it does not have to parse the file again on the next run. It is safe to delete.
 </div>
 
 <div class="callout-yellow">
-  <strong>Why modules contain <code>if __name__ == "__main__":</code></strong> On import
-  the whole file is executed. If you leave the line <code>print(matmul(A, B))</code> in
-  <code>mylinalg.py</code>, it fires on every <code>import</code>. Code under this check runs only
-  when the file is run directly: then <code>__name__</code> equals <code>"__main__"</code>, and on
-  import it equals <code>"mylinalg"</code>.
+  <strong>Why modules contain <code>if __name__ == "__main__":</code></strong> On import the whole file is executed. If you leave the line <code>print(matmul(A, B))</code> in <code>mylinalg.py</code>, it runs on <code>import</code> too. Code under this check runs only when the file is run directly: then <code>__name__</code> equals <code>"__main__"</code>, and on import it equals <code>"mylinalg"</code>.
 </div>
 
 <div class="callout">
-  <strong>Key idea of this part:</strong> import finds a file through the <code>sys.path</code> list,
-  executes it and hands back a module object; for the interpreter a library is exactly the same kind of
-  module, only written by someone else and stored in <code>site-packages</code>.
+  <strong>Key point of this part:</strong> import finds a file through the <code>sys.path</code> list, executes it and hands back a module object; for the interpreter a library is the same kind of module, only written by someone else and stored in <code>site-packages</code>.
 </div>
 
 <hr>
@@ -528,9 +493,7 @@ True
 <h2 id="part-3">Part 3. pip install numpy: where the code comes from and where it lives</h2>
 
 <p>
-  Now someone else's library. First I create a <strong>virtual environment</strong> for the
-  project, a separate copy of the <code>site-packages</code> folder so that this project's packages
-  do not mix with others, and install NumPy into it:
+  Now someone else’s library. First I create a <strong>virtual environment</strong> for the project, a separate copy of the <code>site-packages</code> folder so that this project’s packages do not mix with others, and install NumPy into it:
 </p>
 
 <pre><code>C:\Users\work\proj&gt; python -m venv .venv
@@ -590,7 +553,7 @@ Successfully installed numpy-2.3.3</code></pre>
     <rect x="550" y="80" width="380" height="90" rx="8" class="bw"/>
     <text x="564" y="106" class="ttl">.whl wheel = zip archive</text>
     <text x="564" y="134" class="mono13">numpy-2.3.3-cp312-cp312-win_amd64.whl</text>
-    <text x="564" y="158" class="cap">cp312 — Python 3.12 · win_amd64 — Windows x64</text>
+    <text x="564" y="158" class="cap">cp312: Python 3.12 · win_amd64: Windows x64</text>
   </g>
   <g data-key="tree">
     <line x1="740" y1="170" x2="740" y2="221" class="edge" marker-end="url(#pp-arw)"/>
@@ -630,7 +593,7 @@ Successfully installed numpy-2.3.3</code></pre>
     <text x="44" y="472" class="mono">  libscipy_openblas64_-….dll</text>
     <text x="44" y="498" class="mono">numpy-2.3.3.dist-info\</text>
   </g>
-  <text x="30" y="548" class="legend">blue — files and folders · yellow — external source and compiled code · green — what import finds</text>
+  <text x="30" y="548" class="legend">blue: files and folders · yellow: external source and compiled code · green: what import finds</text>
 </svg>
   </div>
   <div class="stage-bar">
@@ -657,9 +620,7 @@ Successfully installed numpy-2.3.3</code></pre>
     <div class="step-panel" data-on="cmd pypi wheel" data-focus="wheel">
       <div class="step-kicker">Step 3 · wheel</div>
       <h4>Out of dozens of files, one is chosen for your system</h4>
-      <p>NumPy contains compiled code, and machine code differs between Windows and Linux.
-      So a separate wheel is built for each "Python version × OS" pair, and the tags in the file
-      name say which one fits. The downloaded wheel is an ordinary zip.</p>
+      <p>NumPy contains compiled code, and machine code differs between Windows and Linux. So a separate wheel is built for each “Python version × OS” pair, and the tags in the file name say which one fits. The downloaded wheel is an ordinary zip.</p>
     </div>
     <div class="step-panel" data-on="cmd pypi wheel tree lines" data-focus="tree">
       <div class="step-kicker">Step 4 · unpacking</div>
@@ -670,28 +631,24 @@ Successfully installed numpy-2.3.3</code></pre>
     </div>
     <div class="step-panel" data-on="tree lines imp" data-focus="imp">
       <div class="step-kicker">Step 5 · import</div>
-      <h4>import numpy takes the same route as in part 2</h4>
-      <p>Walking through <code>sys.path</code>, Python reaches <code>site-packages</code> and finds the
-      <code>numpy\</code> folder with an <code>__init__.py</code> in it, so it is a package. Python runs
-      <code>__init__.py</code>, and that file imports the package's internal modules itself.</p>
+      <h4>import numpy takes the same route as in Part 2</h4>
+      <p>Walking through <code>sys.path</code>, Python reaches <code>site-packages</code> and finds the <code>numpy\</code> folder with an <code>__init__.py</code> in it, so it is a package. Python runs <code>__init__.py</code>, and that file imports the package’s internal modules itself.</p>
     </div>
     <div class="step-panel" data-on="tree lines imp py pyd" data-focus="py pyd">
       <div class="step-kicker">Step 6 · two kinds of code</div>
       <h4>Part of the code is Python, part is compiled</h4>
-      <p>You can open <code>multiarray.py</code> in an editor. A <code>.pyd</code> on Windows is a
-      DLL built from C sources: Python loads it into the process memory, and its functions look like
-      ordinary Python functions. On Linux the same file has the extension <code>.so</code>.</p>
+      <p>You can open <code>multiarray.py</code> in an editor. A <code>.pyd</code> on Windows is a DLL built from C sources: Python loads it into the process memory, and its functions look like ordinary Python functions. On Linux such a file has the extension <code>.so</code>.</p>
     </div>
     <div class="step-panel" data-on="tree lines imp py pyd blas" data-focus="blas">
       <div class="step-kicker">Step 7 · a library under the library</div>
-      <h4>NumPy itself relies on someone else's code: OpenBLAS</h4>
+      <h4>NumPy itself relies on someone else’s code: OpenBLAS</h4>
       <p>BLAS is a standard set of linear algebra routines that is several decades old.
       The NumPy wheel brings its own copy of OpenBLAS in the <code>numpy.libs\</code> folder. Libraries
       stack in layers: you call NumPy, NumPy calls BLAS.</p>
     </div>
     <div class="step-panel" data-on="tree lines imp py pyd blas meta" data-focus="meta">
       <div class="step-kicker">Step 8 · bookkeeping</div>
-      <h4>dist-info is the passport of an installed package</h4>
+      <h4>dist-info describes an installed package</h4>
       <p><code>numpy-2.3.3.dist-info\</code> holds the version, the license and a list of all
       unpacked files. This is where <code>pip show numpy</code>, <code>pip list</code> and
       <code>pip uninstall numpy</code> get their data; the last one simply deletes the files on
@@ -714,16 +671,11 @@ Requires:
 C:\Users\work\proj\.venv\Lib\site-packages\numpy\__init__.py</code></pre>
 
 <p>
-  The <code>__file__</code> attribute is the same one my <code>mylinalg</code> had. Remember it
-  as your first debugging tool: if a library behaves strangely, first make sure the copy that got
-  imported is the one you think it is.
+  My <code>mylinalg</code> had the same <code>__file__</code> attribute. It is useful for debugging: if a library behaves strangely, first make sure the copy that got imported is the one you think it is.
 </p>
 
 <div class="callout-red">
-  <strong>A classic trap:</strong> name your practice script <code>numpy.py</code>,
-  and <code>import numpy</code> in any file in that folder imports it instead of the library.
-  The reason is the rule from part 2: the script's folder comes first in <code>sys.path</code>, and the first
-  match wins. The symptom is errors like <code>module 'numpy' has no attribute 'array'</code>.
+  <strong>A classic trap:</strong> name your practice script <code>numpy.py</code>, and <code>import numpy</code> in any file in that folder imports it instead of the library. The reason is the rule from Part 2: the script’s folder comes first in <code>sys.path</code>, and the first match wins. The symptom is errors like <code>module 'numpy' has no attribute 'array'</code>.
 </div>
 
 <div class="callout-yellow">
@@ -734,9 +686,7 @@ C:\Users\work\proj\.venv\Lib\site-packages\numpy\__init__.py</code></pre>
 </div>
 
 <div class="callout">
-  <strong>Key idea of this part:</strong> installing a library means downloading an archive from PyPI
-  and unpacking it into <code>site-packages</code>; inside are ordinary <code>.py</code> files and
-  compiled code, and import finds them through the same <code>sys.path</code>.
+  <strong>Key point of this part:</strong> installing a library means downloading an archive from PyPI and unpacking it into <code>site-packages</code>; inside are ordinary <code>.py</code> files and compiled code, and import finds them through the same <code>sys.path</code>.
 </div>
 
 <hr>
@@ -744,9 +694,7 @@ C:\Users\work\proj\.venv\Lib\site-packages\numpy\__init__.py</code></pre>
 <h2 id="part-4">Part 4. The ndarray object: attributes, methods and the call path of A @ B</h2>
 
 <p>
-  I repeat the computation from part 1, this time with NumPy. The usual abbreviation
-  <code>import numpy as np</code> is the same import; the module is simply bound to the name
-  <code>np</code> instead of <code>numpy</code>:
+  I repeat the computation from Part 1, this time with NumPy. The usual abbreviation <code>import numpy as np</code> is the same import; the module is simply bound to the name <code>np</code> instead of <code>numpy</code>:
 </p>
 
 <pre><code>import numpy as np
@@ -779,19 +727,11 @@ print(C)
 </table>
 
 <p>
-  You can find out what an object can do right in the interpreter: <code>type(A)</code> tells you
-  the class, <code>dir(A)</code> returns the list of all names (an <code>ndarray</code> in NumPy 2.x
-  has more than a hundred and fifty of them, about seventy without underscores), and
-  <code>help(A.sum)</code> shows the method's documentation. Nothing is hidden: everything the
-  library "knows" is reachable through the same dots and parentheses.
+  You can find out what an object can do right in the interpreter: <code>type(A)</code> tells you the class, <code>dir(A)</code> returns the list of all names (an <code>ndarray</code> in NumPy 2.x has more than a hundred and fifty of them, about seventy without underscores), and <code>help(A.sum)</code> shows the method’s documentation. Nothing is hidden here: everything the library “knows” is reachable through the same dots and parentheses.
 </p>
 
 <div class="callout-blue">
-  <strong>How a method is called:</strong> <code>A.sum(axis=0)</code> is shorthand for
-  <code>np.ndarray.sum(A, axis=0)</code>. Python finds the function <code>sum</code> in the object's class and
-  passes the object itself as the first argument, the very <code>self</code> you write in your own
-  classes. A method is an ordinary function that does not need its data passed separately: the data
-  comes along with the object.
+  <strong>How a method is called:</strong> <code>A.sum(axis=0)</code> is shorthand for <code>np.ndarray.sum(A, axis=0)</code>. Python finds the function <code>sum</code> in the object’s class and passes the object itself as the first argument, the very <code>self</code> you write in your own classes. Unlike an ordinary function, a method does not need its data passed separately: the data comes along with the object.
 </div>
 
 <p>Now let us look at what lies inside the object and where the call <code>A @ B</code> goes.</p>
@@ -821,7 +761,7 @@ print(C)
   </defs>
   <g data-key="obj">
     <rect x="30" y="70" width="400" height="250" rx="8" class="bx"/>
-    <text x="44" y="96" class="ttl">A — a numpy.ndarray object</text>
+    <text x="44" y="96" class="ttl">A: a numpy.ndarray object</text>
     <text x="44" y="132" class="mono">shape   (2, 3)</text>
     <text x="44" y="158" class="mono">dtype   int64</text>
     <text x="44" y="184" class="mono">strides (24, 8)</text>
@@ -877,7 +817,7 @@ print(C)
     <line x1="640" y1="280" x2="592" y2="321" class="edge" marker-end="url(#nd-arw)"/>
     <rect x="480" y="325" width="215" height="60" rx="8" class="by"/>
     <text x="587" y="350" class="lbl" text-anchor="middle">NumPy C loop</text>
-    <text x="587" y="372" class="cap" text-anchor="middle">int64 — our example</text>
+    <text x="587" y="372" class="cap" text-anchor="middle">int64: our example</text>
   </g>
   <g data-key="c4b">
     <line x1="770" y1="280" x2="818" y2="321" class="edge" marker-end="url(#nd-arw)"/>
@@ -892,7 +832,7 @@ print(C)
     <text x="705" y="444" class="lbl" text-anchor="middle">new ndarray object</text>
     <text x="705" y="466" class="mono15" text-anchor="middle">[[2, 3], [8, 0]]</text>
   </g>
-  <text x="30" y="548" class="legend">blue — data and your code · yellow — library operations · green — result · dashed — the Python/C boundary</text>
+  <text x="30" y="548" class="legend">blue: data and your code · yellow: library operations · green: result · dashed: the Python/C boundary</text>
 </svg>
   </div>
   <div class="stage-bar">
@@ -941,59 +881,45 @@ print(C)
     </div>
     <div class="step-panel" data-on="obj buf meth c1 c2 c3 border c4a" data-focus="border c4a">
       <div class="step-kicker">Step 6 · boundary</div>
-      <h4>For integers, NumPy's own C loop does the work</h4>
-      <p>We cross the dashed line: from here on it is machine code from the <code>.pyd</code>. In essence
-      these are the same three nested loops from part 1, only written in C and working on raw bytes,
-      with no Python object per number. Our <code>int64</code> example goes exactly here.</p>
+      <h4>For integers, NumPy’s own C loop does the work</h4>
+      <p>We cross the dashed line: from here on it is machine code from the <code>.pyd</code>. These are the same three nested loops from Part 1, only written in C and working on raw bytes, with no Python object per number. This is where our <code>int64</code> example goes.</p>
     </div>
     <div class="step-panel" data-on="obj buf meth c1 c2 c3 border c4a c4b" data-focus="c4b">
       <div class="step-kicker">Step 7 · deeper still</div>
       <h4>For floats, the dgemm routine from OpenBLAS</h4>
-      <p>If you do <code>A.astype(float) @ B.astype(float)</code>, the dispatcher hands the work
-      to BLAS, the very <code>.dll</code> from <code>numpy.libs\</code>. The answer is the same,
-      <code>[[2., 3.], [8., 0.]]</code>, but the call has passed through one more layer of someone else's code.</p>
+      <p>If you do <code>A.astype(float) @ B.astype(float)</code>, the dispatcher hands the work to BLAS, the very <code>.dll</code> from <code>numpy.libs\</code>. The answer is the same, <code>[[2., 3.], [8., 0.]]</code>, but the call has passed through one more layer of someone else’s code.</p>
     </div>
     <div class="step-panel" data-on="obj buf meth c1 c2 c3 border c4a c4b c5" data-focus="c5">
       <div class="step-kicker">Step 8 · return</div>
       <h4>A new object comes back to Python</h4>
-      <p>The result is packed into a fresh <code>ndarray</code> of shape <code>(2, 2)</code> and
-      becomes the value of the expression. For you the whole path is one line; the boundary between
-      Python and C was crossed once on the way in and once on the way out.</p>
+      <p>The result is packed into a new <code>ndarray</code> of shape <code>(2, 2)</code> and becomes the value of the expression. For you the whole path is one line; the boundary between Python and C was crossed once on the way in and once on the way out.</p>
     </div>
   </div>
 </div>
 <p class="stage-hint">Focus the scene and use the ← → arrow keys to step through it.</p>
 
 <div class="callout-blue">
-  <strong>Why this is faster than loops if the same loops are inside:</strong> in part 1, for each
-  of the 12 products the interpreter parsed indices, fetched the Python number objects and created
-  new ones. Here the Python↔C boundary is crossed once for the whole operation, and inside the C code
-  the numbers are just bytes in memory. There are still 12 products; what gets faster is walking through them,
-  because the loop runs in machine code without the interpreter.
+  <strong>Why this is faster than loops if the same loops are inside:</strong> in Part 1, for each of the 12 products the interpreter parsed indices, fetched the Python number objects and created new ones. Here the Python↔C boundary is crossed once for the whole operation, and inside the C code the numbers are just bytes in memory. There are still 12 products; what gets faster is walking through them, because the loop runs in machine code without the interpreter.
 </div>
 
 
 <h3>Inside the original: the source code of ndarray and matmul</h3>
 
 <p>
-  So far I have looked at <code>ndarray</code> from the outside, through dots and parentheses. But
-  it is someone else's code, and it is open: NumPy is on GitHub, and you can read exactly the lines
-  that run for <code>A @ B</code>. For a developer this beats any retelling: the source shows what
-  a function takes, what it returns and where you can step into its work. The links below point to
-  the <code>v2.5.3</code> tag so that the line numbers do not drift when the main branch changes.
+  So far I have looked at <code>ndarray</code> from the outside, through dots and parentheses. But it is someone else’s code, and it is open: NumPy is on GitHub, and you can read the lines that run for <code>A @ B</code>. The source shows what a function takes, what it returns and where you can step into its work. The links below point to the <code>v2.5.3</code> tag so that the line numbers do not drift when the main branch changes.
 </p>
 
 <table class="shape-table">
   <tr><th>File in numpy/numpy</th><th>What is in it</th></tr>
-  <tr><td><a class="src" href="https://github.com/numpy/numpy/blob/v2.5.3/numpy/_core/include/numpy/ndarraytypes.h#L790-L839" target="_blank" rel="noopener"><code>include/numpy/ndarraytypes.h</code></a></td><td>the <code>PyArrayObject_fields</code> struct — what object <code>A</code> is in memory</td></tr>
+  <tr><td><a class="src" href="https://github.com/numpy/numpy/blob/v2.5.3/numpy/_core/include/numpy/ndarraytypes.h#L790-L839" target="_blank" rel="noopener"><code>include/numpy/ndarraytypes.h</code></a></td><td>the <code>PyArrayObject_fields</code> struct: how object <code>A</code> is laid out in memory</td></tr>
   <tr><td><a class="src" href="https://github.com/numpy/numpy/blob/v2.5.3/numpy/_core/src/multiarray/arrayobject.c#L1263" target="_blank" rel="noopener"><code>src/multiarray/arrayobject.c</code></a></td><td>the <code>PyArray_Type</code> type: the name <code>"numpy.ndarray"</code> and slot tables, including those for operators</td></tr>
-  <tr><td><a class="src" href="https://github.com/numpy/numpy/blob/v2.5.3/numpy/_core/src/multiarray/number.c#L290-L295" target="_blank" rel="noopener"><code>src/multiarray/number.c</code></a></td><td>the <code>array_matrix_multiply</code> function — what stands behind <code>@</code></td></tr>
+  <tr><td><a class="src" href="https://github.com/numpy/numpy/blob/v2.5.3/numpy/_core/src/multiarray/number.c#L290-L295" target="_blank" rel="noopener"><code>src/multiarray/number.c</code></a></td><td>the <code>array_matrix_multiply</code> function, which stands behind <code>@</code></td></tr>
   <tr><td><a class="src" href="https://github.com/numpy/numpy/blob/v2.5.3/numpy/_core/code_generators/generate_umath.py#L1177-L1184" target="_blank" rel="noopener"><code>code_generators/generate_umath.py</code></a></td><td>the declaration of the <code>matmul</code> ufunc: two inputs, one output, a shape signature</td></tr>
-  <tr><td><a class="src" href="https://github.com/numpy/numpy/blob/v2.5.3/numpy/_core/code_generators/ufunc_docstrings.py#L2764" target="_blank" rel="noopener"><code>code_generators/ufunc_docstrings.py</code></a></td><td>documentation: parameters and return value — the text <code>help(np.matmul)</code> prints</td></tr>
+  <tr><td><a class="src" href="https://github.com/numpy/numpy/blob/v2.5.3/numpy/_core/code_generators/ufunc_docstrings.py#L2764" target="_blank" rel="noopener"><code>code_generators/ufunc_docstrings.py</code></a></td><td>documentation: parameters and return value, the same text <code>help(np.matmul)</code> prints</td></tr>
   <tr><td><a class="src" href="https://github.com/numpy/numpy/blob/v2.5.3/numpy/_core/src/umath/matmul.c.src#L447-L642" target="_blank" rel="noopener"><code>src/umath/matmul.c.src</code></a></td><td>inner loops: a template that generates a separate function for each type</td></tr>
 </table>
 
-<p>I will go through them in the order the call passes them, and at the end through the places where you can plug your own code into this path.</p>
+<p>I will go through them in the order the call passes them, and at the end I will show the places where you can plug your own code into this path.</p>
 
 <div class="stage" id="stageSource" tabindex="0">
   <div class="stage-figure">
@@ -1093,7 +1019,7 @@ print(C)
 <rect x="30" y="340" width="200" height="90" rx="8" class="bx"/>
 <text x="130" y="366" class="mono15" text-anchor="middle">C = A @ B</text>
 <text x="130" y="388" class="cap" text-anchor="middle">your Python code</text>
-<text x="130" y="410" class="capg" text-anchor="middle">C — a new ndarray</text>
+<text x="130" y="410" class="capg" text-anchor="middle">C: a new ndarray</text>
   </g>
   <g data-key="c2">
 <line x1="230" y1="385" x2="259" y2="385" class="edge" marker-end="url(#sc-arw)"/>
@@ -1162,7 +1088,7 @@ print(C)
 <text x="739" y="610" class="capr">and your own .pyd build</text>
 <text x="739" y="628" class="cap">last resort</text>
   </g>
-  <text x="30" y="676" class="legend">blue — your code and data · yellow — NumPy code · green — result · blue dashed — where a developer can step in</text>
+  <text x="30" y="676" class="legend">blue: your code and data · yellow: NumPy code · green: result · blue dashed: where a developer can step in</text>
 
 </svg>
   </div>
@@ -1176,10 +1102,7 @@ print(C)
     <div class="step-panel" data-on="st" data-focus="st">
       <div class="step-kicker">Step 1 · struct</div>
       <h4>In the original, ndarray is a C struct</h4>
-      <p>In memory, object <code>A</code> is an instance of <a class="src" href="https://github.com/numpy/numpy/blob/v2.5.3/numpy/_core/include/numpy/ndarraytypes.h#L790-L839" target="_blank" rel="noopener"><code>PyArrayObject_fields</code></a> from <code>ndarraytypes.h</code>.
-      The numbers themselves are not in it: there is a pointer <code>data</code> to a separate buffer, the
-      number of axes <code>nd</code>, two arrays of length <code>nd</code>, <code>dimensions</code> and <code>strides</code>,
-      and a pointer <code>descr</code> to the type description. The "header" from the previous scene is exactly these fields.</p>
+      <p>In memory, object <code>A</code> is an instance of <a class="src" href="https://github.com/numpy/numpy/blob/v2.5.3/numpy/_core/include/numpy/ndarraytypes.h#L790-L839" target="_blank" rel="noopener"><code>PyArrayObject_fields</code></a> from <code>ndarraytypes.h</code>. The numbers themselves are not in it: there is a pointer <code>data</code> to a separate buffer, the number of axes <code>nd</code>, two arrays of length <code>nd</code> (<code>dimensions</code> and <code>strides</code>) and a pointer <code>descr</code> to the type description. The “header” from the previous scene consists of these fields.</p>
     </div>
     <div class="step-panel" data-on="st py" data-focus="py">
       <div class="step-kicker">Step 2 · Python ↔ C</div>
@@ -1227,12 +1150,7 @@ print(C)
     <div class="step-panel" data-on="st py c1 c2 c3 ct c4" data-focus="c4">
       <div class="step-kicker">Step 5 · inner loop</div>
       <h4>The inner loop is a C template</h4>
-      <p><a class="src" href="https://github.com/numpy/numpy/blob/v2.5.3/numpy/_core/src/umath/matmul.c.src#L447-L642" target="_blank" rel="noopener"><code>matmul.c.src</code></a> is not an ordinary C file but a template: at build time the <code>/**begin repeat</code> block multiplies
-      the function <code>@TYPE@_matmul</code> into 19 copies, one per type; these are the 19 variants that
-      <code>len(np.matmul.types)</code> shows. For <code>int64</code> (on Windows that is <code>LONGLONG_matmul</code>)
-      <a class="src" href="https://github.com/numpy/numpy/blob/v2.5.3/numpy/_core/src/umath/matmul.c.src#L266-L320" target="_blank" rel="noopener"><code>@TYPE@_matmul_inner_noblas</code></a> does the work: the three nested loops from part 1, except that the memory step comes from
-      <code>strides</code>. For <code>float32</code> and <code>float64</code>, if the arrays are contiguous in memory,
-      the same function hands the work to <code>cblas_sgemm</code> / <a class="src" href="https://github.com/numpy/numpy/blob/v2.5.3/numpy/_core/src/umath/matmul.c.src#L236" target="_blank" rel="noopener"><code>cblas_dgemm</code></a> from OpenBLAS.</p>
+      <p><a class="src" href="https://github.com/numpy/numpy/blob/v2.5.3/numpy/_core/src/umath/matmul.c.src#L447-L642" target="_blank" rel="noopener"><code>matmul.c.src</code></a> is not an ordinary C file but a template: at build time the <code>/**begin repeat</code> block multiplies the function <code>@TYPE@_matmul</code> into 19 copies, one per type; these are the 19 variants that <code>len(np.matmul.types)</code> shows. For <code>int64</code> (on Windows that is <code>LONGLONG_matmul</code>) <a class="src" href="https://github.com/numpy/numpy/blob/v2.5.3/numpy/_core/src/umath/matmul.c.src#L266-L320" target="_blank" rel="noopener"><code>@TYPE@_matmul_inner_noblas</code></a> does the work: the three nested loops from Part 1, except that the memory step comes from <code>strides</code>. For <code>float32</code> and <code>float64</code>, if the arrays are contiguous in memory, the same function hands the work to <code>cblas_sgemm</code> / <a class="src" href="https://github.com/numpy/numpy/blob/v2.5.3/numpy/_core/src/umath/matmul.c.src#L236" target="_blank" rel="noopener"><code>cblas_dgemm</code></a> from OpenBLAS.</p>
     </div>
     <div class="step-panel" data-on="st py c1 c2 c3 ct c4 h2" data-focus="h2">
       <div class="step-kicker">Step 6 · way 1</div>
@@ -1277,9 +1195,9 @@ B = np.array([[2, 1], [0, 1], [1, -1]])
 # 1. Arguments the @ operator does not have
 C = np.empty((2, 2), dtype=np.int64)
 R = np.matmul(A, B, out=C)
-print(R is C)                             # True — the result went into my buffer
+print(R is C)                             # True: the result went into my buffer
 print(np.matmul(A, B, dtype=np.float64))  # [[2. 3.]
-                                          #  [8. 0.]] — the float/BLAS branch
+                                          #  [8. 0.]]   (the float/BLAS branch)
 
 # 2. Subclass: I change how @ behaves for my type
 class LogArr(np.ndarray):
@@ -1302,20 +1220,11 @@ class Spy:
 A @ Spy(B)                                # intercepted: matmul __call__</code></pre>
 
 <div class="callout-yellow">
-  <strong>How to find such a place yourself:</strong> <code>np.matmul.signature</code> prints the shape
-  signature, <code>np.matmul.types</code> the list of inner loops (<code>'qq-&gt;q'</code>,
-  <code>'dd-&gt;d'</code> and so on), and <code>np.ndarray.__matmul__</code> shows that it is a slot of a C type, not a
-  Python function. Then you search for the name in the repository on GitHub. Editing it "in place" in
-  <code>site-packages</code> will not work: what lies there is an already compiled <code>.pyd</code>, and the
-  <code>matmul.c.src</code> source is not in the wheel.
+  <strong>How to find such a place yourself:</strong> <code>np.matmul.signature</code> prints the shape signature, <code>np.matmul.types</code> the list of inner loops (<code>'qq-&gt;q'</code>, <code>'dd-&gt;d'</code> and so on), and <code>np.ndarray.__matmul__</code> shows that it is a slot of a C type, not a Python function. Then you search for the name in the repository on GitHub. Editing it “in place” in <code>site-packages</code> will not work: what lies there is an already compiled <code>.pyd</code>, and the <code>matmul.c.src</code> source is not in the wheel.
 </div>
 
 <div class="callout">
-  <strong>Key idea of this part:</strong> a library object is data plus methods,
-  and <code>A @ B</code> is a method call that crosses from Python into compiled code once, runs
-  the same three loops there and returns a new object. The code of this path is open, and you can hook
-  into it: with function arguments, a subclass, the <code>__array_ufunc__</code> protocol or, as a last
-  resort, a rebuild.
+  <strong>Key point of this part:</strong> a library object keeps data together with methods, and <code>A @ B</code> is a method call that crosses from Python into compiled code once, runs the same three loops there and returns a new object. The code of this path is open, and you can hook into it: with function arguments, a subclass, the <code>__array_ufunc__</code> protocol or, as a last resort, a rebuild.
 </div>
 
 <hr>
@@ -1331,10 +1240,7 @@ A @ Spy(B)                                # intercepted: matmul __call__</code><
 <div class="math-display" data-tex="\hat y_i = w_1 x_{i1} + w_2 x_{i2} + b \qquad\Longleftrightarrow\qquad \hat{\mathbf y} = X\mathbf w + b"></div>
 
 <p>
-  Here <span class="math-inline" data-tex="X"></span> is the <span class="math-inline" data-tex="4\times 2"></span> feature matrix
-  (one row per sample), <span class="math-inline" data-tex="\mathbf w"></span> holds two weights and
-  <span class="math-inline" data-tex="b"></span> is a number. <span class="math-inline" data-tex="X\mathbf w"></span> is the same
-  multiplication as in part 1, with a right-hand matrix that is a single column. My data:
+  Here <span class="math-inline" data-tex="X"></span> is the <span class="math-inline" data-tex="4\times 2"></span> feature matrix (one row per sample), <span class="math-inline" data-tex="\mathbf w"></span> holds two weights and <span class="math-inline" data-tex="b"></span> is a number. <span class="math-inline" data-tex="X\mathbf w"></span> is the same multiplication as in Part 1, with a right-hand matrix that is a single column. My data:
 </p>
 
 <div class="math-display" data-tex="X = \begin{bmatrix} 1 &amp; 2 \\ 2 &amp; 0 \\ 0 &amp; 1 \\ 3 &amp; 1 \end{bmatrix}, \qquad \mathbf y = \begin{bmatrix} 4.3 \\ 4.3 \\ 1.6 \\ 7.6 \end{bmatrix}"></div>
@@ -1347,18 +1253,13 @@ A @ Spy(B)                                # intercepted: matmul __call__</code><
 <div class="math-display" data-tex="L = \frac{1}{N}\sum_{i=1}^{N} (\hat y_i - y_i)^2"></div>
 
 <p>
-  I will search for them with gradient descent: compute the prediction, the error and the gradient, move the
-  parameters against the gradient and repeat. For linear regression the gradient fits in one line; where it
-  comes from is worked out in detail in the article
-  <a href="article.html?slug=linear-regression-full-cycle">"Linear regression: the full training cycle on three numbers"</a> (in Russian):
+  I will search for them with gradient descent: compute the prediction, the error and the gradient, move the parameters against the gradient and repeat. For linear regression the gradient fits in one line; where it comes from is worked out in detail in the article <a href="article.html?slug=linear-regression-full-cycle">“Linear regression: the full training cycle on three numbers”</a>:
 </p>
 
 <div class="math-display" data-tex="\frac{\partial L}{\partial \mathbf w} = \frac{2}{N}\,X^{\top}(\hat{\mathbf y} - \mathbf y), \qquad \frac{\partial L}{\partial b} = \frac{2}{N}\sum_{i=1}^{N}(\hat y_i - y_i)"></div>
 
 <p>
-  From NumPy we need only <code>@</code>, <code>.T</code>, <code>.sum()</code> and <code>.mean()</code>,
-  all of which appeared in part 4. Let us go through the first iteration with numbers: on the left the table of
-  samples, the parameters and the error, on the right the lines of code that compute them.
+  From NumPy we need only <code>@</code>, <code>.T</code>, <code>.sum()</code> and <code>.mean()</code>, all of which appeared in Part 4. Let us go through the first iteration with numbers: on the left the table of samples, the parameters and the error, on the right the lines of code that compute them.
 </p>
 
 <div class="stage" id="stageLR" tabindex="0">
@@ -1602,7 +1503,7 @@ A @ Spy(B)                                # intercepted: matmul __call__</code><
     <text x="614" y="445" class="code">    return ((y_hat - y) ** 2).mean()</text>
   </g>
   <text x="614" y="540" class="cap">I write every line myself</text>
-  <text x="30" y="588" class="legend">blue — data · yellow — parameters · green — prediction · red — error and gradient</text>
+  <text x="30" y="588" class="legend">blue: data · yellow: parameters · green: prediction · red: error and gradient</text>
 </svg>
   </div>
   <div class="stage-bar">
@@ -1623,9 +1524,7 @@ A @ Spy(B)                                # intercepted: matmul __call__</code><
     <div class="step-panel" data-on="p0 yh0 d-pred k-pred" data-focus="yh0 d-pred k-pred">
       <div class="step-kicker">Step 2 · prediction</div>
       <h4>A prediction is a matrix times a vector</h4>
-      <p>The line <code>y_hat = X @ w + b</code> computes the prediction for all samples at once: each row of
-      <code>X</code> is dotted with <code>w</code>, and <code>b</code> is added to the result. This is the multiplication from
-      part 1 with a right-hand matrix that is a single column. While the weights are zero, all predictions are zero.</p>
+      <p>The line <code>y_hat = X @ w + b</code> computes the prediction for all samples at once: each row of <code>X</code> is dotted with <code>w</code>, and <code>b</code> is added to the result. This is the multiplication from Part 1 with a right-hand matrix that is a single column. While the weights are zero, all predictions are zero.</p>
     </div>
     <div class="step-panel" data-on="p0 yh0 er0 l0 d-loss k-err k-loss" data-focus="er0 l0 d-loss k-err k-loss">
       <div class="step-kicker">Step 3 · loss</div>
@@ -1672,10 +1571,8 @@ A @ Spy(B)                                # intercepted: matmul __call__</code><
     </div>
     <div class="step-panel" data-on="p5 l5 d-new k-new" data-focus="d-new k-new">
       <div class="step-kicker">Step 7 · new sample</div>
-      <h4>A trained model is two numbers and a formula</h4>
-      <p>To predict the answer for a new sample you need only the formula <code>X @ w + b</code> and the learned
-      <code>w</code> and <code>b</code>: for <code>[1, 1]</code> it gives 3.45. The trained parameters live in two
-      variables, and you have to pass them to <code>predict</code> yourself.</p>
+      <h4>A trained model: three numbers and a formula</h4>
+      <p>To predict the answer for a new sample you need only the formula <code>X @ w + b</code> and the learned <code>w</code> and <code>b</code>: for <code>[1, 1]</code> it gives 3.45. The trained parameters live in two variables, and you have to pass them to <code>predict</code> yourself.</p>
     </div>
   </div>
 </div>
@@ -1721,9 +1618,7 @@ print(predict(np.array([[1, 1]]), w, b).round(4)) # [3.45]</code></pre>
 </div>
 
 <div class="callout">
-  <strong>Key idea of this part:</strong> linear regression in NumPy is four lines in a loop:
-  <code>X @ w + b</code>, the difference with <code>y</code>, <code>X.T @ err</code> and a step against the gradient. NumPy provides
-  fast <code>@</code> and <code>.T</code>, while the model, the training and storing the parameters remain your code.
+  <strong>Key point of this part:</strong> linear regression in NumPy fits into four lines in a loop: <code>X @ w + b</code>, the difference with <code>y</code>, <code>X.T @ err</code> and a step against the gradient. NumPy provides fast <code>@</code> and <code>.T</code>, while the model, the training and storing the parameters remain your code.
 </div>
 
 <hr>
@@ -1748,8 +1643,8 @@ print(predict(np.array([[1, 1]]), w, b).round(4)) # [3.45]</code></pre>
 <pre><code>C:\Users\work\proj\.venv\Lib\site-packages\
 ├── sklearn\                      ← import sklearn
 │   ├── __init__.py
-│   ├── base.py                   ← BaseEstimator, RegressorMixin — shared parents of models
-│   ├── linear_model\_base.py     ← LinearRegression — plain Python
+│   ├── base.py                   ← BaseEstimator, RegressorMixin: shared parents of models
+│   ├── linear_model\_base.py     ← LinearRegression: plain Python
 │   ├── model_selection\          ← cross_val_score, GridSearchCV
 │   ├── utils\validation.py       ← check_is_fitted, validate_data
 │   └── …                         ← compiled .pyd modules live here too
@@ -1757,7 +1652,7 @@ print(predict(np.array([[1, 1]]), w, b).round(4)) # [3.45]</code></pre>
 ├── joblib\  threadpoolctl\  narwhals\
 └── scikit_learn-1.9.1.dist-info\</code></pre>
 
-<p>The same task as in part 5, in four lines:</p>
+<p>The same task as in Part 5, in four lines:</p>
 
 <pre><code>from sklearn.linear_model import LinearRegression
 
@@ -1767,9 +1662,7 @@ print(model.coef_, round(model.intercept_, 4))    # [2. 1.] 0.45
 print(model.predict([[1, 1]]))                    # [3.45]</code></pre>
 
 <p>
-  The numbers match mine, but they were obtained differently: <code>fit</code> does not run 500 steps of gradient
-  descent, it solves the least squares problem exactly in one call. More important is something else: instead of two
-  functions and two variables there is now one <strong>object</strong>. Let us look at what it holds and where its methods come from.
+  The numbers match mine, but they were obtained differently: <code>fit</code> does not run 500 steps of gradient descent, it solves the least squares problem exactly in one call. Instead of two functions and two variables there is now one <strong>object</strong>. Let us look at what it holds and where its methods come from.
 </p>
 
 <div class="stage" id="stageEstimator" tabindex="0">
@@ -1831,7 +1724,7 @@ print(model.predict([[1, 1]]))                    # [3.45]</code></pre>
     <text x="44" y="486" class="out">0.9950248756218906</text>
   </g>
   <rect x="480" y="30" width="450" height="530" rx="8" class="obj"/>
-  <text x="494" y="56" class="ttl">model — an object of class LinearRegression</text>
+  <text x="494" y="56" class="ttl">model: an object of class LinearRegression</text>
   <rect x="494" y="72" width="422" height="150" rx="6" class="sy"/>
   <text x="506" y="94" class="sub">settings: from __init__, names without _</text>
   <rect x="494" y="234" width="422" height="150" rx="6" class="sg"/>
@@ -1909,7 +1802,7 @@ print(model.predict([[1, 1]]))                    # [3.45]</code></pre>
     <text x="30" y="540" class="cap">fit stored the attributes and returned self: that is what got printed</text>
   </g>
   <g data-key="n5" data-only="1">
-    <foreignObject x="30" y="522.5" width="440" height="27"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:13px;color:#5E5850;font-weight:400"><span>the same <span data-tex="\mathbf w = [2,\ 1]"></span> and <span data-tex="b = 0.45"></span> as train from part 5</span></div></foreignObject>
+    <foreignObject x="30" y="522.5" width="440" height="27"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:13px;color:#5E5850;font-weight:400"><span>the same <span data-tex="\mathbf w = [2,\ 1]"></span> and <span data-tex="b = 0.45"></span> as train from Part 5</span></div></foreignObject>
   </g>
   <g data-key="n6" data-only="1">
     <foreignObject x="30" y="522.5" width="440" height="27"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:13px;color:#5E5850;font-weight:400"><span>inside predict: <span data-tex="[1,\ 1]\cdot[2,\ 1] + 0.45 = 3.45"></span></span></div></foreignObject>
@@ -1920,7 +1813,7 @@ print(model.predict([[1, 1]]))                    # [3.45]</code></pre>
   <g data-key="n8" data-only="1">
     <text x="30" y="540" class="cap">parents: RegressorMixin → … → LinearModel → BaseEstimator</text>
   </g>
-  <text x="30" y="588" class="legend">yellow — settings · green — learned from data · blue — methods · red — error</text>
+  <text x="30" y="588" class="legend">yellow: settings · green: learned from data · blue: methods · red: error</text>
 </svg>
   </div>
   <div class="stage-bar">
@@ -1954,31 +1847,22 @@ print(model.predict([[1, 1]]))                    # [3.45]</code></pre>
     <div class="step-panel" data-on="c1 c2 c3 c4 hyp meth learned hl-fit a-fit n4" data-focus="c4 learned a-fit n4">
       <div class="step-kicker">Step 4 · fit</div>
       <h4>fit writes what it learned into the object</h4>
-      <p><code>model.fit(X, y)</code> checks the shapes of <code>X</code> and <code>y</code>, solves the least squares problem
-      and writes the result into the object's attributes. The method itself returns <code>self</code>, the same object, which is why the console
-      printed <code>LinearRegression()</code>, and you can chain calls: <code>LinearRegression().fit(X, y).predict(...)</code>.</p>
+      <p><code>model.fit(X, y)</code> checks the shapes of <code>X</code> and <code>y</code>, solves the least squares problem and writes the result into the object’s attributes. The method itself returns <code>self</code>, the same object, which is why the console printed <code>LinearRegression()</code>, and you can chain calls: <code>LinearRegression().fit(X, y).predict(...)</code>.</p>
     </div>
     <div class="step-panel" data-on="c1 c2 c3 c4 c5 hyp meth learned n5" data-focus="c5 learned n5">
       <div class="step-kicker">Step 5 · attributes</div>
       <h4>What is learned: attributes ending in an underscore</h4>
-      <p><code>coef_</code> are the weights, <code>intercept_</code> is the bias; these are my <code>w</code> and <code>b</code> from part 5,
-      with the same numbers. Next to them are service attributes: <code>n_features_in_</code> is how many features there were during training,
-      <code>rank_</code> and <code>singular_</code> are by-products of the solver. The trailing underscore is an sklearn
-      convention: it marks everything obtained from data rather than set by you.</p>
+      <p><code>coef_</code> are the weights, <code>intercept_</code> is the bias; these are my <code>w</code> and <code>b</code> from Part 5, with the same numbers. Next to them are service attributes: <code>n_features_in_</code> is how many features there were during training, <code>rank_</code> and <code>singular_</code> are by-products of the solver. The trailing underscore is an sklearn convention: it marks everything obtained from data rather than set by you.</p>
     </div>
     <div class="step-panel" data-on="c1 c2 c3 c4 c5 c6 hyp meth learned hl-pred n6" data-focus="c6 hl-pred n6">
       <div class="step-kicker">Step 6 · predict</div>
       <h4>predict is the same formula as mine</h4>
-      <p>Inside <code>predict</code> there is the line <code>return X @ coef_ + self.intercept_</code>, which is my function
-      <code>predict</code> from part 5, except that the weights come from the object's attributes instead of arguments. You no longer
-      need to pass them: the object carries them along.</p>
+      <p>Inside <code>predict</code> there is the line <code>return X @ coef_ + self.intercept_</code>, which is my function <code>predict</code> from Part 5, except that the weights come from the object’s attributes instead of arguments. You no longer need to pass them: they are stored in the object itself.</p>
     </div>
     <div class="step-panel" data-on="c1 c2 c3 c4 c5 c6 c7 hyp meth learned hl-score n7" data-focus="c7 hl-score n7">
       <div class="step-kicker">Step 7 · score</div>
       <h4>score comes from a parent</h4>
-      <p><code>score</code> computes the coefficient of determination <span class="math-inline" data-tex="R^2"></span>: one minus
-      the ratio of the sum of squared errors (0.09) to the spread of the answers around their mean (18.09). The method is written once in
-      <code>RegressorMixin</code> and works for any regressor: it calls that regressor's <code>predict</code> and compares with <code>y</code>.</p>
+      <p><code>score</code> computes the coefficient of determination <span class="math-inline" data-tex="R^2"></span>: one minus the ratio of the sum of squared errors (0.09) to the spread of the answers around their mean (18.09). The method is written once in <code>RegressorMixin</code> and works for any regressor: it calls that regressor’s <code>predict</code> and compares with <code>y</code>.</p>
     </div>
     <div class="step-panel" data-on="c1 c2 c3 c4 c5 c6 c7 hyp meth learned n8" data-focus="meth n8">
       <div class="step-kicker">Step 8 · summary</div>
@@ -1992,10 +1876,10 @@ print(model.predict([[1, 1]]))                    # [3.45]</code></pre>
 </div>
 <p class="stage-hint">Focus the scene and use the ← → arrow keys to step through it.</p>
 
-<p>My version from part 5 and the sklearn object answer the same questions:</p>
+<p>My version from Part 5 and the sklearn object answer the same questions:</p>
 
 <table class="shape-table">
-  <tr><th></th><th>NumPy, part 5</th><th>scikit-learn</th></tr>
+  <tr><th></th><th>NumPy, Part 5</th><th>scikit-learn</th></tr>
   <tr><td>Settings</td><td>arguments <code>lr</code>, <code>steps</code> of the <code>train</code> function</td><td>constructor arguments: <code>LinearRegression(fit_intercept=True)</code></td></tr>
   <tr><td>Training</td><td><code>w, b = train(X, y)</code></td><td><code>model.fit(X, y)</code></td></tr>
   <tr><td>Where the parameters live</td><td>variables <code>w</code>, <code>b</code></td><td>attributes <code>model.coef_</code>, <code>model.intercept_</code></td></tr>
@@ -2005,11 +1889,7 @@ print(model.predict([[1, 1]]))                    # [3.45]</code></pre>
 </table>
 
 <div class="callout-blue">
-  <strong>Why some names end in an underscore and others do not:</strong> this is a convention of all
-  sklearn models. Constructor arguments are stored under their own names unchanged: <code>fit_intercept</code>,
-  <code>tol</code>. Everything computed from data in <code>fit</code> gets a trailing <code>_</code>:
-  <code>coef_</code>, <code>intercept_</code>, <code>n_features_in_</code>. The "is the model fitted?" check relies on this
-  convention: <code>check_is_fitted</code> simply looks for such names in <code>vars(model)</code>.
+  <strong>Why some names end in an underscore and others do not:</strong> this is a convention of all sklearn models. Constructor arguments are stored under their own names unchanged: <code>fit_intercept</code>, <code>tol</code>. Everything computed from data in <code>fit</code> gets a trailing <code>_</code>: <code>coef_</code>, <code>intercept_</code>, <code>n_features_in_</code>. The “is the model fitted?” check relies on this convention: <code>check_is_fitted</code> simply looks for such names in <code>vars(model)</code>.
 </div>
 
 <h3>Inside the original: the source code of LinearRegression</h3>
@@ -2026,7 +1906,7 @@ print(model.predict([[1, 1]]))                    # [3.45]</code></pre>
   <tr><th>File in scikit-learn</th><th>What is in it</th></tr>
   <tr><td><a class="src" href="https://github.com/scikit-learn/scikit-learn/blob/1.9.1/sklearn/linear_model/_base.py#L638-L652" target="_blank" rel="noopener"><code>linear_model/_base.py</code></a></td><td><code>LinearRegression.__init__</code>: five assignments <code>self.name = name</code> and nothing else</td></tr>
   <tr><td><a class="src" href="https://github.com/scikit-learn/scikit-learn/blob/1.9.1/sklearn/linear_model/_base.py#L654-L760" target="_blank" rel="noopener"><code>linear_model/_base.py</code></a></td><td><code>LinearRegression.fit</code>: data checks, centering, <code>linalg.lstsq</code>, bias, <code>return self</code></td></tr>
-  <tr><td><a class="src" href="https://github.com/scikit-learn/scikit-learn/blob/1.9.1/sklearn/linear_model/_base.py#L291-L299" target="_blank" rel="noopener"><code>linear_model/_base.py</code></a></td><td><code>LinearModel._decision_function</code> — what <code>predict</code> runs</td></tr>
+  <tr><td><a class="src" href="https://github.com/scikit-learn/scikit-learn/blob/1.9.1/sklearn/linear_model/_base.py#L291-L299" target="_blank" rel="noopener"><code>linear_model/_base.py</code></a></td><td><code>LinearModel._decision_function</code>: this is what <code>predict</code> runs</td></tr>
   <tr><td><a class="src" href="https://github.com/scikit-learn/scikit-learn/blob/1.9.1/sklearn/base.py#L219-L270" target="_blank" rel="noopener"><code>base.py</code></a></td><td><code>BaseEstimator.get_params</code>: the names come from the signature of <code>__init__</code></td></tr>
   <tr><td><a class="src" href="https://github.com/scikit-learn/scikit-learn/blob/1.9.1/sklearn/base.py#L672-L716" target="_blank" rel="noopener"><code>base.py</code></a></td><td><code>RegressorMixin.score</code>: <code>predict</code> plus <code>r2_score</code></td></tr>
   <tr><td><a class="src" href="https://github.com/scikit-learn/scikit-learn/blob/1.9.1/sklearn/utils/validation.py#L1599-L1634" target="_blank" rel="noopener"><code>utils/validation.py</code></a></td><td><code>_is_fitted</code>: searching for attributes ending in <code>_</code></td></tr>
@@ -2046,9 +1926,7 @@ def _decision_function(self, X):
         return X @ coef_.T + self.intercept_</code></pre>
 
 <p>
-  The line <code>return X @ coef_ + self.intercept_</code> is my <code>predict</code> function from part 5. The
-  <code>else</code> branch is needed when the model predicts several answers at once and <code>coef_</code> is a matrix.
-  Let us follow the whole call path from my code down to machine code.
+  The line <code>return X @ coef_ + self.intercept_</code> is my <code>predict</code> function from Part 5. The <code>else</code> branch is needed when the model predicts several answers at once and <code>coef_</code> is a matrix. Let us follow the whole call path from my code down to machine code.
 </p>
 
 <div class="stage" id="stageSkSource" tabindex="0">
@@ -2075,7 +1953,7 @@ def _decision_function(self, X):
   </defs>
   <text x="24" y="28" class="band-t">your code</text>
   <line x1="20" y1="106" x2="940" y2="106" class="band"/>
-  <text x="24" y="120" class="band-t">scikit-learn — plain Python</text>
+  <text x="24" y="120" class="band-t">scikit-learn: plain Python</text>
   <line x1="20" y1="358" x2="940" y2="358" class="band"/>
   <text x="24" y="372" class="band-t">SciPy and NumPy</text>
   <line x1="20" y1="448" x2="940" y2="448" class="band"/>
@@ -2128,7 +2006,7 @@ def _decision_function(self, X):
   <g data-key="p-low" data-only="1">
     <rect x="335" y="384" width="290" height="56" rx="8" class="by"/>
     <text x="347" y="406" class="mono">ndarray.__matmul__ → np.matmul</text>
-    <text x="347" y="426" class="cap">part 4</text>
+    <text x="347" y="426" class="cap">Part 4</text>
     <rect x="335" y="474" width="290" height="56" rx="8" class="bm"/>
     <text x="347" y="496" class="mono">NumPy C loop or BLAS</text>
     <text x="347" y="516" class="cap">float64 → dgemm/dgemv</text>
@@ -2149,7 +2027,7 @@ def _decision_function(self, X):
     <text x="652" y="316" class="cap">score calls predict</text>
     <text x="652" y="334" class="cap">of the same model, on the left</text>
   </g>
-  <text x="30" y="566" class="legend">blue — your code · yellow — library code · dashed — compiled code</text>
+  <text x="30" y="566" class="legend">blue: your code · yellow: library code · dashed: compiled code</text>
 </svg>
   </div>
   <div class="stage-bar">
@@ -2162,8 +2040,7 @@ def _decision_function(self, X):
     <div class="step-panel" data-on="u" data-focus="u">
       <div class="step-kicker">Step 1 · calls</div>
       <h4>Three calls on one object</h4>
-      <p>At the top is what I write: <code>fit</code>, <code>predict</code> and <code>score</code>. Each dot is a method lookup
-      in the object's class and its parents, as in part 4. Next we see where each call leads.</p>
+      <p>At the top is what I write: <code>fit</code>, <code>predict</code> and <code>score</code>. Each dot is a method lookup in the object’s class and its parents, as in Part 4. Next we see where each call leads.</p>
     </div>
     <div class="step-panel" data-on="u f-sk" data-focus="f-sk">
       <div class="step-kicker">Step 2 · fit in sklearn</div>
@@ -2176,10 +2053,8 @@ def _decision_function(self, X):
     </div>
     <div class="step-panel" data-on="u f-sk f-low" data-focus="f-low">
       <div class="step-kicker">Step 3 · fit further down</div>
-      <h4>The solving happens in someone else's library: SciPy</h4>
-      <p>sklearn does not solve the system itself: <code>linalg.lstsq</code> is a SciPy function that pip installed as a dependency.
-      SciPy in turn calls the <code>gelsd</code> routine from LAPACK, a compiled linear algebra library
-      related to BLAS from part 3. The answer is exact, in one call, with no 500 steps of gradient descent.</p>
+      <h4>The solving happens in someone else’s library: SciPy</h4>
+      <p>sklearn does not solve the system itself: <code>linalg.lstsq</code> is a SciPy function that pip installed as a dependency. SciPy in turn calls the <code>gelsd</code> routine from LAPACK, a compiled linear algebra library related to BLAS from Part 3. The answer is exact, in one call, with no 500 steps of gradient descent.</p>
     </div>
     <div class="step-panel" data-on="u f-sk f-low p-sk" data-focus="p-sk">
       <div class="step-kicker">Step 4 · predict in sklearn</div>
@@ -2192,9 +2067,7 @@ def _decision_function(self, X):
     <div class="step-panel" data-on="u f-sk f-low p-sk p-low" data-focus="p-low">
       <div class="step-kicker">Step 5 · predict further down</div>
       <h4>The @ operator leads into NumPy</h4>
-      <p>From here the path is familiar from part 4: <code>@</code> is <code>ndarray.__matmul__</code>, which calls the
-      <code>np.matmul</code> ufunc, and for <code>float64</code> arrays that ufunc hands the work to BLAS. The layers stack:
-      sklearn calls NumPy, NumPy calls BLAS.</p>
+      <p>From here the path is familiar from Part 4: <code>@</code> is <code>ndarray.__matmul__</code>, which calls the <code>np.matmul</code> ufunc, and for <code>float64</code> arrays that ufunc hands the work to BLAS. The layers stack: sklearn calls NumPy, NumPy calls BLAS.</p>
     </div>
     <div class="step-panel" data-on="u f-sk f-low p-sk p-low b-sk" data-focus="b-sk">
       <div class="step-kicker">Step 6 · parents</div>
@@ -2209,10 +2082,7 @@ def _decision_function(self, X):
 <p class="stage-hint">Focus the scene and use the ← → arrow keys to step through it.</p>
 
 <div class="callout">
-  <strong>Key idea of this part:</strong> an sklearn model is an object that holds the settings from the constructor and
-  the attributes learned in <code>fit</code> that end in <code>_</code>, while its methods are collected from a chain of parent
-  classes. Inside <code>predict</code> there is the same <code>X @ coef_ + intercept_</code>, and <code>fit</code>
-  hands the solving to SciPy and LAPACK.
+  <strong>Key point of this part:</strong> an sklearn model is an object that holds the settings from the constructor and the attributes learned in <code>fit</code> that end in <code>_</code>, while its methods are collected from a chain of parent classes. Inside <code>predict</code> there is the same <code>X @ coef_ + intercept_</code>, and <code>fit</code> hands the solving to SciPy and LAPACK.
 </div>
 
 <hr>
@@ -2252,7 +2122,7 @@ def _decision_function(self, X):
   <g data-key="cpy">
     <rect x="205" y="100" width="235" height="60" rx="8" class="cb"/>
     <text x="322" y="126" class="code" text-anchor="middle">for i, j, k: s += …</text>
-    <text x="322" y="147" class="cap" text-anchor="middle">you — part 1</text>
+    <text x="322" y="147" class="cap" text-anchor="middle">you, Part 1</text>
     <rect x="205" y="170" width="235" height="60" rx="8" class="cb"/>
     <text x="322" y="196" class="code" text-anchor="middle">loops over samples</text>
     <text x="322" y="217" class="cap" text-anchor="middle">you</text>
@@ -2283,7 +2153,7 @@ def _decision_function(self, X):
     <text x="572" y="287" class="cap" text-anchor="middle">you</text>
     <rect x="455" y="310" width="235" height="60" rx="8" class="cb"/>
     <text x="572" y="336" class="code" text-anchor="middle">dw = 2/n*(X.T @ err)</text>
-    <text x="572" y="357" class="cap" text-anchor="middle">every formula — you</text>
+    <text x="572" y="357" class="cap" text-anchor="middle">you write every formula</text>
     <rect x="455" y="380" width="235" height="60" rx="8" class="cb"/>
     <text x="572" y="406" class="code" text-anchor="middle">w, b = train(X, y)</text>
     <text x="572" y="427" class="cap" text-anchor="middle">you store and pass them</text>
@@ -2319,7 +2189,7 @@ def _decision_function(self, X):
     <rect x="700" y="445" width="245" height="70" rx="10" class="iocr"/>
     <text x="205" y="545" class="ioct">cross_val_score calls fit and predict of your model itself: here sklearn acts as a framework</text>
   </g>
-  <text x="24" y="588" class="legend">blue — you write this code · green — the library does it · rows — stages from parts 5 and 6</text>
+  <text x="24" y="588" class="legend">blue: you write this code · green: the library does it · rows: stages from Parts 5 and 6</text>
 </svg>
   </div>
   <div class="stage-bar">
@@ -2332,14 +2202,12 @@ def _decision_function(self, X):
     <div class="step-panel" data-on="hdr" data-focus="hdr">
       <div class="step-kicker">Step 1 · setup</div>
       <h4>One model, six stages, three implementations</h4>
-      <p>The rows are the stages of working with linear regression from parts 5 and 6, the columns are three levels of tools.
-      For each cell we ask one question: who writes this code, you or the library?</p>
+      <p>The rows are the stages of working with linear regression from Parts 5 and 6, the columns are three levels of tools. For each cell we ask one question: who writes this code, you or the library?</p>
     </div>
     <div class="step-panel" data-on="hdr cpy" data-focus="cpy">
       <div class="step-kicker">Step 2 · plain Python</div>
       <h4>Without libraries everything is blue</h4>
-      <p>Multiplication is the three loops from part 1, prediction and error are loops over samples, the gradient is more loops,
-      and validation on different parts of the data also has to be written by hand. It works, but every line is your responsibility.</p>
+      <p>Multiplication is the three loops from Part 1, prediction and error are loops over samples, the gradient is more loops, and validation on different parts of the data also has to be written by hand. It works, but every line is your responsibility.</p>
     </div>
     <div class="step-panel" data-on="hdr cpy np1 cnp" data-focus="np1 cnp">
       <div class="step-kicker">Step 3 · NumPy</div>
@@ -2372,26 +2240,18 @@ def _decision_function(self, X):
     <div class="step-panel" data-on="hdr cpy np1 cnp s14 s5 s6 ioc" data-focus="s6 ioc">
       <div class="step-kicker">Step 7 · who calls whom</div>
       <h4>Here control is inverted</h4>
-      <p>In all the cells above you call the library. In the last one it is the other way round: you hand over the model, and
-      <code>cross_val_score</code> decides when to call its <code>fit</code> and <code>predict</code>.
-      Any object with these methods will do, including one you wrote yourself.</p>
+      <p>In all the cells above you call the library. In the last one it is the other way around: you hand over the model, and <code>cross_val_score</code> decides when to call its <code>fit</code> and <code>predict</code>. Any object with these methods will do, including one you wrote yourself.</p>
     </div>
   </div>
 </div>
 <p class="stage-hint">Focus the scene and use the ← → arrow keys to step through it.</p>
 
 <p>
-  Now we can give a definition that does not depend on the size of a package or on what it calls itself.
-  <strong>You call a library</strong>: your code controls the order of actions, and the library carries out
-  individual tasks: multiply, sort, read a file. <strong>A framework calls you</strong>: it sets the order of
-  actions, and you fill in the slots left for you. This reversal is called <em>inversion of control</em>.
+  Now we can give a definition that does not depend on the size of a package or on what it calls itself. <strong>You call a library</strong>: your code controls the order of actions, and the library carries out individual tasks: multiply, sort, read a file. <strong>A framework calls you</strong>: it sets the order of actions, and you fill in the slots left for you. This arrangement is called <em>inversion of control</em>.
 </p>
 
 <p>
-  In sklearn both roles show up in one example. As long as you write <code>model.fit(X, y)</code>, sklearn is a
-  library. But <code>cross_val_score</code>, <code>GridSearchCV</code> and <code>Pipeline</code> take a model and decide
-  themselves when to call its <code>fit</code> and <code>predict</code>. Any object with these methods suits them,
-  including my gradient descent from part 5 once it is wrapped in a class:
+  In sklearn both roles show up in one example. As long as you write <code>model.fit(X, y)</code>, sklearn is a library. But <code>cross_val_score</code>, <code>GridSearchCV</code> and <code>Pipeline</code> take a model and decide themselves when to call its <code>fit</code> and <code>predict</code>. Any object with these methods suits them, including my gradient descent from Part 5 once it is wrapped in a class:
 </p>
 
 <pre><code>from sklearn.base import BaseEstimator, RegressorMixin
@@ -2420,13 +2280,7 @@ scores = cross_val_score(GDRegressor(), X, y, cv=2)
 # fit on 2 samples</code></pre>
 
 <p>
-  I wrote only <code>__init__</code>, <code>fit</code> and <code>predict</code>. <code>get_params</code> came
-  from <code>BaseEstimator</code>, <code>score</code> from <code>RegressorMixin</code>, and it works through my
-  <code>predict</code>. The line "fit on 2 samples" was printed twice, although I never called <code>fit</code> that way myself:
-  <code>cross_val_score</code> split the four samples into two parts (<code>cv=2</code>), created a fresh copy of the model
-  for each, trained it on one part and evaluated it on the other. It builds the copy from <code>get_params</code>,
-  so <code>__init__</code> must only store its arguments under the same names: any other logic in the constructor
-  will not make it into the copy.
+  I wrote only <code>__init__</code>, <code>fit</code> and <code>predict</code>. <code>get_params</code> came from <code>BaseEstimator</code>, <code>score</code> from <code>RegressorMixin</code>, and it works through my <code>predict</code>. The line “fit on 2 samples” was printed twice, although I never called <code>fit</code> that way myself: <code>cross_val_score</code> split the four samples into two parts (<code>cv=2</code>), created a fresh copy of the model for each, trained it on one part and evaluated it on the other. It builds the copy from <code>get_params</code>, so <code>__init__</code> must only store its arguments under the same names: any other logic in the constructor will not make it into the copy.
 </p>
 
 <div class="callout-yellow">
@@ -2437,14 +2291,7 @@ scores = cross_val_score(GDRegressor(), X, y, cv=2)
 </div>
 
 <p>
-  Deep learning has the same split. In PyTorch a model is described by a subclass of
-  <code>nn.Module</code> with a <code>forward</code> method, but it is called as <code>model(x)</code>: the method
-  <code>nn.Module.__call__</code> from the framework's code does some housekeeping and then calls your
-  <code>forward</code> itself. The PyTorch Lightning add-on takes over the training loop as well: you write
-  <code>training_step</code> for a single step, and <code>trainer.fit</code> decides when to call it. How such a
-  network learns inside is covered in the articles
-  <a href="article.html?slug=mlp-full-cycle">"A fully connected network from scratch"</a> and
-  <a href="article.html?slug=how-network-learns">"How a neural network learns"</a> (both in Russian).
+  Deep learning has the same split. In PyTorch a model is described by a subclass of <code>nn.Module</code> with a <code>forward</code> method, but it is called as <code>model(x)</code>: the method <code>nn.Module.__call__</code> from the framework’s code does some housekeeping and then calls your <code>forward</code> itself. The PyTorch Lightning add-on takes over the training loop as well: you write <code>training_step</code> for a single step, and <code>trainer.fit</code> decides when to call it. How such a network learns inside is covered in the articles <a href="article.html?slug=mlp-full-cycle">“A fully connected neural network from scratch”</a> and <a href="article.html?slug=how-network-learns">“How a neural network learns”</a>.
 </p>
 
 <table class="shape-table">
@@ -2452,48 +2299,36 @@ scores = cross_val_score(GDRegressor(), X, y, cv=2)
   <tr><td>Who controls the order</td><td>your code</td><td>the framework</td></tr>
   <tr><td>How you work with it</td><td>you call functions and methods</td><td>you inherit classes, override methods, hand over your objects</td></tr>
   <tr><td>What you hand over</td><td>individual computations</td><td>a whole workflow</td></tr>
-  <tr><td>Examples from the article</td><td><code>numpy</code>, <code>model.fit(X, y)</code></td><td><code>cross_val_score</code>, <code>GridSearchCV</code>, <code>Pipeline</code>; in PyTorch, <code>nn.Module.__call__</code> and Lightning's <code>Trainer</code></td></tr>
+  <tr><td>Examples from the article</td><td><code>numpy</code>, <code>model.fit(X, y)</code></td><td><code>cross_val_score</code>, <code>GridSearchCV</code>, <code>Pipeline</code>; in PyTorch, <code>nn.Module.__call__</code> and Lightning’s <code>Trainer</code></td></tr>
   <tr><td>Outside ML</td><td><code>requests</code>, <code>json</code></td><td>Django, FastAPI: you write a handler, and the server decides when to call it</td></tr>
 </table>
 
 <div class="callout-blue">
-  <strong>The line is blurry, and that is fine:</strong> scikit-learn is usually called a library, although
-  <code>cross_val_score</code> and <code>Pipeline</code> work like a small framework; PyTorch is called a
-  framework, although half of it is a tensor library you can use like NumPy. Instead of arguing about the
-  name, it is more useful to ask the question from the scene above: what part of my program does this tool take over, and who
-  decides there what to call next?
+  <strong>The line is blurry:</strong> scikit-learn is usually called a library, although <code>cross_val_score</code> and <code>Pipeline</code> work like a small framework; PyTorch is called a framework, although half of it works as a tensor library you can use instead of NumPy. Instead of arguing about the name, it is more useful to ask the question from the scene above: what part of my program does this tool take over, and who decides there what to call next?
 </div>
 
 <div class="callout">
-  <strong>Key idea of this part:</strong> the hierarchy of tools is a list of what you stop writing
-  yourself: NumPy takes over the multiplication loops, the sklearn object takes training, storing parameters and evaluation, and
-  <code>cross_val_score</code> takes the order of calls as well: from then on it calls the <code>fit</code> and
-  <code>predict</code> of your model itself.
+  <strong>Key point of this part:</strong> each next tool frees you from part of the code: NumPy takes over the multiplication loops, the sklearn object takes training, storing parameters and evaluation, and <code>cross_val_score</code> takes the order of calls as well: from then on it calls the <code>fit</code> and <code>predict</code> of your model itself.
 </div>
 
 <hr>
 
-<h2 id="part-8">Part 8. What to be able to rebuild from memory</h2>
+<h2 id="part-8">Part 8. What you should be able to reproduce from memory</h2>
 
 <ol class="end-list">
   <li><strong>Matrix multiplication is three loops.</strong> <code>C[i][j]</code> is the dot product
   of row <code>i</code> and column <code>j</code>; shapes <span class="math-inline" data-tex="(n\times m)\cdot(m\times p) \to n\times p"></span>.</li>
-  <li><strong>A module is a file, a library is someone else's package.</strong> For the interpreter
-  <code>mylinalg</code> and <code>numpy</code> are built the same way.</li>
+  <li><strong>A module is a file, a library is someone else’s package.</strong> For the interpreter <code>mylinalg</code> and <code>numpy</code> are built the same way.</li>
   <li><strong>import = find, execute, bind.</strong> The search goes through <code>sys.path</code>,
   the first match wins, the result is cached in <code>sys.modules</code>.</li>
   <li><strong>pip install = download a wheel and unpack it.</strong> A wheel is a zip from PyPI built for your
   Python version and OS; its contents land in the <code>site-packages</code> of the active environment.</li>
-  <li><strong><code>__file__</code> answers the question "where did this come from".</strong> The first step
-  when something behaves strangely is to check that the right copy was imported; do not name your files
-  after libraries.</li>
+  <li><strong><code>__file__</code> answers the question “where did this come from”.</strong> The first step when something behaves strangely is to check that the right copy was imported; do not name your files after libraries.</li>
   <li><strong>Inside libraries: Python on top, machine code underneath.</strong> <code>.pyd</code>/<code>.so</code>
   is compiled C/C++, and under NumPy there is BLAS as well.</li>
   <li><strong>An attribute has no parentheses, a method has them.</strong> <code>A.sum(axis=0)</code> is
   <code>np.ndarray.sum(A, axis=0)</code>, and <code>A @ B</code> is <code>A.__matmul__(B)</code>.</li>
-  <li><strong>Someone else's code is open and can be extended from outside.</strong> Behind <code>ndarray</code> there is
-  a C struct, behind <code>@</code> the <code>np.matmul</code> ufunc with its contract; you step in with arguments,
-  a subclass or <code>__array_ufunc__</code>, and rebuilding is the last resort.</li>
+  <li><strong>Someone else’s code is open and can be extended from outside.</strong> Behind <code>ndarray</code> there is a C struct, behind <code>@</code> the <code>np.matmul</code> ufunc with its contract; you step in with arguments, a subclass or <code>__array_ufunc__</code>, and rebuilding is the last resort.</li>
   <li><strong>Training is prediction, error, gradient, step, repeat.</strong> For linear regression that is
   <code>X @ w + b</code>, <code>y_hat - y</code>, <code>2 / n * (X.T @ err)</code> and <code>w -= lr * dw</code>; in NumPy
   you write every line, in sklearn all of it is <code>model.fit(X, y)</code>.</li>
@@ -2506,11 +2341,7 @@ scores = cross_val_score(GDRegressor(), X, y, cv=2)
 </ol>
 
 <p>
-  If you take away one picture, let it be this: at the bottom there are always the same three nested loops from
-  part 1. Each next level takes over one more piece of the program that used to be written by hand: NumPy takes the
-  loops themselves, the sklearn object takes training, storing parameters and evaluation, <code>cross_val_score</code>
-  takes the order of calls. Whatever you hand over you no longer write, but the order of those actions is then set
-  by the library's code.
+  At the bottom there are always the same three nested loops from Part 1. Each next level takes over one more piece of the program that used to be written by hand: NumPy takes the loops themselves, the sklearn object takes training, storing parameters and evaluation, <code>cross_val_score</code> takes the order of calls. Whatever you hand over you no longer write, but the order of those actions is then set by the library’s code.
 </p>
 
 <p class="tiny">

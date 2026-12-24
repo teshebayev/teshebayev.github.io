@@ -2,11 +2,7 @@
   .prose .stage-figure .is-focus .svg-math > span:not(.katex) { font-weight: 700; }
 </style>
 <p class="lead">
-  Библиотека — это чужой код, который лежит обычной папкой в <code>site-packages</code>
-  и после <code>import</code> становится объектом с атрибутами и методами. Фреймворк —
-  та же библиотека, которая вдобавок забирает у вас часть программы и сама вызывает
-  ваш код. Я покажу это на одной-единственной операции — умножении матриц — и пройду
-  от трёх вложенных циклов до <code>model.fit(X, y)</code> в scikit-learn.
+  Библиотека содержит чужой код: он лежит обычной папкой в <code>site-packages</code> и после <code>import</code> становится объектом с атрибутами и методами. Фреймворк устроен так же, но вдобавок забирает у вас часть программы и сам вызывает ваш код. Я покажу это на одной операции, умножении матриц, и пройду от трёх вложенных циклов до <code>model.fit(X, y)</code> в scikit-learn.
 </p>
 
 <p>
@@ -16,12 +12,7 @@
 </p>
 
 <p>
-  Маршрут такой. Сначала я умножу две матрицы голым Python. Потом вынесу функцию
-  в отдельный файл и посмотрю, что делает <code>import</code>. Потом поставлю NumPy
-  и найду, где на диске лежит его код. Потом разберу объект <code>ndarray</code>
-  и путь, по которому проходит вызов <code>A @ B</code>. И в конце обучу
-  линейную регрессию дважды — руками на NumPy и объектом из scikit-learn, — чтобы стало видно,
-  какую работу забирает библиотека и как устроен её объект.
+  Маршрут такой. Сначала я умножу две матрицы голым Python. Потом вынесу функцию в отдельный файл и посмотрю, что делает <code>import</code>. Потом поставлю NumPy и найду, где на диске лежит его код. Потом разберу объект <code>ndarray</code> и путь, по которому проходит вызов <code>A @ B</code>. И в конце обучу линейную регрессию дважды, руками на NumPy и объектом из scikit-learn, чтобы стало видно, какую работу забирает библиотека и как устроен её объект.
 </p>
 
 <div class="semantic-key" aria-label="Цветовые обозначения статьи">
@@ -40,9 +31,7 @@
 <h2 id="part-1">Часть 1. Умножение матриц руками</h2>
 
 <p>
-  Начну с того, что никакой библиотеки ещё нет. Есть только Python, списки и циклы.
-  Матрицу я храню как список строк: <code>A[i]</code> — это строка, <code>A[i][k]</code> —
-  число в строке <code>i</code> и столбце <code>k</code>.
+  Сначала никакой библиотеки ещё нет. Есть только Python, списки и циклы. Матрицу я храню как список строк: <code>A[i]</code> это строка, <code>A[i][k]</code> это число в строке <code>i</code> и столбце <code>k</code>.
 </p>
 
 <p>
@@ -54,9 +43,7 @@
 <div class="math-display" data-tex="C_{ij} = \sum_{k=1}^{m} A_{ik}\,B_{kj}"></div>
 
 <p>
-  Отсюда же следует правило форм: строка <code>A</code> и столбец <code>B</code> должны
-  быть одной длины <code>m</code>. Если <code>A</code> имеет форму <span class="math-inline" data-tex="n\times m"></span>, а
-  <code>B</code> — <span class="math-inline" data-tex="m\times p"></span>, то результат будет <span class="math-inline" data-tex="n\times p"></span>. Мои матрицы:
+  Отсюда же следует правило форм: строка <code>A</code> и столбец <code>B</code> должны быть одной длины <code>m</code>. Если <code>A</code> имеет форму <span class="math-inline" data-tex="n\times m"></span>, а <code>B</code> форму <span class="math-inline" data-tex="m\times p"></span>, то результат будет <span class="math-inline" data-tex="n\times p"></span>. Мои матрицы:
 </p>
 
 <div class="math-display" data-tex="A = \begin{bmatrix} 1 &amp; 2 &amp; 0 \\ 3 &amp; -1 &amp; 2 \end{bmatrix}, \qquad B = \begin{bmatrix} 2 &amp; 1 \\ 0 &amp; 1 \\ 1 &amp; -1 \end{bmatrix}"></div>
@@ -137,7 +124,7 @@
   </g>
   <g data-key="f11" data-only="1">
     <foreignObject x="40" y="331.8" width="540" height="42"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:20px;color:#111111;font-weight:400" data-tex="C[1][1] = 3\cdot 1 + (-1)\cdot 1 + 2\cdot (-1) = 0"></div></foreignObject>
-    <foreignObject x="40" y="370.5" width="590" height="29"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:14px;color:#5E5850;font-weight:400"><span>ноль — не ошибка: вклады <span data-tex="+3"></span>, <span data-tex="-1"></span> и <span data-tex="-2"></span> взаимно погасились</span></div></foreignObject>
+    <foreignObject x="40" y="370.5" width="590" height="29"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:14px;color:#5E5850;font-weight:400"><span>ноль не ошибка: вклады <span data-tex="+3"></span>, <span data-tex="-1"></span> и <span data-tex="-2"></span> взаимно погасились</span></div></foreignObject>
   </g>
   <g data-key="c11">
     <rect x="501" y="206" width="56" height="56" class="cg"/>
@@ -148,7 +135,7 @@
     <foreignObject x="504" y="156.8" width="50" height="42"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:20px;color:#111111;font-weight:400" data-tex="3"></div></foreignObject>
     <rect x="445" y="206" width="56" height="56" class="cg"/>
     <foreignObject x="448" y="212.8" width="50" height="42"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:20px;color:#111111;font-weight:400" data-tex="8"></div></foreignObject>
-    <foreignObject x="40" y="420.5" width="852" height="29"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:14px;color:#5E5850;font-weight:400"><span>всего <span data-tex="n \cdot p \cdot m = 2 \cdot 2 \cdot 3 = 12"></span> умножений — по три на каждую из четырёх клеток <span data-tex="C"></span></span></div></foreignObject>
+    <foreignObject x="40" y="420.5" width="852" height="29"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:14px;color:#5E5850;font-weight:400"><span>всего <span data-tex="n \cdot p \cdot m = 2 \cdot 2 \cdot 3 = 12"></span> умножений, по три на каждую из четырёх клеток <span data-tex="C"></span></span></div></foreignObject>
   </g>
   <rect x="605" y="90" width="335" height="252" rx="8" class="codebox"/>
   <g data-key="kline" data-only="1">
@@ -171,7 +158,7 @@
     <text x="620" y="307" class="code">            C[i][j] = s</text>
     <text x="620" y="328" class="code">    return C</text>
   </g>
-  <text x="40" y="486" class="legend">синий — данные · жёлтая рамка — строка и столбец, которые сейчас перемножаются · зелёный — готовая клетка C</text>
+  <text x="40" y="486" class="legend">синий: данные · жёлтая рамка: строка и столбец, которые сейчас перемножаются · зелёный: готовая клетка C</text>
 </svg>
   </div>
   <div class="stage-bar">
@@ -183,16 +170,13 @@
   <div class="stage-notes">
     <div class="step-panel" data-on="mats" data-focus="mats">
       <div class="step-kicker">Шаг 1 · данные</div>
-      <h4>Две матрицы — это просто списки списков</h4>
-      <p>В Python нет встроенного типа «матрица». <code>A = [[1, 2, 0], [3, -1, 2]]</code> — это
-      список из двух строк по три числа. Пустая пунктирная <code>C</code> справа — то, что предстоит заполнить.</p>
+      <h4>Две матрицы хранятся как списки списков</h4>
+      <p>В Python нет встроенного типа «матрица». <code>A = [[1, 2, 0], [3, -1, 2]]</code> это список из двух строк по три числа. Пустую пунктирную <code>C</code> справа предстоит заполнить.</p>
     </div>
     <div class="step-panel" data-on="mats shape" data-focus="shape">
       <div class="step-kicker">Шаг 2 · правило форм</div>
       <h4>Форма результата известна заранее</h4>
-      <p>Строка <code>A</code> длины 3 перемножается со столбцом <code>B</code> длины 3 — поэтому
-      внутренние размеры обязаны совпасть. Строк у результата столько же, сколько у <code>A</code>,
-      столбцов — сколько у <code>B</code>: получается <span class="math-inline" data-tex="2\times 2"></span>.</p>
+      <p>Строка <code>A</code> длины 3 перемножается со столбцом <code>B</code> длины 3, поэтому внутренние размеры обязаны совпасть. Строк у результата столько же, сколько у <code>A</code>, а столбцов столько же, сколько у <code>B</code>: получается <span class="math-inline" data-tex="2\times 2"></span>.</p>
     </div>
     <div class="step-panel" data-on="mats rc00 f00 c00" data-focus="rc00 f00 c00">
       <div class="step-kicker">Шаг 3 · одна клетка</div>
@@ -218,38 +202,30 @@
             <div class="worked-trace-note">s = 2 → записываем в C[0][0]</div>
           </div>
         </div>
-        <p class="worked-reading"><strong>Как это прочитать:</strong> в этой клетке работает
-        только первое слагаемое — нули в строке <code>A</code> и в столбце <code>B</code>
-        выключили остальные.</p>
+        <p class="worked-reading"><strong>Как это прочитать:</strong> в этой клетке работает только первое слагаемое: нули в строке <code>A</code> и в столбце <code>B</code> выключили остальные.</p>
       </div>
     </div>
     <div class="step-panel" data-on="mats c00 rc11 f11 c11" data-focus="rc11 f11 c11">
       <div class="step-kicker">Шаг 4 · ещё одна клетка</div>
       <h4>Клетка <span class="math-inline" data-tex="C[1][1] = 0"></span></h4>
-      <p>Вторая строка <code>A</code> — <code>[3, −1, 2]</code>, второй столбец <code>B</code> —
-      <code>[1, 1, −1]</code>. Произведения 3, −1 и −2 в сумме дают ровно ноль.</p>
+      <p>Вторая строка <code>A</code> равна <code>[3, −1, 2]</code>, второй столбец <code>B</code> равен <code>[1, 1, −1]</code>. Произведения 3, −1 и −2 в сумме дают ровно ноль.</p>
       <div class="callout-blue">
-        <strong>Зачем этот пример:</strong> ноль потом появится в обеих реализациях — в циклах
-        и в NumPy. Если где-то он не получится, значит, ошибка в коде, а не в арифметике.
+        <strong>Зачем этот пример:</strong> ноль потом появится в обеих реализациях, в циклах и в NumPy. Если где-то он не получится, значит, ошибка в коде, а не в арифметике.
       </div>
     </div>
     <div class="step-panel" data-on="mats c00 c11 crest" data-focus="crest">
       <div class="step-kicker">Шаг 5 · результат</div>
       <h4>Все четыре клетки: C = [[2, 3], [8, 0]]</h4>
-      <p>Оставшиеся клетки считаются так же: <code>C[0][1] = 1·1 + 2·1 + 0·(−1) = 3</code>,
-      <code>C[1][0] = 3·2 + (−1)·0 + 2·1 = 8</code>. На каждую клетку ушло три умножения —
-      столько, какова длина строки.</p>
+      <p>Оставшиеся клетки считаются так же: <code>C[0][1] = 1·1 + 2·1 + 0·(−1) = 3</code>, <code>C[1][0] = 3·2 + (−1)·0 + 2·1 = 8</code>. На каждую клетку ушло три умножения, по длине строки.</p>
     </div>
     <div class="step-panel" data-on="mats c00 c11 crest code kline" data-focus="code kline">
       <div class="step-kicker">Шаг 6 · код</div>
       <h4>Правило превращается в три вложенных цикла</h4>
-      <p>Внешние циклы по <code>i</code> и <code>j</code> выбирают клетку <code>C</code>.
-      Внутренний цикл по <code>k</code> (жёлтая подсветка) — это и есть скалярное произведение
-      из шага 3: он пробегает строку и столбец и копит сумму в <code>s</code>.</p>
+      <p>Внешние циклы по <code>i</code> и <code>j</code> выбирают клетку <code>C</code>. Внутренний цикл по <code>k</code> (жёлтая подсветка) считает скалярное произведение из шага 3: он пробегает строку и столбец и копит сумму в <code>s</code>.</p>
     </div>
     <div class="step-panel" data-on="mats c00 c11 crest code fn" data-focus="code fn">
       <div class="step-kicker">Шаг 7 · упаковка</div>
-      <h4>Функция — зародыш библиотеки</h4>
+      <h4>Из таких функций и состоит библиотека</h4>
       <p>Строка <code>def matmul(A, B):</code> дала всему этому имя. Теперь не нужно помнить
       про три цикла: достаточно написать <code>matmul(A, B)</code>. Библиотека устроена так же:
       это набор функций и классов, за именами которых лежат циклы, проверки форм и работа с памятью.</p>
@@ -278,23 +254,18 @@ B = [[2, 1], [0, 1], [1, -1]]
 print(matmul(A, B))</code></pre>
 
 <p>
-  Запуск — это просьба к интерпретатору <code>python</code> прочитать файл и выполнить
-  его сверху вниз:
+  При запуске интерпретатор <code>python</code> читает файл и выполняет его сверху вниз:
 </p>
 
 <pre><code>C:\Users\work\proj&gt; python matmul.py
 [[2, 3], [8, 0]]</code></pre>
 
 <div class="callout-yellow">
-  <strong>Чего здесь не хватает:</strong> функция не проверяет формы. Если передать
-  <code>B</code> с двумя строками вместо трёх, она упадёт на <code>IndexError</code>
-  где-то внутри циклов, и по сообщению будет непонятно, что не так. Проверка форм с
-  понятной ошибкой — одна из скучных вещей, которые библиотека делает за вас.
+  <strong>Чего здесь не хватает:</strong> функция не проверяет формы. Если передать <code>B</code> с двумя строками вместо трёх, она упадёт на <code>IndexError</code> где-то внутри циклов, и по сообщению будет непонятно, что не так. Библиотека проверяет формы за вас и выдаёт понятную ошибку.
 </div>
 
 <div class="callout">
-  <strong>Главная мысль части:</strong> матричное умножение — это три вложенных цикла,
-  а всё дальнейшее в статье — разные способы не писать их самому.
+  <strong>Главная мысль части:</strong> матричное умножение считают три вложенных цикла, а дальше в статье идут разные способы не писать их самому.
 </div>
 
 <hr>
@@ -322,11 +293,7 @@ print(type(mylinalg))       # &lt;class 'module'&gt;
 print(mylinalg.__file__)    # C:\Users\work\proj\mylinalg.py</code></pre>
 
 <p>
-  Файл с кодом на Python, который подключают через <code>import</code>, называется
-  <strong>модулем</strong>. Папка с модулями и файлом <code>__init__.py</code> —
-  <strong>пакетом</strong>. <strong>Библиотека</strong> — это не отдельная сущность языка,
-  а просто пакет, который написал кто-то другой и который решает какую-то общую задачу.
-  Для интерпретатора разницы между моим <code>mylinalg</code> и чужим <code>numpy</code> нет.
+  Файл с кодом на Python, который подключают через <code>import</code>, называется <strong>модулем</strong>. Папка с модулями и файлом <code>__init__.py</code> называется <strong>пакетом</strong>. Отдельной сущности <strong>«библиотека»</strong> в языке нет: так называют пакет, который написал кто-то другой и который решает какую-то общую задачу. Для интерпретатора разницы между моим <code>mylinalg</code> и чужим <code>numpy</code> нет.
 </p>
 
 <p>
@@ -371,7 +338,7 @@ print(mylinalg.__file__)    # C:\Users\work\proj\mylinalg.py</code></pre>
   </g>
   <g data-key="syspath">
     <rect x="370" y="80" width="260" height="210" rx="8" class="bx"/>
-    <text x="384" y="106" class="ttl">sys.path — где искать</text>
+    <text x="384" y="106" class="ttl">sys.path: где искать</text>
     <rect x="378" y="122" width="244" height="30" rx="4" class="row"/>
     <rect x="378" y="158" width="244" height="30" rx="4" class="row"/>
     <rect x="378" y="194" width="244" height="30" rx="4" class="row"/>
@@ -414,21 +381,21 @@ print(mylinalg.__file__)    # C:\Users\work\proj\mylinalg.py</code></pre>
   </g>
   <g data-key="cache">
     <rect x="370" y="380" width="260" height="80" rx="8" class="by"/>
-    <text x="384" y="406" class="ttl">sys.modules — кэш</text>
+    <text x="384" y="406" class="ttl">sys.modules: кэш</text>
     <text x="384" y="438" class="mono">'mylinalg' → объект-модуль</text>
     <path d="M 760 390 L 760 420 L 634 420" class="edge" marker-end="url(#im-arw)"/>
     <text x="646" y="446" class="elbl">запомнили</text>
   </g>
   <g data-key="sp" data-only="1">
     <rect x="376" y="228" width="248" height="34" rx="5" class="spr"/>
-    <text x="40" y="418" class="spt">[3] site-packages — сюда pip</text>
+    <text x="40" y="418" class="spt">[3] site-packages: сюда pip</text>
     <text x="40" y="440" class="spt">кладёт установленные библиотеки</text>
   </g>
   <g data-key="err" data-only="1">
     <text x="188" y="272" class="err">нет ни в одной папке →</text>
     <text x="188" y="294" class="err">ModuleNotFoundError</text>
   </g>
-  <text x="40" y="506" class="legend">синий — файлы и пути · зелёный — созданный объект · жёлтый — служебная таблица интерпретатора</text>
+  <text x="40" y="506" class="legend">синий: файлы и пути · зелёный: созданный объект · жёлтый: служебная таблица интерпретатора</text>
 </svg>
   </div>
   <div class="stage-bar">
@@ -440,7 +407,7 @@ print(mylinalg.__file__)    # C:\Users\work\proj\mylinalg.py</code></pre>
   <div class="stage-notes">
     <div class="step-panel" data-on="main" data-focus="main">
       <div class="step-kicker">Шаг 1 · запрос</div>
-      <h4>import — это команда, а не объявление</h4>
+      <h4>import выполняется как обычная команда</h4>
       <p>Интерпретатор выполняет <code>main.py</code> сверху вниз. Дойдя до
       <code>import mylinalg</code>, он останавливается: пока модуль не загружен,
       следующая строка не выполнится.</p>
@@ -448,31 +415,22 @@ print(mylinalg.__file__)    # C:\Users\work\proj\mylinalg.py</code></pre>
     <div class="step-panel" data-on="main syspath a1" data-focus="syspath a1">
       <div class="step-kicker">Шаг 2 · поиск</div>
       <h4>Python перебирает папки из sys.path по порядку</h4>
-      <p><code>sys.path</code> — обычный список строк. Первой в нём стоит папка запущенного
-      скрипта, дальше — стандартная библиотека Python и <code>site-packages</code>.
-      В каждой папке ищется <code>mylinalg.py</code> или папка-пакет <code>mylinalg\</code>.</p>
+      <p><code>sys.path</code> хранит обычный список строк. Первой в нём стоит папка запущенного скрипта, дальше стандартная библиотека Python и <code>site-packages</code>. В каждой папке ищется <code>mylinalg.py</code> или папка-пакет <code>mylinalg\</code>.</p>
     </div>
     <div class="step-panel" data-on="main syspath a1 hit file" data-focus="hit file">
       <div class="step-kicker">Шаг 3 · находка</div>
       <h4>Первое совпадение побеждает</h4>
-      <p>Файл нашёлся уже в папке <code>[0]</code> — рядом со скриптом. Дальше поиск не идёт.
-      Это правило ещё выстрелит в части 3: файл с именем чужой библиотеки рядом со скриптом
-      перекроет саму библиотеку.</p>
+      <p>Файл нашёлся уже в папке <code>[0]</code>, рядом со скриптом. Дальше поиск не идёт. Это правило понадобится в части 3: файл с именем чужой библиотеки рядом со скриптом перекроет саму библиотеку.</p>
     </div>
     <div class="step-panel" data-on="main syspath a1 hit file module" data-focus="module">
       <div class="step-kicker">Шаг 4 · выполнение</div>
       <h4>Файл выполняется, и всё, что в нём определено, становится атрибутами</h4>
-      <p>Python создаёт пустой объект типа <code>module</code> и выполняет в нём
-      <code>mylinalg.py</code> сверху вниз. Строка <code>def matmul</code> создаёт объект-функцию —
-      и она оседает в модуле как атрибут <code>.matmul</code>. Служебные <code>__name__</code> и
-      <code>__file__</code> интерпретатор добавляет сам.</p>
+      <p>Python создаёт пустой объект типа <code>module</code> и выполняет в нём <code>mylinalg.py</code> сверху вниз. Строка <code>def matmul</code> создаёт объект-функцию, и она остаётся в модуле как атрибут <code>.matmul</code>. Служебные <code>__name__</code> и <code>__file__</code> интерпретатор добавляет сам.</p>
     </div>
     <div class="step-panel" data-on="main syspath a1 hit file module bind" data-focus="bind main">
       <div class="step-kicker">Шаг 5 · связывание</div>
       <h4>Имя mylinalg в main.py указывает на объект</h4>
-      <p>После импорта <code>mylinalg</code> — обычная переменная, как <code>A</code> или <code>B</code>.
-      Точка в <code>mylinalg.matmul</code> означает «достань атрибут объекта». Тот же самый
-      механизм позже даст нам <code>np.array</code>, <code>A.shape</code> и <code>model.fit</code>.</p>
+      <p>После импорта <code>mylinalg</code> становится обычной переменной, как <code>A</code> или <code>B</code>. Точка в <code>mylinalg.matmul</code> означает «достань атрибут объекта». Тот же самый механизм позже даст нам <code>np.array</code>, <code>A.shape</code> и <code>model.fit</code>.</p>
     </div>
     <div class="step-panel" data-on="main syspath a1 hit file module bind cache" data-focus="cache">
       <div class="step-kicker">Шаг 6 · кэш</div>
@@ -484,16 +442,14 @@ print(mylinalg.__file__)    # C:\Users\work\proj\mylinalg.py</code></pre>
     <div class="step-panel" data-on="main syspath a1 hit file module bind cache sp err" data-focus="sp err">
       <div class="step-kicker">Шаг 7 · чужой код</div>
       <h4>Если рядом файла нет, поиск доходит до site-packages</h4>
-      <p>Для <code>import numpy</code> ничего не найдётся ни рядом со скриптом, ни в стандартной
-      библиотеке. Последняя надежда — <code>site-packages</code>: именно туда
-      <code>pip</code> кладёт установленные пакеты. Не нашлось и там — <code>ModuleNotFoundError</code>.</p>
+      <p>Для <code>import numpy</code> ничего не найдётся ни рядом со скриптом, ни в стандартной библиотеке. Остаётся <code>site-packages</code>: туда <code>pip</code> кладёт установленные пакеты. Если пакета нет и там, будет <code>ModuleNotFoundError</code>.</p>
     </div>
   </div>
 </div>
 <p class="stage-hint">Наведите фокус на сцену и используйте ← → для навигации.</p>
 
 <p>
-  Всё это можно увидеть своими глазами, не веря на слово:
+  Всё это можно проверить самому:
 </p>
 
 <pre><code>&gt;&gt;&gt; import sys, mylinalg
@@ -505,24 +461,15 @@ True
 ['matmul']</code></pre>
 
 <div class="callout-blue">
-  <strong>Откуда берётся папка __pycache__:</strong> после первого импорта рядом
-  появится <code>__pycache__\mylinalg.cpython-312.pyc</code>. Это не машинный код, а
-  байт-код — уже разобранный Python-текст, который интерпретатор сохраняет, чтобы при
-  следующем запуске не разбирать файл заново. Удалять его безопасно.
+  <strong>Откуда берётся папка __pycache__:</strong> после первого импорта рядом появится <code>__pycache__\mylinalg.cpython-312.pyc</code>. В нём лежит байт-код: уже разобранный Python-текст (это ещё не машинный код), который интерпретатор сохраняет, чтобы при следующем запуске не разбирать файл заново. Удалять его безопасно.
 </div>
 
 <div class="callout-yellow">
-  <strong>Почему в модулях пишут <code>if __name__ == "__main__":</code></strong> При
-  импорте файл выполняется целиком. Если оставить в <code>mylinalg.py</code> строку
-  <code>print(matmul(A, B))</code>, она сработает при каждом <code>import</code>. Код под
-  этой проверкой выполняется, только когда файл запущен напрямую: тогда
-  <code>__name__</code> равно <code>"__main__"</code>, а при импорте — <code>"mylinalg"</code>.
+  <strong>Почему в модулях пишут <code>if __name__ == "__main__":</code></strong> При импорте файл выполняется целиком. Если оставить в <code>mylinalg.py</code> строку <code>print(matmul(A, B))</code>, она сработает и при <code>import</code>. Код под этой проверкой выполняется, только когда файл запущен напрямую: тогда <code>__name__</code> равно <code>"__main__"</code>, а при импорте <code>"mylinalg"</code>.
 </div>
 
 <div class="callout">
-  <strong>Главная мысль части:</strong> import находит файл по списку <code>sys.path</code>,
-  выполняет его и отдаёт объект-модуль; для интерпретатора библиотека — это ровно такой же
-  модуль, только написанный не вами и лежащий в <code>site-packages</code>.
+  <strong>Главная мысль части:</strong> import находит файл по списку <code>sys.path</code>, выполняет его и отдаёт объект-модуль; для интерпретатора библиотека ничем не отличается от такого модуля, просто написана не вами и лежит в <code>site-packages</code>.
 </div>
 
 <hr>
@@ -530,9 +477,7 @@ True
 <h2 id="part-3">Часть 3. pip install numpy: откуда берётся и где лежит код</h2>
 
 <p>
-  Теперь чужая библиотека. Сначала я создаю для проекта <strong>виртуальное окружение</strong> —
-  отдельную копию папки <code>site-packages</code>, чтобы пакеты этого проекта не смешивались
-  с другими, — и ставлю в него NumPy:
+  Теперь чужая библиотека. Сначала я создаю для проекта <strong>виртуальное окружение</strong>, то есть отдельную копию папки <code>site-packages</code>, чтобы пакеты этого проекта не смешивались с другими, и ставлю в него NumPy:
 </p>
 
 <pre><code>C:\Users\work\proj&gt; python -m venv .venv
@@ -544,11 +489,7 @@ Installing collected packages: numpy
 Successfully installed numpy-2.3.3</code></pre>
 
 <p>
-  Здесь три действующих лица. <strong>pip</strong> — установщик пакетов; он сам написан на
-  Python и лежит в том же <code>site-packages</code>. <strong>PyPI</strong> (pypi.org) — публичный
-  каталог, куда авторы выкладывают свои пакеты. <strong>Колесо</strong> (wheel, файл
-  <code>.whl</code>) — формат, в котором пакет приезжает: по сути это zip-архив с готовыми
-  файлами, собранный под конкретную версию Python и операционную систему.
+  Здесь три действующих лица. <strong>pip</strong> устанавливает пакеты; он сам написан на Python и лежит в том же <code>site-packages</code>. <strong>PyPI</strong> (pypi.org) служит публичным каталогом, куда авторы выкладывают свои пакеты. <strong>Колесо</strong> (wheel, файл <code>.whl</code>) это формат, в котором пакет приезжает: по сути это zip-архив с готовыми файлами, собранный под конкретную версию Python и операционную систему.
 </p>
 
 <div class="stage" id="stagePip" tabindex="0">
@@ -592,7 +533,7 @@ Successfully installed numpy-2.3.3</code></pre>
     <rect x="550" y="80" width="380" height="90" rx="8" class="bw"/>
     <text x="564" y="106" class="ttl">колесо .whl = zip-архив</text>
     <text x="564" y="134" class="mono13">numpy-2.3.3-cp312-cp312-win_amd64.whl</text>
-    <text x="564" y="158" class="cap">cp312 — Python 3.12 · win_amd64 — Windows x64</text>
+    <text x="564" y="158" class="cap">cp312: Python 3.12 · win_amd64: Windows x64</text>
   </g>
   <g data-key="tree">
     <line x1="740" y1="170" x2="740" y2="221" class="edge" marker-end="url(#pp-arw)"/>
@@ -632,7 +573,7 @@ Successfully installed numpy-2.3.3</code></pre>
     <text x="44" y="472" class="mono">  libscipy_openblas64_-….dll</text>
     <text x="44" y="498" class="mono">numpy-2.3.3.dist-info\</text>
   </g>
-  <text x="30" y="548" class="legend">синий — файлы и папки · жёлтый — внешний источник и скомпилированный код · зелёный — то, что находит import</text>
+  <text x="30" y="548" class="legend">синий: файлы и папки · жёлтый: внешний источник и скомпилированный код · зелёный: то, что находит import</text>
 </svg>
   </div>
   <div class="stage-bar">
@@ -644,7 +585,7 @@ Successfully installed numpy-2.3.3</code></pre>
   <div class="stage-notes">
     <div class="step-panel" data-on="cmd" data-focus="cmd">
       <div class="step-kicker">Шаг 1 · команда</div>
-      <h4>pip — это тоже программа на Python</h4>
+      <h4>pip тоже программа на Python</h4>
       <p>Команда <code>pip install numpy</code> запускает пакет <code>pip</code> из активного
       окружения. Надёжнее писать <code>python -m pip install numpy</code>: так точно
       сработает pip того самого Python, которым вы потом будете запускать скрипт.</p>
@@ -652,52 +593,37 @@ Successfully installed numpy-2.3.3</code></pre>
     <div class="step-panel" data-on="cmd pypi" data-focus="pypi">
       <div class="step-kicker">Шаг 2 · каталог</div>
       <h4>pip спрашивает у PyPI, какие версии numpy есть</h4>
-      <p>PyPI возвращает список файлов для каждой версии. pip выбирает самую свежую версию,
-      совместимую с вашим Python, и заодно проверяет зависимости — пакеты, без которых
-      этот не работает. У NumPy обязательных зависимостей нет.</p>
+      <p>PyPI возвращает список файлов для каждой версии. pip выбирает самую свежую версию, совместимую с вашим Python, и заодно проверяет зависимости, то есть пакеты, без которых этот не работает. У NumPy обязательных зависимостей нет.</p>
     </div>
     <div class="step-panel" data-on="cmd pypi wheel" data-focus="wheel">
       <div class="step-kicker">Шаг 3 · колесо</div>
-      <h4>Из десятков файлов выбирается один — под вашу систему</h4>
-      <p>Внутри NumPy есть скомпилированный код, а машинный код для Windows и Linux разный.
-      Поэтому для каждой пары «версия Python × ОС» собрано своё колесо, и теги в имени файла
-      говорят, какое подходит. Скачанное колесо — это обычный zip.</p>
+      <h4>Из десятков файлов выбирается один, под вашу систему</h4>
+      <p>Внутри NumPy есть скомпилированный код, а машинный код для Windows и Linux разный. Поэтому для каждой пары «версия Python × ОС» собрано своё колесо, и теги в имени файла говорят, какое подходит. Скачанное колесо открывается как обычный zip.</p>
     </div>
     <div class="step-panel" data-on="cmd pypi wheel tree lines" data-focus="tree">
       <div class="step-kicker">Шаг 4 · распаковка</div>
-      <h4>Установка — это распаковка архива в site-packages</h4>
-      <p>Установщик Windows и реестр не участвуют: pip разворачивает содержимое колеса в папку
-      <code>site-packages</code> активного окружения. Удалите папку <code>numpy\</code> руками —
-      и библиотеки не станет.</p>
+      <h4>При установке архив распаковывают в site-packages</h4>
+      <p>Установщик Windows и реестр не участвуют: pip разворачивает содержимое колеса в папку <code>site-packages</code> активного окружения. Если удалить папку <code>numpy\</code> руками, библиотеки не станет.</p>
     </div>
     <div class="step-panel" data-on="tree lines imp" data-focus="imp">
       <div class="step-kicker">Шаг 5 · импорт</div>
       <h4>import numpy идёт по тому же маршруту, что и в части 2</h4>
-      <p>Перебирая <code>sys.path</code>, Python доходит до <code>site-packages</code> и находит там
-      папку <code>numpy\</code> с <code>__init__.py</code> — значит, это пакет. Выполняется
-      <code>__init__.py</code>, а он уже сам импортирует свои внутренние модули.</p>
+      <p>Перебирая <code>sys.path</code>, Python доходит до <code>site-packages</code> и находит там папку <code>numpy\</code> с <code>__init__.py</code>, значит, это пакет. Выполняется <code>__init__.py</code>, а он уже сам импортирует свои внутренние модули.</p>
     </div>
     <div class="step-panel" data-on="tree lines imp py pyd" data-focus="py pyd">
       <div class="step-kicker">Шаг 6 · два вида кода</div>
-      <h4>Часть кода — Python, часть — скомпилированная</h4>
-      <p><code>multiarray.py</code> можно открыть в редакторе. А <code>.pyd</code> на Windows — это
-      DLL, собранная из исходников на C: Python загружает её в память процесса, и функции
-      из неё выглядят как обычные Python-функции. На Linux тот же файл называется <code>.so</code>.</p>
+      <h4>Часть кода написана на Python, часть скомпилирована</h4>
+      <p><code>multiarray.py</code> можно открыть в редакторе. А <code>.pyd</code> на Windows это DLL, собранная из исходников на C: Python загружает её в память процесса, и функции из неё выглядят как обычные Python-функции. На Linux у такого файла расширение <code>.so</code>.</p>
     </div>
     <div class="step-panel" data-on="tree lines imp py pyd blas" data-focus="blas">
       <div class="step-kicker">Шаг 7 · библиотека под библиотекой</div>
-      <h4>NumPy сам опирается на чужой код — OpenBLAS</h4>
-      <p>BLAS — стандартный набор процедур линейной алгебры, которому несколько десятилетий.
-      Колесо NumPy привозит свою копию OpenBLAS в папке <code>numpy.libs\</code>. Библиотеки
-      складываются слоями: вы вызываете NumPy, NumPy вызывает BLAS.</p>
+      <h4>NumPy сам опирается на чужой код, OpenBLAS</h4>
+      <p>BLAS это стандартный набор процедур линейной алгебры, которому несколько десятилетий. Колесо NumPy привозит свою копию OpenBLAS в папке <code>numpy.libs\</code>. Библиотеки складываются слоями: вы вызываете NumPy, NumPy вызывает BLAS.</p>
     </div>
     <div class="step-panel" data-on="tree lines imp py pyd blas meta" data-focus="meta">
       <div class="step-kicker">Шаг 8 · учёт</div>
-      <h4>dist-info — паспорт установленного пакета</h4>
-      <p>В <code>numpy-2.3.3.dist-info\</code> лежат версия, лицензия и список всех
-      распакованных файлов. Именно отсюда берут данные <code>pip show numpy</code>,
-      <code>pip list</code> и <code>pip uninstall numpy</code> — последний просто удаляет
-      файлы по этому списку.</p>
+      <h4>dist-info описывает установленный пакет</h4>
+      <p>В <code>numpy-2.3.3.dist-info\</code> лежат версия, лицензия и список всех распакованных файлов. Отсюда берут данные <code>pip show numpy</code>, <code>pip list</code> и <code>pip uninstall numpy</code>; последняя команда просто удаляет файлы по этому списку.</p>
     </div>
   </div>
 </div>
@@ -716,16 +642,11 @@ Requires:
 C:\Users\work\proj\.venv\Lib\site-packages\numpy\__init__.py</code></pre>
 
 <p>
-  Атрибут <code>__file__</code> — тот же, что был у моего <code>mylinalg</code>. Его стоит
-  запомнить как первый инструмент отладки: если библиотека ведёт себя странно, сначала
-  надо убедиться, что импортировалась именно та копия, о которой вы думаете.
+  Такой же атрибут <code>__file__</code> был у моего <code>mylinalg</code>. Он пригодится при отладке: если библиотека ведёт себя странно, сначала надо убедиться, что импортировалась та копия, о которой вы думаете.
 </p>
 
 <div class="callout-red">
-  <strong>Классическая ловушка:</strong> назовите свой учебный скрипт <code>numpy.py</code> —
-  и <code>import numpy</code> внутри любого файла этой папки импортирует его, а не библиотеку.
-  Причина — правило из части 2: папка скрипта стоит в <code>sys.path</code> первой, и первое
-  совпадение побеждает. Симптом — ошибки вида <code>module 'numpy' has no attribute 'array'</code>.
+  <strong>Классическая ловушка:</strong> если назвать свой учебный скрипт <code>numpy.py</code>, то <code>import numpy</code> внутри любого файла этой папки импортирует его, а не библиотеку. Причина в правиле из части 2: папка скрипта стоит в <code>sys.path</code> первой, и первое совпадение побеждает. Симптом: ошибки вида <code>module 'numpy' has no attribute 'array'</code>.
 </div>
 
 <div class="callout-yellow">
@@ -736,9 +657,7 @@ C:\Users\work\proj\.venv\Lib\site-packages\numpy\__init__.py</code></pre>
 </div>
 
 <div class="callout">
-  <strong>Главная мысль части:</strong> установить библиотеку — значит скачать архив с PyPI
-  и распаковать его в <code>site-packages</code>; внутри лежат обычные <code>.py</code>-файлы и
-  скомпилированный код, а находит их import по тому же <code>sys.path</code>.
+  <strong>Главная мысль части:</strong> чтобы установить библиотеку, pip скачивает архив с PyPI и распаковывает его в <code>site-packages</code>; внутри лежат обычные <code>.py</code>-файлы и скомпилированный код, а находит их import по тому же <code>sys.path</code>.
 </div>
 
 <hr>
@@ -746,9 +665,7 @@ C:\Users\work\proj\.venv\Lib\site-packages\numpy\__init__.py</code></pre>
 <h2 id="part-4">Часть 4. Объект ndarray: атрибуты, методы и путь вызова A @ B</h2>
 
 <p>
-  Повторю вычисление из части 1, но уже через NumPy. Принятое сокращение
-  <code>import numpy as np</code> — тот же импорт, просто модуль привязывается к имени
-  <code>np</code>, а не <code>numpy</code>:
+  Повторю вычисление из части 1, но уже через NumPy. Принятое сокращение <code>import numpy as np</code> выполняет тот же импорт, просто модуль привязывается к имени <code>np</code>, а не <code>numpy</code>:
 </p>
 
 <pre><code>import numpy as np
@@ -762,10 +679,7 @@ print(C)
 #  [8 0]]</code></pre>
 
 <p>
-  Ответ тот же, включая ноль в правом нижнем углу. Но теперь <code>A</code> — не список
-  списков, а <strong>объект</strong> класса <code>numpy.ndarray</code>. У объекта есть
-  <strong>атрибуты</strong> — готовые значения, которые читаются через точку без скобок, — и
-  <strong>методы</strong> — функции, привязанные к объекту, которые вызываются со скобками.
+  Ответ тот же, включая ноль в правом нижнем углу. Но теперь <code>A</code> уже не список списков, а <strong>объект</strong> класса <code>numpy.ndarray</code>. У объекта есть <strong>атрибуты</strong>, готовые значения, которые читаются через точку без скобок, и <strong>методы</strong>, функции, привязанные к объекту, которые вызываются со скобками.
 </p>
 
 <table class="shape-table">
@@ -781,19 +695,11 @@ print(C)
 </table>
 
 <p>
-  Узнать, что вообще умеет объект, можно прямо в интерпретаторе: <code>type(A)</code> скажет
-  класс, <code>dir(A)</code> вернёт список всех имён (у <code>ndarray</code> в NumPy 2.x их больше
-  полутора сотен, около семидесяти — без подчёркиваний), а <code>help(A.sum)</code> покажет
-  документацию метода. Никакой скрытой информации: всё, что «знает» библиотека, доступно
-  через те же точки и скобки.
+  Узнать, что вообще умеет объект, можно прямо в интерпретаторе: <code>type(A)</code> скажет класс, <code>dir(A)</code> вернёт список всех имён (у <code>ndarray</code> в NumPy 2.x их больше полутора сотен, около семидесяти без подчёркиваний), а <code>help(A.sum)</code> покажет документацию метода. Скрытой информации здесь нет: всё, что «знает» библиотека, доступно через те же точки и скобки.
 </p>
 
 <div class="callout-blue">
-  <strong>Как вызывается метод:</strong> запись <code>A.sum(axis=0)</code> — это сокращение для
-  <code>np.ndarray.sum(A, axis=0)</code>. Python находит функцию <code>sum</code> в классе объекта и
-  передаёт сам объект первым аргументом — тем самым <code>self</code>, который вы пишете в своих
-  классах. Метод — это обычная функция, которой не надо отдельно передавать данные: они
-  приходят вместе с объектом.
+  <strong>Как вызывается метод:</strong> запись <code>A.sum(axis=0)</code> сокращает <code>np.ndarray.sum(A, axis=0)</code>. Python находит функцию <code>sum</code> в классе объекта и передаёт сам объект первым аргументом, тем самым <code>self</code>, который вы пишете в своих классах. Методу, в отличие от обычной функции, не надо отдельно передавать данные: они приходят вместе с объектом.
 </div>
 
 <p>Теперь посмотрим, что лежит внутри объекта и куда уходит вызов <code>A @ B</code>.</p>
@@ -823,7 +729,7 @@ print(C)
   </defs>
   <g data-key="obj">
     <rect x="30" y="70" width="400" height="250" rx="8" class="bx"/>
-    <text x="44" y="96" class="ttl">A — объект numpy.ndarray</text>
+    <text x="44" y="96" class="ttl">A: объект numpy.ndarray</text>
     <text x="44" y="132" class="mono">shape   (2, 3)</text>
     <text x="44" y="158" class="mono">dtype   int64</text>
     <text x="44" y="184" class="mono">strides (24, 8)</text>
@@ -862,7 +768,7 @@ print(C)
     <line x1="705" y1="120" x2="705" y2="146" class="edge" marker-end="url(#nd-arw)"/>
     <rect x="480" y="150" width="450" height="50" rx="8" class="by"/>
     <text x="705" y="172" class="mono15" text-anchor="middle">A.__matmul__(B)</text>
-    <text x="705" y="192" class="cap" text-anchor="middle">оператор @ — это вызов метода объекта A</text>
+    <text x="705" y="192" class="cap" text-anchor="middle">оператор @ вызывает метод объекта A</text>
   </g>
   <g data-key="c3">
     <line x1="705" y1="200" x2="705" y2="226" class="edge" marker-end="url(#nd-arw)"/>
@@ -879,7 +785,7 @@ print(C)
     <line x1="640" y1="280" x2="592" y2="321" class="edge" marker-end="url(#nd-arw)"/>
     <rect x="480" y="325" width="215" height="60" rx="8" class="by"/>
     <text x="587" y="350" class="lbl" text-anchor="middle">C-цикл NumPy</text>
-    <text x="587" y="372" class="cap" text-anchor="middle">int64 — наш пример</text>
+    <text x="587" y="372" class="cap" text-anchor="middle">int64: наш пример</text>
   </g>
   <g data-key="c4b">
     <line x1="770" y1="280" x2="818" y2="321" class="edge" marker-end="url(#nd-arw)"/>
@@ -894,7 +800,7 @@ print(C)
     <text x="705" y="444" class="lbl" text-anchor="middle">новый объект ndarray</text>
     <text x="705" y="466" class="mono15" text-anchor="middle">[[2, 3], [8, 0]]</text>
   </g>
-  <text x="30" y="548" class="legend">синий — данные и ваш код · жёлтый — операции библиотеки · зелёный — результат · пунктир — граница Python и C</text>
+  <text x="30" y="548" class="legend">синий: данные и ваш код · жёлтый: операции библиотеки · зелёный: результат · пунктир: граница Python и C</text>
 </svg>
   </div>
   <div class="stage-bar">
@@ -914,89 +820,64 @@ print(C)
     <div class="step-panel" data-on="obj buf" data-focus="buf">
       <div class="step-kicker">Шаг 2 · память</div>
       <h4>Сами числа лежат одним сплошным блоком</h4>
-      <p>В отличие от списка списков, где каждое число — отдельный Python-объект где-то в
-      памяти, здесь шесть чисел идут подряд. <code>strides = (24, 8)</code> читается так: чтобы
-      перейти на следующую строку, сдвинься на 24 байта (3 числа × 8), на следующий столбец — на 8.</p>
+      <p>В отличие от списка списков, где каждое число хранится отдельным Python-объектом где-то в памяти, здесь шесть чисел идут подряд. <code>strides = (24, 8)</code> читается так: чтобы перейти на следующую строку, сдвинься на 24 байта (3 числа × 8), на следующий столбец на 8.</p>
     </div>
     <div class="step-panel" data-on="obj buf meth" data-focus="meth">
       <div class="step-kicker">Шаг 3 · интерфейс</div>
       <h4>Атрибуты читают заголовок, методы запускают работу</h4>
-      <p><code>A.T</code> и <code>A.reshape(3, 2)</code> не копируют числа: они создают новый
-      заголовок с другими <code>shape</code> и <code>strides</code> поверх того же блока памяти.
-      Последняя строка — <code>A @ B</code> — пока со знаком вопроса: разберём, куда он ведёт.</p>
+      <p><code>A.T</code> и <code>A.reshape(3, 2)</code> не копируют числа: они создают новый заголовок с другими <code>shape</code> и <code>strides</code> поверх того же блока памяти. Последняя строка, <code>A @ B</code>, пока со знаком вопроса: разберём, куда он ведёт.</p>
     </div>
     <div class="step-panel" data-on="obj buf meth c1 c2" data-focus="c1 c2">
       <div class="step-kicker">Шаг 4 · оператор</div>
-      <h4>@ — это вызов метода __matmul__</h4>
-      <p>Встретив <code>A @ B</code>, Python ищет у объекта <code>A</code> метод
-      <code>__matmul__</code> и вызывает его с аргументом <code>B</code>. Так работают все операторы:
-      <code>+</code> — это <code>__add__</code>, <code>[i]</code> — <code>__getitem__</code>.
-      Библиотека просто определила эти методы для своего класса.</p>
+      <h4>@ вызывает метод __matmul__</h4>
+      <p>Встретив <code>A @ B</code>, Python ищет у объекта <code>A</code> метод <code>__matmul__</code> и вызывает его с аргументом <code>B</code>. Так работают все операторы: <code>+</code> вызывает <code>__add__</code>, <code>[i]</code> вызывает <code>__getitem__</code>. Библиотека просто определила эти методы для своего класса.</p>
     </div>
     <div class="step-panel" data-on="obj buf meth c1 c2 c3" data-focus="c3">
       <div class="step-kicker">Шаг 5 · диспетчер</div>
       <h4>np.matmul проверяет формы и выбирает реализацию</h4>
-      <p>Здесь делается то, чего не хватало моей функции: проверка, что внутренние размеры
-      совпадают (иначе — понятная <code>ValueError</code>), расчёт формы результата и выбор
-      конкретного цикла под тип данных. <code>np.matmul</code> — это <em>ufunc</em>, у неё
-      есть отдельная реализация для каждого <code>dtype</code>.</p>
+      <p>Здесь делается то, чего не хватало моей функции: проверка, что внутренние размеры совпадают (иначе понятная <code>ValueError</code>), расчёт формы результата и выбор конкретного цикла под тип данных. <code>np.matmul</code> относится к <em>ufunc</em>: у неё есть отдельная реализация для каждого <code>dtype</code>.</p>
     </div>
     <div class="step-panel" data-on="obj buf meth c1 c2 c3 border c4a" data-focus="border c4a">
       <div class="step-kicker">Шаг 6 · граница</div>
       <h4>Для целых чисел работает собственный C-цикл NumPy</h4>
-      <p>Пересекаем пунктир: дальше — машинный код из <code>.pyd</code>. По сути это те же три
-      вложенных цикла из части 1, только написанные на C и работающие с сырыми байтами, без
-      Python-объекта на каждое число. Наш <code>int64</code>-пример идёт именно сюда.</p>
+      <p>Пересекаем пунктир: дальше идёт машинный код из <code>.pyd</code>. Это те же три вложенных цикла из части 1, только написанные на C и работающие с сырыми байтами, без Python-объекта на каждое число. Сюда и идёт наш <code>int64</code>-пример.</p>
     </div>
     <div class="step-panel" data-on="obj buf meth c1 c2 c3 border c4a c4b" data-focus="c4b">
       <div class="step-kicker">Шаг 7 · ещё глубже</div>
-      <h4>Для float — процедура dgemm из OpenBLAS</h4>
-      <p>Если сделать <code>A.astype(float) @ B.astype(float)</code>, диспетчер передаст работу
-      в BLAS — ту самую <code>.dll</code> из <code>numpy.libs\</code>. Ответ тот же,
-      <code>[[2., 3.], [8., 0.]]</code>, а вызов прошёл ещё через один слой чужого кода.</p>
+      <h4>Для float работает процедура dgemm из OpenBLAS</h4>
+      <p>Если сделать <code>A.astype(float) @ B.astype(float)</code>, диспетчер передаст работу в BLAS, в ту самую <code>.dll</code> из <code>numpy.libs\</code>. Ответ тот же, <code>[[2., 3.], [8., 0.]]</code>, а вызов прошёл ещё через один слой чужого кода.</p>
     </div>
     <div class="step-panel" data-on="obj buf meth c1 c2 c3 border c4a c4b c5" data-focus="c5">
       <div class="step-kicker">Шаг 8 · возврат</div>
       <h4>Обратно в Python возвращается новый объект</h4>
-      <p>Результат упаковывается в свежий <code>ndarray</code> формы <code>(2, 2)</code> и
-      становится значением выражения. Для вас весь путь — одна строка; граница между Python и C
-      пересечена один раз туда и один раз обратно.</p>
+      <p>Результат упаковывается в новый <code>ndarray</code> формы <code>(2, 2)</code> и становится значением выражения. Для вас весь путь занимает одну строку; граница между Python и C пересечена один раз туда и один раз обратно.</p>
     </div>
   </div>
 </div>
 <p class="stage-hint">Наведите фокус на сцену и используйте ← → для навигации.</p>
 
 <div class="callout-blue">
-  <strong>Почему это быстрее циклов, если внутри те же циклы:</strong> в части 1 на каждое
-  из 12 умножений интерпретатор разбирал индексы, доставал Python-объекты чисел и создавал
-  новые. Здесь граница Python↔C пересекается один раз на всю операцию, а внутри C-кода
-  числа — просто байты в памяти. Умножений столько же, 12; быстрее становится их обход, потому
-  что цикл крутится в машинном коде без участия интерпретатора.
+  <strong>Почему это быстрее циклов, если внутри те же циклы:</strong> в части 1 на каждое из 12 умножений интерпретатор разбирал индексы, доставал Python-объекты чисел и создавал новые. Здесь граница Python↔C пересекается один раз на всю операцию, а внутри C-кода числа хранятся просто байтами в памяти. Умножений столько же, 12; быстрее становится их обход, потому что цикл крутится в машинном коде без участия интерпретатора.
 </div>
 
 
 <h3>Внутри оригинала: исходный код ndarray и matmul</h3>
 
 <p>
-  До сих пор я смотрел на <code>ndarray</code> снаружи — через точки и скобки. Но это чужой
-  код, и он открыт: NumPy лежит на GitHub, и можно прочитать ровно те строки, которые
-  выполняются при <code>A @ B</code>. Для разработчика это полезнее любого пересказа: по
-  исходнику видно, что функция принимает, что возвращает и в каком месте в её работу можно
-  вмешаться. Ссылки ниже ведут на тег <code>v2.5.3</code> — так номера строк не уедут, когда
-  в основной ветке что-то поменяют.
+  До сих пор я смотрел на <code>ndarray</code> снаружи, через точки и скобки. Но это чужой код, и он открыт: NumPy лежит на GitHub, и можно прочитать те строки, которые выполняются при <code>A @ B</code>. По исходнику видно, что функция принимает, что возвращает и в каком месте в её работу можно вмешаться. Ссылки ниже ведут на тег <code>v2.5.3</code>, чтобы номера строк не уехали, когда в основной ветке что-то поменяют.
 </p>
 
 <table class="shape-table">
   <tr><th>Файл в numpy/numpy</th><th>Что в нём</th></tr>
-  <tr><td><a class="src" href="https://github.com/numpy/numpy/blob/v2.5.3/numpy/_core/include/numpy/ndarraytypes.h#L790-L839" target="_blank" rel="noopener"><code>include/numpy/ndarraytypes.h</code></a></td><td>структура <code>PyArrayObject_fields</code> — то, чем объект <code>A</code> является в памяти</td></tr>
+  <tr><td><a class="src" href="https://github.com/numpy/numpy/blob/v2.5.3/numpy/_core/include/numpy/ndarraytypes.h#L790-L839" target="_blank" rel="noopener"><code>include/numpy/ndarraytypes.h</code></a></td><td>структура <code>PyArrayObject_fields</code>: так объект <code>A</code> лежит в памяти</td></tr>
   <tr><td><a class="src" href="https://github.com/numpy/numpy/blob/v2.5.3/numpy/_core/src/multiarray/arrayobject.c#L1263" target="_blank" rel="noopener"><code>src/multiarray/arrayobject.c</code></a></td><td>тип <code>PyArray_Type</code>: имя <code>"numpy.ndarray"</code> и таблицы слотов, в том числе для операторов</td></tr>
-  <tr><td><a class="src" href="https://github.com/numpy/numpy/blob/v2.5.3/numpy/_core/src/multiarray/number.c#L290-L295" target="_blank" rel="noopener"><code>src/multiarray/number.c</code></a></td><td>функция <code>array_matrix_multiply</code> — то, что стоит за <code>@</code></td></tr>
+  <tr><td><a class="src" href="https://github.com/numpy/numpy/blob/v2.5.3/numpy/_core/src/multiarray/number.c#L290-L295" target="_blank" rel="noopener"><code>src/multiarray/number.c</code></a></td><td>функция <code>array_matrix_multiply</code>, которая стоит за <code>@</code></td></tr>
   <tr><td><a class="src" href="https://github.com/numpy/numpy/blob/v2.5.3/numpy/_core/code_generators/generate_umath.py#L1177-L1184" target="_blank" rel="noopener"><code>code_generators/generate_umath.py</code></a></td><td>объявление ufunc <code>matmul</code>: два входа, один выход, сигнатура форм</td></tr>
-  <tr><td><a class="src" href="https://github.com/numpy/numpy/blob/v2.5.3/numpy/_core/code_generators/ufunc_docstrings.py#L2764" target="_blank" rel="noopener"><code>code_generators/ufunc_docstrings.py</code></a></td><td>документация: параметры и возвращаемое значение — тот текст, что печатает <code>help(np.matmul)</code></td></tr>
+  <tr><td><a class="src" href="https://github.com/numpy/numpy/blob/v2.5.3/numpy/_core/code_generators/ufunc_docstrings.py#L2764" target="_blank" rel="noopener"><code>code_generators/ufunc_docstrings.py</code></a></td><td>документация: параметры и возвращаемое значение, тот самый текст, что печатает <code>help(np.matmul)</code></td></tr>
   <tr><td><a class="src" href="https://github.com/numpy/numpy/blob/v2.5.3/numpy/_core/src/umath/matmul.c.src#L447-L642" target="_blank" rel="noopener"><code>src/umath/matmul.c.src</code></a></td><td>внутренние циклы: шаблон, из которого собирается отдельная функция под каждый тип</td></tr>
 </table>
 
-<p>Пройду по ним в том порядке, в каком их проходит вызов, а в конце — по местам, где в этот путь можно встроить свой код.</p>
+<p>Пройду по ним в том порядке, в каком их проходит вызов, а в конце покажу места, где в этот путь можно встроить свой код.</p>
 
 <div class="stage" id="stageSource" tabindex="0">
   <div class="stage-figure">
@@ -1096,7 +977,7 @@ print(C)
 <rect x="30" y="340" width="200" height="90" rx="8" class="bx"/>
 <text x="130" y="366" class="mono15" text-anchor="middle">C = A @ B</text>
 <text x="130" y="388" class="cap" text-anchor="middle">ваш Python-код</text>
-<text x="130" y="410" class="capg" text-anchor="middle">C — новый ndarray</text>
+<text x="130" y="410" class="capg" text-anchor="middle">C: новый ndarray</text>
   </g>
   <g data-key="c2">
 <line x1="230" y1="385" x2="259" y2="385" class="edge" marker-end="url(#sc-arw)"/>
@@ -1105,7 +986,7 @@ print(C)
 <text x="363" y="388" class="file" text-anchor="middle">multiarray/number.c</text>
 <text x="363" y="410" class="cap" text-anchor="middle">слот nb_matrix_multiply</text>
 <path d="M 263 334 L 263 326 L 929 326 L 929 334" class="brk"/>
-<text x="470" y="319" class="cap" text-anchor="middle">эти три блока — в _multiarray_umath.pyd</text>
+<text x="470" y="319" class="cap" text-anchor="middle">эти три блока в _multiarray_umath.pyd</text>
   </g>
   <g data-key="c3">
 <line x1="463" y1="385" x2="492" y2="385" class="edge" marker-end="url(#sc-arw)"/>
@@ -1165,7 +1046,7 @@ print(C)
 <text x="739" y="610" class="capr">и своя сборка .pyd</text>
 <text x="739" y="628" class="cap">крайний случай</text>
   </g>
-  <text x="30" y="676" class="legend">синий — ваш код и данные · жёлтый — код NumPy · зелёный — результат · синий пунктир — где разработчик может вмешаться</text>
+  <text x="30" y="676" class="legend">синий: ваш код и данные · жёлтый: код NumPy · зелёный: результат · синий пунктир: где разработчик может вмешаться</text>
 
 </svg>
   </div>
@@ -1178,38 +1059,23 @@ print(C)
   <div class="stage-notes">
     <div class="step-panel" data-on="st" data-focus="st">
       <div class="step-kicker">Шаг 1 · структура</div>
-      <h4>В оригинале ndarray — это C-структура</h4>
-      <p>Объект <code>A</code> в памяти — экземпляр <a class="src" href="https://github.com/numpy/numpy/blob/v2.5.3/numpy/_core/include/numpy/ndarraytypes.h#L790-L839" target="_blank" rel="noopener"><code>PyArrayObject_fields</code></a> из <code>ndarraytypes.h</code>.
-      Самих чисел в ней нет: есть указатель <code>data</code> на отдельный буфер, число осей
-      <code>nd</code>, два массива длины <code>nd</code> — <code>dimensions</code> и <code>strides</code> —
-      и указатель <code>descr</code> на описание типа. «Заголовок» из предыдущей сцены — ровно эти поля.</p>
+      <h4>В оригинале ndarray хранится C-структурой</h4>
+      <p>Объект <code>A</code> в памяти это экземпляр <a class="src" href="https://github.com/numpy/numpy/blob/v2.5.3/numpy/_core/include/numpy/ndarraytypes.h#L790-L839" target="_blank" rel="noopener"><code>PyArrayObject_fields</code></a> из <code>ndarraytypes.h</code>. Самих чисел в ней нет: есть указатель <code>data</code> на отдельный буфер, число осей <code>nd</code>, два массива длины <code>nd</code> (<code>dimensions</code> и <code>strides</code>) и указатель <code>descr</code> на описание типа. «Заголовок» из предыдущей сцены состоит из этих полей.</p>
     </div>
     <div class="step-panel" data-on="st py" data-focus="py">
       <div class="step-kicker">Шаг 2 · Python ↔ C</div>
-      <h4>Атрибуты Python — это чтение полей</h4>
-      <p><code>A.shape</code> собирает кортеж из <code>dimensions</code>, <code>A.dtype</code> отдаёт объект по
-      указателю <code>descr</code>, <code>A.base</code> — поле <code>base</code>. Поэтому атрибуты дешёвые:
-      они ничего не вычисляют. <code>A.T</code> создаёт новую структуру с переставленными
-      <code>dimensions</code> и <code>strides</code>, тем же <code>data</code> и <code>base</code>, указывающим на
-      <code>A</code>: <code>A.T.base is A</code> даёт <code>True</code>.</p>
+      <h4>Атрибуты Python читают поля структуры</h4>
+      <p><code>A.shape</code> собирает кортеж из <code>dimensions</code>, <code>A.dtype</code> отдаёт объект по указателю <code>descr</code>, <code>A.base</code> берёт поле <code>base</code>. Поэтому атрибуты дешёвые: они ничего не вычисляют. <code>A.T</code> создаёт новую структуру с переставленными <code>dimensions</code> и <code>strides</code>, тем же <code>data</code> и <code>base</code>, указывающим на <code>A</code>: <code>A.T.base is A</code> даёт <code>True</code>.</p>
     </div>
     <div class="step-panel" data-on="st py c1 c2" data-focus="c1 c2">
       <div class="step-kicker">Шаг 3 · оператор</div>
       <h4>@ попадает в слот nb_matrix_multiply</h4>
-      <p>Тип <code>ndarray</code> в C описан структурой <a class="src" href="https://github.com/numpy/numpy/blob/v2.5.3/numpy/_core/src/multiarray/arrayobject.c#L1263" target="_blank" rel="noopener"><code>PyArray_Type</code></a>, у неё есть таблица числовых
-      операций. Под оператор <code>@</code> там записана функция <a class="src" href="https://github.com/numpy/numpy/blob/v2.5.3/numpy/_core/src/multiarray/number.c#L290-L295" target="_blank" rel="noopener"><code>array_matrix_multiply</code></a> из <code>number.c</code> —
-      всего две строки: проверить, не хочет ли второй операнд обработать <code>@</code> сам, и вызвать
-      <code>np.matmul(A, B)</code>. Из Python это видно так: <code>np.ndarray.__matmul__</code> печатается как
-      <code>&lt;slot wrapper '__matmul__'&gt;</code>.</p>
+      <p>Тип <code>ndarray</code> в C описан структурой <a class="src" href="https://github.com/numpy/numpy/blob/v2.5.3/numpy/_core/src/multiarray/arrayobject.c#L1263" target="_blank" rel="noopener"><code>PyArray_Type</code></a>, у неё есть таблица числовых операций. Под оператор <code>@</code> там записана функция <a class="src" href="https://github.com/numpy/numpy/blob/v2.5.3/numpy/_core/src/multiarray/number.c#L290-L295" target="_blank" rel="noopener"><code>array_matrix_multiply</code></a> из <code>number.c</code>, всего две строки: проверить, не хочет ли второй операнд обработать <code>@</code> сам, и вызвать <code>np.matmul(A, B)</code>. Из Python это видно так: <code>np.ndarray.__matmul__</code> печатается как <code>&lt;slot wrapper '__matmul__'&gt;</code>.</p>
     </div>
     <div class="step-panel" data-on="st py c1 c2 c3 ct" data-focus="c3 ct">
       <div class="step-kicker">Шаг 4 · контракт</div>
       <h4>Что np.matmul принимает и что возвращает</h4>
-      <p>Сама <code>np.matmul</code> объявлена одной записью в <a class="src" href="https://github.com/numpy/numpy/blob/v2.5.3/numpy/_core/code_generators/generate_umath.py#L1177-L1184" target="_blank" rel="noopener"><code>generate_umath.py</code></a>: два входа, один выход и
-      сигнатура <code>(n?,k),(k,m?)-&gt;(n?,m?)</code>. Читается так: у первого массива последние оси
-      <span class="math-inline" data-tex="n\times k"></span>, у второго <span class="math-inline" data-tex="k\times m"></span>, у результата <span class="math-inline" data-tex="n\times m"></span>; вопросительный знак значит,
-      что ось может отсутствовать, — так умножаются векторы. Всё левее двух последних осей работает
-      как пачка матриц. Параметры и возвращаемое значение описаны в <a class="src" href="https://github.com/numpy/numpy/blob/v2.5.3/numpy/_core/code_generators/ufunc_docstrings.py#L2764" target="_blank" rel="noopener"><code>ufunc_docstrings.py</code></a>.</p>
+      <p>Сама <code>np.matmul</code> объявлена одной записью в <a class="src" href="https://github.com/numpy/numpy/blob/v2.5.3/numpy/_core/code_generators/generate_umath.py#L1177-L1184" target="_blank" rel="noopener"><code>generate_umath.py</code></a>: два входа, один выход и сигнатура <code>(n?,k),(k,m?)-&gt;(n?,m?)</code>. Читается так: у первого массива последние оси <span class="math-inline" data-tex="n\times k"></span>, у второго <span class="math-inline" data-tex="k\times m"></span>, у результата <span class="math-inline" data-tex="n\times m"></span>; вопросительный знак значит, что ось может отсутствовать: так умножаются векторы. Всё левее двух последних осей работает как пачка матриц. Параметры и возвращаемое значение описаны в <a class="src" href="https://github.com/numpy/numpy/blob/v2.5.3/numpy/_core/code_generators/ufunc_docstrings.py#L2764" target="_blank" rel="noopener"><code>ufunc_docstrings.py</code></a>.</p>
       <div class="worked-example">
         <div class="worked-label">Числовой пример · те же A и B</div>
         <div class="worked-grid">
@@ -1222,55 +1088,37 @@ print(C)
             <div class="math-display worked-math" data-tex="n\times m = 2\times 2"></div>
           </div>
         </div>
-        <p class="worked-reading"><strong>Как это прочитать:</strong> если внутренние размеры не совпадут,
-        как в <code>A @ A</code>, ufunc остановится именно здесь — с <code>ValueError</code> про
-        <em>mismatch in its core dimension</em>, до всякого умножения.</p>
+        <p class="worked-reading"><strong>Как это прочитать:</strong> если внутренние размеры не совпадут, как в <code>A @ A</code>, ufunc остановится здесь с <code>ValueError</code> про <em>mismatch in its core dimension</em>, до всякого умножения.</p>
       </div>
     </div>
     <div class="step-panel" data-on="st py c1 c2 c3 ct c4" data-focus="c4">
       <div class="step-kicker">Шаг 5 · внутренний цикл</div>
-      <h4>Внутренний цикл — шаблон на C</h4>
-      <p><a class="src" href="https://github.com/numpy/numpy/blob/v2.5.3/numpy/_core/src/umath/matmul.c.src#L447-L642" target="_blank" rel="noopener"><code>matmul.c.src</code></a> — не обычный C-файл, а шаблон: блок <code>/**begin repeat</code> при сборке размножает
-      функцию <code>@TYPE@_matmul</code> в 19 копий, по одной на тип, — это те 19 вариантов, которые
-      показывает <code>len(np.matmul.types)</code>. Для <code>int64</code> (на Windows это <code>LONGLONG_matmul</code>)
-      работает <a class="src" href="https://github.com/numpy/numpy/blob/v2.5.3/numpy/_core/src/umath/matmul.c.src#L266-L320" target="_blank" rel="noopener"><code>@TYPE@_matmul_inner_noblas</code></a>: три вложенных цикла из части 1, только шаг по памяти берётся из
-      <code>strides</code>. Для <code>float32</code> и <code>float64</code>, если массивы лежат в памяти подряд,
-      та же функция отдаёт работу в <code>cblas_sgemm</code> / <a class="src" href="https://github.com/numpy/numpy/blob/v2.5.3/numpy/_core/src/umath/matmul.c.src#L236" target="_blank" rel="noopener"><code>cblas_dgemm</code></a> из OpenBLAS.</p>
+      <h4>Внутренний цикл собирается из шаблона на C</h4>
+      <p><a class="src" href="https://github.com/numpy/numpy/blob/v2.5.3/numpy/_core/src/umath/matmul.c.src#L447-L642" target="_blank" rel="noopener"><code>matmul.c.src</code></a> это не обычный C-файл, а шаблон: блок <code>/**begin repeat</code> при сборке размножает функцию <code>@TYPE@_matmul</code> в 19 копий, по одной на тип; те же 19 вариантов показывает <code>len(np.matmul.types)</code>. Для <code>int64</code> (на Windows это <code>LONGLONG_matmul</code>) работает <a class="src" href="https://github.com/numpy/numpy/blob/v2.5.3/numpy/_core/src/umath/matmul.c.src#L266-L320" target="_blank" rel="noopener"><code>@TYPE@_matmul_inner_noblas</code></a>: три вложенных цикла из части 1, только шаг по памяти берётся из <code>strides</code>. Для <code>float32</code> и <code>float64</code>, если массивы лежат в памяти подряд, та же функция отдаёт работу в <code>cblas_sgemm</code> / <a class="src" href="https://github.com/numpy/numpy/blob/v2.5.3/numpy/_core/src/umath/matmul.c.src#L236" target="_blank" rel="noopener"><code>cblas_dgemm</code></a> из OpenBLAS.</p>
     </div>
     <div class="step-panel" data-on="st py c1 c2 c3 ct c4 h2" data-focus="h2">
       <div class="step-kicker">Шаг 6 · способ 1</div>
       <h4>Передать то, что не пролезает через @</h4>
-      <p>У оператора ровно два операнда, а у функции — весь контракт из шага 4. <code>out=C</code>
-      пишет результат в заранее выделенный массив и возвращает его же: <code>R is C</code> — <code>True</code>,
-      новый объект не создаётся, что заметно в цикле обучения. <code>dtype=np.float64</code> приводит целые
-      к float и уводит вызов в ветку BLAS. <code>axes=</code> говорит, какие оси считать матрицей, если
-      они не последние.</p>
+      <p>У оператора ровно два операнда, а у функции весь контракт из шага 4. <code>out=C</code> пишет результат в заранее выделенный массив и возвращает его же: <code>R is C</code> даёт <code>True</code>, новый объект не создаётся, что заметно в цикле обучения. <code>dtype=np.float64</code> приводит целые к float и уводит вызов в ветку BLAS. <code>axes=</code> говорит, какие оси считать матрицей, если они не последние.</p>
     </div>
     <div class="step-panel" data-on="st py c1 c2 c3 ct c4 h2 h1 h3" data-focus="h1 h3">
       <div class="step-kicker">Шаг 7 · способы 2 и 3</div>
       <h4>Подменить поведение снаружи, не трогая NumPy</h4>
-      <p>Подкласс <code>ndarray</code> переопределяет <code>__matmul__</code> на уровне Python и зовёт
-      родителя через <code>super()</code> — так логируют формы или проверяют единицы измерения.
-      Протокол <code>__array_ufunc__</code> работает глубже: если у операнда есть такой метод,
-      <code>np.matmul</code> не считает сама, а отдаёт ему вызов целиком — ufunc, способ и аргументы.
-      На этом держатся CuPy и Dask: <code>np.matmul</code> от их массивов считается на видеокарте или по блокам.</p>
+      <p>Подкласс <code>ndarray</code> переопределяет <code>__matmul__</code> на уровне Python и зовёт родителя через <code>super()</code>: так логируют формы или проверяют единицы измерения. Протокол <code>__array_ufunc__</code> работает глубже: если у операнда есть такой метод, <code>np.matmul</code> не считает сама, а отдаёт ему вызов целиком: ufunc, способ и аргументы. На этом держатся CuPy и Dask: <code>np.matmul</code> от их массивов считается на видеокарте или по блокам.</p>
     </div>
     <div class="step-panel" data-on="st py c1 c2 c3 ct c4 h2 h1 h3 h4" data-focus="h4">
       <div class="step-kicker">Шаг 8 · способ 4</div>
-      <h4>Изменить сам NumPy — и собрать заново</h4>
-      <p>Если нужно другое поведение внутри цикла, правится <code>matmul.c.src</code> в клоне
-      репозитория, а затем NumPy собирается из исходников в вашем окружении: <code>pip install .</code>
-      вызовет Meson и компилятор C. На выходе — ваш собственный <code>_multiarray_umath.pyd</code>.</p>
+      <h4>Изменить сам NumPy и собрать заново</h4>
+      <p>Если нужно другое поведение внутри цикла, правится <code>matmul.c.src</code> в клоне репозитория, а затем NumPy собирается из исходников в вашем окружении: <code>pip install .</code> вызовет Meson и компилятор C. На выходе получится ваш собственный <code>_multiarray_umath.pyd</code>.</p>
       <div class="callout-red">
-        <strong>Цена:</strong> каждую новую версию NumPy придётся переносить вручную, а коллегам — ставить
-        вашу сборку. Поэтому этот путь последний: сначала аргументы, подкласс или протокол.
+        <strong>Цена:</strong> каждую новую версию NumPy придётся переносить вручную, а коллегам придётся ставить вашу сборку. Поэтому этот путь последний: сначала аргументы, подкласс или протокол.
       </div>
     </div>
   </div>
 </div>
 <p class="stage-hint">Наведите фокус на сцену и используйте ← → для навигации.</p>
 
-<p>Три способа, которые не требуют трогать NumPy, в одном файле — вывод проверен на NumPy 2.5.3:</p>
+<p>Три способа, которые не требуют трогать NumPy, в одном файле; вывод проверен на NumPy 2.5.3:</p>
 
 <pre><code>import numpy as np
 
@@ -1280,9 +1128,9 @@ B = np.array([[2, 1], [0, 1], [1, -1]])
 # 1. Аргументы, которых нет у оператора @
 C = np.empty((2, 2), dtype=np.int64)
 R = np.matmul(A, B, out=C)
-print(R is C)                             # True — результат лёг в мой буфер
+print(R is C)                             # True: результат лёг в мой буфер
 print(np.matmul(A, B, dtype=np.float64))  # [[2. 3.]
-                                          #  [8. 0.]] — ветка float/BLAS
+                                          #  [8. 0.]]   (ветка float/BLAS)
 
 # 2. Подкласс: меняю поведение @ для своего типа
 class LogArr(np.ndarray):
@@ -1305,20 +1153,11 @@ class Spy:
 A @ Spy(B)                                # перехват: matmul __call__</code></pre>
 
 <div class="callout-yellow">
-  <strong>Как найти такое место самому:</strong> <code>np.matmul.signature</code> печатает сигнатуру
-  форм, <code>np.matmul.types</code> — список внутренних циклов (<code>'qq-&gt;q'</code>,
-  <code>'dd-&gt;d'</code> и так далее), а <code>np.ndarray.__matmul__</code> — что это слот C-типа, а не
-  Python-функция. Дальше имя ищется поиском по репозиторию на GitHub. Править такое «на месте» в
-  <code>site-packages</code> не получится: там лежит уже скомпилированный <code>.pyd</code>, исходника
-  <code>matmul.c.src</code> в колесе нет.
+  <strong>Как найти такое место самому:</strong> <code>np.matmul.signature</code> печатает сигнатуру форм, <code>np.matmul.types</code> даёт список внутренних циклов (<code>'qq-&gt;q'</code>, <code>'dd-&gt;d'</code> и так далее), а <code>np.ndarray.__matmul__</code> показывает, что это слот C-типа, а не Python-функция. Дальше имя ищется поиском по репозиторию на GitHub. Править такое «на месте» в <code>site-packages</code> не получится: там лежит уже скомпилированный <code>.pyd</code>, исходника <code>matmul.c.src</code> в колесе нет.
 </div>
 
 <div class="callout">
-  <strong>Главная мысль части:</strong> объект библиотеки — это данные плюс методы,
-  а <code>A @ B</code> — вызов метода, который один раз переходит из Python в
-  скомпилированный код, делает там те же три цикла и возвращает новый объект. Код этого
-  пути открыт, и в него можно встроиться: аргументами функции, подклассом, протоколом
-  <code>__array_ufunc__</code> или, в крайнем случае, пересборкой.
+  <strong>Главная мысль части:</strong> объект библиотеки хранит данные вместе с методами, а <code>A @ B</code> вызывает метод, который один раз переходит из Python в скомпилированный код, делает там те же три цикла и возвращает новый объект. Код этого пути открыт, и в него можно встроиться: аргументами функции, подклассом, протоколом <code>__array_ufunc__</code> или, в крайнем случае, пересборкой.
 </div>
 
 <hr>
@@ -1326,25 +1165,19 @@ A @ Spy(B)                                # перехват: matmul __call__</c
 <h2 id="part-5">Часть 5. Линейная регрессия руками на NumPy</h2>
 
 <p>
-  Теперь соберу из тех же умножений модель машинного обучения — <strong>линейную регрессию</strong>.
-  Есть <span class="math-inline" data-tex="N = 4"></span> объекта, у каждого <span class="math-inline" data-tex="P = 2"></span>
-  признака и правильный ответ. Модель предсказывает ответ как взвешенную сумму признаков плюс сдвиг:
+  Теперь соберу из тех же умножений модель машинного обучения, <strong>линейную регрессию</strong>. Есть <span class="math-inline" data-tex="N = 4"></span> объекта, у каждого <span class="math-inline" data-tex="P = 2"></span> признака и правильный ответ. Модель предсказывает ответ как взвешенную сумму признаков плюс сдвиг:
 </p>
 
 <div class="math-display" data-tex="\hat y_i = w_1 x_{i1} + w_2 x_{i2} + b \qquad\Longleftrightarrow\qquad \hat{\mathbf y} = X\mathbf w + b"></div>
 
 <p>
-  Здесь <span class="math-inline" data-tex="X"></span> — матрица признаков <span class="math-inline" data-tex="4\times 2"></span>
-  (строка — объект), <span class="math-inline" data-tex="\mathbf w"></span> — два веса,
-  <span class="math-inline" data-tex="b"></span> — число. Запись <span class="math-inline" data-tex="X\mathbf w"></span> — то самое
-  умножение из части 1, у которого правая матрица — один столбец. Мои данные:
+  Здесь <span class="math-inline" data-tex="X"></span> обозначает матрицу признаков <span class="math-inline" data-tex="4\times 2"></span> (каждая строка описывает один объект), <span class="math-inline" data-tex="\mathbf w"></span> два веса, <span class="math-inline" data-tex="b"></span> одно число. Запись <span class="math-inline" data-tex="X\mathbf w"></span> означает то самое умножение из части 1, у которого правая матрица состоит из одного столбца. Мои данные:
 </p>
 
 <div class="math-display" data-tex="X = \begin{bmatrix} 1 &amp; 2 \\ 2 &amp; 0 \\ 0 &amp; 1 \\ 3 &amp; 1 \end{bmatrix}, \qquad \mathbf y = \begin{bmatrix} 4.3 \\ 4.3 \\ 1.6 \\ 7.6 \end{bmatrix}"></div>
 
 <p>
-  Обучить модель — значит подобрать <span class="math-inline" data-tex="\mathbf w"></span> и <span class="math-inline" data-tex="b"></span>,
-  при которых средний квадрат ошибки (MSE) минимален:
+  Обучить модель значит подобрать <span class="math-inline" data-tex="\mathbf w"></span> и <span class="math-inline" data-tex="b"></span>, при которых средний квадрат ошибки (MSE) минимален:
 </p>
 
 <div class="math-display" data-tex="L = \frac{1}{N}\sum_{i=1}^{N} (\hat y_i - y_i)^2"></div>
@@ -1359,14 +1192,12 @@ A @ Spy(B)                                # перехват: matmul __call__</c
 <div class="math-display" data-tex="\frac{\partial L}{\partial \mathbf w} = \frac{2}{N}\,X^{\top}(\hat{\mathbf y} - \mathbf y), \qquad \frac{\partial L}{\partial b} = \frac{2}{N}\sum_{i=1}^{N}(\hat y_i - y_i)"></div>
 
 <p>
-  Из NumPy понадобятся только <code>@</code>, <code>.T</code>, <code>.sum()</code> и <code>.mean()</code> —
-  то, что уже встречалось в части 4. Посмотрим первую итерацию на числах: слева — таблица объектов,
-  параметры и ошибка, справа — строки кода, которые их считают.
+  Из NumPy понадобятся только <code>@</code>, <code>.T</code>, <code>.sum()</code> и <code>.mean()</code>, то есть то, что уже встречалось в части 4. Посмотрим первую итерацию на числах: слева таблица объектов, параметры и ошибка, справа строки кода, которые их считают.
 </p>
 
 <div class="stage" id="stageLR" tabindex="0">
   <div class="stage-figure">
-<svg id="lr" viewBox="0 0 960 600" role="img" aria-label="Одна итерация градиентного спуска для линейной регрессии на NumPy: данные, предсказание, ошибка, градиент, шаг и 500 повторов, рядом — код">
+<svg id="lr" viewBox="0 0 960 600" role="img" aria-label="Одна итерация градиентного спуска для линейной регрессии на NumPy: данные, предсказание, ошибка, градиент, шаг и 500 повторов, рядом код">
   <style>
     #lr { font-family: Helvetica, Arial, sans-serif; }
     #lr .cb { fill: #F0F6FC; stroke: #3576C0; stroke-width: 1.2; }
@@ -1519,12 +1350,12 @@ A @ Spy(B)                                # перехват: matmul __call__</c
   <g data-key="d-loss" data-only="1">
     <foreignObject x="30" y="356" width="550" height="56"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:16px;color:#111111;font-weight:400" data-tex="L = \dfrac{1}{N}\sum_{i=1}^{N} (\hat y_i - y_i)^2"></div></foreignObject>
     <foreignObject x="30" y="416" width="550" height="56"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:15px;color:#111111;font-weight:400" data-tex="= \dfrac{4.3^2 + 4.3^2 + 1.6^2 + 7.6^2}{4} = \dfrac{97.3}{4} = 24.325"></div></foreignObject>
-    <text x="30" y="498" class="cap">квадрат делает каждую ошибку положительной, а большие ошибки — заметнее</text>
+    <text x="30" y="498" class="cap">квадрат делает каждую ошибку положительной, а большие ошибки заметнее</text>
   </g>
   <g data-key="d-grad" data-only="1">
     <foreignObject x="30" y="354" width="550" height="56"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:15px;color:#111111;font-weight:400" data-tex="\dfrac{\partial L}{\partial \mathbf w} = \dfrac{2}{N}\,X^{\top}(\hat{\mathbf y} - \mathbf y) = [-17.85,\ -8.9]"></div></foreignObject>
     <foreignObject x="30" y="412" width="550" height="56"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:15px;color:#111111;font-weight:400" data-tex="\dfrac{\partial L}{\partial b} = \dfrac{2}{N}\sum_{i}(\hat y_i - y_i) = -8.9"></div></foreignObject>
-    <foreignObject x="30" y="476.5" width="550" height="27"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:13px;color:#5E5850;font-weight:400"><span>X.T @ err — снова умножение матриц: <span data-tex="(2\times 4)\cdot(4\times 1) \to 2\times 1"></span></span></div></foreignObject>
+    <foreignObject x="30" y="476.5" width="550" height="27"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:13px;color:#5E5850;font-weight:400"><span>X.T @ err снова умножает матрицы: <span data-tex="(2\times 4)\cdot(4\times 1) \to 2\times 1"></span></span></div></foreignObject>
     <text x="30" y="526" class="cap">оба градиента отрицательные: если увеличить w и b, ошибка уменьшится</text>
   </g>
   <g data-key="d-step" data-only="1">
@@ -1559,7 +1390,7 @@ A @ Spy(B)                                # перехват: matmul __call__</c
     <foreignObject x="382" y="421" width="86" height="32"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#111111;font-weight:400" data-tex="0.0227"></div></foreignObject>
     <rect x="470" y="420" width="90" height="34" class="tc"/>
     <foreignObject x="472" y="421" width="86" height="32"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#111111;font-weight:400" data-tex="0.0225"></div></foreignObject>
-    <text x="30" y="484" class="cap">после 200 шагов ошибка почти не меняется: остаток 0.0225 — шум в данных</text>
+    <text x="30" y="484" class="cap">после 200 шагов ошибка почти не меняется: остаток 0.0225 это шум в данных</text>
     <foreignObject x="30" y="490.5" width="550" height="27"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:13px;color:#5E5850;font-weight:400"><span>плоскость <span data-tex="\hat y = 2x_1 + x_2 + 0.45"></span> не проходит через все точки: ошибки <span data-tex="\pm 0.15"></span></span></div></foreignObject>
   </g>
   <g data-key="d-new" data-only="1">
@@ -1605,7 +1436,7 @@ A @ Spy(B)                                # перехват: matmul __call__</c
     <text x="614" y="445" class="code">    return ((y_hat - y) ** 2).mean()</text>
   </g>
   <text x="614" y="540" class="cap">каждую строку пишу я сам</text>
-  <text x="30" y="588" class="legend">синий — данные · жёлтый — параметры · зелёный — предсказание · красный — ошибка и градиент</text>
+  <text x="30" y="588" class="legend">синий: данные · жёлтый: параметры · зелёный: предсказание · красный: ошибка и градиент</text>
 </svg>
   </div>
   <div class="stage-bar">
@@ -1618,31 +1449,22 @@ A @ Spy(B)                                # перехват: matmul __call__</c
     <div class="step-panel" data-on="p0 k-def k-init" data-focus="p0 k-init">
       <div class="step-kicker">Шаг 1 · данные</div>
       <h4>Четыре объекта, два признака, три параметра</h4>
-      <p>Каждая строка таблицы — объект: два признака <span class="math-inline" data-tex="x_1, x_2"></span> и правильный ответ
-      <span class="math-inline" data-tex="y"></span>. Признаки образуют матрицу <code>X</code> формы <code>(4, 2)</code>, ответы — вектор
-      <code>y</code> формы <code>(4,)</code>. Модель описывают три числа: два веса <code>w</code> и сдвиг <code>b</code>.
-      Начинаю с нулей: <code>w = np.zeros(m)</code>, где <code>m = 2</code> — число признаков.</p>
+      <p>Каждая строка таблицы описывает объект: два признака <span class="math-inline" data-tex="x_1, x_2"></span> и правильный ответ <span class="math-inline" data-tex="y"></span>. Признаки образуют матрицу <code>X</code> формы <code>(4, 2)</code>, ответы образуют вектор <code>y</code> формы <code>(4,)</code>. Модель описывают три числа: два веса <code>w</code> и сдвиг <code>b</code>. Начинаю с нулей: <code>w = np.zeros(m)</code>, где <code>m = 2</code> это число признаков.</p>
     </div>
     <div class="step-panel" data-on="p0 yh0 d-pred k-pred" data-focus="yh0 d-pred k-pred">
       <div class="step-kicker">Шаг 2 · предсказание</div>
-      <h4>Предсказание — умножение матрицы на вектор</h4>
-      <p>Строка <code>y_hat = X @ w + b</code> считает предсказание сразу для всех объектов: каждая строка
-      <code>X</code> скалярно умножается на <code>w</code>, к результату прибавляется <code>b</code>. Это умножение из
-      части 1, у которого правая матрица — один столбец. Пока веса нулевые, все предсказания равны нулю.</p>
+      <h4>Предсказание умножает матрицу на вектор</h4>
+      <p>Строка <code>y_hat = X @ w + b</code> считает предсказание сразу для всех объектов: каждая строка <code>X</code> скалярно умножается на <code>w</code>, к результату прибавляется <code>b</code>. Это умножение из части 1, у которого правая матрица состоит из одного столбца. Пока веса нулевые, все предсказания равны нулю.</p>
     </div>
     <div class="step-panel" data-on="p0 yh0 er0 l0 d-loss k-err k-loss" data-focus="er0 l0 d-loss k-err k-loss">
       <div class="step-kicker">Шаг 3 · ошибка</div>
-      <h4>Ошибка — среднее квадратов разностей</h4>
-      <p><code>err = y_hat - y</code> — разность по каждому объекту: сейчас все предсказания меньше ответов,
-      поэтому ошибки отрицательные. Функция <code>mse</code> возводит их в квадрат и усредняет:
-      <span class="math-inline" data-tex="L = 24.325"></span>. Обучение должно сделать это число как можно меньше.</p>
+      <h4>Ошибка равна среднему квадратов разностей</h4>
+      <p><code>err = y_hat - y</code> даёт разность по каждому объекту: сейчас все предсказания меньше ответов, поэтому ошибки отрицательные. Функция <code>mse</code> возводит их в квадрат и усредняет: <span class="math-inline" data-tex="L = 24.325"></span>. Обучение должно сделать это число как можно меньше.</p>
     </div>
     <div class="step-panel" data-on="p0 yh0 er0 l0 d-grad k-grad" data-focus="d-grad k-grad">
       <div class="step-kicker">Шаг 4 · градиент</div>
       <h4>Градиент показывает, куда двигать веса</h4>
-      <p>Градиент — вектор производных ошибки по каждому параметру. Для линейной регрессии он
-      считается двумя строками: <code>dw = 2 / n * (X.T @ err)</code> и <code>db = 2 / n * err.sum()</code>.
-      Знак говорит, в какую сторону растёт ошибка: оба градиента отрицательные, значит, рост весов ошибку уменьшит.</p>
+      <p>Градиент собирает производные ошибки по каждому параметру. Для линейной регрессии он считается двумя строками: <code>dw = 2 / n * (X.T @ err)</code> и <code>db = 2 / n * err.sum()</code>. Знак говорит, в какую сторону растёт ошибка: оба градиента отрицательные, значит, рост весов ошибку уменьшит.</p>
       <div class="worked-example">
         <div class="worked-label">Числовой пример · первый вес</div>
         <div class="worked-grid">
@@ -1655,27 +1477,22 @@ A @ Spy(B)                                # перехват: matmul __call__</c
             <div class="math-display worked-math" data-tex="\partial L/\partial w_1 = -17.85"></div>
           </div>
         </div>
-        <p class="worked-reading"><strong>Как это прочитать:</strong> столбец признака <span class="math-inline" data-tex="x_1"></span>
-        скалярно умножается на столбец ошибок — это одна строка произведения <code>X.T @ err</code>.</p>
+        <p class="worked-reading"><strong>Как это прочитать:</strong> столбец признака <span class="math-inline" data-tex="x_1"></span> скалярно умножается на столбец ошибок, получается одна строка произведения <code>X.T @ err</code>.</p>
       </div>
     </div>
     <div class="step-panel" data-on="p1 yh1 er1 l1 d-step k-step" data-focus="p1 l1 d-step k-step">
       <div class="step-kicker">Шаг 5 · шаг</div>
       <h4>Параметры сдвигаются против градиента</h4>
-      <p><code>w -= lr * dw</code>: из каждого параметра вычитается его градиент, умноженный на шаг
-      <code>lr = 0.1</code>. Веса стали <code>[1.785, 0.89]</code>, сдвиг — <code>0.89</code>. С новыми параметрами
-      предсказания почти совпали с ответами, ошибка упала с 24.325 до 0.0746.</p>
+      <p><code>w -= lr * dw</code>: из каждого параметра вычитается его градиент, умноженный на шаг <code>lr = 0.1</code>. Веса стали <code>[1.785, 0.89]</code>, сдвиг стал <code>0.89</code>. С новыми параметрами предсказания почти совпали с ответами, ошибка упала с 24.325 до 0.0746.</p>
     </div>
     <div class="step-panel" data-on="p5 yh5 er5 l5 d-loop k-loop" data-focus="p5 l5 d-loop k-loop">
       <div class="step-kicker">Шаг 6 · цикл</div>
-      <h4>500 повторов — и параметры перестают меняться</h4>
-      <p>Шаги 2–5 повторяются в цикле <code>for step in range(steps)</code>. Первый шаг убрал почти всю
-      ошибку, дальше она уменьшается медленно и к 500-му шагу останавливается на 0.0225. Параметры к этому
-      моменту — <code>w = [2, 1]</code>, <code>b = 0.45</code>: меньшей ошибки на этих данных не получить.</p>
+      <h4>500 повторов, и параметры перестают меняться</h4>
+      <p>Шаги 2–5 повторяются в цикле <code>for step in range(steps)</code>. Первый шаг убрал почти всю ошибку, дальше она уменьшается медленно и к 500-му шагу останавливается на 0.0225. Параметры к этому моменту <code>w = [2, 1]</code>, <code>b = 0.45</code>: меньшей ошибки на этих данных не получить.</p>
     </div>
     <div class="step-panel" data-on="p5 l5 d-new k-new" data-focus="d-new k-new">
       <div class="step-kicker">Шаг 7 · новый объект</div>
-      <h4>Обученная модель — это два числа и формула</h4>
+      <h4>Обученная модель: три числа и формула</h4>
       <p>Чтобы предсказать ответ для нового объекта, нужны только формула <code>X @ w + b</code> и найденные
       <code>w</code> и <code>b</code>: для <code>[1, 1]</code> получается 3.45. Обученные параметры живут в двух
       переменных, и передавать их в <code>predict</code> приходится самому.</p>
@@ -1716,17 +1533,11 @@ print(mse(predict(X, w, b), y).round(4))          # 0.0225
 print(predict(np.array([[1, 1]]), w, b).round(4)) # [3.45]</code></pre>
 
 <div class="callout-yellow">
-  <strong>Чего не хватает этой реализации:</strong> обученные <code>w</code> и <code>b</code> — две отдельные
-  переменные, их надо хранить самому и передавать в <code>predict</code> в правильном порядке. Если вызвать
-  <code>predict(X, None, None)</code> до обучения, Python упадёт на <code>TypeError</code> внутри <code>@</code>, и
-  по сообщению не понять, что модель просто не обучена. Настройки <code>lr</code> и <code>steps</code> нигде не
-  записаны рядом с результатом. Всё это в следующей части решает один объект.
+  <strong>Чего не хватает этой реализации:</strong> обученные <code>w</code> и <code>b</code> лежат в двух отдельных переменных, их надо хранить самому и передавать в <code>predict</code> в правильном порядке. Если вызвать <code>predict(X, None, None)</code> до обучения, Python упадёт на <code>TypeError</code> внутри <code>@</code>, и по сообщению не понять, что модель просто не обучена. Настройки <code>lr</code> и <code>steps</code> нигде не записаны рядом с результатом. Всё это в следующей части решает один объект.
 </div>
 
 <div class="callout">
-  <strong>Главная мысль части:</strong> линейная регрессия на NumPy — это четыре строки в цикле:
-  <code>X @ w + b</code>, разность с <code>y</code>, <code>X.T @ err</code> и сдвиг против градиента. NumPy даёт
-  быстрые <code>@</code> и <code>.T</code>, а модель, обучение и хранение параметров остаются вашим кодом.
+  <strong>Главная мысль части:</strong> линейная регрессия на NumPy умещается в четыре строки в цикле: <code>X @ w + b</code>, разность с <code>y</code>, <code>X.T @ err</code> и сдвиг против градиента. NumPy даёт быстрые <code>@</code> и <code>.T</code>, а модель, обучение и хранение параметров остаются вашим кодом.
 </div>
 
 <hr>
@@ -1751,8 +1562,8 @@ print(predict(np.array([[1, 1]]), w, b).round(4)) # [3.45]</code></pre>
 <pre><code>C:\Users\work\proj\.venv\Lib\site-packages\
 ├── sklearn\                      ← import sklearn
 │   ├── __init__.py
-│   ├── base.py                   ← BaseEstimator, RegressorMixin — общие родители моделей
-│   ├── linear_model\_base.py     ← LinearRegression — обычный Python
+│   ├── base.py                   ← BaseEstimator, RegressorMixin: общие родители моделей
+│   ├── linear_model\_base.py     ← LinearRegression: обычный Python
 │   ├── model_selection\          ← cross_val_score, GridSearchCV
 │   ├── utils\validation.py       ← check_is_fitted, validate_data
 │   └── …                         ← рядом есть и скомпилированные модули .pyd
@@ -1760,7 +1571,7 @@ print(predict(np.array([[1, 1]]), w, b).round(4)) # [3.45]</code></pre>
 ├── joblib\  threadpoolctl\  narwhals\
 └── scikit_learn-1.9.1.dist-info\</code></pre>
 
-<p>Та же задача, что в части 5, — в четыре строки:</p>
+<p>Та же задача, что в части 5, в четыре строки:</p>
 
 <pre><code>from sklearn.linear_model import LinearRegression
 
@@ -1770,14 +1581,12 @@ print(model.coef_, round(model.intercept_, 4))    # [2. 1.] 0.45
 print(model.predict([[1, 1]]))                    # [3.45]</code></pre>
 
 <p>
-  Числа совпали с моими, но получены по-другому: <code>fit</code> не делает 500 шагов градиентного спуска,
-  а решает задачу наименьших квадратов точно, за один вызов. Важнее другое: вместо двух функций и двух
-  переменных теперь один <strong>объект</strong>. Посмотрим, что в нём лежит и откуда берутся его методы.
+  Числа совпали с моими, но получены по-другому: <code>fit</code> не делает 500 шагов градиентного спуска, а решает задачу наименьших квадратов точно, за один вызов. Вместо двух функций и двух переменных теперь один <strong>объект</strong>. Посмотрим, что в нём лежит и откуда берутся его методы.
 </p>
 
 <div class="stage" id="stageEstimator" tabindex="0">
   <div class="stage-figure">
-<svg id="es" viewBox="0 0 960 600" role="img" aria-label="Объект LinearRegression: настройки из конструктора, атрибуты, выученные в fit, и методы, унаследованные от родительских классов; слева — команды в консоли">
+<svg id="es" viewBox="0 0 960 600" role="img" aria-label="Объект LinearRegression: настройки из конструктора, атрибуты, выученные в fit, и методы, унаследованные от родительских классов; слева команды в консоли">
   <style>
     #es { font-family: Helvetica, Arial, sans-serif; }
     #es .codebox { fill: #F4F2EC; stroke: #3576C0; stroke-width: 1.5; }
@@ -1834,7 +1643,7 @@ print(model.predict([[1, 1]]))                    # [3.45]</code></pre>
     <text x="44" y="486" class="out">0.9950248756218906</text>
   </g>
   <rect x="480" y="30" width="450" height="530" rx="8" class="obj"/>
-  <text x="494" y="56" class="ttl">model — объект класса LinearRegression</text>
+  <text x="494" y="56" class="ttl">model: объект класса LinearRegression</text>
   <rect x="494" y="72" width="422" height="150" rx="6" class="sy"/>
   <text x="506" y="94" class="sub">настройки: из __init__, имена без _</text>
   <rect x="494" y="234" width="422" height="150" rx="6" class="sg"/>
@@ -1918,12 +1727,12 @@ print(model.predict([[1, 1]]))                    # [3.45]</code></pre>
     <foreignObject x="30" y="522.5" width="440" height="27"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:13px;color:#5E5850;font-weight:400"><span>внутри predict: <span data-tex="[1,\ 1]\cdot[2,\ 1] + 0.45 = 3.45"></span></span></div></foreignObject>
   </g>
   <g data-key="n7" data-only="1">
-    <foreignObject x="30" y="522.5" width="440" height="27"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:13px;color:#5E5850;font-weight:400"><span>score — это <span data-tex="R^2 = 1 - 0.09/18.09 \approx 0.995"></span></span></div></foreignObject>
+    <foreignObject x="30" y="522.5" width="440" height="27"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:13px;color:#5E5850;font-weight:400"><span>score считает <span data-tex="R^2 = 1 - 0.09/18.09 \approx 0.995"></span></span></div></foreignObject>
   </g>
   <g data-key="n8" data-only="1">
     <text x="30" y="540" class="cap">родители: RegressorMixin → … → LinearModel → BaseEstimator</text>
   </g>
-  <text x="30" y="588" class="legend">жёлтый — настройки · зелёный — выучено из данных · синий — методы · красный — ошибка</text>
+  <text x="30" y="588" class="legend">жёлтый: настройки · зелёный: выучено из данных · синий: методы · красный: ошибка</text>
 </svg>
   </div>
   <div class="stage-bar">
@@ -1936,9 +1745,7 @@ print(model.predict([[1, 1]]))                    # [3.45]</code></pre>
     <div class="step-panel" data-on="c1 hyp empty meth n1" data-focus="c1 hyp n1">
       <div class="step-kicker">Шаг 1 · создание</div>
       <h4>Конструктор запоминает настройки</h4>
-      <p><code>LinearRegression()</code> создаёт объект и вызывает его <code>__init__</code>. Всё, что тот делает, —
-      записывает аргументы в атрибуты под теми же именами: <code>self.fit_intercept = fit_intercept</code> и так далее.
-      Аргументы я не передал, поэтому взялись значения по умолчанию. Данных объект ещё не видел.</p>
+      <p><code>LinearRegression()</code> создаёт объект и вызывает его <code>__init__</code>. Тот только записывает аргументы в атрибуты под теми же именами: <code>self.fit_intercept = fit_intercept</code> и так далее. Аргументы я не передал, поэтому взялись значения по умолчанию. Данных объект ещё не видел.</p>
     </div>
     <div class="step-panel" data-on="c1 c2 hyp empty meth hl-gp a-gp n2" data-focus="c2 hl-gp a-gp n2">
       <div class="step-kicker">Шаг 2 · get_params</div>
@@ -1949,7 +1756,7 @@ print(model.predict([[1, 1]]))                    # [3.45]</code></pre>
     </div>
     <div class="step-panel" data-on="c1 c2 c3 hyp empty meth a-nf n3" data-focus="c3 a-nf empty n3">
       <div class="step-kicker">Шаг 3 · до обучения</div>
-      <h4>predict до fit — понятная ошибка</h4>
+      <h4>predict до fit: понятная ошибка</h4>
       <p>Предсказывать пока нечем: весов нет. Вместо непонятного <code>AttributeError</code> sklearn выдаёт
       <code>NotFittedError</code> с подсказкой вызвать <code>fit</code>. Проверка простая: функция
       <code>check_is_fitted</code> ищет среди атрибутов объекта имена, которые кончаются на <code>_</code>.</p>
@@ -1957,24 +1764,17 @@ print(model.predict([[1, 1]]))                    # [3.45]</code></pre>
     <div class="step-panel" data-on="c1 c2 c3 c4 hyp meth learned hl-fit a-fit n4" data-focus="c4 learned a-fit n4">
       <div class="step-kicker">Шаг 4 · fit</div>
       <h4>fit записывает в объект то, что выучил</h4>
-      <p><code>model.fit(X, y)</code> проверяет формы <code>X</code> и <code>y</code>, решает задачу наименьших квадратов
-      и записывает результат в атрибуты объекта. Сам метод возвращает <code>self</code> — тот же объект, поэтому консоль
-      напечатала <code>LinearRegression()</code>, и можно писать цепочкой: <code>LinearRegression().fit(X, y).predict(...)</code>.</p>
+      <p><code>model.fit(X, y)</code> проверяет формы <code>X</code> и <code>y</code>, решает задачу наименьших квадратов и записывает результат в атрибуты объекта. Сам метод возвращает <code>self</code>, тот же объект, поэтому консоль напечатала <code>LinearRegression()</code>, и можно писать цепочкой: <code>LinearRegression().fit(X, y).predict(...)</code>.</p>
     </div>
     <div class="step-panel" data-on="c1 c2 c3 c4 c5 hyp meth learned n5" data-focus="c5 learned n5">
       <div class="step-kicker">Шаг 5 · атрибуты</div>
-      <h4>Выученное — атрибуты с подчёркиванием на конце</h4>
-      <p><code>coef_</code> — веса, <code>intercept_</code> — сдвиг; это мои <code>w</code> и <code>b</code> из части 5,
-      и числа те же. Рядом служебные: <code>n_features_in_</code> — сколько признаков было при обучении,
-      <code>rank_</code> и <code>singular_</code> — побочные результаты решения. Подчёркивание на конце — договорённость
-      sklearn: так помечено всё, что получено из данных, а не задано вами.</p>
+      <h4>Выученное хранится в атрибутах с подчёркиванием на конце</h4>
+      <p>В <code>coef_</code> лежат веса, в <code>intercept_</code> сдвиг; это мои <code>w</code> и <code>b</code> из части 5, и числа те же. Рядом служебные: <code>n_features_in_</code> хранит, сколько признаков было при обучении, <code>rank_</code> и <code>singular_</code> остаются как побочные результаты решения. Подчёркивание на конце означает договорённость sklearn: так помечено всё, что получено из данных, а не задано вами.</p>
     </div>
     <div class="step-panel" data-on="c1 c2 c3 c4 c5 c6 hyp meth learned hl-pred n6" data-focus="c6 hl-pred n6">
       <div class="step-kicker">Шаг 6 · predict</div>
-      <h4>predict — та же формула, что у меня</h4>
-      <p>Внутри <code>predict</code> стоит строка <code>return X @ coef_ + self.intercept_</code> — моя функция
-      <code>predict</code> из части 5, только веса берутся не из аргументов, а из атрибутов объекта. Передавать их
-      больше не нужно: объект носит их с собой.</p>
+      <h4>predict считает по той же формуле, что у меня</h4>
+      <p>Внутри <code>predict</code> стоит строка <code>return X @ coef_ + self.intercept_</code>. Это моя функция <code>predict</code> из части 5, только веса берутся не из аргументов, а из атрибутов объекта. Передавать их больше не нужно: они хранятся в самом объекте.</p>
     </div>
     <div class="step-panel" data-on="c1 c2 c3 c4 c5 c6 c7 hyp meth learned hl-score n7" data-focus="c7 hl-score n7">
       <div class="step-kicker">Шаг 7 · score</div>
@@ -1986,10 +1786,7 @@ print(model.predict([[1, 1]]))                    # [3.45]</code></pre>
     <div class="step-panel" data-on="c1 c2 c3 c4 c5 c6 c7 hyp meth learned n8" data-focus="meth n8">
       <div class="step-kicker">Шаг 8 · итог</div>
       <h4>Объект модели: настройки, выученное, методы</h4>
-      <p>В объекте три вида содержимого. Настройки заданы в конструкторе и после <code>fit</code> не меняются.
-      Выученные атрибуты появляются в <code>fit</code> и читаются в <code>predict</code>. Методы собраны из цепочки
-      родительских классов: <code>fit</code> свой, <code>predict</code> — от линейных моделей, <code>score</code> — от
-      всех регрессий, <code>get_params</code> — от всех моделей sklearn.</p>
+      <p>В объекте три вида содержимого. Настройки заданы в конструкторе и после <code>fit</code> не меняются. Выученные атрибуты появляются в <code>fit</code> и читаются в <code>predict</code>. Методы собраны из цепочки родительских классов: <code>fit</code> свой, <code>predict</code> от линейных моделей, <code>score</code> от всех регрессий, <code>get_params</code> от всех моделей sklearn.</p>
     </div>
   </div>
 </div>
@@ -2003,16 +1800,12 @@ print(model.predict([[1, 1]]))                    # [3.45]</code></pre>
   <tr><td>Обучение</td><td><code>w, b = train(X, y)</code></td><td><code>model.fit(X, y)</code></td></tr>
   <tr><td>Где хранятся параметры</td><td>переменные <code>w</code>, <code>b</code></td><td>атрибуты <code>model.coef_</code>, <code>model.intercept_</code></td></tr>
   <tr><td>Предсказание</td><td><code>predict(X, w, b)</code></td><td><code>model.predict(X)</code></td></tr>
-  <tr><td>Оценка</td><td><code>mse(predict(X, w, b), y)</code></td><td><code>model.score(X, y)</code> — это <span class="math-inline" data-tex="R^2"></span>, а не MSE</td></tr>
+  <tr><td>Оценка</td><td><code>mse(predict(X, w, b), y)</code></td><td><code>model.score(X, y)</code>, это <span class="math-inline" data-tex="R^2"></span>, а не MSE</td></tr>
   <tr><td>Вызов до обучения</td><td><code>TypeError</code> где-то внутри <code>@</code></td><td><code>NotFittedError</code> с подсказкой</td></tr>
 </table>
 
 <div class="callout-blue">
-  <strong>Почему одни имена с подчёркиванием на конце, а другие без:</strong> это договорённость всех моделей
-  sklearn. Аргументы конструктора сохраняются под своими именами без изменений: <code>fit_intercept</code>,
-  <code>tol</code>. Всё, что вычислено из данных в <code>fit</code>, получает <code>_</code> на конце:
-  <code>coef_</code>, <code>intercept_</code>, <code>n_features_in_</code>. На этой договорённости держится
-  проверка «модель обучена?»: <code>check_is_fitted</code> просто ищет такие имена в <code>vars(model)</code>.
+  <strong>Почему одни имена с подчёркиванием на конце, а другие без:</strong> так договорились для всех моделей sklearn. Аргументы конструктора сохраняются под своими именами без изменений: <code>fit_intercept</code>, <code>tol</code>. Всё, что вычислено из данных в <code>fit</code>, получает <code>_</code> на конце: <code>coef_</code>, <code>intercept_</code>, <code>n_features_in_</code>. На этой договорённости держится проверка «модель обучена?»: <code>check_is_fitted</code> просто ищет такие имена в <code>vars(model)</code>.
 </div>
 
 <h3>Внутри оригинала: исходный код LinearRegression</h3>
@@ -2029,13 +1822,13 @@ print(model.predict([[1, 1]]))                    # [3.45]</code></pre>
   <tr><th>Файл в scikit-learn</th><th>Что в нём</th></tr>
   <tr><td><a class="src" href="https://github.com/scikit-learn/scikit-learn/blob/1.9.1/sklearn/linear_model/_base.py#L638-L652" target="_blank" rel="noopener"><code>linear_model/_base.py</code></a></td><td><code>LinearRegression.__init__</code>: пять присваиваний <code>self.имя = имя</code> и больше ничего</td></tr>
   <tr><td><a class="src" href="https://github.com/scikit-learn/scikit-learn/blob/1.9.1/sklearn/linear_model/_base.py#L654-L760" target="_blank" rel="noopener"><code>linear_model/_base.py</code></a></td><td><code>LinearRegression.fit</code>: проверка данных, центрирование, <code>linalg.lstsq</code>, сдвиг, <code>return self</code></td></tr>
-  <tr><td><a class="src" href="https://github.com/scikit-learn/scikit-learn/blob/1.9.1/sklearn/linear_model/_base.py#L291-L299" target="_blank" rel="noopener"><code>linear_model/_base.py</code></a></td><td><code>LinearModel._decision_function</code> — то, что выполняет <code>predict</code></td></tr>
+  <tr><td><a class="src" href="https://github.com/scikit-learn/scikit-learn/blob/1.9.1/sklearn/linear_model/_base.py#L291-L299" target="_blank" rel="noopener"><code>linear_model/_base.py</code></a></td><td><code>LinearModel._decision_function</code>: её выполняет <code>predict</code></td></tr>
   <tr><td><a class="src" href="https://github.com/scikit-learn/scikit-learn/blob/1.9.1/sklearn/base.py#L219-L270" target="_blank" rel="noopener"><code>base.py</code></a></td><td><code>BaseEstimator.get_params</code>: имена берутся из сигнатуры <code>__init__</code></td></tr>
   <tr><td><a class="src" href="https://github.com/scikit-learn/scikit-learn/blob/1.9.1/sklearn/base.py#L672-L716" target="_blank" rel="noopener"><code>base.py</code></a></td><td><code>RegressorMixin.score</code>: <code>predict</code> плюс <code>r2_score</code></td></tr>
   <tr><td><a class="src" href="https://github.com/scikit-learn/scikit-learn/blob/1.9.1/sklearn/utils/validation.py#L1599-L1634" target="_blank" rel="noopener"><code>utils/validation.py</code></a></td><td><code>_is_fitted</code>: поиск атрибутов с <code>_</code> на конце</td></tr>
 </table>
 
-<p>Весь <code>predict</code> линейной модели — девять строк, и их можно прочитать без подготовки:</p>
+<p>Весь <code>predict</code> линейной модели занимает девять строк, и их можно прочитать без подготовки:</p>
 
 <pre><code># sklearn/linear_model/_base.py, класс LinearModel
 def _decision_function(self, X):
@@ -2049,9 +1842,7 @@ def _decision_function(self, X):
         return X @ coef_.T + self.intercept_</code></pre>
 
 <p>
-  Строка <code>return X @ coef_ + self.intercept_</code> — моя функция <code>predict</code> из части 5. Ветка
-  <code>else</code> нужна, когда модель предсказывает сразу несколько ответов и <code>coef_</code> — матрица.
-  Пройдём по всему пути вызовов от моего кода до машинного.
+  Строка <code>return X @ coef_ + self.intercept_</code> повторяет мою функцию <code>predict</code> из части 5. Ветка <code>else</code> нужна, когда модель предсказывает сразу несколько ответов и <code>coef_</code> хранит матрицу. Пройдём по всему пути вызовов от моего кода до машинного.
 </p>
 
 <div class="stage" id="stageSkSource" tabindex="0">
@@ -2078,7 +1869,7 @@ def _decision_function(self, X):
   </defs>
   <text x="24" y="28" class="band-t">ваш код</text>
   <line x1="20" y1="106" x2="940" y2="106" class="band"/>
-  <text x="24" y="120" class="band-t">scikit-learn — обычный Python</text>
+  <text x="24" y="120" class="band-t">scikit-learn: обычный Python</text>
   <line x1="20" y1="358" x2="940" y2="358" class="band"/>
   <text x="24" y="372" class="band-t">SciPy и NumPy</text>
   <line x1="20" y1="448" x2="940" y2="448" class="band"/>
@@ -2152,7 +1943,7 @@ def _decision_function(self, X):
     <text x="652" y="316" class="cap">score вызывает predict</text>
     <text x="652" y="334" class="cap">той же модели, слева</text>
   </g>
-  <text x="30" y="566" class="legend">синий — ваш код · жёлтый — код библиотек · пунктир — скомпилированный код</text>
+  <text x="30" y="566" class="legend">синий: ваш код · жёлтый: код библиотек · пунктир: скомпилированный код</text>
 </svg>
   </div>
   <div class="stage-bar">
@@ -2165,8 +1956,7 @@ def _decision_function(self, X):
     <div class="step-panel" data-on="u" data-focus="u">
       <div class="step-kicker">Шаг 1 · вызовы</div>
       <h4>Три вызова одного объекта</h4>
-      <p>Сверху — то, что пишу я: <code>fit</code>, <code>predict</code> и <code>score</code>. Каждая точка — поиск
-      метода в классе объекта и его родителях, как в части 4. Дальше смотрим, куда ведёт каждый вызов.</p>
+      <p>Сверху то, что пишу я: <code>fit</code>, <code>predict</code> и <code>score</code>. Каждая точка запускает поиск метода в классе объекта и его родителях, как в части 4. Дальше смотрим, куда ведёт каждый вызов.</p>
     </div>
     <div class="step-panel" data-on="u f-sk" data-focus="f-sk">
       <div class="step-kicker">Шаг 2 · fit в sklearn</div>
@@ -2179,43 +1969,30 @@ def _decision_function(self, X):
     </div>
     <div class="step-panel" data-on="u f-sk f-low" data-focus="f-low">
       <div class="step-kicker">Шаг 3 · fit ниже</div>
-      <h4>Решение — в чужой библиотеке: SciPy</h4>
-      <p>Сам sklearn систему не решает: <code>linalg.lstsq</code> — функция SciPy, которую pip поставил как зависимость.
-      SciPy, в свою очередь, вызывает процедуру <code>gelsd</code> из LAPACK — скомпилированной библиотеки линейной
-      алгебры, родственной BLAS из части 3. Ответ точный, за один вызов, без 500 шагов градиентного спуска.</p>
+      <h4>Систему решает чужая библиотека: SciPy</h4>
+      <p>Сам sklearn систему не решает: <code>linalg.lstsq</code> это функция SciPy, которую pip поставил как зависимость. SciPy, в свою очередь, вызывает процедуру <code>gelsd</code> из LAPACK, скомпилированной библиотеки линейной алгебры, родственной BLAS из части 3. Ответ точный, за один вызов, без 500 шагов градиентного спуска.</p>
     </div>
     <div class="step-panel" data-on="u f-sk f-low p-sk" data-focus="p-sk">
       <div class="step-kicker">Шаг 4 · predict в sklearn</div>
       <h4>predict: две проверки и одна строка</h4>
-      <p><code>check_is_fitted</code> выдаёт <code>NotFittedError</code>, если <code>fit</code> ещё не вызывали.
-      <code>validate_data(..., reset=False)</code> сверяет число признаков с запомненным <code>n_features_in_</code>:
-      подать <code>X</code> с тремя столбцами — получить понятную <code>ValueError</code>. Само предсказание — одна строка
-      <code>X @ coef_ + self.intercept_</code>.</p>
+      <p><code>check_is_fitted</code> выдаёт <code>NotFittedError</code>, если <code>fit</code> ещё не вызывали. <code>validate_data(..., reset=False)</code> сверяет число признаков с запомненным <code>n_features_in_</code>: если подать <code>X</code> с тремя столбцами, получится понятная <code>ValueError</code>. Само предсказание считает одна строка <code>X @ coef_ + self.intercept_</code>.</p>
     </div>
     <div class="step-panel" data-on="u f-sk f-low p-sk p-low" data-focus="p-low">
       <div class="step-kicker">Шаг 5 · predict ниже</div>
       <h4>Оператор @ ведёт в NumPy</h4>
-      <p>Дальше путь уже знаком по части 4: <code>@</code> — это <code>ndarray.__matmul__</code>, он вызывает
-      ufunc <code>np.matmul</code>, а та для массивов <code>float64</code> отдаёт работу в BLAS. Слои складываются:
-      sklearn вызывает NumPy, NumPy вызывает BLAS.</p>
+      <p>Дальше путь уже знаком по части 4: <code>@</code> вызывает <code>ndarray.__matmul__</code>, он вызывает ufunc <code>np.matmul</code>, а та для массивов <code>float64</code> отдаёт работу в BLAS. Слои складываются: sklearn вызывает NumPy, NumPy вызывает BLAS.</p>
     </div>
     <div class="step-panel" data-on="u f-sk f-low p-sk p-low b-sk" data-focus="b-sk">
       <div class="step-kicker">Шаг 6 · родители</div>
       <h4>Общие методы лежат в base.py</h4>
-      <p><code>get_params</code> и <code>score</code> написаны в <code>sklearn/base.py</code> один раз для всех моделей.
-      <code>score</code> сам ничего не обучает: он вызывает <code>self.predict(X)</code> — тот, что стоит слева, —
-      и сравнивает ответы через <code>r2_score</code>. Поэтому <code>score</code> работает у любого класса, который
-      унаследовал <code>RegressorMixin</code> и написал свой <code>predict</code>.</p>
+      <p><code>get_params</code> и <code>score</code> написаны в <code>sklearn/base.py</code> один раз для всех моделей. <code>score</code> сам ничего не обучает: он вызывает <code>self.predict(X)</code> (тот, что стоит слева) и сравнивает ответы через <code>r2_score</code>. Поэтому <code>score</code> работает у любого класса, который унаследовал <code>RegressorMixin</code> и написал свой <code>predict</code>.</p>
     </div>
   </div>
 </div>
 <p class="stage-hint">Наведите фокус на сцену и используйте ← → для навигации.</p>
 
 <div class="callout">
-  <strong>Главная мысль части:</strong> модель sklearn — объект, в котором лежат настройки из конструктора и
-  выученные в <code>fit</code> атрибуты с <code>_</code> на конце, а методы собраны из цепочки родительских
-  классов. Внутри <code>predict</code> стоит тот же <code>X @ coef_ + intercept_</code>, а <code>fit</code>
-  отдаёт решение SciPy и LAPACK.
+  <strong>Главная мысль части:</strong> в объекте модели sklearn лежат настройки из конструктора и выученные в <code>fit</code> атрибуты с <code>_</code> на конце, а методы собраны из цепочки родительских классов. Внутри <code>predict</code> стоит тот же <code>X @ coef_ + intercept_</code>, а <code>fit</code> отдаёт решение SciPy и LAPACK.
 </div>
 
 <hr>
@@ -2255,7 +2032,7 @@ def _decision_function(self, X):
   <g data-key="cpy">
     <rect x="205" y="100" width="235" height="60" rx="8" class="cb"/>
     <text x="322" y="126" class="code" text-anchor="middle">for i, j, k: s += …</text>
-    <text x="322" y="147" class="cap" text-anchor="middle">вы — часть 1</text>
+    <text x="322" y="147" class="cap" text-anchor="middle">вы, часть 1</text>
     <rect x="205" y="170" width="235" height="60" rx="8" class="cb"/>
     <text x="322" y="196" class="code" text-anchor="middle">циклы по объектам</text>
     <text x="322" y="217" class="cap" text-anchor="middle">вы</text>
@@ -2286,7 +2063,7 @@ def _decision_function(self, X):
     <text x="572" y="287" class="cap" text-anchor="middle">вы</text>
     <rect x="455" y="310" width="235" height="60" rx="8" class="cb"/>
     <text x="572" y="336" class="code" text-anchor="middle">dw = 2/n*(X.T @ err)</text>
-    <text x="572" y="357" class="cap" text-anchor="middle">каждая формула — вы</text>
+    <text x="572" y="357" class="cap" text-anchor="middle">каждую формулу пишете вы</text>
     <rect x="455" y="380" width="235" height="60" rx="8" class="cb"/>
     <text x="572" y="406" class="code" text-anchor="middle">w, b = train(X, y)</text>
     <text x="572" y="427" class="cap" text-anchor="middle">храните и передаёте вы</text>
@@ -2322,7 +2099,7 @@ def _decision_function(self, X):
     <rect x="700" y="445" width="245" height="70" rx="10" class="iocr"/>
     <text x="205" y="545" class="ioct">cross_val_score сам вызывает fit и predict вашей модели: здесь sklearn работает как фреймворк</text>
   </g>
-  <text x="24" y="588" class="legend">синий — этот код пишете вы · зелёный — это делает библиотека · строки — этапы из частей 5 и 6</text>
+  <text x="24" y="588" class="legend">синий: этот код пишете вы · зелёный: это делает библиотека · строки: этапы из частей 5 и 6</text>
 </svg>
   </div>
   <div class="stage-bar">
@@ -2335,39 +2112,31 @@ def _decision_function(self, X):
     <div class="step-panel" data-on="hdr" data-focus="hdr">
       <div class="step-kicker">Шаг 1 · постановка</div>
       <h4>Одна модель, шесть этапов, три реализации</h4>
-      <p>Строки — этапы работы с линейной регрессией из частей 5 и 6, столбцы — три уровня инструментов.
-      Для каждой клетки задаём один вопрос: кто пишет этот код — вы или библиотека?</p>
+      <p>В строках этапы работы с линейной регрессией из частей 5 и 6, в столбцах три уровня инструментов. Для каждой клетки задаём один вопрос: кто пишет этот код, вы или библиотека?</p>
     </div>
     <div class="step-panel" data-on="hdr cpy" data-focus="cpy">
       <div class="step-kicker">Шаг 2 · чистый Python</div>
       <h4>Без библиотек всё синее</h4>
-      <p>Умножение — три цикла из части 1, предсказание и ошибка — циклы по объектам, градиент — ещё циклы,
-      а проверку на разных частях данных тоже придётся писать вручную. Работает, но каждая строка на вашей ответственности.</p>
+      <p>Умножение занимает три цикла из части 1, предсказание и ошибка считаются циклами по объектам, градиент требует ещё циклов, а проверку на разных частях данных тоже придётся писать вручную. Работает, но каждая строка на вашей ответственности.</p>
     </div>
     <div class="step-panel" data-on="hdr cpy np1 cnp" data-focus="np1 cnp">
       <div class="step-kicker">Шаг 3 · NumPy</div>
       <h4>NumPy забирает только вычисления</h4>
-      <p>Зелёной стала одна клетка: <code>@</code> и прочие операции над массивами. Предсказание, ошибка,
-      градиент, хранение <code>w</code> и <code>b</code> — по-прежнему ваш код, просто записанный короче.
-      NumPy — классическая библиотека: вы её вызываете, когда вам нужно.</p>
+      <p>Зелёной стала одна клетка: <code>@</code> и прочие операции над массивами. Предсказание, ошибка, градиент, хранение <code>w</code> и <code>b</code> остаются вашим кодом, просто записаны короче. NumPy относится к классическим библиотекам: вы её вызываете, когда вам нужно.</p>
     </div>
     <div class="step-panel" data-on="hdr cpy np1 cnp s14" data-focus="s14">
       <div class="step-kicker">Шаг 4 · scikit-learn</div>
-      <h4>Модель и обучение — готовые методы</h4>
-      <p>В sklearn формулы предсказания, ошибки и обучения уже написаны: <code>predict</code>, <code>score</code>,
-      <code>fit</code>. Вы не выписываете градиент и не выбираете шаг: <code>fit</code> решает задачу точно через
-      <code>lstsq</code>. Умножение внутри — тот же <code>@</code> из NumPy.</p>
+      <h4>Модель и обучение даны готовыми методами</h4>
+      <p>В sklearn формулы предсказания, ошибки и обучения уже написаны: <code>predict</code>, <code>score</code>, <code>fit</code>. Вы не выписываете градиент и не выбираете шаг: <code>fit</code> решает задачу точно через <code>lstsq</code>. Умножение внутри выполняет тот же <code>@</code> из NumPy.</p>
     </div>
     <div class="step-panel" data-on="hdr cpy np1 cnp s14 s5" data-focus="s5">
       <div class="step-kicker">Шаг 5 · объект</div>
       <h4>Параметры хранит объект</h4>
-      <p>В NumPy-версии <code>w</code> и <code>b</code> — две переменные, которые нужно не потерять и передать в
-      <code>predict</code>. В sklearn они записаны в атрибуты <code>coef_</code> и <code>intercept_</code> того же
-      объекта, у которого вызывается <code>predict</code>.</p>
+      <p>В NumPy-версии <code>w</code> и <code>b</code> лежат в двух переменных, которые нужно не потерять и передать в <code>predict</code>. В sklearn они записаны в атрибуты <code>coef_</code> и <code>intercept_</code> того же объекта, у которого вызывается <code>predict</code>.</p>
     </div>
     <div class="step-panel" data-on="hdr cpy np1 cnp s14 s5 s6" data-focus="s6">
       <div class="step-kicker">Шаг 6 · проверка</div>
-      <h4>Проверка на частях данных — одной функцией</h4>
+      <h4>Проверка на частях данных одной функцией</h4>
       <p>Чтобы оценить модель честно, её обучают на одной части данных и проверяют на другой, и так несколько раз.
       <code>cross_val_score(model, X, y, cv=5)</code> делает это сам: режет данные, обучает копии модели и собирает
       оценки <code>score</code>.</p>
@@ -2375,27 +2144,18 @@ def _decision_function(self, X):
     <div class="step-panel" data-on="hdr cpy np1 cnp s14 s5 s6 ioc" data-focus="s6 ioc">
       <div class="step-kicker">Шаг 7 · кто кого вызывает</div>
       <h4>Здесь управление переворачивается</h4>
-      <p>Во всех клетках выше вы вызываете библиотеку. В последней — наоборот: вы отдаёте модель, а
-      <code>cross_val_score</code> сам решает, когда вызвать её <code>fit</code> и <code>predict</code>.
-      Подойдёт любой объект с этими методами — в том числе написанный вами.</p>
+      <p>Во всех клетках выше вы вызываете библиотеку. В последней наоборот: вы отдаёте модель, а <code>cross_val_score</code> сам решает, когда вызвать её <code>fit</code> и <code>predict</code>. Подойдёт любой объект с этими методами, в том числе написанный вами.</p>
     </div>
   </div>
 </div>
 <p class="stage-hint">Наведите фокус на сцену и используйте ← → для навигации.</p>
 
 <p>
-  Теперь можно дать определение, которое не зависит от размера пакета или от того, как он
-  себя называет. <strong>Библиотеку вызываете вы</strong>: ваш код управляет порядком
-  действий, а библиотека выполняет отдельные поручения — умножь, отсортируй, прочитай
-  файл. <strong>Фреймворк вызывает вас</strong>: порядок действий задан им, а вы
-  заполняете оставленные для вас места. Этот переворот называют <em>инверсией управления</em>.
+  Теперь можно дать определение, которое не зависит от размера пакета или от того, как он себя называет. <strong>Библиотеку вызываете вы</strong>: ваш код управляет порядком действий, а библиотека выполняет отдельные поручения: умножь, отсортируй, прочитай файл. <strong>Фреймворк вызывает вас</strong>: порядок действий задан им, а вы заполняете оставленные для вас места. Такое устройство называют <em>инверсией управления</em>.
 </p>
 
 <p>
-  В sklearn обе роли видны на одном примере. Пока вы пишете <code>model.fit(X, y)</code>, sklearn —
-  библиотека. Но <code>cross_val_score</code>, <code>GridSearchCV</code> и <code>Pipeline</code> принимают модель и
-  сами решают, когда вызвать её <code>fit</code> и <code>predict</code>. Им подходит любой объект с этими
-  методами — в том числе мой градиентный спуск из части 5, если завернуть его в класс:
+  В sklearn обе роли видны на одном примере. Пока вы пишете <code>model.fit(X, y)</code>, sklearn работает как библиотека. Но <code>cross_val_score</code>, <code>GridSearchCV</code> и <code>Pipeline</code> принимают модель и сами решают, когда вызвать её <code>fit</code> и <code>predict</code>. Им подходит любой объект с этими методами, в том числе мой градиентный спуск из части 5, если завернуть его в класс:
 </p>
 
 <pre><code>from sklearn.base import BaseEstimator, RegressorMixin
@@ -2424,13 +2184,7 @@ scores = cross_val_score(GDRegressor(), X, y, cv=2)
 # fit на 2 объектах</code></pre>
 
 <p>
-  Я написал только <code>__init__</code>, <code>fit</code> и <code>predict</code>. <code>get_params</code> достался
-  от <code>BaseEstimator</code>, <code>score</code> — от <code>RegressorMixin</code>, и он работает через мой
-  <code>predict</code>. Строка «fit на 2 объектах» напечаталась дважды, хотя сам я так <code>fit</code> не вызывал:
-  <code>cross_val_score</code> разрезал четыре объекта на две части (<code>cv=2</code>), для каждой создал свежую
-  копию модели, обучил её на одной части и оценил на другой. Копию он собирает по <code>get_params</code>,
-  поэтому <code>__init__</code> должен только сохранять аргументы под теми же именами: любая другая логика в
-  конструкторе в копию не попадёт.
+  Я написал только <code>__init__</code>, <code>fit</code> и <code>predict</code>. <code>get_params</code> достался от <code>BaseEstimator</code>, <code>score</code> от <code>RegressorMixin</code>, и он работает через мой <code>predict</code>. Строка «fit на 2 объектах» напечаталась дважды, хотя сам я так <code>fit</code> не вызывал: <code>cross_val_score</code> разрезал четыре объекта на две части (<code>cv=2</code>), для каждой создал свежую копию модели, обучил её на одной части и оценил на другой. Копию он собирает по <code>get_params</code>, поэтому <code>__init__</code> должен только сохранять аргументы под теми же именами: любая другая логика в конструкторе в копию не попадёт.
 </p>
 
 <div class="callout-yellow">
@@ -2456,23 +2210,16 @@ scores = cross_val_score(GDRegressor(), X, y, cv=2)
   <tr><td>Кто управляет порядком</td><td>ваш код</td><td>фреймворк</td></tr>
   <tr><td>Как вы с ним работаете</td><td>вызываете функции и методы</td><td>наследуете классы, переопределяете методы, отдаёте свои объекты</td></tr>
   <tr><td>Что отдаёте</td><td>отдельные вычисления</td><td>целый сценарий работы</td></tr>
-  <tr><td>Примеры из статьи</td><td><code>numpy</code>, <code>model.fit(X, y)</code></td><td><code>cross_val_score</code>, <code>GridSearchCV</code>, <code>Pipeline</code>; в PyTorch — <code>nn.Module.__call__</code> и <code>Trainer</code> из Lightning</td></tr>
+  <tr><td>Примеры из статьи</td><td><code>numpy</code>, <code>model.fit(X, y)</code></td><td><code>cross_val_score</code>, <code>GridSearchCV</code>, <code>Pipeline</code>; в PyTorch <code>nn.Module.__call__</code> и <code>Trainer</code> из Lightning</td></tr>
   <tr><td>Вне ML</td><td><code>requests</code>, <code>json</code></td><td>Django, FastAPI: вы пишете обработчик, сервер сам решает, когда его вызвать</td></tr>
 </table>
 
 <div class="callout-blue">
-  <strong>Граница размыта, и это нормально:</strong> scikit-learn обычно называют библиотекой, хотя
-  <code>cross_val_score</code> и <code>Pipeline</code> устроены как маленький фреймворк; PyTorch называют
-  фреймворком, хотя половиной он — библиотека тензоров, которую можно использовать как NumPy. Вместо спора о
-  названии полезнее задать вопрос из сцены выше: какую часть программы этот инструмент забирает у меня и кто в
-  ней решает, что вызывать дальше.
+  <strong>Граница размыта:</strong> scikit-learn обычно называют библиотекой, хотя <code>cross_val_score</code> и <code>Pipeline</code> устроены как маленький фреймворк; PyTorch называют фреймворком, хотя половина его работает как библиотека тензоров, которую можно использовать вместо NumPy. Вместо спора о названии полезнее задать вопрос из сцены выше: какую часть программы этот инструмент забирает у меня и кто в ней решает, что вызывать дальше.
 </div>
 
 <div class="callout">
-  <strong>Главная мысль части:</strong> иерархия инструментов — это список того, что вы перестаёте писать
-  сами: NumPy забирает циклы умножения, объект sklearn — обучение, хранение параметров и оценку, а
-  <code>cross_val_score</code> — ещё и порядок вызовов: дальше он сам вызывает <code>fit</code> и
-  <code>predict</code> вашей модели.
+  <strong>Главная мысль части:</strong> каждый следующий инструмент избавляет вас от части кода: NumPy забирает циклы умножения, объект sklearn забирает обучение, хранение параметров и оценку, а <code>cross_val_score</code> ещё и порядок вызовов: дальше он сам вызывает <code>fit</code> и <code>predict</code> вашей модели.
 </div>
 
 <hr>
@@ -2480,49 +2227,24 @@ scores = cross_val_score(GDRegressor(), X, y, cv=2)
 <h2 id="part-8">Часть 8. Что важно уметь восстановить по памяти</h2>
 
 <ol class="end-list">
-  <li><strong>Матричное умножение — три цикла.</strong> <code>C[i][j]</code> — скалярное произведение
-  строки <code>i</code> на столбец <code>j</code>; формы <span class="math-inline" data-tex="(n\times m)\cdot(m\times p) \to n\times p"></span>.</li>
-  <li><strong>Модуль — это файл, библиотека — чужой пакет.</strong> Для интерпретатора
-  <code>mylinalg</code> и <code>numpy</code> устроены одинаково.</li>
+  <li><strong>Матричное умножение считают три цикла.</strong> <code>C[i][j]</code> равно скалярному произведению строки <code>i</code> на столбец <code>j</code>; формы <span class="math-inline" data-tex="(n\times m)\cdot(m\times p) \to n\times p"></span>.</li>
+  <li><strong>Модуль это файл, библиотека это чужой пакет.</strong> Для интерпретатора <code>mylinalg</code> и <code>numpy</code> устроены одинаково.</li>
   <li><strong>import = найти, выполнить, связать.</strong> Поиск идёт по <code>sys.path</code>,
   первое совпадение побеждает, результат кэшируется в <code>sys.modules</code>.</li>
-  <li><strong>pip install = скачать колесо и распаковать.</strong> Колесо — zip с PyPI под вашу
-  версию Python и ОС; содержимое ложится в <code>site-packages</code> активного окружения.</li>
-  <li><strong><code>__file__</code> отвечает на вопрос «откуда это взялось».</strong> Первый шаг
-  при странном поведении — проверить, та ли копия импортировалась; не называйте свои файлы
-  именами библиотек.</li>
-  <li><strong>Внутри библиотек — Python сверху и машинный код снизу.</strong> <code>.pyd</code>/<code>.so</code>
-  — скомпилированный C/C++, а под NumPy лежит ещё и BLAS.</li>
-  <li><strong>Атрибут — без скобок, метод — со скобками.</strong> <code>A.sum(axis=0)</code> — это
-  <code>np.ndarray.sum(A, axis=0)</code>, а <code>A @ B</code> — это <code>A.__matmul__(B)</code>.</li>
-  <li><strong>Чужой код открыт — и расширяется снаружи.</strong> За <code>ndarray</code> стоит
-  C-структура, за <code>@</code> — ufunc <code>np.matmul</code> с контрактом; вмешиваются аргументами,
-  подклассом или <code>__array_ufunc__</code>, а пересборка — крайний случай.</li>
-  <li><strong>Обучение — предсказание, ошибка, градиент, шаг, повтор.</strong> Для линейной регрессии это
-  <code>X @ w + b</code>, <code>y_hat - y</code>, <code>2 / n * (X.T @ err)</code> и <code>w -= lr * dw</code>; на NumPy
-  вы пишете каждую строку, в sklearn всё это — <code>model.fit(X, y)</code>.</li>
-  <li><strong>Модель sklearn — объект из трёх частей.</strong> Настройки из <code>__init__</code>
-  (<code>fit_intercept</code>), выученные в <code>fit</code> атрибуты с <code>_</code> на конце (<code>coef_</code>,
-  <code>intercept_</code>) и методы, часть которых унаследована: <code>score</code> от <code>RegressorMixin</code>,
-  <code>get_params</code> от <code>BaseEstimator</code>.</li>
-  <li><strong>Библиотеку вызываете вы, фреймворк вызывает вас.</strong> Признак фреймворка —
-  вы пишете <code>fit</code> или <code>forward</code>, а вызывают их <code>cross_val_score</code> или <code>Trainer</code>.</li>
+  <li><strong>pip install = скачать колесо и распаковать.</strong> Колесо представляет собой zip с PyPI под вашу версию Python и ОС; содержимое ложится в <code>site-packages</code> активного окружения.</li>
+  <li><strong><code>__file__</code> отвечает на вопрос «откуда это взялось».</strong> При странном поведении первым делом проверьте, та ли копия импортировалась; не называйте свои файлы именами библиотек.</li>
+  <li><strong>Внутри библиотек Python сверху и машинный код снизу.</strong> В <code>.pyd</code>/<code>.so</code> лежит скомпилированный C/C++, а под NumPy есть ещё и BLAS.</li>
+  <li><strong>Атрибут без скобок, метод со скобками.</strong> <code>A.sum(axis=0)</code> означает <code>np.ndarray.sum(A, axis=0)</code>, а <code>A @ B</code> означает <code>A.__matmul__(B)</code>.</li>
+  <li><strong>Чужой код открыт и расширяется снаружи.</strong> За <code>ndarray</code> стоит C-структура, за <code>@</code> стоит ufunc <code>np.matmul</code> с контрактом; вмешиваются аргументами, подклассом или <code>__array_ufunc__</code>, а пересборка остаётся на крайний случай.</li>
+  <li><strong>Обучение: предсказание, ошибка, градиент, шаг, повтор.</strong> Для линейной регрессии это <code>X @ w + b</code>, <code>y_hat - y</code>, <code>2 / n * (X.T @ err)</code> и <code>w -= lr * dw</code>; на NumPy вы пишете каждую строку, в sklearn всё это делает <code>model.fit(X, y)</code>.</li>
+  <li><strong>Модель sklearn: объект из трёх частей.</strong> Настройки из <code>__init__</code> (<code>fit_intercept</code>), выученные в <code>fit</code> атрибуты с <code>_</code> на конце (<code>coef_</code>, <code>intercept_</code>) и методы, часть которых унаследована: <code>score</code> от <code>RegressorMixin</code>, <code>get_params</code> от <code>BaseEstimator</code>.</li>
+  <li><strong>Библиотеку вызываете вы, фреймворк вызывает вас.</strong> Признак фреймворка: вы пишете <code>fit</code> или <code>forward</code>, а вызывают их <code>cross_val_score</code> или <code>Trainer</code>.</li>
 </ol>
 
 <p>
-  Если унести одну картину, то такую: внизу всегда те же три вложенных цикла из первой
-  части. Каждый следующий уровень берёт на себя ещё один кусок программы, который раньше
-  приходилось писать вручную: NumPy — сами циклы, объект sklearn — обучение, хранение параметров
-  и оценку, <code>cross_val_score</code> — порядок вызовов. Всё, что отдано, вы больше не
-  пишете, но и порядок этих действий задаёт уже код библиотеки.
+  Внизу всегда остаются те же три вложенных цикла из первой части. Каждый следующий уровень берёт на себя ещё один кусок программы, который раньше приходилось писать вручную: NumPy берёт сами циклы, объект sklearn берёт обучение, хранение параметров и оценку, <code>cross_val_score</code> берёт порядок вызовов. Отданное вы больше не пишете, но и порядок этих действий задаёт уже код библиотеки.
 </p>
 
 <p class="tiny">
-  Все числа статьи посчитаны скриптом на Python: умножение циклами и через <code>@</code> дают одинаковое
-  <code>[[2, 3], [8, 0]]</code>; градиентный спуск на NumPy за 500 шагов и <code>LinearRegression</code> из
-  scikit-learn 1.9.1 дают одинаковые <code>w = [2, 1]</code>, <code>b = 0.45</code> (до четырёх знаков),
-  <code>score</code> равен 0.995. Пути вида <code>C:\Users\work\…</code>, версии пакетов и имена файлов с хешами
-  у вас будут немного другими. Ссылки на исходники NumPy ведут на тег <code>v2.5.3</code>, на исходники
-  scikit-learn — на тег <code>1.9.1</code>; поведение <code>out=</code>, подкласса и <code>__array_ufunc__</code>
-  проверено на NumPy 2.5.3.
+  Все числа статьи посчитаны скриптом на Python: умножение циклами и через <code>@</code> дают одинаковое <code>[[2, 3], [8, 0]]</code>; градиентный спуск на NumPy за 500 шагов и <code>LinearRegression</code> из scikit-learn 1.9.1 дают одинаковые <code>w = [2, 1]</code>, <code>b = 0.45</code> (до четырёх знаков), <code>score</code> равен 0.995. Пути вида <code>C:\Users\work\…</code>, версии пакетов и имена файлов с хешами у вас будут немного другими. Ссылки на исходники NumPy ведут на тег <code>v2.5.3</code>, ссылки на исходники scikit-learn на тег <code>1.9.1</code>; поведение <code>out=</code>, подкласса и <code>__array_ufunc__</code> проверено на NumPy 2.5.3.
 </p>

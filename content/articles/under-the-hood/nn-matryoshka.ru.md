@@ -3,15 +3,11 @@
 </style>
 
 <p class="lead">
-  Полносвязная сеть — это одно действие «умножить строку на матрицу», вложенное
-  само в себя столько раз, сколько у сети слоёв. Прямой проход вкладывает слои
-  друг в друга, обратный раскрывает их снаружи внутрь.
+  Полносвязная сеть повторяет одно действие, «умножить строку на матрицу», вложенное само в себя столько раз, сколько у сети слоёв. Прямой проход вкладывает слои друг в друга, обратный раскрывает их снаружи внутрь.
 </p>
 
 <p>
-  Я начну не с нейронов, а с того, что сеть получает и что должна отдать. Пока
-  внутри сети пусто: сначала нужно договориться о форме входа и выхода, и только
-  потом собирать то, что их соединяет.
+  Начну с того, что сеть получает и что должна отдать; нейроны появятся позже. Пока внутри сети пусто: сначала нужно договориться о форме входа и выхода, и только потом собирать то, что их соединяет.
 </p>
 
 <div class="semantic-key" aria-label="Цветовые обозначения статьи">
@@ -26,27 +22,17 @@
 </div>
 
 <div class="callout-blue">
-  <strong>Как работать с интерактивами:</strong> нажимайте «Далее» и смотрите не
-  на всю схему сразу, а только на яркую часть. Положение объектов остаётся
-  постоянным, поэтому меняется именно смысл шага, а не карта перед глазами.
-  Кнопки со стрелками на клавиатуре работают, когда сцена в фокусе.
+  <strong>Как работать с интерактивами:</strong> нажимайте «Далее» и смотрите только на яркую часть схемы. Положение объектов не меняется от шага к шагу. Кнопки со стрелками на клавиатуре работают, когда сцена в фокусе.
 </div>
 
 <h2 id="part-1">Часть 1. Что входит в сеть и что выходит</h2>
 
 <p>
-  Задача такая: по описанию квартиры определить, к какому ценовому классу она
-  относится — дорогая, средняя или дешёвая. Описание — это строка таблицы, где
-  каждая колонка — <strong>признак</strong> (feature): площадь, число комнат,
-  этаж и так далее. Сколько колонок в таблице, заранее не важно: обозначу их
-  число буквой <span class="math-inline" data-tex="m"></span>. Классов тоже может быть сколько угодно, их
-  число — <span class="math-inline" data-tex="K"></span>.
+  Задача такая: по описанию квартиры определить, к какому ценовому классу она относится: дорогая, средняя или дешёвая. Описанием служит строка таблицы, где каждая колонка содержит один <strong>признак</strong> (feature): площадь, число комнат, этаж и так далее. Сколько колонок в таблице, заранее не важно: обозначу их число буквой <span class="math-inline" data-tex="m"></span>. Классов тоже может быть сколько угодно, их число обозначу <span class="math-inline" data-tex="K"></span>.
 </p>
 
 <p>
-  Сеть ничего не знает про квартиры. Она видит только числа, поэтому объект
-  превращается в <strong>вектор-строку</strong> длины <span class="math-inline" data-tex="m"></span>, а ответ — в строку
-  длины <span class="math-inline" data-tex="K"></span>. Всё, что сеть делает, укладывается в одну запись:
+  Сеть ничего не знает про квартиры. Она видит только числа, поэтому объект превращается в <strong>вектор-строку</strong> длины <span class="math-inline" data-tex="m"></span>, а ответ в строку длины <span class="math-inline" data-tex="K"></span>. Всё, что сеть делает, укладывается в одну запись:
 </p>
 
 <div class="math-display" data-tex="f:\ \mathbb{R}^{1\times m} \;\longrightarrow\; \mathbb{R}^{1\times K}"></div>
@@ -57,11 +43,11 @@
   другом, и формулы не придётся переписывать.
 </div>
 
-<p>Посмотрим пошагово, как квартира становится входом, а класс — выходом.</p>
+<p>Посмотрим пошагово, как квартира становится входом, а класс выходом.</p>
 
 <div class="stage" id="stageObj" tabindex="0">
   <div class="stage-figure">
-<svg id="ob" viewBox="0 0 960 560" role="img" aria-label="Квартира превращается во вход из m признаков, ценовой класс — в выход из K нейронов, между ними пока пустая сеть">
+<svg id="ob" viewBox="0 0 960 560" role="img" aria-label="Квартира превращается во вход из m признаков, ценовой класс в выход из K нейронов, между ними пока пустая сеть">
   <style>
     #ob { font-family: Helvetica, Arial, sans-serif; }
     #ob .bx   { fill: #F0F6FC; stroke: #3576C0; stroke-width: 1.6; }
@@ -207,7 +193,7 @@
     <foreignObject x="481.5" y="406.6" width="47" height="32"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:15px;color:#8C7106;font-weight:700" data-tex="f"></div></foreignObject>
     <foreignObject x="411.5" y="444.5" width="187" height="29"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#5E5850;font-weight:400" data-tex="1\times m \;\to\; 1\times K"></div></foreignObject>
   </g>
-  <text x="30" y="545" class="legend">синий — вход · жёлтый — сеть (операция) · зелёный — выход и правильный ответ · числа иллюстративные</text>
+  <text x="30" y="545" class="legend">синий: вход · жёлтый: сеть (операция) · зелёный: выход и правильный ответ · числа иллюстративные</text>
 </svg>
   </div>
   <div class="stage-bar">
@@ -219,38 +205,30 @@
   <div class="stage-notes">
     <div class="step-panel" data-on="flat" data-focus="flat">
       <div class="step-kicker">Шаг 1 · объект</div>
-      <h4>Квартира — это строка таблицы</h4>
+      <h4>Квартира записана строкой таблицы</h4>
       <p>
-        Для сети квартира — не стены и окна, а набор чисел: площадь 54 м²,
-        2 комнаты, 7-й этаж. Каждое число — отдельная колонка таблицы, то есть
-        признак.
+        Для сети квартира состоит из чисел: площадь 54 м², 2 комнаты, 7-й этаж. Каждое число стоит в отдельной колонке таблицы, то есть это признак.
       </p>
     </div>
     <div class="step-panel" data-on="flat feat3" data-focus="feat3">
       <div class="step-kicker">Шаг 2 · признак → нейрон</div>
-      <h4>Каждому признаку — свой входной нейрон</h4>
+      <h4>Каждому признаку свой входной нейрон</h4>
       <p>
-        Входной слой ничего не вычисляет: он просто держит значения признаков.
-        Площадь попадает в <span class="math-inline" data-tex="x_{1}"></span>, число комнат — в <span class="math-inline" data-tex="x_{2}"></span>,
-        этаж — в <span class="math-inline" data-tex="x_{3}"></span>. Один признак — один кружок.
+        Входной слой ничего не вычисляет: он просто держит значения признаков. Площадь попадает в <span class="math-inline" data-tex="x_{1}"></span>, число комнат в <span class="math-inline" data-tex="x_{2}"></span>, этаж в <span class="math-inline" data-tex="x_{3}"></span>. Один признак, один кружок.
       </p>
     </div>
     <div class="step-panel" data-on="flat feat3 featm" data-focus="featm">
       <div class="step-kicker">Шаг 3 · сколько угодно признаков</div>
       <h4>Признаков не три, а <span class="math-inline" data-tex="m"></span></h4>
       <p>
-        Три колонки — только пример. Добавим расстояние до метро, год постройки,
-        наличие парковки — входных нейронов станет больше, а схема не
-        изменится. Поэтому дальше я пишу общее число признаков буквой
-        <span class="math-inline" data-tex="m"></span>, а последний вход — <span class="math-inline" data-tex="x_{m}"></span>.
+        Три колонки взяты для примера. Добавим расстояние до метро, год постройки, наличие парковки: входных нейронов станет больше, а схема не изменится. Поэтому дальше я пишу общее число признаков буквой <span class="math-inline" data-tex="m"></span>, а последний вход обозначаю <span class="math-inline" data-tex="x_{m}"></span>.
       </p>
     </div>
     <div class="step-panel" data-on="flat feat3 featm xvec" data-focus="xvec">
       <div class="step-kicker">Шаг 4 · данные</div>
-      <h4>Вход — вектор-строка длины <span class="math-inline" data-tex="m"></span></h4>
+      <h4>Вход: вектор-строка длины <span class="math-inline" data-tex="m"></span></h4>
       <p>
-        Столбик нейронов удобно рисовать, а считать удобнее со строкой: так же,
-        как объект лежит в таблице. Её форма — <span class="math-inline" data-tex="1 \times m"></span>.
+        Столбик нейронов удобно рисовать, а считать удобнее со строкой: так же, как объект лежит в таблице. Её форма <span class="math-inline" data-tex="1 \times m"></span>.
       </p>
       <div class="worked-example">
         <div class="worked-label">Числовой пример · та же квартира</div>
@@ -264,19 +242,14 @@
             <div class="math-display worked-math" data-tex="x = [\,54,\ 2,\ 7,\ \dots\,]"></div>
           </div>
         </div>
-        <p class="worked-reading"><strong>Как это прочитать:</strong> позиция в
-        строке и есть смысл числа. Сеть знает, что 54 — это площадь, только
-        потому, что площадь всегда стоит первой.</p>
+        <p class="worked-reading"><strong>Как это прочитать:</strong> смысл числа задаёт его позиция в строке. Сеть знает, что 54 это площадь, только потому, что площадь всегда стоит первой.</p>
       </div>
     </div>
     <div class="step-panel" data-on="flat feat3 featm xvec outs" data-focus="outs">
       <div class="step-kicker">Шаг 5 · выход</div>
-      <h4>На выходе — по нейрону на класс</h4>
+      <h4>На выходе по нейрону на класс</h4>
       <p>
-        Классов в примере три: high, medium, low. Но их число тоже не
-        зашито — пусть будет <span class="math-inline" data-tex="K"></span>. Выход — строка
-        <span class="math-inline" data-tex="y"></span> формы <span class="math-inline" data-tex="1 \times K"></span>: каждое число — насколько сеть «голосует» за
-        свой класс.
+        Классов в примере три: high, medium, low. Их число тоже может быть любым, обозначу его <span class="math-inline" data-tex="K"></span>. Выход записан строкой <span class="math-inline" data-tex="y"></span> формы <span class="math-inline" data-tex="1 \times K"></span>: каждое число показывает, насколько сеть «голосует» за свой класс.
       </p>
       <div class="math-display" data-tex="y = [\,y_1,\ y_2,\ \dots,\ y_K\,] \in \mathbb{R}^{1\times K}"></div>
     </div>
@@ -284,9 +257,7 @@
       <div class="step-kicker">Шаг 6 · правильный ответ</div>
       <h4>Ответ записываем той же формой: one-hot</h4>
       <p>
-        Наша квартира — medium. Чтобы сравнивать ответ с выходом сети,
-        записываю его строкой той же длины <span class="math-inline" data-tex="K"></span>: единица на месте верного класса,
-        нули на остальных.
+        Наша квартира относится к классу medium. Чтобы сравнивать ответ с выходом сети, записываю его строкой той же длины <span class="math-inline" data-tex="K"></span>: единица на месте верного класса, нули на остальных.
       </p>
       <div class="worked-example">
         <div class="worked-label">Числовой пример · та же квартира</div>
@@ -307,12 +278,9 @@
     </div>
     <div class="step-panel" data-on="flat feat3 featm xvec outs target net" data-focus="net">
       <div class="step-kicker">Шаг 7 · операция</div>
-      <h4>Сеть — это функция из <span class="math-inline" data-tex="1 \times m"></span> в <span class="math-inline" data-tex="1 \times K"></span></h4>
+      <h4>Сеть как функция из <span class="math-inline" data-tex="1 \times m"></span> в <span class="math-inline" data-tex="1 \times K"></span></h4>
       <p>
-        Между входом и выходом пока пустая коробка. Про неё известно только
-        одно: она берёт строку длины <span class="math-inline" data-tex="m"></span> и возвращает строку длины <span class="math-inline" data-tex="K"></span>. Дальше я
-        буду наполнять коробку слоями — каждый новый слой вкладывается вокруг
-        предыдущего, как кукла в матрёшке.
+        Между входом и выходом пока пустая коробка. Про неё известно только одно: она берёт строку длины <span class="math-inline" data-tex="m"></span> и возвращает строку длины <span class="math-inline" data-tex="K"></span>. Дальше я буду наполнять коробку слоями: каждый новый слой вкладывается вокруг предыдущего, как кукла в матрёшке.
       </p>
       <div class="math-display" data-tex="y = f(x),\qquad f:\ \mathbb{R}^{1\times m} \to \mathbb{R}^{1\times K}"></div>
     </div>
@@ -321,36 +289,25 @@
 <p class="stage-hint">Наведите фокус на сцену и используйте стрелки ← → для навигации.</p>
 
 <div class="callout">
-  <strong>Главная мысль части:</strong> сеть видит квартиру как строку из <span class="math-inline" data-tex="m"></span> чисел
-  и должна вернуть строку из <span class="math-inline" data-tex="K"></span> чисел. Всё остальное — способ собрать функцию,
-  которая переводит одно в другое.
+  <strong>Главная мысль части:</strong> сеть видит квартиру как строку из <span class="math-inline" data-tex="m"></span> чисел и должна вернуть строку из <span class="math-inline" data-tex="K"></span> чисел. Дальше собираем функцию, которая переводит одно в другое.
 </div>
 
 <hr>
 
-<h2 id="part-2">Часть 2. Один слой — это одна матрица</h2>
+<h2 id="part-2">Часть 2. Один слой записывается одной матрицей</h2>
 
 <p>
-  Первый кирпич матрёшки — <strong>скрытый слой</strong> из <span class="math-inline" data-tex="H_{1}"></span> нейронов. Число
-  входов <span class="math-inline" data-tex="m"></span> диктуют данные, а <span class="math-inline" data-tex="H_{1}"></span> я выбираю сам: это ширина слоя, настройка
-  архитектуры. Слой <strong>полносвязный</strong>: каждый вход соединён с каждым
-  нейроном, и у каждой связи свой вес.
+  Первая кукла матрёшки: <strong>скрытый слой</strong> из <span class="math-inline" data-tex="H_{1}"></span> нейронов. Число входов <span class="math-inline" data-tex="m"></span> диктуют данные, а <span class="math-inline" data-tex="H_{1}"></span> я выбираю сам: это ширина слоя, настройка архитектуры. Слой <strong>полносвязный</strong>: каждый вход соединён с каждым нейроном, и у каждой связи свой вес.
 </p>
 
 <p>
-  Отсюда сразу вопрос: сколько весов и как их хранить? Связей <span class="math-inline" data-tex="m \cdot H_1"></span>, и удобнее
-  всего сложить их в таблицу, где строка отвечает за вход, а столбец — за
-  нейрон. Эта таблица и есть <strong>матрица весов</strong> <span class="math-inline" data-tex="\textcolor{#EA580C}{W_1}"></span> формы <span class="math-inline" data-tex="m \times H_{1}"></span>.
-  Тогда весь слой считается одним умножением:
+  Сколько весов получается и как их хранить? Связей <span class="math-inline" data-tex="m \cdot H_1"></span>, и удобнее всего сложить их в таблицу, где строка отвечает за вход, а столбец за нейрон. Эта таблица называется <strong>матрицей весов</strong> <span class="math-inline" data-tex="\textcolor{#EA580C}{W_1}"></span>, её форма <span class="math-inline" data-tex="m \times H_{1}"></span>. Тогда весь слой считается одним умножением:
 </p>
 
 <div class="math-display" data-tex="\mathbf h^{(1)} = x\,\textcolor{#EA580C}{W_1} + \textcolor{#EA580C}{b_1},\qquad [1\times m]\cdot[m\times H_1] = [1\times H_1]"></div>
 
 <div class="callout-blue">
-  <strong>Про индексы:</strong> в записи
-  <span class="math-inline" data-tex="w^{(1)}_{ij}"></span> верхний индекс — номер
-  слоя, нижние читаются «откуда → куда»: из входа <span class="math-inline" data-tex="x_{i}"></span> в нейрон
-  <span class="math-inline" data-tex="h_{j}"></span>. Поэтому <span class="math-inline" data-tex="i"></span> — номер строки <span class="math-inline" data-tex="\textcolor{#EA580C}{W_1}"></span>, а <span class="math-inline" data-tex="j"></span> — номер столбца.
+  <strong>Про индексы:</strong> в записи <span class="math-inline" data-tex="w^{(1)}_{ij}"></span> верхний индекс означает номер слоя, нижние читаются «откуда → куда»: из входа <span class="math-inline" data-tex="x_{i}"></span> в нейрон <span class="math-inline" data-tex="h_{j}"></span>. Поэтому <span class="math-inline" data-tex="i"></span> даёт номер строки <span class="math-inline" data-tex="\textcolor{#EA580C}{W_1}"></span>, а <span class="math-inline" data-tex="j"></span> номер столбца.
 </div>
 
 <p>Посмотрим пошагово, как рёбра схемы превращаются в ячейки матрицы.</p>
@@ -449,7 +406,7 @@
     <line x1="128.1" y1="337.5" x2="379.4" y2="164.2" class="ey" marker-end="url(#ly-arwY)"/>
   </g>
   <g data-key="grid">
-    <foreignObject x="630.5" y="61.2" width="255" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:16px;color:#C2410C;font-weight:700"><span><span data-tex="\textcolor{#C2410C}{W_1}"></span> — матрица <span data-tex="m \times H_1"></span></span></div></foreignObject>
+    <foreignObject x="630.5" y="61.2" width="255" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:16px;color:#C2410C;font-weight:700"><span><span data-tex="\textcolor{#C2410C}{W_1}"></span>: матрица <span data-tex="m \times H_1"></span></span></div></foreignObject>
     <foreignObject x="590" y="100.5" width="56" height="29"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#5E5850;font-weight:400" data-tex="h_{1}"></div></foreignObject>
     <foreignObject x="646" y="100.5" width="56" height="29"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#5E5850;font-weight:400" data-tex="h_{2}"></div></foreignObject>
     <foreignObject x="702" y="100.5" width="56" height="29"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#5E5850;font-weight:400" data-tex="h_{3}"></div></foreignObject>
@@ -529,11 +486,11 @@
   </g>
   <g data-key="rowhl" data-only="1">
     <rect x="590" y="130" width="336" height="40" class="hlr"/>
-    <foreignObject x="573.5" y="346.5" width="369" height="29"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#C2410C;font-weight:700"><span>строка <span data-tex="i"></span> — всё, что выходит из <span data-tex="x_i"></span></span></div></foreignObject>
+    <foreignObject x="573.5" y="346.5" width="369" height="29"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#C2410C;font-weight:700"><span>строка <span data-tex="i"></span>: всё, что выходит из <span data-tex="x_i"></span></span></div></foreignObject>
   </g>
   <g data-key="colhl" data-only="1">
     <rect x="646" y="130" width="56" height="200" class="hlr"/>
-    <foreignObject x="578.5" y="346.5" width="359" height="29"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#C2410C;font-weight:700"><span>столбец <span data-tex="j"></span> — всё, что входит в <span data-tex="h_j"></span></span></div></foreignObject>
+    <foreignObject x="578.5" y="346.5" width="359" height="29"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#C2410C;font-weight:700"><span>столбец <span data-tex="j"></span>: всё, что входит в <span data-tex="h_j"></span></span></div></foreignObject>
   </g>
   <g data-key="dot" data-only="1">
     <foreignObject x="40" y="440" width="880" height="56">
@@ -568,7 +525,7 @@
     <foreignObject x="428" y="236.5" width="56" height="29"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:14px;color:#C2410C;font-weight:700" data-tex="+b"></div></foreignObject>
     <foreignObject x="428" y="326.5" width="56" height="29"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:14px;color:#C2410C;font-weight:700" data-tex="+b"></div></foreignObject>
   </g>
-  <text x="30" y="585" class="legend">синий — вход · оранжевый — веса и смещение слоя 1 · зелёный — выход слоя</text>
+  <text x="30" y="585" class="legend">синий: вход · оранжевый: веса и смещение слоя 1 · зелёный: выход слоя</text>
 </svg>
   </div>
   <div class="stage-bar">
@@ -582,34 +539,26 @@
       <div class="step-kicker">Шаг 1 · структура</div>
       <h4>Каждый вход связан с каждым нейроном</h4>
       <p>
-        Слева <span class="math-inline" data-tex="m"></span> входов, справа <span class="math-inline" data-tex="H_{1}"></span> нейронов первого скрытого слоя. Связей
-        <span class="math-inline" data-tex="m \cdot H_1"></span>, по одной на каждую пару. Число <span class="math-inline" data-tex="m"></span> задают данные, а <span class="math-inline" data-tex="H_{1}"></span> — мой
-        выбор: слой может быть и шире входа, и уже.
+        Слева <span class="math-inline" data-tex="m"></span> входов, справа <span class="math-inline" data-tex="H_{1}"></span> нейронов первого скрытого слоя. Связей <span class="math-inline" data-tex="m \cdot H_1"></span>, по одной на каждую пару. Число <span class="math-inline" data-tex="m"></span> задают данные, а <span class="math-inline" data-tex="H_{1}"></span> выбираю я: слой может быть и шире входа, и уже.
       </p>
     </div>
     <div class="step-panel" data-on="inp hid edges one grid cell" data-focus="one cell">
       <div class="step-kicker">Шаг 2 · параметр</div>
-      <h4>Одна связь — один вес — одна ячейка</h4>
+      <h4>Одна связь, один вес, одна ячейка</h4>
       <p>
-        У связи из <span class="math-inline" data-tex="x_{1}"></span> в <span class="math-inline" data-tex="h_{2}"></span> свой вес
-        <span class="math-inline" data-tex="w^{(1)}_{12}"></span>: слой 1,
-        из входа 1 в нейрон 2. Сложим все веса в таблицу так, чтобы номер входа
-        был номером строки, а номер нейрона — номером столбца. Этот вес
-        окажется в строке 1, столбце 2.
+        У связи из <span class="math-inline" data-tex="x_{1}"></span> в <span class="math-inline" data-tex="h_{2}"></span> свой вес <span class="math-inline" data-tex="w^{(1)}_{12}"></span>: слой 1, из входа 1 в нейрон 2. Сложим все веса в таблицу так, чтобы номер входа был номером строки, а номер нейрона номером столбца. Этот вес окажется в строке 1, столбце 2.
       </p>
     </div>
     <div class="step-panel" data-on="inp hid edges row grid rowhl" data-focus="row rowhl">
       <div class="step-kicker">Шаг 3 · строка</div>
-      <h4>Всё, что выходит из одного входа, — строка <span class="math-inline" data-tex="\textcolor{#EA580C}{W_1}"></span></h4>
+      <h4>Всё, что выходит из одного входа, лежит в строке <span class="math-inline" data-tex="\textcolor{#EA580C}{W_1}"></span></h4>
       <p>
-        Возьмём веса, которые выходят из <span class="math-inline" data-tex="x_{1}"></span> во все нейроны слоя.
-        Их <span class="math-inline" data-tex="H_{1}"></span> штук, и все они лежат в первой строке матрицы. Это ещё не слой,
-        а только вклад одного признака во все нейроны сразу.
+        Возьмём веса, которые выходят из <span class="math-inline" data-tex="x_{1}"></span> во все нейроны слоя. Их <span class="math-inline" data-tex="H_{1}"></span> штук, и все они лежат в первой строке матрицы. Это вклад одного признака во все нейроны сразу.
       </p>
     </div>
     <div class="step-panel" data-on="inp hid edges col grid colhl" data-focus="col colhl">
       <div class="step-kicker">Шаг 4 · столбец</div>
-      <h4>Всё, что входит в один нейрон, — столбец <span class="math-inline" data-tex="\textcolor{#EA580C}{W_1}"></span></h4>
+      <h4>Всё, что входит в один нейрон, лежит в столбце <span class="math-inline" data-tex="\textcolor{#EA580C}{W_1}"></span></h4>
       <p>
         Теперь посмотрим с другой стороны: какие веса приходят в нейрон
         <span class="math-inline" data-tex="h_{2}"></span>? По одному от каждого входа, всего <span class="math-inline" data-tex="m"></span>. Они лежат во
@@ -618,10 +567,9 @@
     </div>
     <div class="step-panel" data-on="inp hid edges col grid colhl dot" data-focus="dot">
       <div class="step-kicker">Шаг 5 · операция</div>
-      <h4>Нейрон — скалярное произведение <span class="math-inline" data-tex="x"></span> на свой столбец</h4>
+      <h4>Нейрон считает скалярное произведение <span class="math-inline" data-tex="x"></span> на свой столбец</h4>
       <p>
-        Нейрон умножает каждый вход на вес своей связи и складывает. Это ровно
-        скалярное произведение строки <span class="math-inline" data-tex="x"></span> на столбец <span class="math-inline" data-tex="\textcolor{#EA580C}{W_1}"></span>.
+        Нейрон умножает каждый вход на вес своей связи и складывает. Это скалярное произведение строки <span class="math-inline" data-tex="x"></span> на столбец <span class="math-inline" data-tex="\textcolor{#EA580C}{W_1}"></span>.
       </p>
       <div class="worked-example">
         <div class="worked-label">Числовой пример · три признака квартиры</div>
@@ -655,12 +603,9 @@
     </div>
     <div class="step-panel" data-on="inp hid edges grid mat fmat" data-focus="mat fmat">
       <div class="step-kicker">Шаг 6 · результат</div>
-      <h4>Все нейроны сразу — одно умножение <span class="math-inline" data-tex="x \cdot \textcolor{#EA580C}{W_1}"></span></h4>
+      <h4>Все нейроны сразу: одно умножение <span class="math-inline" data-tex="x \cdot \textcolor{#EA580C}{W_1}"></span></h4>
       <p>
-        Каждый нейрон — это <span class="math-inline" data-tex="x"></span> на свой столбец. Если сделать это для всех <span class="math-inline" data-tex="H_{1}"></span>
-        столбцов разом, получится умножение строки на матрицу. Внутренние
-        размеры совпадают (<span class="math-inline" data-tex="m"></span> и <span class="math-inline" data-tex="m"></span>), а наружу остаётся строка <span class="math-inline" data-tex="1 \times H_{1}"></span> — по числу
-        на нейрон.
+        Каждый нейрон умножает <span class="math-inline" data-tex="x"></span> на свой столбец. Если сделать это для всех <span class="math-inline" data-tex="H_{1}"></span> столбцов разом, получится умножение строки на матрицу. Внутренние размеры совпадают (<span class="math-inline" data-tex="m"></span> и <span class="math-inline" data-tex="m"></span>), а снаружи остаётся строка <span class="math-inline" data-tex="1 \times H_{1}"></span>, по числу на нейрон.
       </p>
       <div class="worked-example">
         <div class="worked-label">Числовой пример · 3 признака, 4 нейрона</div>
@@ -674,19 +619,14 @@
             <div class="math-display worked-math" data-tex="x \textcolor{#EA580C}{W_1} = [1.38,\ 1.46,\ 1.17,\ 2.30]"></div>
           </div>
         </div>
-        <p class="worked-reading"><strong>Как это прочитать:</strong> второе
-        число 1.46 — тот же <span class="math-inline" data-tex="h_{2}"></span>, что на прошлом шаге. Матричное умножение считает те же
-        четыре скалярных произведения, только все за одну операцию.</p>
+        <p class="worked-reading"><strong>Как это прочитать:</strong> второе число 1.46 совпадает с <span class="math-inline" data-tex="h_{2}"></span> из прошлого шага. Матричное умножение считает те же четыре скалярных произведения, только все за одну операцию.</p>
       </div>
     </div>
     <div class="step-panel" data-on="inp hid edges grid mat bias" data-focus="bias">
       <div class="step-kicker">Шаг 7 · параметр</div>
       <h4>Смещение: у каждого нейрона своя поправка</h4>
       <p>
-        К каждому нейрону добавляется ещё одно число — смещение
-        <span class="math-inline" data-tex="b"></span>. Все смещения слоя складываются в строку <span class="math-inline" data-tex="\textcolor{#EA580C}{b_1}"></span> той же
-        формы <span class="math-inline" data-tex="1 \times H_{1}"></span>. Итого у слоя <span class="math-inline" data-tex="m \cdot H_1 + H_1"></span> параметров: при <span class="math-inline" data-tex="m = 3"></span> и <span class="math-inline" data-tex="H_1 = 4"></span>
-        это <span class="math-inline" data-tex="12 + 4 = 16"></span>.
+        К каждому нейрону добавляется ещё одно число, смещение <span class="math-inline" data-tex="b"></span>. Все смещения слоя складываются в строку <span class="math-inline" data-tex="\textcolor{#EA580C}{b_1}"></span> той же формы <span class="math-inline" data-tex="1 \times H_{1}"></span>. Итого у слоя <span class="math-inline" data-tex="m \cdot H_1 + H_1"></span> параметров: при <span class="math-inline" data-tex="m = 3"></span> и <span class="math-inline" data-tex="H_1 = 4"></span> это <span class="math-inline" data-tex="12 + 4 = 16"></span>.
       </p>
       <div class="worked-example">
         <div class="worked-label">Числовой пример · смещения слоя</div>
@@ -710,9 +650,7 @@
 <p class="stage-hint">Наведите фокус на сцену и используйте стрелки ← → для навигации.</p>
 
 <div class="callout">
-  <strong>Главная мысль части:</strong> слой — это матрица <span class="math-inline" data-tex="m \times H_{1}"></span>, где строки —
-  входы, а столбцы — нейроны. Весь слой считается одной формулой
-  <span class="math-inline" data-tex="x \textcolor{#EA580C}{W_1} + \textcolor{#EA580C}{b_1}"></span>, и из строки длины <span class="math-inline" data-tex="m"></span> получается строка длины <span class="math-inline" data-tex="H_{1}"></span>.
+  <strong>Главная мысль части:</strong> слой хранится матрицей <span class="math-inline" data-tex="m \times H_{1}"></span>, где строки отвечают за входы, а столбцы за нейроны. Весь слой считается одной формулой <span class="math-inline" data-tex="x \textcolor{#EA580C}{W_1} + \textcolor{#EA580C}{b_1}"></span>, и из строки длины <span class="math-inline" data-tex="m"></span> получается строка длины <span class="math-inline" data-tex="H_{1}"></span>.
 </div>
 
 <hr>
@@ -720,25 +658,17 @@
 <h2 id="part-3">Часть 3. Слой за слоем: матрёшка собирается</h2>
 
 <p>
-  Один слой превращает строку длины <span class="math-inline" data-tex="m"></span> в строку длины <span class="math-inline" data-tex="H_{1}"></span>. Но <span class="math-inline" data-tex="\mathbf h^{(1)}"></span> — такая же
-  строка чисел, как и <span class="math-inline" data-tex="x"></span>, поэтому её можно подать на вход следующему слою. Тот
-  сделает то же самое: умножит на свою матрицу <span class="math-inline" data-tex="\textcolor{#8B5CF6}{W_2}"></span> и прибавит своё смещение <span class="math-inline" data-tex="\textcolor{#8B5CF6}{b_2}"></span>.
-  Каждый новый слой <strong>оборачивает</strong> всё, что было посчитано до него.
+  Один слой превращает строку длины <span class="math-inline" data-tex="m"></span> в строку длины <span class="math-inline" data-tex="H_{1}"></span>. Но <span class="math-inline" data-tex="\mathbf h^{(1)}"></span> такая же строка чисел, как и <span class="math-inline" data-tex="x"></span>, поэтому её можно подать на вход следующему слою. Тот сделает то же самое: умножит на свою матрицу <span class="math-inline" data-tex="\textcolor{#8B5CF6}{W_2}"></span> и прибавит своё смещение <span class="math-inline" data-tex="\textcolor{#8B5CF6}{b_2}"></span>. Каждый новый слой <strong>оборачивает</strong> всё, что было посчитано до него.
 </p>
 
 <div class="math-display" data-tex="y = \Big(\big((x \textcolor{#EA580C}{W_1} + \textcolor{#EA580C}{b_1})\, \textcolor{#8B5CF6}{W_2} + \textcolor{#8B5CF6}{b_2}\big)\, \textcolor{#0D9488}{W_3} + \textcolor{#0D9488}{b_3}\Big)\, \textcolor{#DB2777}{W_4} + \textcolor{#DB2777}{b_4}"></div>
 
 <p>
-  Размеры матриц при этом не произвольны. Сколько строк у <span class="math-inline" data-tex="\textcolor{#8B5CF6}{W_2}"></span>, решает не <span class="math-inline" data-tex="\textcolor{#8B5CF6}{W_2}"></span>, а
-  предыдущий слой: строк столько, сколько нейронов пришло на вход. Столбцов —
-  сколько нейронов будет в новом слое. Размеры стыкуются, как костяшки
-  домино.
+  Размеры матриц при этом не произвольны. Число строк у <span class="math-inline" data-tex="\textcolor{#8B5CF6}{W_2}"></span> задаёт не сама <span class="math-inline" data-tex="\textcolor{#8B5CF6}{W_2}"></span>, а предыдущий слой: строк столько, сколько нейронов пришло на вход. Столбцов столько, сколько нейронов будет в новом слое. Размеры стыкуются, как костяшки домино.
 </p>
 
 <div class="callout-blue">
-  <strong>Почему скрытых слоёв три:</strong> число не особенное. Скрытых слоёв
-  может быть сколько угодно, три — ровно столько, чтобы увидеть закономерность
-  и не утонуть в индексах.
+  <strong>Почему скрытых слоёв три:</strong> число не особенное. Скрытых слоёв может быть сколько угодно, трёх хватает, чтобы увидеть закономерность, и индексов при этом ещё немного.
 </div>
 
 <p>Посмотрим пошагово, как добавляется каждая оболочка.</p>
@@ -956,7 +886,7 @@
     <foreignObject x="411.5" y="323.5" width="62" height="38"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:18px;color:#C30B0A;font-weight:700" data-tex="H_{2}"></div></foreignObject>
     <foreignObject x="486.5" y="323.5" width="62" height="38"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:18px;color:#C30B0A;font-weight:700" data-tex="H_{1}"></div></foreignObject>
     <line x1="387.0" y1="300" x2="403.0" y2="316" class="bad"/><line x1="403.0" y1="300" x2="387.0" y2="316" class="bad"/>
-    <foreignObject x="336" y="390.5" width="288" height="29"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#C30B0A;font-weight:700"><span><span data-tex="H_1 \ne H_2"></span> — умножить нельзя</span></div></foreignObject>
+    <foreignObject x="336" y="390.5" width="288" height="29"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#C30B0A;font-weight:700"><span><span data-tex="H_1 \ne H_2"></span>: умножить нельзя</span></div></foreignObject>
   </g>
   <g data-key="nums" data-only="1">
     <rect x="68" y="268" width="44" height="22" rx="11" fill="#FFFFFF" stroke="#5E5850"/>
@@ -970,7 +900,7 @@
     <rect x="848" y="268" width="44" height="22" rx="11" fill="#FFFFFF" stroke="#5E5850"/>
     <text x="870" y="284" class="num" text-anchor="middle">3</text>
   </g>
-  <text x="30" y="626" class="legend">синий — вход · слои: оранжевый — 1 · фиолетовый — 2 · бирюзовый — 3 · розовый — 4 (выходной) · зелёный — выход · красный — ошибка</text>
+  <text x="30" y="626" class="legend">синий: вход · слои: оранжевый 1 · фиолетовый 2 · бирюзовый 3 · розовый 4 (выходной) · зелёный: выход · красный: ошибка</text>
 </svg>
   </div>
   <div class="stage-bar">
@@ -982,21 +912,17 @@
   <div class="stage-notes">
     <div class="step-panel" data-on="inp L1" data-focus="L1">
       <div class="step-kicker">Шаг 1 · первая кукла</div>
-      <h4>Внутри — <span class="math-inline" data-tex="x"></span> и первый слой</h4>
+      <h4>Внутри <span class="math-inline" data-tex="x"></span> и первый слой</h4>
       <p>
-        Начинаем с того, что уже знаем: <span class="math-inline" data-tex="x"></span> умножается на <span class="math-inline" data-tex="\textcolor{#EA580C}{W_1}"></span>, прибавляется <span class="math-inline" data-tex="\textcolor{#EA580C}{b_1}"></span>.
-        В домино это две костяшки, <span class="math-inline" data-tex="1 \times m"></span> и <span class="math-inline" data-tex="m \times H_{1}"></span>. В матрёшке — самая
-        маленькая оболочка вокруг <span class="math-inline" data-tex="x"></span>.
+        Начинаем с того, что уже знаем: <span class="math-inline" data-tex="x"></span> умножается на <span class="math-inline" data-tex="\textcolor{#EA580C}{W_1}"></span>, прибавляется <span class="math-inline" data-tex="\textcolor{#EA580C}{b_1}"></span>. В домино это две костяшки, <span class="math-inline" data-tex="1 \times m"></span> и <span class="math-inline" data-tex="m \times H_{1}"></span>. В матрёшке это самая маленькая оболочка вокруг <span class="math-inline" data-tex="x"></span>.
       </p>
       <div class="math-display" data-tex="\mathbf h^{(1)} = x \textcolor{#EA580C}{W_1} + \textcolor{#EA580C}{b_1} \qquad [1\times m]\cdot[m\times H_1] \to [1\times H_1]"></div>
     </div>
     <div class="step-panel" data-on="inp L1 L2" data-focus="L2">
       <div class="step-kicker">Шаг 2 · вторая кукла</div>
-      <h4>Выход слоя — вход следующего</h4>
+      <h4>Выход слоя становится входом следующего</h4>
       <p>
-        Второй слой получает <span class="math-inline" data-tex="\mathbf h^{(1)}"></span> длины <span class="math-inline" data-tex="H_{1}"></span>. Значит, у <span class="math-inline" data-tex="\textcolor{#8B5CF6}{W_2}"></span> ровно <span class="math-inline" data-tex="H_{1}"></span> строк — по
-        одной на каждый нейрон предыдущего слоя. Столбцов <span class="math-inline" data-tex="H_{2}"></span>: столько нейронов
-        я выбираю для второго слоя. Если подставить <span class="math-inline" data-tex="\mathbf h^{(1)}"></span>, видна вторая оболочка.
+        Второй слой получает <span class="math-inline" data-tex="\mathbf h^{(1)}"></span> длины <span class="math-inline" data-tex="H_{1}"></span>. Значит, у <span class="math-inline" data-tex="\textcolor{#8B5CF6}{W_2}"></span> ровно <span class="math-inline" data-tex="H_{1}"></span> строк, по одной на каждый нейрон предыдущего слоя. Столбцов <span class="math-inline" data-tex="H_{2}"></span>: столько нейронов я выбираю для второго слоя. Если подставить <span class="math-inline" data-tex="\mathbf h^{(1)}"></span>, видна вторая оболочка.
       </p>
       <div class="math-display" data-tex="\mathbf h^{(2)} = \mathbf h^{(1)} \textcolor{#8B5CF6}{W_2} + \textcolor{#8B5CF6}{b_2} = (x \textcolor{#EA580C}{W_1} + \textcolor{#EA580C}{b_1})\, \textcolor{#8B5CF6}{W_2} + \textcolor{#8B5CF6}{b_2}"></div>
     </div>
@@ -1004,8 +930,7 @@
       <div class="step-kicker">Шаг 3 · третья кукла</div>
       <h4>Тот же приём ещё раз</h4>
       <p>
-        Третий слой устроен так же: <span class="math-inline" data-tex="\textcolor{#0D9488}{W_3}"></span> имеет <span class="math-inline" data-tex="H_{2}"></span> строк и <span class="math-inline" data-tex="H_{3}"></span> столбцов. Новый слой
-        ничего не знает о <span class="math-inline" data-tex="x"></span> напрямую — он видит только выход предыдущего слоя.
+        Третий слой устроен так же: <span class="math-inline" data-tex="\textcolor{#0D9488}{W_3}"></span> имеет <span class="math-inline" data-tex="H_{2}"></span> строк и <span class="math-inline" data-tex="H_{3}"></span> столбцов. Новый слой ничего не знает о <span class="math-inline" data-tex="x"></span> напрямую, он видит только выход предыдущего слоя.
       </p>
       <div class="math-display" data-tex="\mathbf h^{(3)} = \big((x \textcolor{#EA580C}{W_1} + \textcolor{#EA580C}{b_1})\, \textcolor{#8B5CF6}{W_2} + \textcolor{#8B5CF6}{b_2}\big)\, \textcolor{#0D9488}{W_3} + \textcolor{#0D9488}{b_3}"></div>
     </div>
@@ -1013,9 +938,7 @@
       <div class="step-kicker">Шаг 4 · внешняя кукла</div>
       <h4>Выходной слой закрывает матрёшку</h4>
       <p>
-        Последняя матрица <span class="math-inline" data-tex="\textcolor{#DB2777}{W_4}"></span> переводит <span class="math-inline" data-tex="H_{3}"></span> чисел в <span class="math-inline" data-tex="K"></span> — по одному на класс.
-        Здесь ширина уже не мой выбор: её задала задача. Раскрытая формула —
-        это и есть вся сеть.
+        Последняя матрица <span class="math-inline" data-tex="\textcolor{#DB2777}{W_4}"></span> переводит <span class="math-inline" data-tex="H_{3}"></span> чисел в <span class="math-inline" data-tex="K"></span>, по одному на класс. Эту ширину задала задача, я её не выбираю. Раскрытая формула описывает всю сеть целиком.
       </p>
       <div class="math-display" data-tex="y = \Big(\big((x \textcolor{#EA580C}{W_1} + \textcolor{#EA580C}{b_1}) \textcolor{#8B5CF6}{W_2} + \textcolor{#8B5CF6}{b_2}\big) \textcolor{#0D9488}{W_3} + \textcolor{#0D9488}{b_3}\Big) \textcolor{#DB2777}{W_4} + \textcolor{#DB2777}{b_4}"></div>
     </div>
@@ -1023,21 +946,15 @@
       <div class="step-kicker">Шаг 5 · правило</div>
       <h4>Домино: соседние половинки совпадают</h4>
       <p>
-        Правая половинка каждой костяшки равна левой половинке следующей: <span class="math-inline" data-tex="m"></span> и
-        <span class="math-inline" data-tex="m"></span>, <span class="math-inline" data-tex="H_{1}"></span> и <span class="math-inline" data-tex="H_{1}"></span>, <span class="math-inline" data-tex="H_{2}"></span> и <span class="math-inline" data-tex="H_{2}"></span>, <span class="math-inline" data-tex="H_{3}"></span> и <span class="math-inline" data-tex="H_{3}"></span>. Эти размеры «сокращаются», снаружи
-        остаются только 1 и <span class="math-inline" data-tex="K"></span>. Поэтому ответ сети — строка <span class="math-inline" data-tex="1 \times K"></span>, какой бы
-        глубины ни была матрёшка.
+        Правая половинка каждой костяшки равна левой половинке следующей: <span class="math-inline" data-tex="m"></span> и <span class="math-inline" data-tex="m"></span>, <span class="math-inline" data-tex="H_{1}"></span> и <span class="math-inline" data-tex="H_{1}"></span>, <span class="math-inline" data-tex="H_{2}"></span> и <span class="math-inline" data-tex="H_{2}"></span>, <span class="math-inline" data-tex="H_{3}"></span> и <span class="math-inline" data-tex="H_{3}"></span>. Эти размеры «сокращаются», снаружи остаются только 1 и <span class="math-inline" data-tex="K"></span>. Поэтому ответ сети всегда строка <span class="math-inline" data-tex="1 \times K"></span>, какой бы глубины ни была матрёшка.
       </p>
       <div class="math-display" data-tex="[1\times m]\,[m\times H_1]\,[H_1\times H_2]\,[H_2\times H_3]\,[H_3\times K] \to [1\times K]"></div>
     </div>
     <div class="step-panel" data-on="inp L1 L2 L3 L4 bad" data-focus="bad">
       <div class="step-kicker">Шаг 6 · что ломается</div>
-      <h4>Перепутали строки и столбцы — домино рассыпалось</h4>
+      <h4>Перепутали строки и столбцы: домино рассыпалось</h4>
       <p>
-        Допустим, <span class="math-inline" data-tex="\textcolor{#8B5CF6}{W_2}"></span> записали в форме <span class="math-inline" data-tex="H_{2} \times H_{1}"></span> — «куда × откуда». Тогда рядом
-        оказываются <span class="math-inline" data-tex="H_{1}"></span> и <span class="math-inline" data-tex="H_{2}"></span>, и умножение не определено. Такая ошибка появляется,
-        если смешать две записи: <span class="math-inline" data-tex="x W"></span> (строка слева) и <span class="math-inline" data-tex="W x"></span> (столбец справа).
-        Нужно выбрать одну и держаться её по всей сети; в этой статье — <span class="math-inline" data-tex="x W"></span>.
+        Допустим, <span class="math-inline" data-tex="\textcolor{#8B5CF6}{W_2}"></span> записали в форме <span class="math-inline" data-tex="H_{2} \times H_{1}"></span>, «куда × откуда». Тогда рядом оказываются <span class="math-inline" data-tex="H_{1}"></span> и <span class="math-inline" data-tex="H_{2}"></span>, и умножение не определено. Такая ошибка появляется, если смешать две записи: <span class="math-inline" data-tex="x W"></span> (строка слева) и <span class="math-inline" data-tex="W x"></span> (столбец справа). Нужно выбрать одну и держаться её по всей сети; в этой статье выбрана <span class="math-inline" data-tex="x W"></span>.
       </p>
       <div class="math-display" data-tex="[1\times H_1]\cdot[H_2\times H_1] \quad \text{не умножается при } H_1 \ne H_2"></div>
     </div>
@@ -1073,10 +990,7 @@
             <div class="worked-trace-note"><span class="math-inline" data-tex="K = 3"></span> оценки</div>
           </div>
         </div>
-        <p class="worked-reading"><strong>Как это прочитать:</strong> сеть
-        голосует за high (0.3417), хотя правильный ответ — medium. Так и должно
-        быть: веса взяты наугад, сеть ничему не обучена. Прямой проход только
-        считает ответ, исправлять его будет обратный.</p>
+        <p class="worked-reading"><strong>Как это прочитать:</strong> сеть голосует за high (0.3417), хотя правильный ответ medium. Так и должно быть: веса взяты наугад, сеть ничему не обучена. Прямой проход только считает ответ, исправлять его будет обратный.</p>
       </div>
     </div>
   </div>
@@ -1095,22 +1009,15 @@
 </table>
 
 <div class="callout">
-  <strong>Главная мысль части:</strong> сеть — это вложенные друг в друга
-  слои вида <span class="math-inline" data-tex="(\cdot)\, W + b"></span>. Число строк каждой матрицы задаёт предыдущий слой,
-  число столбцов — следующий, поэтому размеры стыкуются как домино, а наружу
-  выходит строка <span class="math-inline" data-tex="1 \times K"></span>.
+  <strong>Главная мысль части:</strong> сеть состоит из вложенных друг в друга слоёв вида <span class="math-inline" data-tex="(\cdot)\, W + b"></span>. Число строк каждой матрицы задаёт предыдущий слой, число столбцов следующий, поэтому размеры стыкуются как домино, а наружу выходит строка <span class="math-inline" data-tex="1 \times K"></span>.
 </div>
 
 <hr>
 
-<h2 id="part-4">Часть 4. Без активаций матрёшка пустая</h2>
+<h2 id="part-4">Часть 4. Без активаций слои сворачиваются в один</h2>
 
 <p>
-  У матрёшки из части 3 есть неприятное свойство. Каждая оболочка — это
-  умножение на матрицу и прибавление вектора, то есть <strong>линейное</strong>
-  (точнее, аффинное) преобразование. А композиция линейных преобразований
-  тоже линейна. Значит, сколько бы слоёв я ни вложил друг в друга, их можно
-  заранее «слепить» в один.
+  У матрёшки из части 3 есть недостаток. Каждая оболочка умножает на матрицу и прибавляет вектор, то есть выполняет <strong>линейное</strong> (точнее, аффинное) преобразование. А композиция линейных преобразований тоже линейна. Значит, сколько бы слоёв я ни вложил друг в друга, их можно заранее «слепить» в один.
 </p>
 
 <div class="math-display" data-tex="x \textcolor{#EA580C}{W_1} \textcolor{#8B5CF6}{W_2} \textcolor{#0D9488}{W_3} \textcolor{#DB2777}{W_4} = x\,W_{\text{eff}}, \qquad [3\times 4][4\times 5][5\times 4][4\times 3] = [3\times 3]"></div>
@@ -1203,7 +1110,7 @@
     <rect x="40" y="532" width="880" height="36" rx="6" class="br"/>
     <text x="480" y="555" class="capR" text-anchor="middle">смещения тоже сворачиваются: 4 линейных слоя = 1 линейный слой. Глубина ничего не добавила</text>
   </g>
-  <text x="30" y="590" class="legend">синий — вход · слои: оранжевый — 1 · фиолетовый — 2 · бирюзовый — 3 · розовый — 4 (выходной) · зелёный — выход · красный — проблема</text>
+  <text x="30" y="590" class="legend">синий: вход · слои: оранжевый 1 · фиолетовый 2 · бирюзовый 3 · розовый 4 (выходной) · зелёный: выход · красный: проблема</text>
 </svg>
   </div>
   <div class="stage-bar">
@@ -1216,7 +1123,7 @@
     <div class="step-panel" data-on="nest" data-focus="nest">
       <div class="step-kicker">Шаг 1 · что у нас есть</div>
       <h4>Матрёшка из одних умножений</h4>
-      <p>Уберу пока смещения, чтобы было видно главное. Без них вся сеть — это <span class="math-inline" data-tex="x"></span>, по очереди умноженный на четыре матрицы. Каждая оболочка — одно умножение.</p>
+      <p>Уберу пока смещения, чтобы упростить запись. Без них вся сеть сводится к строке <span class="math-inline" data-tex="x"></span>, по очереди умноженной на четыре матрицы. Каждая оболочка соответствует одному умножению.</p>
       <div class="math-display" data-tex="y = \big(((x \textcolor{#EA580C}{W_1})\, \textcolor{#8B5CF6}{W_2})\, \textcolor{#0D9488}{W_3}\big)\, \textcolor{#DB2777}{W_4}"></div>
     </div>
     <div class="step-panel" data-on="nest chain" data-focus="chain">
@@ -1228,7 +1135,7 @@
     <div class="step-panel" data-on="nest chain merge" data-focus="merge">
       <div class="step-kicker">Шаг 3 · результат</div>
       <h4>Четыре матрицы складываются в одну</h4>
-      <p>Произведение <span class="math-inline" data-tex="\textcolor{#EA580C}{W_1} \textcolor{#8B5CF6}{W_2} \textcolor{#0D9488}{W_3} \textcolor{#DB2777}{W_4}"></span> — это одна матрица размером <span class="math-inline" data-tex="3 \times 3"></span>: внутренние размеры 4, 5, 4 сокращаются, как в домино. Девять чисел вместо 64 весов.</p>
+      <p>Произведение <span class="math-inline" data-tex="\textcolor{#EA580C}{W_1} \textcolor{#8B5CF6}{W_2} \textcolor{#0D9488}{W_3} \textcolor{#DB2777}{W_4}"></span> даёт одну матрицу размером <span class="math-inline" data-tex="3 \times 3"></span>: внутренние размеры 4, 5, 4 сокращаются, как в домино. Девять чисел вместо 64 весов.</p>
       <div class="worked-example">
         <div class="worked-label">Числовой пример · веса из части 3</div>
         <div class="worked-grid">
@@ -1241,7 +1148,7 @@
             <div class="math-display worked-math" data-tex="W_{\text{eff}} = \begin{bmatrix}0.0081 &amp; -0.0039 &amp; -0.0032\\ 0.0461 &amp; -0.0731 &amp; 0.0788\\ -0.0229 &amp; 0.0164 &amp; 0.0124\end{bmatrix}"></div>
           </div>
         </div>
-        <p class="worked-reading"><strong>Как это прочитать:</strong> это не приближение, а точное равенство. Любую квартиру эта матрица переведёт в те же оценки, что и четыре слоя.</p>
+        <p class="worked-reading"><strong>Как это прочитать:</strong> равенство точное, без приближений. Любую квартиру эта матрица переведёт в те же оценки, что и четыре слоя.</p>
       </div>
     </div>
     <div class="step-panel" data-on="nest chain merge cmp" data-focus="cmp">
@@ -1265,8 +1172,8 @@
     </div>
     <div class="step-panel" data-on="nest chain merge cmp red" data-focus="red">
       <div class="step-kicker">Шаг 5 · что ломается</div>
-      <h4>Глубина без активаций — пустая матрёшка</h4>
-      <p>Со смещениями то же самое: подставляя одно в другое, получаем снова вид <span class="math-inline" data-tex="x W + b"></span>. Сколько слоёв ни вкладывай, снаружи окажется один линейный слой. Внутри матрёшки ничего нет, кроме одной куклы.</p>
+      <h4>Глубина без активаций ничего не даёт</h4>
+      <p>Со смещениями то же самое: подставляя одно в другое, получаем снова вид <span class="math-inline" data-tex="x W + b"></span>. Сколько слоёв ни вкладывай, снаружи окажется один линейный слой.</p>
       <div class="math-display" data-tex="b_{\text{eff}} = \big((\textcolor{#EA580C}{b_1} \textcolor{#8B5CF6}{W_2} + \textcolor{#8B5CF6}{b_2}) \textcolor{#0D9488}{W_3} + \textcolor{#0D9488}{b_3}\big) \textcolor{#DB2777}{W_4} + \textcolor{#DB2777}{b_4}"></div>
     </div>
   </div>
@@ -1274,16 +1181,11 @@
 <p class="stage-hint">Наведите фокус на сцену и используйте стрелки ← → для навигации.</p>
 
 <div class="callout-red">
-  <strong>Почему это важно:</strong> один линейный слой проводит между классами
-  только прямые (гиперплоскости). Если данные так не разделяются, никакое число
-  линейных слоёв не поможет — они всё равно сворачиваются в один.
+  <strong>Почему это важно:</strong> один линейный слой проводит между классами только прямые (гиперплоскости). Если данные так не разделяются, никакое число линейных слоёв не поможет: они всё равно сворачиваются в один.
 </div>
 
 <div class="callout">
-  <strong>Главная мысль части:</strong> без нелинейности между слоями вся
-  матрёшка сворачивается в одну матрицу <span class="math-inline" data-tex="W_{\text{eff}}"></span> и одно смещение <span class="math-inline" data-tex="b_{\text{eff}}"></span>. Глубина
-  появляется только тогда, когда между умножениями стоит что-то, что
-  перемножить заранее нельзя.
+  <strong>Главная мысль части:</strong> без нелинейности между слоями вся матрёшка сворачивается в одну матрицу <span class="math-inline" data-tex="W_{\text{eff}}"></span> и одно смещение <span class="math-inline" data-tex="b_{\text{eff}}"></span>. Глубина начинает работать, когда между умножениями стоит функция, из-за которой матрицы нельзя перемножить заранее.
 </div>
 
 <hr>
@@ -1291,17 +1193,13 @@
 <h2 id="part-5">Часть 5. Активация: то, что нельзя перемножить заранее</h2>
 
 <p>
-  Чтобы матрёшка не сворачивалась, после каждого скрытого слоя ставят
-  <strong>функцию активации</strong> <span class="math-inline" data-tex="\sigma"></span> — нелинейную функцию, которая применяется
-  к каждому числу строки отдельно. Оболочка становится такой:
+  Чтобы матрёшка не сворачивалась, после каждого скрытого слоя ставят <strong>функцию активации</strong> <span class="math-inline" data-tex="\sigma"></span>. Это нелинейная функция, которая применяется к каждому числу строки отдельно. Оболочка становится такой:
 </p>
 
 <div class="math-display" data-tex="\mathbf h^{(k)} = \sigma\big(\mathbf h^{(k-1)} W_k + b_k\big), \qquad \mathbf h^{(0)} = x"></div>
 
 <p>
-  На выходе вместо ReLU ставят <strong>softmax</strong>: он превращает <span class="math-inline" data-tex="K"></span> оценок в
-  <span class="math-inline" data-tex="K"></span> вероятностей. А чтобы сравнить вероятности с правильным ответом <span class="math-inline" data-tex="t"></span>, нужен
-  <strong>лосс</strong> — одно число, которое показывает, насколько сеть ошиблась.
+  На выходе вместо ReLU ставят <strong>softmax</strong>: он превращает <span class="math-inline" data-tex="K"></span> оценок в <span class="math-inline" data-tex="K"></span> вероятностей. А чтобы сравнить вероятности с правильным ответом <span class="math-inline" data-tex="t"></span>, нужна <strong>функция потерь</strong> (loss, лосс): одно число, которое показывает, насколько сеть ошиблась.
 </p>
 
 <div class="callout-blue">
@@ -1424,7 +1322,7 @@
     <rect x="600" y="587.2" width="44" height="42.8" class="bg"/><text x="622" y="581.2" class="v" text-anchor="middle">0.2853</text>
     <text x="622" y="664" class="cap" text-anchor="middle">low</text>
     <line x1="336" y1="590" x2="424" y2="590" class="eY" marker-end="url(#ac-aY)"/><text x="380" y="580" class="capY" text-anchor="middle">softmax</text>
-    <foreignObject x="131.5" y="510.5" width="137" height="29"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#5E5850;font-weight:400"><span><span data-tex="y"></span> — оценки</span></div></foreignObject><foreignObject x="426" y="510.5" width="278" height="29"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#5E5850;font-weight:400"><span><span data-tex="p"></span> — вероятности, сумма 1</span></div></foreignObject>
+    <foreignObject x="131.5" y="510.5" width="137" height="29"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#5E5850;font-weight:400"><span><span data-tex="y"></span>: оценки</span></div></foreignObject><foreignObject x="426" y="510.5" width="278" height="29"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#5E5850;font-weight:400"><span><span data-tex="p"></span>: вероятности, сумма 1</span></div></foreignObject>
   </g>
   <g data-key="loss">
     <foreignObject x="706.5" y="510.5" width="217" height="29"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#5E5850;font-weight:400"><span>правильный ответ <span data-tex="t"></span></span></div></foreignObject>
@@ -1434,7 +1332,7 @@
     <foreignObject x="726.5" y="602.5" width="177" height="29"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#C30B0A;font-weight:700" data-tex="L = -\ln 0.2940"></div></foreignObject><text x="815" y="642" class="capR" text-anchor="middle">= 1.2241</text>
     <path d="M 552 566 Q 650 510 742 570" class="eR dash" marker-end="url(#ac-aR)"/>
   </g>
-  <text x="30" y="688" class="legend">синий — вход · жёлтый — операция · цвет оболочки — номер слоя · зелёный — результат · красный — срезанное и ошибка</text>
+  <text x="30" y="688" class="legend">синий: вход · жёлтый: операция · цвет оболочки: номер слоя · зелёный: результат · красный: срезанное и ошибка</text>
 </svg>
   </div>
   <div class="stage-bar">
@@ -1446,14 +1344,14 @@
   <div class="stage-notes">
     <div class="step-panel" data-on="relu" data-focus="relu">
       <div class="step-kicker">Шаг 1 · операция</div>
-      <h4>ReLU: отрицательное — в ноль</h4>
-      <p>Самая простая нелинейность — ReLU. Положительные числа она пропускает как есть, отрицательные заменяет нулём. Применяется к каждому числу строки отдельно.</p>
+      <h4>ReLU превращает отрицательное в ноль</h4>
+      <p>Самая простая нелинейность называется ReLU. Положительные числа она пропускает как есть, отрицательные заменяет нулём. Применяется к каждому числу строки отдельно.</p>
       <div class="math-display" data-tex="\sigma(z) = \max(0,\ z)"></div>
     </div>
     <div class="step-panel" data-on="relu l3" data-focus="l3">
       <div class="step-kicker">Шаг 2 · числа</div>
       <h4>ReLU на третьем слое нашей квартиры</h4>
-      <p>Обозначу <span class="math-inline" data-tex="z"></span> — строку до активации, <span class="math-inline" data-tex="\mathbf h = \sigma(z)"></span> — после. На третьем слое у квартиры одно число отрицательное: −0.0517. ReLU делает его нулём, остальные проходят без изменений.</p>
+      <p>Обозначу <span class="math-inline" data-tex="z"></span> строку до активации, <span class="math-inline" data-tex="\mathbf h = \sigma(z)"></span> строку после. На третьем слое у квартиры одно число отрицательное: −0.0517. ReLU делает его нулём, остальные проходят без изменений.</p>
       <div class="worked-example">
         <div class="worked-label">Числовой пример · та же квартира</div>
         <div class="worked-grid">
@@ -1466,7 +1364,7 @@
             <div class="math-display worked-math" data-tex="\mathbf h^{(3)} = [0.5876,\ 0,\ 0.118,\ 0.0878]"></div>
           </div>
         </div>
-        <p class="worked-reading"><strong>Как это прочитать:</strong> на первых двух слоях все числа этой квартиры положительны, и ReLU там ничего не меняет. У другой квартиры нули окажутся в других местах — поэтому сеть и перестаёт быть одной матрицей.</p>
+        <p class="worked-reading"><strong>Как это прочитать:</strong> на первых двух слоях все числа этой квартиры положительны, и ReLU там ничего не меняет. У другой квартиры нули окажутся в других местах, поэтому одной матрицей сеть уже не заменить.</p>
       </div>
     </div>
     <div class="step-panel" data-on="relu l3 block" data-focus="block">
@@ -1477,14 +1375,14 @@
     </div>
     <div class="step-panel" data-on="relu l3 block shells" data-focus="shells">
       <div class="step-kicker">Шаг 4 · структура</div>
-      <h4>Настоящая матрёшка</h4>
-      <p>Каждая скрытая оболочка теперь — «умножить, прибавить, пропустить через <span class="math-inline" data-tex="\sigma"></span>». Внешняя оболочка без ReLU: на выходе нужны оценки любого знака.</p>
+      <h4>Матрёшка с активациями</h4>
+      <p>Каждая скрытая оболочка теперь выполняет три действия: «умножить, прибавить, пропустить через <span class="math-inline" data-tex="\sigma"></span>». Внешняя оболочка без ReLU: на выходе нужны оценки любого знака.</p>
       <div class="math-display" data-tex="y = \sigma\Big(\sigma\big(\sigma(x \textcolor{#EA580C}{W_1} + \textcolor{#EA580C}{b_1})\, \textcolor{#8B5CF6}{W_2} + \textcolor{#8B5CF6}{b_2}\big)\, \textcolor{#0D9488}{W_3} + \textcolor{#0D9488}{b_3}\Big)\, \textcolor{#DB2777}{W_4} + \textcolor{#DB2777}{b_4}"></div>
     </div>
     <div class="step-panel" data-on="relu l3 block shells soft" data-focus="soft">
       <div class="step-kicker">Шаг 5 · результат</div>
       <h4>Softmax превращает оценки в вероятности</h4>
-      <p>Оценки <span class="math-inline" data-tex="y"></span> могут быть любыми, в том числе отрицательными. Softmax берёт экспоненту каждой и делит на сумму — получаются положительные числа с суммой 1.</p>
+      <p>Оценки <span class="math-inline" data-tex="y"></span> могут быть любыми, в том числе отрицательными. Softmax берёт экспоненту каждой и делит на сумму: получаются положительные числа с суммой 1.</p>
       <div class="worked-example">
         <div class="worked-label">Числовой пример · та же квартира</div>
         <div class="worked-grid">
@@ -1497,13 +1395,13 @@
             <div class="math-display worked-math" data-tex="\begin{gathered}p_k = \frac{e^{y_k}}{\sum_j e^{y_j}} \\ p = [0.4207,\ 0.2940,\ 0.2853]\end{gathered}"></div>
           </div>
         </div>
-        <p class="worked-reading"><strong>Как это прочитать:</strong> оценки изменились по сравнению с частью 3 — это работа ReLU на третьем слое. Сеть по-прежнему больше всего верит в high: веса пока не обучены.</p>
+        <p class="worked-reading"><strong>Как это прочитать:</strong> оценки изменились по сравнению с частью 3, потому что ReLU обнулила одно число на третьем слое. Сеть по-прежнему больше всего верит в high: веса пока не обучены.</p>
       </div>
     </div>
     <div class="step-panel" data-on="relu l3 block shells soft loss" data-focus="loss">
       <div class="step-kicker">Шаг 6 · ошибка</div>
       <h4>Лосс: насколько сеть ошиблась</h4>
-      <p>Правильный ответ — medium. Кросс-энтропия смотрит только на вероятность правильного класса: чем она ближе к 1, тем меньше лосс. Именно это число обратный проход и будет уменьшать.</p>
+      <p>Правильный ответ medium. Кросс-энтропия смотрит только на вероятность правильного класса: чем она ближе к 1, тем меньше лосс. Это число и будет уменьшать обучение.</p>
       <div class="math-display" data-tex="L = -\sum_k t_k \ln p_k = -\ln p_{\text{medium}} = -\ln 0.2940 = 1.2241"></div>
     </div>
   </div>
@@ -1511,10 +1409,7 @@
 <p class="stage-hint">Наведите фокус на сцену и используйте стрелки ← → для навигации.</p>
 
 <div class="callout">
-  <strong>Главная мысль части:</strong> активация между слоями — это то, что
-  не даёт матрёшке свернуться в одну матрицу. Каждая скрытая оболочка — <span class="math-inline" data-tex="\sigma(\cdot\, W + b)"></span>,
-  внешняя — <span class="math-inline" data-tex="\cdot\, W + b"></span>, а softmax и лосс превращают выход в вероятности и одно
-  число ошибки.
+  <strong>Главная мысль части:</strong> активация между слоями не даёт матрёшке свернуться в одну матрицу. Каждая скрытая оболочка считает <span class="math-inline" data-tex="\sigma(\cdot\, W + b)"></span>, внешняя <span class="math-inline" data-tex="\cdot\, W + b"></span>, а softmax и лосс превращают выход в вероятности и одно число ошибки.
 </div>
 
 <hr>
@@ -1522,9 +1417,7 @@
 <h2 id="part-6">Часть 6. Батч: из строки в матрицу</h2>
 
 <p>
-  До сих пор через сеть шла одна квартира. На практике сеть получает сразу
-  <strong>батч</strong> — <span class="math-inline" data-tex="B"></span> объектов. Вот где пригодилась запись строкой из
-  части 1: объекты просто становятся строками матрицы <span class="math-inline" data-tex="X"></span>, и формулы не меняются.
+  До сих пор через сеть шла одна квартира. На практике сеть получает сразу <strong>батч</strong> из <span class="math-inline" data-tex="B"></span> объектов. Здесь пригодится запись строкой из части 1: объекты просто становятся строками матрицы <span class="math-inline" data-tex="X"></span>, и формулы не меняются.
 </p>
 
 <div class="math-display" data-tex="x \in \mathbb{R}^{1\times m} \;\longrightarrow\; X \in \mathbb{R}^{B\times m}, \qquad \mathbf H^{(1)} = \sigma(X \textcolor{#EA580C}{W_1} + \textcolor{#EA580C}{b_1}) \in \mathbb{R}^{B\times H_1}"></div>
@@ -1627,7 +1520,7 @@
     <foreignObject x="264" y="262.5" width="96" height="29"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#C2410C;font-weight:700" data-tex="m \times  H_{1}"></div></foreignObject>
     <foreignObject x="492" y="262.5" width="96" height="29"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#C2410C;font-weight:700" data-tex="1 \times  H_{1}"></div></foreignObject>
     <foreignObject x="720" y="262.5" width="96" height="29"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#5A8C1C;font-weight:700" data-tex="B \times  H_{1}"></div></foreignObject>
-    <foreignObject x="265.5" y="286.5" width="429" height="29"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#5E5850;font-weight:400"><span><span data-tex="B"></span> — число объектов в батче, здесь <span data-tex="B = 2"></span></span></div></foreignObject>
+    <foreignObject x="265.5" y="286.5" width="429" height="29"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#5E5850;font-weight:400"><span><span data-tex="B"></span>: число объектов в батче, здесь <span data-tex="B = 2"></span></span></div></foreignObject>
   </g>
   <g data-key="chain">
     <text x="30" y="352" class="hdr">ВСЯ МАТРЁШКА С БАТЧЕМ</text>
@@ -1643,7 +1536,7 @@
     <foreignObject x="225" y="430.5" width="510" height="29"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#5A8C1C;font-weight:700"><span>параметров по-прежнему 80: веса не зависят от <span data-tex="B"></span></span></div></foreignObject>
     <text x="480" y="474" class="cap" text-anchor="middle">softmax и ReLU применяются к каждой строке отдельно</text>
   </g>
-  <text x="30" y="508" class="legend">синий — объекты · слои: оранжевый — 1 · фиолетовый — 2 · бирюзовый — 3 · розовый — 4 (выходной) · зелёный — выход</text>
+  <text x="30" y="508" class="legend">синий: объекты · слои: оранжевый 1 · фиолетовый 2 · бирюзовый 3 · розовый 4 (выходной) · зелёный: выход</text>
 </svg>
   </div>
   <div class="stage-bar">
@@ -1655,19 +1548,19 @@
   <div class="stage-notes">
     <div class="step-panel" data-on="w x1 b h1r" data-focus="x1 h1r">
       <div class="step-kicker">Шаг 1 · данные</div>
-      <h4>Одна квартира — одна строка</h4>
+      <h4>Одна квартира занимает одну строку</h4>
       <p>Начнём с того, что уже было: строка <span class="math-inline" data-tex="x"></span> первой квартиры умножается на <span class="math-inline" data-tex="\textcolor{#EA580C}{W_1}"></span>, прибавляется <span class="math-inline" data-tex="\textcolor{#EA580C}{b_1}"></span>, получается строка <span class="math-inline" data-tex="\mathbf h^{(1)}"></span> из четырёх чисел.</p>
     </div>
     <div class="step-panel" data-on="w x1 x2 b h1r" data-focus="x2">
       <div class="step-kicker">Шаг 2 · данные</div>
-      <h4>Вторая квартира — вторая строка</h4>
-      <p>Добавим вторую квартиру: 38 м², 1 комната, 2-й этаж. Она ложится в таблицу строкой под первой. Так <span class="math-inline" data-tex="x"></span> превращается в матрицу <span class="math-inline" data-tex="X"></span> формы <span class="math-inline" data-tex="B \times m"></span>, где <span class="math-inline" data-tex="B"></span> — число квартир в батче.</p>
+      <h4>Вторая квартира становится второй строкой</h4>
+      <p>Добавим вторую квартиру: 38 м², 1 комната, 2-й этаж. Она ложится в таблицу строкой под первой. Так <span class="math-inline" data-tex="x"></span> превращается в матрицу <span class="math-inline" data-tex="X"></span> формы <span class="math-inline" data-tex="B \times m"></span>, где <span class="math-inline" data-tex="B"></span> означает число квартир в батче.</p>
       <div class="math-display" data-tex="X = \begin{bmatrix}54 &amp; 2 &amp; 7\\ 38 &amp; 1 &amp; 2\end{bmatrix} \in \mathbb{R}^{2\times 3}"></div>
     </div>
     <div class="step-panel" data-on="w x1 x2 b h1r h2r rows" data-focus="rows h2r">
       <div class="step-kicker">Шаг 3 · операция</div>
-      <h4>Каждая строка — через ту же <span class="math-inline" data-tex="\textcolor{#EA580C}{W_1}"></span></h4>
-      <p>Матричное умножение считает каждую строку <span class="math-inline" data-tex="X"></span> отдельно: строка <span class="math-inline" data-tex="i"></span> результата — это строка <span class="math-inline" data-tex="i"></span> из <span class="math-inline" data-tex="X"></span>, умноженная на <span class="math-inline" data-tex="\textcolor{#EA580C}{W_1}"></span>. Квартиры друг на друга не влияют, а веса у них общие.</p>
+      <h4>Каждая строка проходит через ту же <span class="math-inline" data-tex="\textcolor{#EA580C}{W_1}"></span></h4>
+      <p>Матричное умножение считает каждую строку <span class="math-inline" data-tex="X"></span> отдельно: чтобы получить строку <span class="math-inline" data-tex="i"></span> результата, строку <span class="math-inline" data-tex="i"></span> из <span class="math-inline" data-tex="X"></span> умножают на <span class="math-inline" data-tex="\textcolor{#EA580C}{W_1}"></span>. Квартиры друг на друга не влияют, а веса у них общие.</p>
       <div class="worked-example">
         <div class="worked-label">Числовой пример · вторая квартира</div>
         <div class="worked-grid">
@@ -1680,7 +1573,7 @@
             <div class="math-display worked-math" data-tex="\mathbf h^{(1)}_2 = [1.16,\ 0.12,\ 0.84,\ 0.20]"></div>
           </div>
         </div>
-        <p class="worked-reading"><strong>Как это прочитать:</strong> первая строка <span class="math-inline" data-tex="\mathbf H^{(1)}"></span> осталась прежней — [1.48, 1.26, 1.17, 1.80]. Добавление второй квартиры её не изменило.</p>
+        <p class="worked-reading"><strong>Как это прочитать:</strong> первая строка <span class="math-inline" data-tex="\mathbf H^{(1)}"></span> осталась прежней: [1.48, 1.26, 1.17, 1.80]. Добавление второй квартиры её не изменило.</p>
       </div>
     </div>
     <div class="step-panel" data-on="w x1 x2 b h1r h2r shape" data-focus="shape">
@@ -1692,13 +1585,13 @@
     <div class="step-panel" data-on="w x1 x2 b h1r h2r shape bc" data-focus="bc">
       <div class="step-kicker">Шаг 5 · смещение</div>
       <h4>Смещение копируется в каждую строку</h4>
-      <p>У <span class="math-inline" data-tex="\textcolor{#EA580C}{b_1}"></span> форма <span class="math-inline" data-tex="1 \times H_{1}"></span>, а у <span class="math-inline" data-tex="X \textcolor{#EA580C}{W_1}"></span> — <span class="math-inline" data-tex="B \times H_{1}"></span>. Строку <span class="math-inline" data-tex="\textcolor{#EA580C}{b_1}"></span> прибавляют к каждой строке: каждая квартира получает одинаковую поправку. В NumPy и PyTorch это делает broadcasting автоматически.</p>
+      <p>У <span class="math-inline" data-tex="\textcolor{#EA580C}{b_1}"></span> форма <span class="math-inline" data-tex="1 \times H_{1}"></span>, а у <span class="math-inline" data-tex="X \textcolor{#EA580C}{W_1}"></span> форма <span class="math-inline" data-tex="B \times H_{1}"></span>. Строку <span class="math-inline" data-tex="\textcolor{#EA580C}{b_1}"></span> прибавляют к каждой строке: каждая квартира получает одинаковую поправку. В NumPy и PyTorch это делает broadcasting автоматически.</p>
       <div class="math-display" data-tex="\mathbf H^{(1)} = \sigma\big(X \textcolor{#EA580C}{W_1} + \mathbf{1}\, \textcolor{#EA580C}{b_1}\big), \qquad \mathbf{1} \in \mathbb{R}^{B\times 1}"></div>
     </div>
     <div class="step-panel" data-on="w x1 x2 b h1r h2r shape chain" data-focus="chain">
       <div class="step-kicker">Шаг 6 · вся сеть</div>
       <h4>Батч проходит через всю матрёшку</h4>
-      <p>Все формулы частей 3–5 остаются теми же, только строки превращаются в матрицы с <span class="math-inline" data-tex="B"></span> строками. Число параметров от <span class="math-inline" data-tex="B"></span> не зависит: 80 весов обрабатывают хоть одну квартиру, хоть тысячу.</p>
+      <p>Все формулы частей 3–5 остаются теми же, только строки превращаются в матрицы с <span class="math-inline" data-tex="B"></span> строками. Число параметров от <span class="math-inline" data-tex="B"></span> не зависит: одни и те же 80 параметров обрабатывают хоть одну квартиру, хоть тысячу.</p>
       <div class="worked-example">
         <div class="worked-label">Числовой пример · обе квартиры</div>
         <div class="worked-grid">
@@ -1711,7 +1604,7 @@
             <div class="math-display worked-math" data-tex="P = \begin{bmatrix}0.4207 &amp; 0.2940 &amp; 0.2853\\ 0.3997 &amp; 0.3184 &amp; 0.2818\end{bmatrix}"></div>
           </div>
         </div>
-        <p class="worked-reading"><strong>Как это прочитать:</strong> первая строка <span class="math-inline" data-tex="P"></span> та же, что в части 5. Вторую квартиру сеть тоже относит к high — веса ещё не обучены.</p>
+        <p class="worked-reading"><strong>Как это прочитать:</strong> первая строка <span class="math-inline" data-tex="P"></span> та же, что в части 5. Вторую квартиру сеть тоже относит к high: веса ещё не обучены.</p>
       </div>
     </div>
   </div>
@@ -1725,10 +1618,7 @@
 </div>
 
 <div class="callout">
-  <strong>Главная мысль части:</strong> батч — это те же строки, сложенные в
-  матрицу. Каждая строка проходит через одни и те же веса независимо от
-  остальных, формы превращаются из <span class="math-inline" data-tex="1 \times H_k"></span> в <span class="math-inline" data-tex="B \times H_k"></span>, а число параметров не
-  меняется.
+  <strong>Главная мысль части:</strong> батч складывает те же строки в матрицу. Каждая строка проходит через одни и те же веса независимо от остальных, формы превращаются из <span class="math-inline" data-tex="1 \times H_k"></span> в <span class="math-inline" data-tex="B \times H_k"></span>, а число параметров не меняется.
 </div>
 
 <hr>
@@ -1736,19 +1626,13 @@
 <h2 id="part-7">Часть 7. Обратный проход: раскрываем матрёшку снаружи внутрь</h2>
 
 <p>
-  Прямой проход собирает матрёшку изнутри наружу: <span class="math-inline" data-tex="x"></span>, потом первый слой, потом
-  второй. Обратный проход идёт в обратном порядке: сначала лосс, потом
-  внешняя оболочка, и так до самой внутренней. На каждой оболочке считаются
-  две вещи: <strong>градиент по весам</strong> этого слоя и
-  <strong>ошибка <span class="math-inline" data-tex="\delta"></span></strong>, которую нужно передать следующей, более внутренней
-  оболочке.
+  Прямой проход собирает матрёшку изнутри наружу: <span class="math-inline" data-tex="x"></span>, потом первый слой, потом второй. Обратный проход идёт в обратном порядке: сначала лосс, потом внешняя оболочка, и так до самой внутренней. На каждой оболочке считаются две вещи: <strong>градиент по весам</strong> этого слоя и <strong>ошибка <span class="math-inline" data-tex="\delta"></span></strong>, которую нужно передать следующей, более внутренней оболочке.
 </p>
 
 <div class="math-display" data-tex="\frac{\partial L}{\partial W_k} = \mathbf h^{(k-1)\top}\,\delta_k, \qquad \delta_{k-1} = \big(\delta_k W_k^{\top}\big) \odot \sigma^{\prime}(z_{k-1})"></div>
 
 <div class="callout-blue">
-  <strong>Проверка:</strong> все градиенты ниже сверены с численными (конечные
-  разности по каждому из 64 весов). Максимальное расхождение — <span class="math-inline" data-tex="2\cdot 10^{-10}"></span>.
+  <strong>Проверка:</strong> все градиенты ниже сверены с численными (конечные разности по каждому из 64 весов). Максимальное расхождение <span class="math-inline" data-tex="2\cdot 10^{-10}"></span>.
 </div>
 
 <p>Раскрываем матрёшку пошагово.</p>
@@ -1860,7 +1744,7 @@
     <foreignObject x="60" y="456" width="840" height="44"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-lg svg-math-center" data-tex="W_k \leftarrow W_k - \eta\,\frac{\partial L}{\partial W_k}"></div></foreignObject>
     <foreignObject x="84" y="510.5" width="792" height="29"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#5E5850;font-weight:400"><span>с батчем <span data-tex="\mathbf h^{\top}\delta"></span> складывает вклады всех <span data-tex="B"></span> строк: форма градиента та же, что у <span data-tex="W"></span></span></div></foreignObject>
   </g>
-  <text x="30" y="588" class="legend">синий — прямой проход · цвет — номер слоя · красный — градиент и лосс · пунктир — раскрытая оболочка</text>
+  <text x="30" y="588" class="legend">синий: прямой проход · цвет: номер слоя · красный: градиент и лосс · пунктир: раскрытая оболочка</text>
 </svg>
   </div>
   <div class="stage-bar">
@@ -1873,12 +1757,12 @@
     <div class="step-panel" data-on="fwd" data-focus="fwd">
       <div class="step-kicker">Шаг 1 · что дано</div>
       <h4>Дифференцируем лосс, а не выход</h4>
-      <p>Прямой проход собрал матрёшку и выдал лосс <span class="math-inline" data-tex="L = 1.2241"></span>. Задача обучения — узнать, как <span class="math-inline" data-tex="L"></span> меняется от каждого веса, то есть найти <span class="math-inline" data-tex="\partial L/\partial W_{k}"></span> для всех <span class="math-inline" data-tex="k"></span>. Дифференцировать нужно именно <span class="math-inline" data-tex="L"></span>: у выхода <span class="math-inline" data-tex="y"></span> нет «правильного направления», оно появляется только в сравнении с ответом.</p>
+      <p>Прямой проход собрал матрёшку и выдал лосс <span class="math-inline" data-tex="L = 1.2241"></span>. Чтобы обучать сеть, нужно узнать, как <span class="math-inline" data-tex="L"></span> меняется от каждого веса, то есть найти <span class="math-inline" data-tex="\partial L/\partial W_{k}"></span> для всех <span class="math-inline" data-tex="k"></span>. Дифференцировать нужно именно <span class="math-inline" data-tex="L"></span>: у выхода <span class="math-inline" data-tex="y"></span> нет «правильного направления», оно появляется только в сравнении с ответом.</p>
     </div>
     <div class="step-panel" data-on="fwd d4" data-focus="d4">
       <div class="step-kicker">Шаг 2 · градиент</div>
       <h4>Внешняя оболочка: <span class="math-inline" data-tex="\delta_4 = p - t"></span></h4>
-      <p>Начинаем с самой внешней оболочки. Обозначу <span class="math-inline" data-tex="\delta_k = \partial L/\partial z_k"></span> — градиент по строке слоя <span class="math-inline" data-tex="k"></span> до активации. Для softmax вместе с кросс-энтропией он получается удивительно простым: вероятности минус правильный ответ.</p>
+      <p>Начинаем с самой внешней оболочки. Обозначу <span class="math-inline" data-tex="\delta_k = \partial L/\partial z_k"></span> градиент по строке слоя <span class="math-inline" data-tex="k"></span> до активации. Для softmax вместе с кросс-энтропией формула короткая: вероятности минус правильный ответ.</p>
       <div class="worked-example">
         <div class="worked-label">Числовой пример · та же квартира</div>
         <div class="worked-grid">
@@ -1891,13 +1775,13 @@
             <div class="math-display worked-math" data-tex="\delta_4 = [0.4207,\ -0.7060,\ 0.2853]"></div>
           </div>
         </div>
-        <p class="worked-reading"><strong>Как это прочитать:</strong> знак говорит, куда двигать оценку: у medium −0.706 — её надо поднять, у high и low — опустить.</p>
+        <p class="worked-reading"><strong>Как это прочитать:</strong> знак говорит, куда двигать оценку: у medium стоит −0.706, её надо поднять, а у high и low опустить.</p>
       </div>
     </div>
     <div class="step-panel" data-on="fwd d4 g4" data-focus="g4">
       <div class="step-kicker">Шаг 3 · веса</div>
-      <h4>Градиент по <span class="math-inline" data-tex="\textcolor{#DB2777}{W_4}"></span> — вход слоя на его <span class="math-inline" data-tex="\delta"></span></h4>
-      <p>Вес <span class="math-inline" data-tex="\textcolor{#DB2777}{W_4}[i, j]"></span> умножал <span class="math-inline" data-tex="h^{(3)}_i"></span> и попадал в оценку <span class="math-inline" data-tex="j"></span>. Поэтому его градиент — произведение того, что пришло на вход, и того, что пришло сзади. Для всей матрицы это внешнее произведение, и форма совпадает с <span class="math-inline" data-tex="\textcolor{#DB2777}{W_4}"></span>.</p>
+      <h4>Градиент по <span class="math-inline" data-tex="\textcolor{#DB2777}{W_4}"></span>: вход слоя на его <span class="math-inline" data-tex="\delta"></span></h4>
+      <p>Вес <span class="math-inline" data-tex="\textcolor{#DB2777}{W_4}[i, j]"></span> умножал <span class="math-inline" data-tex="h^{(3)}_i"></span> и попадал в оценку <span class="math-inline" data-tex="j"></span>. Поэтому его градиент равен произведению того, что пришло на вход, и того, что пришло сзади. Для всей матрицы это внешнее произведение, и форма совпадает с <span class="math-inline" data-tex="\textcolor{#DB2777}{W_4}"></span>.</p>
       <div class="math-display" data-tex="\frac{\partial L}{\partial \textcolor{#DB2777}{W_4}} = \mathbf h^{(3)\top}\,\delta_4 \quad [4\times 1]\cdot[1\times 3] = [4\times 3]"></div>
       <div class="worked-example">
         <div class="worked-label">Числовой пример · вторая строка</div>
@@ -1911,7 +1795,7 @@
             <div class="math-display worked-math" data-tex="\frac{\partial L}{\partial \textcolor{#DB2777}{W_4}}[2,:] = [0,\ 0,\ 0]"></div>
           </div>
         </div>
-        <p class="worked-reading"><strong>Как это прочитать:</strong> второй нейрон третьего слоя ReLU обнулил. Раз он ничего не передал вперёд, его исходящие веса на лосс не повлияли — и градиент у них ноль.</p>
+        <p class="worked-reading"><strong>Как это прочитать:</strong> второй нейрон третьего слоя ReLU обнулила. Раз он ничего не передал вперёд, его исходящие веса на лосс не повлияли, и градиент у них ноль.</p>
       </div>
     </div>
     <div class="step-panel" data-on="fwd d4 g4 d3" data-focus="d3">
@@ -1951,13 +1835,13 @@
             <div class="math-display worked-math" data-tex="[0.2782,\ 0,\ -0.0736,\ 0.2485]"></div>
           </div>
         </div>
-        <p class="worked-reading"><strong>Как это прочитать:</strong> весь второй столбец <span class="math-inline" data-tex="\partial L/\partial \textcolor{#0D9488}{W_3}"></span> — нули. Это входящие веса того самого обнулённого нейрона: для этой квартиры они не обучаются.</p>
+        <p class="worked-reading"><strong>Как это прочитать:</strong> весь второй столбец <span class="math-inline" data-tex="\partial L/\partial \textcolor{#0D9488}{W_3}"></span> состоит из нулей. Это входящие веса того самого обнулённого нейрона: для этой квартиры они не обучаются.</p>
       </div>
     </div>
     <div class="step-panel" data-on="fwd d4 g4 d3 g3 rest" data-focus="rest">
       <div class="step-kicker">Шаг 6 · повторение</div>
-      <h4>Оставшиеся оболочки — тем же шаблоном</h4>
-      <p>Две оставшиеся оболочки считаются по тем же двум формулам: <span class="math-inline" data-tex="\delta_2 = (\delta_3 \textcolor{#0D9488}{W_3}^{\top}) \odot \sigma&#x27;(z_2)"></span>, <span class="math-inline" data-tex="\delta_1 = (\delta_2 \textcolor{#8B5CF6}{W_2}^{\top}) \odot \sigma&#x27;(z_1)"></span>, и градиент каждого слоя — его вход, транспонированный, на его <span class="math-inline" data-tex="\delta"></span>.</p>
+      <h4>Оставшиеся оболочки считаем по тому же шаблону</h4>
+      <p>Две оставшиеся оболочки считаются по тем же двум формулам: <span class="math-inline" data-tex="\delta_2 = (\delta_3 \textcolor{#0D9488}{W_3}^{\top}) \odot \sigma&#x27;(z_2)"></span>, <span class="math-inline" data-tex="\delta_1 = (\delta_2 \textcolor{#8B5CF6}{W_2}^{\top}) \odot \sigma&#x27;(z_1)"></span>, а градиент каждого слоя равен его транспонированному входу, умноженному на его <span class="math-inline" data-tex="\delta"></span>.</p>
       <div class="worked-example">
         <div class="worked-label">Числовой пример · та же квартира</div>
         <div class="worked-trace">
@@ -1978,18 +1862,18 @@
             <div class="worked-trace-note">в 27 раз больше строки 2</div>
           </div>
         </div>
-        <p class="worked-reading"><strong>Как это прочитать:</strong> первая строка <span class="math-inline" data-tex="\partial L/\partial \textcolor{#EA580C}{W_1}"></span> огромная, потому что <span class="math-inline" data-tex="x_1 = 54"></span> — площадь. Градиент по весу пропорционален входу, поэтому признаки перед обучением приводят к одному масштабу.</p>
+        <p class="worked-reading"><strong>Как это прочитать:</strong> числа в первой строке <span class="math-inline" data-tex="\partial L/\partial \textcolor{#EA580C}{W_1}"></span> большие, потому что <span class="math-inline" data-tex="x_1 = 54"></span> это площадь. Градиент по весу пропорционален входу, поэтому признаки перед обучением приводят к одному масштабу.</p>
       </div>
     </div>
     <div class="step-panel" data-on="fwd d4 g4 d3 g3 rest chain" data-focus="chain">
       <div class="step-kicker">Шаг 7 · правило</div>
       <h4>Цепочка идёт через <span class="math-inline" data-tex="\mathbf h"></span>, а не через соседние <span class="math-inline" data-tex="W"></span></h4>
-      <p>Частая ошибка — вести цепное правило от веса к весу. Но <span class="math-inline" data-tex="\textcolor{#0D9488}{W_3}"></span> не зависит от <span class="math-inline" data-tex="\textcolor{#EA580C}{W_1}"></span>: связь между слоями идёт только через строки <span class="math-inline" data-tex="\mathbf h"></span>. Правильная цепочка проходит через все оболочки снаружи внутрь и лишь в самом конце сворачивает к <span class="math-inline" data-tex="\textcolor{#EA580C}{W_1}"></span>.</p>
+      <p>Частая ошибка: вести цепное правило от веса к весу. Но <span class="math-inline" data-tex="\textcolor{#0D9488}{W_3}"></span> не зависит от <span class="math-inline" data-tex="\textcolor{#EA580C}{W_1}"></span>: связь между слоями идёт только через строки <span class="math-inline" data-tex="\mathbf h"></span>. Правильная цепочка проходит через все оболочки снаружи внутрь и лишь в самом конце сворачивает к <span class="math-inline" data-tex="\textcolor{#EA580C}{W_1}"></span>.</p>
     </div>
     <div class="step-panel" data-on="fwd d4 g4 d3 g3 rest upd" data-focus="upd">
       <div class="step-kicker">Шаг 8 · обучение</div>
       <h4>Шаг градиентного спуска и батч</h4>
-      <p>Имея все <span class="math-inline" data-tex="\partial L/\partial W_{k}"></span>, каждый вес сдвигают против градиента с шагом <span class="math-inline" data-tex="\eta"></span>. С батчем формулы те же, только <span class="math-inline" data-tex="\mathbf h"></span> и <span class="math-inline" data-tex="\delta"></span> — матрицы из <span class="math-inline" data-tex="B"></span> строк: произведение <span class="math-inline" data-tex="\mathbf h^{\top}\delta"></span> само складывает вклады всех объектов.</p>
+      <p>Имея все <span class="math-inline" data-tex="\partial L/\partial W_{k}"></span>, каждый вес сдвигают против градиента с шагом <span class="math-inline" data-tex="\eta"></span>. С батчем формулы те же, только <span class="math-inline" data-tex="\mathbf h"></span> и <span class="math-inline" data-tex="\delta"></span> становятся матрицами из <span class="math-inline" data-tex="B"></span> строк: произведение <span class="math-inline" data-tex="\mathbf h^{\top}\delta"></span> само складывает вклады всех объектов.</p>
       <div class="math-display" data-tex="\frac{\partial L}{\partial W_k} = \mathbf H^{(k-1)\top}\,\Delta_k \quad [H_{k-1}\times B]\cdot[B\times H_k] = [H_{k-1}\times H_k]"></div>
     </div>
   </div>
@@ -1997,17 +1881,11 @@
 <p class="stage-hint">Наведите фокус на сцену и используйте стрелки ← → для навигации.</p>
 
 <div class="callout-yellow">
-  <strong>Подводный камень:</strong> огромная первая строка <span class="math-inline" data-tex="\partial L/\partial \textcolor{#EA580C}{W_1}"></span> — не ошибка
-  вычислений, а следствие того, что площадь измерена в квадратных метрах, а
-  число комнат — в штуках. Без нормализации признаков шаг обучения, удобный
-  для одних весов, окажется слишком большим для других.
+  <strong>Подводный камень:</strong> большие числа в первой строке <span class="math-inline" data-tex="\partial L/\partial \textcolor{#EA580C}{W_1}"></span> не ошибка вычислений: площадь измерена в квадратных метрах, а число комнат в штуках. Без нормализации признаков шаг обучения, удобный для одних весов, окажется слишком большим для других.
 </div>
 
 <div class="callout">
-  <strong>Главная мысль части:</strong> обратный проход раскрывает матрёшку в
-  обратном порядке. На каждой оболочке градиент по весам — это вход слоя,
-  транспонированный, на его <span class="math-inline" data-tex="\delta"></span>, а <span class="math-inline" data-tex="\delta"></span> передаётся внутрь через <span class="math-inline" data-tex="W^{\top}"></span> и производную
-  активации.
+  <strong>Главная мысль части:</strong> обратный проход раскрывает матрёшку в обратном порядке. На каждой оболочке градиент по весам равен транспонированному входу слоя, умноженному на его <span class="math-inline" data-tex="\delta"></span>, а <span class="math-inline" data-tex="\delta"></span> передаётся внутрь через <span class="math-inline" data-tex="W^{\top}"></span> и производную активации.
 </div>
 
 <hr>
@@ -2015,11 +1893,11 @@
 <h2 id="part-8">Часть 8. Что важно уметь восстановить по памяти</h2>
 
 <ol class="end-list">
-  <li><strong>Объект — строка:</strong> <span class="math-inline" data-tex="x \in \mathbb{R}^{1\times m}"></span>, ответ — строка длины <span class="math-inline" data-tex="K"></span>, правильный ответ записывается one-hot.</li>
-  <li><strong>Слой — матрица:</strong> <span class="math-inline" data-tex="W"></span> формы «входов × нейронов»; строка — всё, что выходит из одного входа, столбец — всё, что входит в один нейрон.</li>
+  <li><strong>Объект записан строкой:</strong> <span class="math-inline" data-tex="x \in \mathbb{R}^{1\times m}"></span>, ответ сети тоже строка, длины <span class="math-inline" data-tex="K"></span>, правильный ответ записывается one-hot.</li>
+  <li><strong>Слой хранится матрицей:</strong> <span class="math-inline" data-tex="W"></span> формы «входов × нейронов»; в строке всё, что выходит из одного входа, в столбце всё, что входит в один нейрон.</li>
   <li><strong>Индексы <span class="math-inline" data-tex="w^{(k)}_{ij}"></span>:</strong> слой <span class="math-inline" data-tex="k"></span>, из входа <span class="math-inline" data-tex="i"></span> в нейрон <span class="math-inline" data-tex="j"></span>.</li>
   <li><strong>Домино размеров:</strong> <span class="math-inline" data-tex="[1\times m][m\times H_1][H_1\times H_2]\dots[H_3\times K] \to [1\times K]"></span>; строк у <span class="math-inline" data-tex="W"></span> столько, сколько нейронов в предыдущем слое.</li>
-  <li><strong>Одна запись на всю сеть:</strong> либо <span class="math-inline" data-tex="x W"></span>, либо <span class="math-inline" data-tex="W x"></span>. Смешаешь — домино рассыплется.</li>
+  <li><strong>Одна запись на всю сеть:</strong> либо <span class="math-inline" data-tex="x W"></span>, либо <span class="math-inline" data-tex="W x"></span>. Если их смешать, домино рассыплется.</li>
   <li><strong>Без активации</strong> любые слои сворачиваются в один: <span class="math-inline" data-tex="x\,\textcolor{#EA580C}{W_1} \textcolor{#8B5CF6}{W_2} \textcolor{#0D9488}{W_3} \textcolor{#DB2777}{W_4} = x\,W_{\text{eff}}"></span>.</li>
   <li><strong>Оболочка сети:</strong> <span class="math-inline" data-tex="\mathbf h^{(k)} = \sigma(\mathbf h^{(k-1)} W_k + b_k)"></span>, на выходе softmax и кросс-энтропия.</li>
   <li><strong>Батч:</strong> <span class="math-inline" data-tex="X \in \mathbb{R}^{B\times m}"></span>, формы <span class="math-inline" data-tex="B \times H_k"></span>, параметры от <span class="math-inline" data-tex="B"></span> не зависят.</li>
@@ -2028,10 +1906,7 @@
 </ol>
 
 <p>
-  Картина, которую стоит унести: сеть — это матрёшка из одинаковых оболочек
-  <span class="math-inline" data-tex="\sigma(\cdot\, W + b)"></span>. Прямой проход вкладывает их друг в друга изнутри наружу,
-  активация не даёт им слипнуться в одну куклу, а обратный проход раскрывает
-  их снаружи внутрь, на каждой оболочке оставляя градиент для её весов.
+  Сеть собрана из одинаковых оболочек <span class="math-inline" data-tex="\sigma(\cdot\, W + b)"></span>, вложенных друг в друга, как матрёшка. Прямой проход вкладывает их изнутри наружу, активация не даёт им слипнуться в одну куклу, а обратный проход раскрывает их снаружи внутрь и на каждой оболочке оставляет градиент для её весов.
 </p>
 
 <p class="tiny">Параметры квартир, веса и смещения в примерах иллюстративные. Все числа посчитаны скриптом на NumPy и округлены до 4 знаков; градиенты сверены с конечными разностями.</p>

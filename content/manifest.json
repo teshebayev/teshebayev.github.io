@@ -1325,11 +1325,13 @@
   "category": "under-the-hood",
   "title": {
     "ru": "Как обучается нейросеть: полный цикл на картинках 8 × 8",
-    "en": "How a neural network learns: the full cycle on 8 × 8 images"
+    "en": "How a neural network learns: the full cycle on 8 × 8 images",
+    "kk": "Нейрондық желі қалай үйренеді: 8 × 8 суреттердегі толық цикл"
   },
   "description": {
-    "ru": "Один и тот же цикл обучения из пяти действий, прожитый 1260 раз на настоящих данных: от рукописной цифры в 64 числа и случайных весов до 97,78% на картинках, которых сеть не видела. Сеть как граф и тот же граф матрицами, анатомия обучения, прямой проход, потеря, обратный проход красными стрелками на графе, вывод пяти формул со сверкой градиента, градиент первого слоя картинками, шаг спуска и эпохи — с полным кодом на NumPy и шестью живыми виджетами: можно посчитать любую клетку, потянуть оценки softmax, сверить градиент и обучить сеть в браузере.",
-    "en": "One and the same training cycle of five actions, lived through 1260 times on real data: from a handwritten digit turned into 64 numbers and random weights to 97.78% on images the network has never seen. The network as a graph and the same graph as matrices, the anatomy of training, the forward pass, the loss, the backward pass as red arrows on the graph, the derivation of five formulas with a gradient check, the first-layer gradient as images, the descent step and epochs, with full NumPy code and six live widgets: compute any cell, drag the softmax scores, check the gradient and train the network in the browser."
+    "ru": "Один и тот же цикл обучения из пяти действий, повторённый 1260 раз на настоящих данных: от рукописной цифры в 64 числа и случайных весов до 97,78% на картинках, которых сеть не видела. Сеть как граф и тот же граф матрицами, анатомия обучения, прямой проход, потеря, обратный проход красными стрелками на графе, вывод пяти формул со сверкой градиента, градиент первого слоя картинками, шаг спуска и эпохи. С полным кодом на NumPy и шестью живыми виджетами: можно посчитать любую клетку, потянуть оценки softmax, сверить градиент и обучить сеть в браузере.",
+    "en": "One and the same training cycle of five actions, repeated 1260 times on real data: from a handwritten digit turned into 64 numbers and random weights to 97.78% on images the network has never seen. The network as a graph and the same graph as matrices, the anatomy of training, the forward pass, the loss, the backward pass as red arrows on the graph, the derivation of five formulas with a gradient check, the first-layer gradient as images, the descent step and epochs, with full NumPy code and six live widgets: compute any cell, drag the softmax scores, check the gradient and train the network in the browser.",
+    "kk": "Нақты деректерде 1260 рет қайталанатын, бес әрекеттен тұратын бір оқыту циклі: 64 санға айналған қолжазба цифр мен кездейсоқ салмақтардан желі көрмеген суреттердегі 97,78%-ға дейін. Граф түріндегі желі және сол граф матрицалармен, оқыту анатомиясы, тура өту, шығын, графтағы қызыл көрсеткілермен кері өту, градиентті тексере отырып бес формуланы қорыту, бірінші қабаттың градиенті суреттермен, түсу қадамы және дәуірлер. NumPy-дағы толық кодымен және алты тірі виджетімен: кез келген ұяшықты есептеуге, softmax бағаларын сүйреуге, градиентті тексеруге және желіні браузерде оқытуға болады."
   },
   "date": "2026-09-21",
   "reading_time": 55,
@@ -1337,7 +1339,8 @@
   "draft": false,
   "content": {
     "ru": "content/articles/under-the-hood/how-network-learns.ru.md",
-    "en": "content/articles/under-the-hood/how-network-learns.en.md"
+    "en": "content/articles/under-the-hood/how-network-learns.en.md",
+    "kk": "content/articles/under-the-hood/how-network-learns.kk.md"
   }
 },
     {
@@ -1414,11 +1417,13 @@
   "category": "under-the-hood",
   "title": {
     "ru": "Нейросеть как матрёшка: собираем слой за слоем",
-    "en": "A neural network as a nesting doll: building it layer by layer"
+    "en": "A neural network as a nesting doll: building it layer by layer",
+    "kk": "Нейрондық желі матрёшка сияқты: қабат-қабатымен құрастырамыз"
   },
   "description": {
-    "ru": "Полносвязная сеть — одно действие «умножить строку на матрицу», вложенное само в себя столько раз, сколько у сети слоёв. На сквозном примере с квартирой: вход и выход как строки, слой как матрица m × H₁, домино размеров, почему без активаций четыре слоя сворачиваются в одну матрицу 3 × 3, ReLU и softmax, батч и обратный проход, который раскрывает матрёшку снаружи внутрь. Семь пошаговых сцен, у каждого слоя свой цвет.",
-    "en": "A fully connected network is one operation, “multiply a row by a matrix”, nested inside itself as many times as the network has layers. On a running apartment example: input and output as rows, a layer as an m × H₁ matrix, shape dominoes, why without activations four layers fold into one 3 × 3 matrix, ReLU and softmax, batches, and the backward pass that opens the doll from the outside in. Seven step-by-step scenes, each layer in its own color."
+    "ru": "Полносвязная сеть: одно действие «умножить строку на матрицу», вложенное само в себя столько раз, сколько у сети слоёв. На сквозном примере с квартирой: вход и выход как строки, слой как матрица m × H₁, домино размеров, почему без активаций четыре слоя сворачиваются в одну матрицу 3 × 3, ReLU и softmax, батч и обратный проход, который раскрывает матрёшку снаружи внутрь. Семь пошаговых сцен, у каждого слоя свой цвет.",
+    "en": "A fully connected network is one operation, “multiply a row by a matrix”, nested inside itself as many times as the network has layers. On a running apartment example: input and output as rows, a layer as an m × H₁ matrix, shape dominoes, why without activations four layers fold into one 3 × 3 matrix, ReLU and softmax, batches, and the backward pass that opens the doll from the outside in. Seven step-by-step scenes, each layer in its own color.",
+    "kk": "Толық байланысқан желі бір ғана амалды, «жолды матрицаға көбейтуді», өзінің ішіне қабаттар саны қанша болса, сонша рет салады. Пәтер туралы ортақ мысалда: жол түріндегі кіріс пен шығыс, m × H₁ матрицасы түріндегі қабат, өлшемдер доминосы, активациясыз төрт қабат неге бір 3 × 3 матрицаға жиналады, ReLU мен softmax, батч және матрёшканы сыртынан ішіне қарай ашатын кері өту. Жеті қадамдық көрініс, әр қабаттың өз түсі бар."
   },
   "date": "2026-09-29",
   "reading_time": 25,
@@ -1426,7 +1431,8 @@
   "draft": false,
   "content": {
     "ru": "content/articles/under-the-hood/nn-matryoshka.ru.md",
-    "en": "content/articles/under-the-hood/nn-matryoshka.en.md"
+    "en": "content/articles/under-the-hood/nn-matryoshka.en.md",
+    "kk": "content/articles/under-the-hood/nn-matryoshka.kk.md"
   }
 },
     {
@@ -1434,11 +1440,13 @@
   "category": "under-the-hood",
   "title": {
     "ru": "Что на самом деле делают библиотеки и фреймворки: от трёх циклов до scikit-learn",
-    "en": "What libraries and frameworks actually do: from three loops to scikit-learn"
+    "en": "What libraries and frameworks actually do: from three loops to scikit-learn",
+    "kk": "Кітапханалар мен фреймворктер шын мәнінде не істейді: үш циклден scikit-learn-ге дейін"
   },
   "description": {
-    "ru": "Библиотека — чужой код, который лежит обычной папкой в site-packages и после import становится объектом; фреймворк — та же библиотека, которая вдобавок сама вызывает ваш код. На одной операции — умножении матриц — от трёх вложенных циклов через import, pip install и объект ndarray до исходников NumPy, линейной регрессии градиентным спуском на NumPy и той же модели в scikit-learn: настройки, атрибуты с подчёркиванием, методы от родительских классов, исходный код LinearRegression и cross_val_score, который сам вызывает ваш fit. Девять пошаговых сцен.",
-    "en": "A library is someone else's code that sits as an ordinary folder in site-packages and becomes an object after import; a framework is the same kind of library that also calls your code itself. On a single operation, matrix multiplication: from three nested loops through import, pip install and the ndarray object to the NumPy sources, linear regression by gradient descent in NumPy and the same model in scikit-learn: settings, attributes with a trailing underscore, methods from parent classes, the source code of LinearRegression and cross_val_score calling your fit. Nine step-by-step scenes."
+    "ru": "Библиотека содержит чужой код, который лежит обычной папкой в site-packages и после import становится объектом; фреймворк устроен так же, но вдобавок сам вызывает ваш код. На одной операции, умножении матриц: от трёх вложенных циклов через import, pip install и объект ndarray до исходников NumPy, линейной регрессии градиентным спуском на NumPy и той же модели в scikit-learn: настройки, атрибуты с подчёркиванием, методы от родительских классов, исходный код LinearRegression и cross_val_score, который сам вызывает ваш fit. Девять пошаговых сцен.",
+    "en": "A library is someone else’s code that sits as an ordinary folder in site-packages and becomes an object after import; a framework is the same kind of library that also calls your code itself. On a single operation, matrix multiplication: from three nested loops through import, pip install and the ndarray object to the NumPy sources, linear regression by gradient descent in NumPy and the same model in scikit-learn: settings, attributes with a trailing underscore, methods from parent classes, the source code of LinearRegression and cross_val_score calling your fit. Nine step-by-step scenes.",
+    "kk": "Кітапхана дегеніміз site-packages ішінде кәдімгі папка болып жатқан, import-тан кейін объектіге айналатын бөтен код; фреймворк те солай құрылған, бірақ кодыңызды өзі шақырады. Бір амалда, матрицаларды көбейтуде: бір-біріне салынған үш циклден import, pip install және ndarray объектісі арқылы NumPy бастапқы кодына, NumPy-дағы градиенттік түсумен жазылған сызықтық регрессияға және scikit-learn-дегі сол модельге дейін: баптаулар, астыңғы сызығы бар атрибуттар, аналық кластардан келген әдістер, LinearRegression бастапқы коды және сіздің fit әдісіңізді өзі шақыратын cross_val_score. Тоғыз қадамдық көрініс."
   },
   "date": "2026-09-30",
   "reading_time": 35,
@@ -1446,7 +1454,8 @@
   "draft": false,
   "content": {
     "ru": "content/articles/under-the-hood/libraries-and-frameworks.ru.md",
-    "en": "content/articles/under-the-hood/libraries-and-frameworks.en.md"
+    "en": "content/articles/under-the-hood/libraries-and-frameworks.en.md",
+    "kk": "content/articles/under-the-hood/libraries-and-frameworks.kk.md"
   }
 },
     {

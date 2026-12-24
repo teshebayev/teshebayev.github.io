@@ -3,17 +3,11 @@
 </style>
 
 <p class="lead">
-  A fully connected network is a single operation, "multiply a row by a
-  matrix", nested inside itself as many times as the network has layers. The
-  forward pass nests the layers into one another, and the backward pass opens
-  them again from the outside in.
+  A fully connected network repeats a single operation, “multiply a row by a matrix”, nested inside itself as many times as the network has layers. The forward pass nests the layers into one another, and the backward pass opens them again from the outside in.
 </p>
 
 <p>
-  I will start not with neurons but with what the network receives and what it
-  has to return. For now the inside of the network is empty: first we need to
-  agree on the shape of the input and the output, and only then build what
-  connects them.
+  I will start with what the network receives and what it has to return; neurons come later. For now the inside of the network is empty: first we need to agree on the shape of the input and the output, and only then build what connects them.
 </p>
 
 <div class="semantic-key" aria-label="Color key used in this article">
@@ -28,21 +22,13 @@
 </div>
 
 <div class="callout-blue">
-  <strong>How to use the interactive scenes:</strong> press "Next" and look only
-  at the bright part of the picture, not at the whole diagram. Objects stay in
-  place, so from step to step only the meaning changes, not the map in front of
-  you. The arrow keys work when a scene has focus.
+  <strong>How to use the interactive scenes:</strong> press “Next” and look only at the bright part of the diagram. Objects stay in place from step to step. The arrow keys work when a scene has focus.
 </div>
 
 <h2 id="part-1">Part 1. What goes into the network and what comes out</h2>
 
 <p>
-  The task: given a description of an apartment, decide which price class it
-  belongs to — high, medium or low. The description is a row of a table where
-  each column is a <strong>feature</strong>: area, number of rooms, floor and so
-  on. The exact number of columns does not matter in advance, so I will call it
-  <span class="math-inline" data-tex="m"></span>. There can be any number of
-  classes too; their number is <span class="math-inline" data-tex="K"></span>.
+  The task: given a description of an apartment, decide which price class it belongs to: high, medium or low. The description is a row of a table where each column is a <strong>feature</strong>: area, number of rooms, floor and so on. The exact number of columns does not matter in advance, so I will call it <span class="math-inline" data-tex="m"></span>. There can be any number of classes too; I will call it <span class="math-inline" data-tex="K"></span>.
 </p>
 
 <p>
@@ -59,7 +45,7 @@
   simply sit one under another, and the formulas do not have to be rewritten.
 </div>
 
-<p>Let's see step by step how an apartment becomes the input and a class becomes the output.</p>
+<p>Let us see step by step how an apartment becomes the input and a class becomes the output.</p>
 
 <div class="stage" id="stageObj" tabindex="0">
   <div class="stage-figure">
@@ -202,7 +188,7 @@
     <foreignObject x="481.5" y="406.6" width="47" height="32"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:15px;color:#8C7106;font-weight:700" data-tex="f"></div></foreignObject>
     <foreignObject x="411.5" y="444.5" width="187" height="29"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#5E5850;font-weight:400" data-tex="1\times m \;\to\; 1\times K"></div></foreignObject>
   </g>
-  <text x="30" y="545" class="legend">blue — input · yellow — network (operation) · green — output and correct answer · numbers are illustrative</text>
+  <text x="30" y="545" class="legend">blue: input · yellow: network (operation) · green: output and correct answer · numbers are illustrative</text>
 </svg>
   </div>
   <div class="stage-bar">
@@ -234,19 +220,14 @@
       <div class="step-kicker">Step 3 · any number of features</div>
       <h4>There are <span class="math-inline" data-tex="m"></span> features, not three</h4>
       <p>
-        Three columns are only an example. Add distance to the metro, year of
-        construction, parking — there will be more input neurons, but the
-        diagram stays the same. That is why from now on I write the total number
-        of features as <span class="math-inline" data-tex="m"></span>, and the last input as <span class="math-inline" data-tex="x_{m}"></span>.
+        Three columns are only an example. Add distance to the metro, year of construction, parking: there will be more input neurons, but the diagram stays the same. That is why from now on I write the total number of features as <span class="math-inline" data-tex="m"></span>, and the last input as <span class="math-inline" data-tex="x_{m}"></span>.
       </p>
     </div>
     <div class="step-panel" data-on="flat feat3 featm xvec" data-focus="xvec">
       <div class="step-kicker">Step 4 · data</div>
       <h4>The input is a row vector of length <span class="math-inline" data-tex="m"></span></h4>
       <p>
-        A column of neurons is convenient to draw, but a row is more convenient
-        to compute with: it is exactly how the object lies in the table. Its
-        shape is <span class="math-inline" data-tex="1 \times m"></span>.
+        A column of neurons is convenient to draw, but a row is more convenient to compute with: this is how the object lies in the table. Its shape is <span class="math-inline" data-tex="1 \times m"></span>.
       </p>
       <div class="worked-example">
         <div class="worked-label">Worked example · the same apartment</div>
@@ -260,19 +241,14 @@
             <div class="math-display worked-math" data-tex="x = [\,54,\ 2,\ 7,\ \dots\,]"></div>
           </div>
         </div>
-        <p class="worked-reading"><strong>How to read it:</strong> the position in
-        the row is what gives a number its meaning. The network knows that 54 is
-        the area only because the area always comes first.</p>
+        <p class="worked-reading"><strong>How to read it:</strong> the position in the row gives a number its meaning. The network knows that 54 is the area only because the area always comes first.</p>
       </div>
     </div>
     <div class="step-panel" data-on="flat feat3 featm xvec outs" data-focus="outs">
       <div class="step-kicker">Step 5 · output</div>
       <h4>The output has one neuron per class</h4>
       <p>
-        The example has three classes: high, medium, low. Their number is not
-        fixed either — let it be <span class="math-inline" data-tex="K"></span>. The output is a row
-        <span class="math-inline" data-tex="y"></span> of shape <span class="math-inline" data-tex="1 \times K"></span>: each number says how strongly the network
-        "votes" for its class.
+        The example has three classes: high, medium, low. Their number can also be anything, so I will call it <span class="math-inline" data-tex="K"></span>. The output is a row <span class="math-inline" data-tex="y"></span> of shape <span class="math-inline" data-tex="1 \times K"></span>: each number says how strongly the network “votes” for its class.
       </p>
       <div class="math-display" data-tex="y = [\,y_1,\ y_2,\ \dots,\ y_K\,] \in \mathbb{R}^{1\times K}"></div>
     </div>
@@ -280,9 +256,7 @@
       <div class="step-kicker">Step 6 · correct answer</div>
       <h4>The answer is written in the same shape: one-hot</h4>
       <p>
-        Our apartment is medium. To compare the answer with the network's
-        output, I write it as a row of the same length <span class="math-inline" data-tex="K"></span>: a one in the place of
-        the correct class, zeros everywhere else.
+        Our apartment is medium. To compare the answer with the network’s output, I write it as a row of the same length <span class="math-inline" data-tex="K"></span>: a one in the place of the correct class, zeros everywhere else.
       </p>
       <div class="worked-example">
         <div class="worked-label">Worked example · the same apartment</div>
@@ -305,10 +279,7 @@
       <div class="step-kicker">Step 7 · operation</div>
       <h4>The network is a function from <span class="math-inline" data-tex="1 \times m"></span> to <span class="math-inline" data-tex="1 \times K"></span></h4>
       <p>
-        Between the input and the output there is still an empty box. Only one
-        thing is known about it: it takes a row of length <span class="math-inline" data-tex="m"></span> and returns a row of length <span class="math-inline" data-tex="K"></span>.
-        Next I will fill the box with layers — each new layer is nested around
-        the previous one, like a doll in a matryoshka.
+        Between the input and the output there is still an empty box. Only one thing is known about it: it takes a row of length <span class="math-inline" data-tex="m"></span> and returns a row of length <span class="math-inline" data-tex="K"></span>. Next I will fill the box with layers: each new layer is nested around the previous one, like a doll in a set of nesting dolls.
       </p>
       <div class="math-display" data-tex="y = f(x),\qquad f:\ \mathbb{R}^{1\times m} \to \mathbb{R}^{1\times K}"></div>
     </div>
@@ -317,9 +288,7 @@
 <p class="stage-hint">Focus the scene and use the ← → arrow keys to step through it.</p>
 
 <div class="callout">
-  <strong>Key idea of this part:</strong> the network sees an apartment as a row of <span class="math-inline" data-tex="m"></span> numbers
-  and must return a row of <span class="math-inline" data-tex="K"></span> numbers. Everything else is a way to build a function
-  that turns one into the other.
+  <strong>Key point of this part:</strong> the network sees an apartment as a row of <span class="math-inline" data-tex="m"></span> numbers and must return a row of <span class="math-inline" data-tex="K"></span> numbers. From here on we build a function that turns one into the other.
 </div>
 
 <hr>
@@ -327,29 +296,20 @@
 <h2 id="part-2">Part 2. One layer is one matrix</h2>
 
 <p>
-  The first piece of the nesting doll is a <strong>hidden layer</strong> of <span class="math-inline" data-tex="H_{1}"></span> neurons. The number of
-  inputs <span class="math-inline" data-tex="m"></span> is dictated by the data, while <span class="math-inline" data-tex="H_{1}"></span> is my choice: it is the width of the layer, an
-  architecture setting. The layer is <strong>fully connected</strong>: every input is connected to every
-  neuron, and every connection has its own weight.
+  The first doll of the set is a <strong>hidden layer</strong> of <span class="math-inline" data-tex="H_{1}"></span> neurons. The number of inputs <span class="math-inline" data-tex="m"></span> is dictated by the data, while <span class="math-inline" data-tex="H_{1}"></span> is my choice: it is the width of the layer, an architecture setting. The layer is <strong>fully connected</strong>: every input is connected to every neuron, and every connection has its own weight.
 </p>
 
 <p>
-  Which raises the question: how many weights are there and how do we store them? There are <span class="math-inline" data-tex="m \cdot H_1"></span> connections, and the most
-  convenient way to store them is a table where a row corresponds to an input and a column to a
-  neuron. This table is the <strong>weight matrix</strong> <span class="math-inline" data-tex="\textcolor{#EA580C}{W_1}"></span> of shape <span class="math-inline" data-tex="m \times H_{1}"></span>.
-  Then the whole layer is computed with a single multiplication:
+  How many weights are there and how do we store them? There are <span class="math-inline" data-tex="m \cdot H_1"></span> connections, and the most convenient way to store them is a table where a row corresponds to an input and a column to a neuron. This table is the <strong>weight matrix</strong> <span class="math-inline" data-tex="\textcolor{#EA580C}{W_1}"></span> of shape <span class="math-inline" data-tex="m \times H_{1}"></span>. Then the whole layer is computed with a single multiplication:
 </p>
 
 <div class="math-display" data-tex="\mathbf h^{(1)} = x\,\textcolor{#EA580C}{W_1} + \textcolor{#EA580C}{b_1},\qquad [1\times m]\cdot[m\times H_1] = [1\times H_1]"></div>
 
 <div class="callout-blue">
-  <strong>About the indices:</strong> in
-  <span class="math-inline" data-tex="w^{(1)}_{ij}"></span> the superscript is the layer
-  number, and the subscripts read "from → to": from input <span class="math-inline" data-tex="x_{i}"></span> to neuron
-  <span class="math-inline" data-tex="h_{j}"></span>. So <span class="math-inline" data-tex="i"></span> is the row number of <span class="math-inline" data-tex="\textcolor{#EA580C}{W_1}"></span>, and <span class="math-inline" data-tex="j"></span> is the column number.
+  <strong>About the indices:</strong> in <span class="math-inline" data-tex="w^{(1)}_{ij}"></span> the superscript is the layer number, and the subscripts read “from → to”: from input <span class="math-inline" data-tex="x_{i}"></span> to neuron <span class="math-inline" data-tex="h_{j}"></span>. So <span class="math-inline" data-tex="i"></span> is the row number of <span class="math-inline" data-tex="\textcolor{#EA580C}{W_1}"></span>, and <span class="math-inline" data-tex="j"></span> is the column number.
 </div>
 
-<p>Let's see step by step how the edges of the diagram become cells of the matrix.</p>
+<p>Let us see step by step how the edges of the diagram become cells of the matrix.</p>
 
 <div class="stage" id="stageLayer" tabindex="0">
   <div class="stage-figure">
@@ -445,7 +405,7 @@
     <line x1="128.1" y1="337.5" x2="379.4" y2="164.2" class="ey" marker-end="url(#ly-arwY)"/>
   </g>
   <g data-key="grid">
-    <foreignObject x="630.5" y="61.2" width="255" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:16px;color:#C2410C;font-weight:700"><span><span data-tex="\textcolor{#C2410C}{W_1}"></span> — a matrix <span data-tex="m \times H_1"></span></span></div></foreignObject>
+    <foreignObject x="630.5" y="61.2" width="255" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:16px;color:#C2410C;font-weight:700"><span><span data-tex="\textcolor{#C2410C}{W_1}"></span>: a matrix <span data-tex="m \times H_1"></span></span></div></foreignObject>
     <foreignObject x="590" y="100.5" width="56" height="29"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#5E5850;font-weight:400" data-tex="h_{1}"></div></foreignObject>
     <foreignObject x="646" y="100.5" width="56" height="29"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#5E5850;font-weight:400" data-tex="h_{2}"></div></foreignObject>
     <foreignObject x="702" y="100.5" width="56" height="29"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#5E5850;font-weight:400" data-tex="h_{3}"></div></foreignObject>
@@ -525,11 +485,11 @@
   </g>
   <g data-key="rowhl" data-only="1">
     <rect x="590" y="130" width="336" height="40" class="hlr"/>
-    <foreignObject x="573.5" y="346.5" width="369" height="29"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#C2410C;font-weight:700"><span>row <span data-tex="i"></span> — everything leaving <span data-tex="x_i"></span></span></div></foreignObject>
+    <foreignObject x="573.5" y="346.5" width="369" height="29"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#C2410C;font-weight:700"><span>row <span data-tex="i"></span>: everything leaving <span data-tex="x_i"></span></span></div></foreignObject>
   </g>
   <g data-key="colhl" data-only="1">
     <rect x="646" y="130" width="56" height="200" class="hlr"/>
-    <foreignObject x="578.5" y="346.5" width="359" height="29"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#C2410C;font-weight:700"><span>column <span data-tex="j"></span> — everything entering <span data-tex="h_j"></span></span></div></foreignObject>
+    <foreignObject x="578.5" y="346.5" width="359" height="29"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#C2410C;font-weight:700"><span>column <span data-tex="j"></span>: everything entering <span data-tex="h_j"></span></span></div></foreignObject>
   </g>
   <g data-key="dot" data-only="1">
     <foreignObject x="40" y="440" width="880" height="56">
@@ -564,7 +524,7 @@
     <foreignObject x="428" y="236.5" width="56" height="29"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:14px;color:#C2410C;font-weight:700" data-tex="+b"></div></foreignObject>
     <foreignObject x="428" y="326.5" width="56" height="29"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:14px;color:#C2410C;font-weight:700" data-tex="+b"></div></foreignObject>
   </g>
-  <text x="30" y="585" class="legend">blue — input · orange — weights and bias of layer 1 · green — layer output</text>
+  <text x="30" y="585" class="legend">blue: input · orange: weights and bias of layer 1 · green: layer output</text>
 </svg>
   </div>
   <div class="stage-bar">
@@ -585,22 +545,16 @@
     </div>
     <div class="step-panel" data-on="inp hid edges one grid cell" data-focus="one cell">
       <div class="step-kicker">Step 2 · parameter</div>
-      <h4>One connection — one weight — one cell</h4>
+      <h4>One connection, one weight, one cell</h4>
       <p>
-        The connection from <span class="math-inline" data-tex="x_{1}"></span> to <span class="math-inline" data-tex="h_{2}"></span> has its own weight
-        <span class="math-inline" data-tex="w^{(1)}_{12}"></span>: layer 1,
-        from input 1 to neuron 2. Let's put all the weights into a table so that the input number
-        is the row number and the neuron number is the column number. This weight
-        ends up in row 1, column 2.
+        The connection from <span class="math-inline" data-tex="x_{1}"></span> to <span class="math-inline" data-tex="h_{2}"></span> has its own weight <span class="math-inline" data-tex="w^{(1)}_{12}"></span>: layer 1, from input 1 to neuron 2. We put all the weights into a table so that the input number is the row number and the neuron number is the column number. This weight ends up in row 1, column 2.
       </p>
     </div>
     <div class="step-panel" data-on="inp hid edges row grid rowhl" data-focus="row rowhl">
       <div class="step-kicker">Step 3 · row</div>
       <h4>Everything leaving one input is a row of <span class="math-inline" data-tex="\textcolor{#EA580C}{W_1}"></span></h4>
       <p>
-        Take the weights that go from <span class="math-inline" data-tex="x_{1}"></span> to all neurons of the layer.
-        There are <span class="math-inline" data-tex="H_{1}"></span> of them, and they all sit in the first row of the matrix. This is not a layer yet,
-        only the contribution of one feature to all neurons at once.
+        Take the weights that go from <span class="math-inline" data-tex="x_{1}"></span> to all neurons of the layer. There are <span class="math-inline" data-tex="H_{1}"></span> of them, and they all sit in the first row of the matrix. This is the contribution of one feature to all neurons at once.
       </p>
     </div>
     <div class="step-panel" data-on="inp hid edges col grid colhl" data-focus="col colhl">
@@ -616,8 +570,7 @@
       <div class="step-kicker">Step 5 · operation</div>
       <h4>A neuron is the dot product of <span class="math-inline" data-tex="x"></span> with its column</h4>
       <p>
-        A neuron multiplies each input by the weight of its connection and adds everything up. That is exactly
-        the dot product of the row <span class="math-inline" data-tex="x"></span> with a column of <span class="math-inline" data-tex="\textcolor{#EA580C}{W_1}"></span>.
+        A neuron multiplies each input by the weight of its connection and adds everything up. This is the dot product of the row <span class="math-inline" data-tex="x"></span> with a column of <span class="math-inline" data-tex="\textcolor{#EA580C}{W_1}"></span>.
       </p>
       <div class="worked-example">
         <div class="worked-label">Worked example · three features of the apartment</div>
@@ -651,12 +604,9 @@
     </div>
     <div class="step-panel" data-on="inp hid edges grid mat fmat" data-focus="mat fmat">
       <div class="step-kicker">Step 6 · result</div>
-      <h4>All neurons at once — one multiplication <span class="math-inline" data-tex="x \cdot \textcolor{#EA580C}{W_1}"></span></h4>
+      <h4>All neurons at once: one multiplication <span class="math-inline" data-tex="x \cdot \textcolor{#EA580C}{W_1}"></span></h4>
       <p>
-        Each neuron is <span class="math-inline" data-tex="x"></span> times its own column. Doing this for all <span class="math-inline" data-tex="H_{1}"></span>
-        columns at once gives a row-by-matrix multiplication. The inner
-        sizes match (<span class="math-inline" data-tex="m"></span> and <span class="math-inline" data-tex="m"></span>), and what remains outside is a row <span class="math-inline" data-tex="1 \times H_{1}"></span> — one number
-        per neuron.
+        Each neuron multiplies <span class="math-inline" data-tex="x"></span> by its own column. Doing this for all <span class="math-inline" data-tex="H_{1}"></span> columns at once gives a row-by-matrix multiplication. The inner sizes match (<span class="math-inline" data-tex="m"></span> and <span class="math-inline" data-tex="m"></span>), and what remains outside is a row <span class="math-inline" data-tex="1 \times H_{1}"></span>, one number per neuron.
       </p>
       <div class="worked-example">
         <div class="worked-label">Worked example · 3 features, 4 neurons</div>
@@ -679,10 +629,7 @@
       <div class="step-kicker">Step 7 · parameter</div>
       <h4>Bias: every neuron has its own offset</h4>
       <p>
-        One more number is added to each neuron — the bias
-        <span class="math-inline" data-tex="b"></span>. All biases of the layer form a row <span class="math-inline" data-tex="\textcolor{#EA580C}{b_1}"></span> of the same
-        shape <span class="math-inline" data-tex="1 \times H_{1}"></span>. In total the layer has <span class="math-inline" data-tex="m \cdot H_1 + H_1"></span> parameters: with <span class="math-inline" data-tex="m = 3"></span> and <span class="math-inline" data-tex="H_1 = 4"></span>
-        that is <span class="math-inline" data-tex="12 + 4 = 16"></span>.
+        One more number is added to each neuron, the bias <span class="math-inline" data-tex="b"></span>. All biases of the layer form a row <span class="math-inline" data-tex="\textcolor{#EA580C}{b_1}"></span> of the same shape <span class="math-inline" data-tex="1 \times H_{1}"></span>. In total the layer has <span class="math-inline" data-tex="m \cdot H_1 + H_1"></span> parameters: with <span class="math-inline" data-tex="m = 3"></span> and <span class="math-inline" data-tex="H_1 = 4"></span> that is <span class="math-inline" data-tex="12 + 4 = 16"></span>.
       </p>
       <div class="worked-example">
         <div class="worked-label">Worked example · layer biases</div>
@@ -696,9 +643,7 @@
             <div class="math-display worked-math" data-tex="\mathbf h^{(1)} = [1.48,\ 1.26,\ 1.17,\ 1.80]"></div>
           </div>
         </div>
-        <p class="worked-reading"><strong>How to read it:</strong> the bias
-        does not depend on the apartment. It shifts the neuron's "zero point": even with
-        an all-zero input the neuron outputs its <span class="math-inline" data-tex="b"></span>.</p>
+        <p class="worked-reading"><strong>How to read it:</strong> the bias does not depend on the apartment. It shifts the neuron’s “zero point”: even with an all-zero input the neuron outputs its <span class="math-inline" data-tex="b"></span>.</p>
       </div>
     </div>
   </div>
@@ -706,9 +651,7 @@
 <p class="stage-hint">Focus the scene and use the ← → arrow keys to step through it.</p>
 
 <div class="callout">
-  <strong>Key idea of this part:</strong> a layer is an <span class="math-inline" data-tex="m \times H_{1}"></span> matrix whose rows are
-  inputs and whose columns are neurons. The whole layer is computed by one formula,
-  <span class="math-inline" data-tex="x \textcolor{#EA580C}{W_1} + \textcolor{#EA580C}{b_1}"></span>, which turns a row of length <span class="math-inline" data-tex="m"></span> into a row of length <span class="math-inline" data-tex="H_{1}"></span>.
+  <strong>Key point of this part:</strong> a layer is an <span class="math-inline" data-tex="m \times H_{1}"></span> matrix whose rows are inputs and whose columns are neurons. The whole layer is computed by one formula, <span class="math-inline" data-tex="x \textcolor{#EA580C}{W_1} + \textcolor{#EA580C}{b_1}"></span>, which turns a row of length <span class="math-inline" data-tex="m"></span> into a row of length <span class="math-inline" data-tex="H_{1}"></span>.
 </div>
 
 <hr>
@@ -725,19 +668,14 @@
 <div class="math-display" data-tex="y = \Big(\big((x \textcolor{#EA580C}{W_1} + \textcolor{#EA580C}{b_1})\, \textcolor{#8B5CF6}{W_2} + \textcolor{#8B5CF6}{b_2}\big)\, \textcolor{#0D9488}{W_3} + \textcolor{#0D9488}{b_3}\Big)\, \textcolor{#DB2777}{W_4} + \textcolor{#DB2777}{b_4}"></div>
 
 <p>
-  The sizes of the matrices are not arbitrary. How many rows <span class="math-inline" data-tex="\textcolor{#8B5CF6}{W_2}"></span> has is decided not by <span class="math-inline" data-tex="\textcolor{#8B5CF6}{W_2}"></span> but by the
-  previous layer: there are as many rows as neurons coming in. The number of columns is
-  the number of neurons in the new layer. The sizes match up like domino
-  tiles.
+  The sizes of the matrices are not arbitrary. The number of rows of <span class="math-inline" data-tex="\textcolor{#8B5CF6}{W_2}"></span> is set by the previous layer, not by <span class="math-inline" data-tex="\textcolor{#8B5CF6}{W_2}"></span> itself: there are as many rows as neurons coming in. The number of columns is the number of neurons in the new layer. The sizes match up like domino tiles.
 </p>
 
 <div class="callout-blue">
-  <strong>Why three hidden layers:</strong> the number is not special. There can be
-  any number of hidden layers; three is just enough to see the pattern
-  without drowning in indices.
+  <strong>Why three hidden layers:</strong> the number is not special. There can be any number of hidden layers; three is enough to see the pattern while the indices are still few.
 </div>
 
-<p>Let's see step by step how each shell is added.</p>
+<p>Let us see step by step how each shell is added.</p>
 
 <div class="stage" id="stageStack" tabindex="0">
   <div class="stage-figure">
@@ -952,7 +890,7 @@
     <foreignObject x="411.5" y="323.5" width="62" height="38"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:18px;color:#C30B0A;font-weight:700" data-tex="H_{2}"></div></foreignObject>
     <foreignObject x="486.5" y="323.5" width="62" height="38"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:18px;color:#C30B0A;font-weight:700" data-tex="H_{1}"></div></foreignObject>
     <line x1="387.0" y1="300" x2="403.0" y2="316" class="bad"/><line x1="403.0" y1="300" x2="387.0" y2="316" class="bad"/>
-    <foreignObject x="336" y="390.5" width="288" height="29"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#C30B0A;font-weight:700"><span><span data-tex="H_1 \ne H_2"></span> — cannot multiply</span></div></foreignObject>
+    <foreignObject x="336" y="390.5" width="288" height="29"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#C30B0A;font-weight:700"><span><span data-tex="H_1 \ne H_2"></span>: cannot multiply</span></div></foreignObject>
   </g>
   <g data-key="nums" data-only="1">
     <rect x="68" y="268" width="44" height="22" rx="11" fill="#FFFFFF" stroke="#5E5850"/>
@@ -966,7 +904,7 @@
     <rect x="848" y="268" width="44" height="22" rx="11" fill="#FFFFFF" stroke="#5E5850"/>
     <text x="870" y="284" class="num" text-anchor="middle">3</text>
   </g>
-  <text x="30" y="626" class="legend">blue — input · layers: orange — 1 · purple — 2 · teal — 3 · pink — 4 (output) · green — output · red — error</text>
+  <text x="30" y="626" class="legend">blue: input · layers: orange 1 · purple 2 · teal 3 · pink 4 (output) · green: output · red: error</text>
 </svg>
   </div>
   <div class="stage-bar">
@@ -988,11 +926,9 @@
     </div>
     <div class="step-panel" data-on="inp L1 L2" data-focus="L2">
       <div class="step-kicker">Step 2 · the second doll</div>
-      <h4>A layer's output is the next layer's input</h4>
+      <h4>A layer’s output is the next layer’s input</h4>
       <p>
-        The second layer receives <span class="math-inline" data-tex="\mathbf h^{(1)}"></span> of length <span class="math-inline" data-tex="H_{1}"></span>. So <span class="math-inline" data-tex="\textcolor{#8B5CF6}{W_2}"></span> has exactly <span class="math-inline" data-tex="H_{1}"></span> rows — one
-        for each neuron of the previous layer. It has <span class="math-inline" data-tex="H_{2}"></span> columns: the number of neurons
-        I choose for the second layer. Substituting <span class="math-inline" data-tex="\mathbf h^{(1)}"></span> reveals the second shell.
+        The second layer receives <span class="math-inline" data-tex="\mathbf h^{(1)}"></span> of length <span class="math-inline" data-tex="H_{1}"></span>. So <span class="math-inline" data-tex="\textcolor{#8B5CF6}{W_2}"></span> has exactly <span class="math-inline" data-tex="H_{1}"></span> rows, one for each neuron of the previous layer. It has <span class="math-inline" data-tex="H_{2}"></span> columns: the number of neurons I choose for the second layer. Substituting <span class="math-inline" data-tex="\mathbf h^{(1)}"></span> reveals the second shell.
       </p>
       <div class="math-display" data-tex="\mathbf h^{(2)} = \mathbf h^{(1)} \textcolor{#8B5CF6}{W_2} + \textcolor{#8B5CF6}{b_2} = (x \textcolor{#EA580C}{W_1} + \textcolor{#EA580C}{b_1})\, \textcolor{#8B5CF6}{W_2} + \textcolor{#8B5CF6}{b_2}"></div>
     </div>
@@ -1000,8 +936,7 @@
       <div class="step-kicker">Step 3 · the third doll</div>
       <h4>The same move once more</h4>
       <p>
-        The third layer works the same way: <span class="math-inline" data-tex="\textcolor{#0D9488}{W_3}"></span> has <span class="math-inline" data-tex="H_{2}"></span> rows and <span class="math-inline" data-tex="H_{3}"></span> columns. The new layer
-        knows nothing about <span class="math-inline" data-tex="x"></span> directly — it sees only the output of the previous layer.
+        The third layer works the same way: <span class="math-inline" data-tex="\textcolor{#0D9488}{W_3}"></span> has <span class="math-inline" data-tex="H_{2}"></span> rows and <span class="math-inline" data-tex="H_{3}"></span> columns. The new layer knows nothing about <span class="math-inline" data-tex="x"></span> directly, it sees only the output of the previous layer.
       </p>
       <div class="math-display" data-tex="\mathbf h^{(3)} = \big((x \textcolor{#EA580C}{W_1} + \textcolor{#EA580C}{b_1})\, \textcolor{#8B5CF6}{W_2} + \textcolor{#8B5CF6}{b_2}\big)\, \textcolor{#0D9488}{W_3} + \textcolor{#0D9488}{b_3}"></div>
     </div>
@@ -1009,31 +944,23 @@
       <div class="step-kicker">Step 4 · the outer doll</div>
       <h4>The output layer closes the doll</h4>
       <p>
-        The last matrix <span class="math-inline" data-tex="\textcolor{#DB2777}{W_4}"></span> turns <span class="math-inline" data-tex="H_{3}"></span> numbers into <span class="math-inline" data-tex="K"></span> — one per class.
-        Here the width is no longer my choice: the task has fixed it. The expanded formula
-        is the whole network.
+        The last matrix <span class="math-inline" data-tex="\textcolor{#DB2777}{W_4}"></span> turns <span class="math-inline" data-tex="H_{3}"></span> numbers into <span class="math-inline" data-tex="K"></span>, one per class. This width is set by the task, I do not choose it. The expanded formula describes the whole network.
       </p>
       <div class="math-display" data-tex="y = \Big(\big((x \textcolor{#EA580C}{W_1} + \textcolor{#EA580C}{b_1}) \textcolor{#8B5CF6}{W_2} + \textcolor{#8B5CF6}{b_2}\big) \textcolor{#0D9488}{W_3} + \textcolor{#0D9488}{b_3}\Big) \textcolor{#DB2777}{W_4} + \textcolor{#DB2777}{b_4}"></div>
     </div>
     <div class="step-panel" data-on="inp L1 L2 L3 L4 match" data-focus="match">
       <div class="step-kicker">Step 5 · rule</div>
-      <h4>Dominoes: neighbouring halves match</h4>
+      <h4>Dominoes: neighboring halves match</h4>
       <p>
-        The right half of each tile equals the left half of the next one: <span class="math-inline" data-tex="m"></span> and
-        <span class="math-inline" data-tex="m"></span>, <span class="math-inline" data-tex="H_{1}"></span> and <span class="math-inline" data-tex="H_{1}"></span>, <span class="math-inline" data-tex="H_{2}"></span> and <span class="math-inline" data-tex="H_{2}"></span>, <span class="math-inline" data-tex="H_{3}"></span> and <span class="math-inline" data-tex="H_{3}"></span>. These sizes "cancel", and only 1 and <span class="math-inline" data-tex="K"></span>
-        remain outside. That is why the network's answer is a <span class="math-inline" data-tex="1 \times K"></span> row, however
-        deep the doll is.
+        The right half of each tile equals the left half of the next one: <span class="math-inline" data-tex="m"></span> and <span class="math-inline" data-tex="m"></span>, <span class="math-inline" data-tex="H_{1}"></span> and <span class="math-inline" data-tex="H_{1}"></span>, <span class="math-inline" data-tex="H_{2}"></span> and <span class="math-inline" data-tex="H_{2}"></span>, <span class="math-inline" data-tex="H_{3}"></span> and <span class="math-inline" data-tex="H_{3}"></span>. These sizes “cancel”, and only 1 and <span class="math-inline" data-tex="K"></span> remain outside. That is why the network’s answer is always a <span class="math-inline" data-tex="1 \times K"></span> row, however deep the doll is.
       </p>
       <div class="math-display" data-tex="[1\times m]\,[m\times H_1]\,[H_1\times H_2]\,[H_2\times H_3]\,[H_3\times K] \to [1\times K]"></div>
     </div>
     <div class="step-panel" data-on="inp L1 L2 L3 L4 bad" data-focus="bad">
       <div class="step-kicker">Step 6 · what breaks</div>
-      <h4>Mixed up rows and columns — the dominoes fall apart</h4>
+      <h4>Rows and columns mixed up: the dominoes fall apart</h4>
       <p>
-        Suppose <span class="math-inline" data-tex="\textcolor{#8B5CF6}{W_2}"></span> was written with shape <span class="math-inline" data-tex="H_{2} \times H_{1}"></span>, "to × from". Then
-        <span class="math-inline" data-tex="H_{1}"></span> and <span class="math-inline" data-tex="H_{2}"></span> end up next to each other, and the product is undefined. This mistake happens
-        when two conventions are mixed: <span class="math-inline" data-tex="x W"></span> (row on the left) and <span class="math-inline" data-tex="W x"></span> (column on the right).
-        Pick one and stick to it throughout the network; this article uses <span class="math-inline" data-tex="x W"></span>.
+        Suppose <span class="math-inline" data-tex="\textcolor{#8B5CF6}{W_2}"></span> was written with shape <span class="math-inline" data-tex="H_{2} \times H_{1}"></span>, “to × from”. Then <span class="math-inline" data-tex="H_{1}"></span> and <span class="math-inline" data-tex="H_{2}"></span> end up next to each other, and the product is undefined. This mistake happens when two conventions are mixed: <span class="math-inline" data-tex="x W"></span> (row on the left) and <span class="math-inline" data-tex="W x"></span> (column on the right). Pick one and stick to it throughout the network; this article uses <span class="math-inline" data-tex="x W"></span>.
       </p>
       <div class="math-display" data-tex="[1\times H_1]\cdot[H_2\times H_1] \quad \text{undefined when } H_1 \ne H_2"></div>
     </div>
@@ -1091,27 +1018,20 @@
 </table>
 
 <div class="callout">
-  <strong>Key idea of this part:</strong> a network is a set of layers of the form
-  <span class="math-inline" data-tex="(\cdot)\, W + b"></span> nested inside one another. The number of rows of each matrix is set by the previous layer,
-  the number of columns by the next one, so the sizes match like dominoes, and what comes out
-  is a <span class="math-inline" data-tex="1 \times K"></span> row.
+  <strong>Key point of this part:</strong> a network is a set of layers of the form <span class="math-inline" data-tex="(\cdot)\, W + b"></span> nested inside one another. The number of rows of each matrix is set by the previous layer, the number of columns by the next one, so the sizes match like dominoes, and what comes out is a <span class="math-inline" data-tex="1 \times K"></span> row.
 </div>
 
 <hr>
 
-<h2 id="part-4">Part 4. Without activations the doll is empty</h2>
+<h2 id="part-4">Part 4. Without activations the layers collapse into one</h2>
 
 <p>
-  The doll from Part 3 has an unpleasant property. Each shell is a
-  multiplication by a matrix plus a vector, that is, a <strong>linear</strong>
-  (strictly speaking, affine) transformation. And a composition of linear transformations
-  is linear too. So no matter how many layers I nest inside each other, they can
-  be "glued" into one in advance.
+  The doll from Part 3 has a flaw. Each shell multiplies by a matrix and adds a vector, that is, it performs a <strong>linear</strong> (strictly speaking, affine) transformation. And a composition of linear transformations is linear too. So no matter how many layers I nest inside each other, they can be “glued” into one in advance.
 </p>
 
 <div class="math-display" data-tex="x \textcolor{#EA580C}{W_1} \textcolor{#8B5CF6}{W_2} \textcolor{#0D9488}{W_3} \textcolor{#DB2777}{W_4} = x\,W_{\text{eff}}, \qquad [3\times 4][4\times 5][5\times 4][4\times 3] = [3\times 3]"></div>
 
-<p>Let's check this on the same numbers as in Part 3.</p>
+<p>Let us check this on the same numbers as in Part 3.</p>
 
 <div class="stage" id="stageCollapse" tabindex="0">
   <div class="stage-figure">
@@ -1199,7 +1119,7 @@
     <rect x="40" y="532" width="880" height="36" rx="6" class="br"/>
     <text x="480" y="555" class="capR" text-anchor="middle">biases collapse too: 4 linear layers = 1 linear layer. Depth added nothing</text>
   </g>
-  <text x="30" y="590" class="legend">blue — input · layers: orange — 1 · purple — 2 · teal — 3 · pink — 4 (output) · green — output · red — problem</text>
+  <text x="30" y="590" class="legend">blue: input · layers: orange 1 · purple 2 · teal 3 · pink 4 (output) · green: output · red: problem</text>
 </svg>
   </div>
   <div class="stage-bar">
@@ -1212,7 +1132,7 @@
     <div class="step-panel" data-on="nest" data-focus="nest">
       <div class="step-kicker">Step 1 · what we have</div>
       <h4>A doll made of multiplications only</h4>
-      <p>I will drop the biases for now to make the main point visible. Without them the whole network is <span class="math-inline" data-tex="x"></span> multiplied by four matrices in turn. Each shell is one multiplication.</p>
+      <p>I will drop the biases for now to keep the formulas short. Without them the whole network is <span class="math-inline" data-tex="x"></span> multiplied by four matrices in turn. Each shell is one multiplication.</p>
       <div class="math-display" data-tex="y = \big(((x \textcolor{#EA580C}{W_1})\, \textcolor{#8B5CF6}{W_2})\, \textcolor{#0D9488}{W_3}\big)\, \textcolor{#DB2777}{W_4}"></div>
     </div>
     <div class="step-panel" data-on="nest chain" data-focus="chain">
@@ -1243,7 +1163,7 @@
     <div class="step-panel" data-on="nest chain merge cmp" data-focus="cmp">
       <div class="step-kicker">Step 4 · check</div>
       <h4>Four layers and one layer give the same result</h4>
-      <p>Let's run our apartment two ways: through all four layers, as in Part 3, and through the single matrix <span class="math-inline" data-tex="W_{\text{eff}}"></span> with the folded bias <span class="math-inline" data-tex="b_{\text{eff}}"></span>. The answers match to the last digit.</p>
+      <p>Let us run our apartment two ways: through all four layers, as in Part 3, and through the single matrix <span class="math-inline" data-tex="W_{\text{eff}}"></span> with the folded bias <span class="math-inline" data-tex="b_{\text{eff}}"></span>. The answers match to the last digit.</p>
       <div class="worked-example">
         <div class="worked-label">Worked example · the same apartment</div>
         <div class="worked-grid">
@@ -1261,8 +1181,8 @@
     </div>
     <div class="step-panel" data-on="nest chain merge cmp red" data-focus="red">
       <div class="step-kicker">Step 5 · what breaks</div>
-      <h4>Depth without activations is an empty doll</h4>
-      <p>With biases it is the same: substituting one into another again gives the form <span class="math-inline" data-tex="x W + b"></span>. However many layers you nest, from the outside it is one linear layer. There is nothing inside the doll except a single doll.</p>
+      <h4>Depth without activations adds nothing</h4>
+      <p>With biases it is the same: substituting one into another again gives the form <span class="math-inline" data-tex="x W + b"></span>. However many layers you nest, from the outside it is one linear layer.</p>
       <div class="math-display" data-tex="b_{\text{eff}} = \big((\textcolor{#EA580C}{b_1} \textcolor{#8B5CF6}{W_2} + \textcolor{#8B5CF6}{b_2}) \textcolor{#0D9488}{W_3} + \textcolor{#0D9488}{b_3}\big) \textcolor{#DB2777}{W_4} + \textcolor{#DB2777}{b_4}"></div>
     </div>
   </div>
@@ -1270,16 +1190,11 @@
 <p class="stage-hint">Focus the scene and use the ← → arrow keys to step through it.</p>
 
 <div class="callout-red">
-  <strong>Why this matters:</strong> a single linear layer can separate classes
-  only with straight lines (hyperplanes). If the data cannot be separated that way, no number
-  of linear layers will help — they still collapse into one.
+  <strong>Why this matters:</strong> a single linear layer can separate classes only with straight lines (hyperplanes). If the data cannot be separated that way, no number of linear layers will help: they still collapse into one.
 </div>
 
 <div class="callout">
-  <strong>Key idea of this part:</strong> without a nonlinearity between the layers the whole
-  doll collapses into one matrix <span class="math-inline" data-tex="W_{\text{eff}}"></span> and one bias <span class="math-inline" data-tex="b_{\text{eff}}"></span>. Depth
-  appears only when something that cannot be multiplied out in advance stands between the
-  multiplications.
+  <strong>Key point of this part:</strong> without a nonlinearity between the layers the whole doll collapses into one matrix <span class="math-inline" data-tex="W_{\text{eff}}"></span> and one bias <span class="math-inline" data-tex="b_{\text{eff}}"></span>. Depth starts to work when a function stands between the multiplications and the matrices can no longer be multiplied in advance.
 </div>
 
 <hr>
@@ -1287,17 +1202,13 @@
 <h2 id="part-5">Part 5. Activation: what cannot be multiplied out in advance</h2>
 
 <p>
-  To keep the doll from collapsing, an <strong>activation function</strong>
-  <span class="math-inline" data-tex="\sigma"></span> is placed after each hidden layer — a nonlinear function applied
-  to each number of the row separately. The shell becomes:
+  To keep the doll from collapsing, an <strong>activation function</strong> <span class="math-inline" data-tex="\sigma"></span> is placed after each hidden layer. It is a nonlinear function applied to each number of the row separately. The shell becomes:
 </p>
 
 <div class="math-display" data-tex="\mathbf h^{(k)} = \sigma\big(\mathbf h^{(k-1)} W_k + b_k\big), \qquad \mathbf h^{(0)} = x"></div>
 
 <p>
-  At the output, <strong>softmax</strong> is used instead of ReLU: it turns <span class="math-inline" data-tex="K"></span> scores into
-  <span class="math-inline" data-tex="K"></span> probabilities. And to compare the probabilities with the correct answer <span class="math-inline" data-tex="t"></span>, we need a
-  <strong>loss</strong> — a single number that shows how wrong the network is.
+  At the output, <strong>softmax</strong> is used instead of ReLU: it turns <span class="math-inline" data-tex="K"></span> scores into <span class="math-inline" data-tex="K"></span> probabilities. And to compare the probabilities with the correct answer <span class="math-inline" data-tex="t"></span>, we need a <strong>loss function</strong>: a single number that shows how wrong the network is.
 </p>
 
 <div class="callout-blue">
@@ -1306,7 +1217,7 @@
   nonlinearity but no parameters.
 </div>
 
-<p>Let's go step by step.</p>
+<p>Let us go step by step.</p>
 
 <div class="stage" id="stageAct" tabindex="0">
   <div class="stage-figure">
@@ -1420,7 +1331,7 @@
     <rect x="600" y="587.2" width="44" height="42.8" class="bg"/><text x="622" y="581.2" class="v" text-anchor="middle">0.2853</text>
     <text x="622" y="664" class="cap" text-anchor="middle">low</text>
     <line x1="336" y1="590" x2="424" y2="590" class="eY" marker-end="url(#ac-aY)"/><text x="380" y="580" class="capY" text-anchor="middle">softmax</text>
-    <foreignObject x="131.5" y="510.5" width="137" height="29"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#5E5850;font-weight:400"><span><span data-tex="y"></span> — scores</span></div></foreignObject><foreignObject x="426" y="510.5" width="278" height="29"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#5E5850;font-weight:400"><span><span data-tex="p"></span> — probabilities, sum 1</span></div></foreignObject>
+    <foreignObject x="131.5" y="510.5" width="137" height="29"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#5E5850;font-weight:400"><span><span data-tex="y"></span>: scores</span></div></foreignObject><foreignObject x="426" y="510.5" width="278" height="29"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#5E5850;font-weight:400"><span><span data-tex="p"></span>: probabilities, sum 1</span></div></foreignObject>
   </g>
   <g data-key="loss">
     <foreignObject x="706.5" y="510.5" width="217" height="29"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#5E5850;font-weight:400"><span>correct answer <span data-tex="t"></span></span></div></foreignObject>
@@ -1430,7 +1341,7 @@
     <foreignObject x="726.5" y="602.5" width="177" height="29"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#C30B0A;font-weight:700" data-tex="L = -\ln 0.2940"></div></foreignObject><text x="815" y="642" class="capR" text-anchor="middle">= 1.2241</text>
     <path d="M 552 566 Q 650 510 742 570" class="eR dash" marker-end="url(#ac-aR)"/>
   </g>
-  <text x="30" y="688" class="legend">blue — input · yellow — operation · shell color — layer number · green — result · red — clipped values and error</text>
+  <text x="30" y="688" class="legend">blue: input · yellow: operation · shell color: layer number · green: result · red: clipped values and error</text>
 </svg>
   </div>
   <div class="stage-bar">
@@ -1442,7 +1353,7 @@
   <div class="stage-notes">
     <div class="step-panel" data-on="relu" data-focus="relu">
       <div class="step-kicker">Step 1 · operation</div>
-      <h4>ReLU: negatives become zero</h4>
+      <h4>ReLU turns negatives into zero</h4>
       <p>The simplest nonlinearity is ReLU. It passes positive numbers through unchanged and replaces negative ones with zero. It is applied to each number of the row separately.</p>
       <div class="math-display" data-tex="\sigma(z) = \max(0,\ z)"></div>
     </div>
@@ -1462,7 +1373,7 @@
             <div class="math-display worked-math" data-tex="\mathbf h^{(3)} = [0.5876,\ 0,\ 0.118,\ 0.0878]"></div>
           </div>
         </div>
-        <p class="worked-reading"><strong>How to read it:</strong> on the first two layers all numbers of this apartment are positive, so ReLU changes nothing there. For another apartment the zeros land in other places — and that is why the network stops being a single matrix.</p>
+        <p class="worked-reading"><strong>How to read it:</strong> on the first two layers all numbers of this apartment are positive, so ReLU changes nothing there. For another apartment the zeros land in other places, so a single matrix can no longer replace the network.</p>
       </div>
     </div>
     <div class="step-panel" data-on="relu l3 block" data-focus="block">
@@ -1473,14 +1384,14 @@
     </div>
     <div class="step-panel" data-on="relu l3 block shells" data-focus="shells">
       <div class="step-kicker">Step 4 · structure</div>
-      <h4>A real nesting doll</h4>
-      <p>Each hidden shell is now "multiply, add, pass through <span class="math-inline" data-tex="\sigma"></span>". The outer shell has no ReLU: the output needs scores of any sign.</p>
+      <h4>A nesting doll with activations</h4>
+      <p>Each hidden shell now does three things: “multiply, add, pass through <span class="math-inline" data-tex="\sigma"></span>”. The outer shell has no ReLU: the output needs scores of any sign.</p>
       <div class="math-display" data-tex="y = \sigma\Big(\sigma\big(\sigma(x \textcolor{#EA580C}{W_1} + \textcolor{#EA580C}{b_1})\, \textcolor{#8B5CF6}{W_2} + \textcolor{#8B5CF6}{b_2}\big)\, \textcolor{#0D9488}{W_3} + \textcolor{#0D9488}{b_3}\Big)\, \textcolor{#DB2777}{W_4} + \textcolor{#DB2777}{b_4}"></div>
     </div>
     <div class="step-panel" data-on="relu l3 block shells soft" data-focus="soft">
       <div class="step-kicker">Step 5 · result</div>
       <h4>Softmax turns scores into probabilities</h4>
-      <p>The scores <span class="math-inline" data-tex="y"></span> can be anything, including negative. Softmax takes the exponent of each and divides by the sum, which gives positive numbers that add up to 1.</p>
+      <p>The scores <span class="math-inline" data-tex="y"></span> can be anything, including negative. Softmax takes the exponential of each and divides by the sum, which gives positive numbers that add up to 1.</p>
       <div class="worked-example">
         <div class="worked-label">Worked example · the same apartment</div>
         <div class="worked-grid">
@@ -1493,13 +1404,13 @@
             <div class="math-display worked-math" data-tex="\begin{gathered}p_k = \frac{e^{y_k}}{\sum_j e^{y_j}} \\ p = [0.4207,\ 0.2940,\ 0.2853]\end{gathered}"></div>
           </div>
         </div>
-        <p class="worked-reading"><strong>How to read it:</strong> the scores differ from Part 3 because of ReLU on the third layer. The network still believes most in high: the weights are not trained yet.</p>
+        <p class="worked-reading"><strong>How to read it:</strong> the scores differ from Part 3 because ReLU zeroed out one number on the third layer. The network still believes most in high: the weights are not trained yet.</p>
       </div>
     </div>
     <div class="step-panel" data-on="relu l3 block shells soft loss" data-focus="loss">
       <div class="step-kicker">Step 6 · error</div>
       <h4>Loss: how wrong the network is</h4>
-      <p>The correct answer is medium. Cross-entropy looks only at the probability of the correct class: the closer it is to 1, the smaller the loss. This is the number the backward pass will reduce.</p>
+      <p>The correct answer is medium. Cross-entropy looks only at the probability of the correct class: the closer it is to 1, the smaller the loss. This is the number that training will reduce.</p>
       <div class="math-display" data-tex="L = -\sum_k t_k \ln p_k = -\ln p_{\text{medium}} = -\ln 0.2940 = 1.2241"></div>
     </div>
   </div>
@@ -1507,10 +1418,7 @@
 <p class="stage-hint">Focus the scene and use the ← → arrow keys to step through it.</p>
 
 <div class="callout">
-  <strong>Key idea of this part:</strong> the activation between layers is what
-  keeps the doll from collapsing into a single matrix. Each hidden shell is <span class="math-inline" data-tex="\sigma(\cdot\, W + b)"></span>,
-  the outer one is <span class="math-inline" data-tex="\cdot\, W + b"></span>, and softmax and the loss turn the output into probabilities and one
-  error number.
+  <strong>Key point of this part:</strong> the activation between layers keeps the doll from collapsing into a single matrix. Each hidden shell is <span class="math-inline" data-tex="\sigma(\cdot\, W + b)"></span>, the outer one is <span class="math-inline" data-tex="\cdot\, W + b"></span>, and softmax and the loss turn the output into probabilities and one error number.
 </div>
 
 <hr>
@@ -1573,13 +1481,13 @@
   </g>
   <g data-key="x1">
     <foreignObject x="89" y="60.5" width="46" height="29"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#2A5E9B;font-weight:700" data-tex="X"></div></foreignObject>
-    <text x="30" y="162" class="cap">apt 1</text>
+    <text x="30" y="162" class="cap">#1</text>
     <rect x="64" y="140" width="48" height="34" class="bx"/><text x="88.0" y="162" class="v" text-anchor="middle">54</text>
     <rect x="112" y="140" width="48" height="34" class="bx"/><text x="136.0" y="162" class="v" text-anchor="middle">2</text>
     <rect x="160" y="140" width="48" height="34" class="bx"/><text x="184.0" y="162" class="v" text-anchor="middle">7</text>
   </g>
   <g data-key="x2">
-    <text x="30" y="196" class="cap">apt 2</text>
+    <text x="30" y="196" class="cap">#2</text>
     <rect x="64" y="174" width="48" height="34" class="bx"/><text x="88.0" y="196" class="v" text-anchor="middle">38</text>
     <rect x="112" y="174" width="48" height="34" class="bx"/><text x="136.0" y="196" class="v" text-anchor="middle">1</text>
     <rect x="160" y="174" width="48" height="34" class="bx"/><text x="184.0" y="196" class="v" text-anchor="middle">2</text>
@@ -1623,7 +1531,7 @@
     <foreignObject x="264" y="262.5" width="96" height="29"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#C2410C;font-weight:700" data-tex="m \times  H_{1}"></div></foreignObject>
     <foreignObject x="492" y="262.5" width="96" height="29"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#C2410C;font-weight:700" data-tex="1 \times  H_{1}"></div></foreignObject>
     <foreignObject x="720" y="262.5" width="96" height="29"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#5A8C1C;font-weight:700" data-tex="B \times  H_{1}"></div></foreignObject>
-    <foreignObject x="265.5" y="286.5" width="429" height="29"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#5E5850;font-weight:400"><span><span data-tex="B"></span> — number of objects in the batch, here <span data-tex="B = 2"></span></span></div></foreignObject>
+    <foreignObject x="265.5" y="286.5" width="429" height="29"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#5E5850;font-weight:400"><span><span data-tex="B"></span>: number of objects in the batch, here <span data-tex="B = 2"></span></span></div></foreignObject>
   </g>
   <g data-key="chain">
     <text x="30" y="352" class="hdr">THE WHOLE DOLL WITH A BATCH</text>
@@ -1639,7 +1547,7 @@
     <foreignObject x="225" y="430.5" width="510" height="29"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#5A8C1C;font-weight:700"><span>still 80 parameters: the weights do not depend on <span data-tex="B"></span></span></div></foreignObject>
     <text x="480" y="474" class="cap" text-anchor="middle">softmax and ReLU are applied to each row separately</text>
   </g>
-  <text x="30" y="508" class="legend">blue — objects · layers: orange — 1 · purple — 2 · teal — 3 · pink — 4 (output) · green — output</text>
+  <text x="30" y="508" class="legend">blue: objects · layers: orange 1 · purple 2 · teal 3 · pink 4 (output) · green: output</text>
 </svg>
   </div>
   <div class="stage-bar">
@@ -1651,12 +1559,12 @@
   <div class="stage-notes">
     <div class="step-panel" data-on="w x1 b h1r" data-focus="x1 h1r">
       <div class="step-kicker">Step 1 · data</div>
-      <h4>One apartment — one row</h4>
-      <p>Let's start with what we already had: the row <span class="math-inline" data-tex="x"></span> of the first apartment is multiplied by <span class="math-inline" data-tex="\textcolor{#EA580C}{W_1}"></span>, <span class="math-inline" data-tex="\textcolor{#EA580C}{b_1}"></span> is added, and we get the row <span class="math-inline" data-tex="\mathbf h^{(1)}"></span> of four numbers.</p>
+      <h4>One apartment, one row</h4>
+      <p>We start with what we already had: the row <span class="math-inline" data-tex="x"></span> of the first apartment is multiplied by <span class="math-inline" data-tex="\textcolor{#EA580C}{W_1}"></span>, <span class="math-inline" data-tex="\textcolor{#EA580C}{b_1}"></span> is added, and we get the row <span class="math-inline" data-tex="\mathbf h^{(1)}"></span> of four numbers.</p>
     </div>
     <div class="step-panel" data-on="w x1 x2 b h1r" data-focus="x2">
       <div class="step-kicker">Step 2 · data</div>
-      <h4>A second apartment — a second row</h4>
+      <h4>The second apartment becomes the second row</h4>
       <p>Add a second apartment: 38 m², 1 room, 2nd floor. It goes into the table as a row under the first one. This is how <span class="math-inline" data-tex="x"></span> turns into a matrix <span class="math-inline" data-tex="X"></span> of shape <span class="math-inline" data-tex="B \times m"></span>, where <span class="math-inline" data-tex="B"></span> is the number of apartments in the batch.</p>
       <div class="math-display" data-tex="X = \begin{bmatrix}54 &amp; 2 &amp; 7\\ 38 &amp; 1 &amp; 2\end{bmatrix} \in \mathbb{R}^{2\times 3}"></div>
     </div>
@@ -1676,7 +1584,7 @@
             <div class="math-display worked-math" data-tex="\mathbf h^{(1)}_2 = [1.16,\ 0.12,\ 0.84,\ 0.20]"></div>
           </div>
         </div>
-        <p class="worked-reading"><strong>How to read it:</strong> the first row of <span class="math-inline" data-tex="\mathbf H^{(1)}"></span> is unchanged — [1.48, 1.26, 1.17, 1.80]. Adding the second apartment did not change it.</p>
+        <p class="worked-reading"><strong>How to read it:</strong> the first row of <span class="math-inline" data-tex="\mathbf H^{(1)}"></span> is unchanged: [1.48, 1.26, 1.17, 1.80]. Adding the second apartment did not affect it.</p>
       </div>
     </div>
     <div class="step-panel" data-on="w x1 x2 b h1r h2r shape" data-focus="shape">
@@ -1694,7 +1602,7 @@
     <div class="step-panel" data-on="w x1 x2 b h1r h2r shape chain" data-focus="chain">
       <div class="step-kicker">Step 6 · the whole network</div>
       <h4>The batch goes through the whole doll</h4>
-      <p>All the formulas of Parts 3–5 stay the same, only the rows become matrices with <span class="math-inline" data-tex="B"></span> rows. The number of parameters does not depend on <span class="math-inline" data-tex="B"></span>: the same 80 weights process one apartment or a thousand.</p>
+      <p>All the formulas of Parts 3–5 stay the same, only the rows become matrices with <span class="math-inline" data-tex="B"></span> rows. The number of parameters does not depend on <span class="math-inline" data-tex="B"></span>: the same 80 parameters process one apartment or a thousand.</p>
       <div class="worked-example">
         <div class="worked-label">Worked example · both apartments</div>
         <div class="worked-grid">
@@ -1707,7 +1615,7 @@
             <div class="math-display worked-math" data-tex="P = \begin{bmatrix}0.4207 &amp; 0.2940 &amp; 0.2853\\ 0.3997 &amp; 0.3184 &amp; 0.2818\end{bmatrix}"></div>
           </div>
         </div>
-        <p class="worked-reading"><strong>How to read it:</strong> the first row of <span class="math-inline" data-tex="P"></span> is the same as in Part 5. The network assigns the second apartment to high as well — the weights are not trained yet.</p>
+        <p class="worked-reading"><strong>How to read it:</strong> the first row of <span class="math-inline" data-tex="P"></span> is the same as in Part 5. The network assigns the second apartment to high as well: the weights are not trained yet.</p>
       </div>
     </div>
   </div>
@@ -1721,10 +1629,7 @@
 </div>
 
 <div class="callout">
-  <strong>Key idea of this part:</strong> a batch is the same rows stacked into a
-  matrix. Each row passes through the same weights independently of the
-  others, shapes change from <span class="math-inline" data-tex="1 \times H_k"></span> to <span class="math-inline" data-tex="B \times H_k"></span>, and the number of parameters stays
-  the same.
+  <strong>Key point of this part:</strong> a batch is the same rows stacked into a matrix. Each row passes through the same weights independently of the others, shapes change from <span class="math-inline" data-tex="1 \times H_k"></span> to <span class="math-inline" data-tex="B \times H_k"></span>, and the number of parameters stays the same.
 </div>
 
 <hr>
@@ -1747,7 +1652,7 @@
   differences for each of the 64 weights). The largest discrepancy is <span class="math-inline" data-tex="2\cdot 10^{-10}"></span>.
 </div>
 
-<p>Let's open the doll step by step.</p>
+<p>Let us open the doll step by step.</p>
 
 <div class="stage" id="stageBack" tabindex="0">
   <div class="stage-figure">
@@ -1856,7 +1761,7 @@
     <foreignObject x="60" y="456" width="840" height="44"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-lg svg-math-center" data-tex="W_k \leftarrow W_k - \eta\,\frac{\partial L}{\partial W_k}"></div></foreignObject>
     <foreignObject x="84" y="510.5" width="792" height="29"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#5E5850;font-weight:400"><span>with a batch <span data-tex="\mathbf h^{\top}\delta"></span> sums the contributions of all <span data-tex="B"></span> rows: the gradient has the same shape as <span data-tex="W"></span></span></div></foreignObject>
   </g>
-  <text x="30" y="588" class="legend">blue — forward pass · color — layer number · red — gradient and loss · dashed — opened shell</text>
+  <text x="30" y="588" class="legend">blue: forward pass · color: layer number · red: gradient and loss · dashed: opened shell</text>
 </svg>
   </div>
   <div class="stage-bar">
@@ -1869,12 +1774,12 @@
     <div class="step-panel" data-on="fwd" data-focus="fwd">
       <div class="step-kicker">Step 1 · what is given</div>
       <h4>We differentiate the loss, not the output</h4>
-      <p>The forward pass assembled the doll and produced the loss <span class="math-inline" data-tex="L = 1.2241"></span>. The goal of training is to find out how <span class="math-inline" data-tex="L"></span> changes with each weight, that is, to find <span class="math-inline" data-tex="\partial L/\partial W_{k}"></span> for every <span class="math-inline" data-tex="k"></span>. It is <span class="math-inline" data-tex="L"></span> that has to be differentiated: the output <span class="math-inline" data-tex="y"></span> has no "right direction" of its own, it appears only in comparison with the answer.</p>
+      <p>The forward pass assembled the doll and produced the loss <span class="math-inline" data-tex="L = 1.2241"></span>. To train the network we need to find out how <span class="math-inline" data-tex="L"></span> changes with each weight, that is, to find <span class="math-inline" data-tex="\partial L/\partial W_{k}"></span> for every <span class="math-inline" data-tex="k"></span>. It is <span class="math-inline" data-tex="L"></span> that has to be differentiated: the output <span class="math-inline" data-tex="y"></span> has no “right direction” of its own, it appears only in comparison with the answer.</p>
     </div>
     <div class="step-panel" data-on="fwd d4" data-focus="d4">
       <div class="step-kicker">Step 2 · gradient</div>
       <h4>The outer shell: <span class="math-inline" data-tex="\delta_4 = p - t"></span></h4>
-      <p>We start with the outermost shell. Let <span class="math-inline" data-tex="\delta_k = \partial L/\partial z_k"></span> be the gradient with respect to the row of layer <span class="math-inline" data-tex="k"></span> before the activation. For softmax combined with cross-entropy it turns out remarkably simple: the probabilities minus the correct answer.</p>
+      <p>We start with the outermost shell. Let <span class="math-inline" data-tex="\delta_k = \partial L/\partial z_k"></span> be the gradient with respect to the row of layer <span class="math-inline" data-tex="k"></span> before the activation. For softmax combined with cross-entropy the formula is short: the probabilities minus the correct answer.</p>
       <div class="worked-example">
         <div class="worked-label">Worked example · the same apartment</div>
         <div class="worked-grid">
@@ -1892,7 +1797,7 @@
     </div>
     <div class="step-panel" data-on="fwd d4 g4" data-focus="g4">
       <div class="step-kicker">Step 3 · weights</div>
-      <h4>The gradient for <span class="math-inline" data-tex="\textcolor{#DB2777}{W_4}"></span> is the layer's input times its <span class="math-inline" data-tex="\delta"></span></h4>
+      <h4>The gradient for <span class="math-inline" data-tex="\textcolor{#DB2777}{W_4}"></span> is the layer’s input times its <span class="math-inline" data-tex="\delta"></span></h4>
       <p>The weight <span class="math-inline" data-tex="\textcolor{#DB2777}{W_4}[i, j]"></span> multiplied <span class="math-inline" data-tex="h^{(3)}_i"></span> and went into score <span class="math-inline" data-tex="j"></span>. So its gradient is the product of what came in at the input and what came back from behind. For the whole matrix this is an outer product, and its shape matches <span class="math-inline" data-tex="\textcolor{#DB2777}{W_4}"></span>.</p>
       <div class="math-display" data-tex="\frac{\partial L}{\partial \textcolor{#DB2777}{W_4}} = \mathbf h^{(3)\top}\,\delta_4 \quad [4\times 1]\cdot[1\times 3] = [4\times 3]"></div>
       <div class="worked-example">
@@ -1907,7 +1812,7 @@
             <div class="math-display worked-math" data-tex="\frac{\partial L}{\partial \textcolor{#DB2777}{W_4}}[2,:] = [0,\ 0,\ 0]"></div>
           </div>
         </div>
-        <p class="worked-reading"><strong>How to read it:</strong> ReLU zeroed out the second neuron of the third layer. Since it passed nothing forward, its outgoing weights did not affect the loss — and their gradient is zero.</p>
+        <p class="worked-reading"><strong>How to read it:</strong> ReLU zeroed out the second neuron of the third layer. Since it passed nothing forward, its outgoing weights did not affect the loss, and their gradient is zero.</p>
       </div>
     </div>
     <div class="step-panel" data-on="fwd d4 g4 d3" data-focus="d3">
@@ -1933,7 +1838,7 @@
     <div class="step-panel" data-on="fwd d4 g4 d3 g3" data-focus="g3">
       <div class="step-kicker">Step 5 · weights</div>
       <h4>The gradient for <span class="math-inline" data-tex="\textcolor{#0D9488}{W_3}"></span> and a dead column</h4>
-      <p>Same pattern: the layer's input times its <span class="math-inline" data-tex="\delta"></span>. The shape is <span class="math-inline" data-tex="5 \times 4"></span>, like <span class="math-inline" data-tex="\textcolor{#0D9488}{W_3}"></span>.</p>
+      <p>Same pattern: the layer’s input times its <span class="math-inline" data-tex="\delta"></span>. The shape is <span class="math-inline" data-tex="5 \times 4"></span>, like <span class="math-inline" data-tex="\textcolor{#0D9488}{W_3}"></span>.</p>
       <div class="math-display" data-tex="\frac{\partial L}{\partial \textcolor{#0D9488}{W_3}} = \mathbf h^{(2)\top}\,\delta_3 \quad [5\times 1]\cdot[1\times 4] = [5\times 4]"></div>
       <div class="worked-example">
         <div class="worked-label">Worked example · the first row of the gradient</div>
@@ -1974,13 +1879,13 @@
             <div class="worked-trace-note">27 times larger than row 2</div>
           </div>
         </div>
-        <p class="worked-reading"><strong>How to read it:</strong> the first row of <span class="math-inline" data-tex="\partial L/\partial \textcolor{#EA580C}{W_1}"></span> is huge because <span class="math-inline" data-tex="x_1 = 54"></span> is the area. The gradient for a weight is proportional to its input, which is why features are brought to a common scale before training.</p>
+        <p class="worked-reading"><strong>How to read it:</strong> the numbers in the first row of <span class="math-inline" data-tex="\partial L/\partial \textcolor{#EA580C}{W_1}"></span> are large because <span class="math-inline" data-tex="x_1 = 54"></span> is the area. The gradient for a weight is proportional to its input, which is why features are brought to a common scale before training.</p>
       </div>
     </div>
     <div class="step-panel" data-on="fwd d4 g4 d3 g3 rest chain" data-focus="chain">
       <div class="step-kicker">Step 7 · rule</div>
-      <h4>The chain runs through <span class="math-inline" data-tex="\mathbf h"></span>, not through neighbouring <span class="math-inline" data-tex="W"></span></h4>
-      <p>A common mistake is to run the chain rule from weight to weight. But <span class="math-inline" data-tex="\textcolor{#0D9488}{W_3}"></span> does not depend on <span class="math-inline" data-tex="\textcolor{#EA580C}{W_1}"></span>: layers are connected only through the rows <span class="math-inline" data-tex="\mathbf h"></span>. The correct chain passes through all shells from the outside in and turns towards <span class="math-inline" data-tex="\textcolor{#EA580C}{W_1}"></span> only at the very end.</p>
+      <h4>The chain runs through <span class="math-inline" data-tex="\mathbf h"></span>, not through neighboring <span class="math-inline" data-tex="W"></span></h4>
+      <p>A common mistake is to run the chain rule from weight to weight. But <span class="math-inline" data-tex="\textcolor{#0D9488}{W_3}"></span> does not depend on <span class="math-inline" data-tex="\textcolor{#EA580C}{W_1}"></span>: layers are connected only through the rows <span class="math-inline" data-tex="\mathbf h"></span>. The correct chain passes through all shells from the outside in and turns toward <span class="math-inline" data-tex="\textcolor{#EA580C}{W_1}"></span> only at the very end.</p>
     </div>
     <div class="step-panel" data-on="fwd d4 g4 d3 g3 rest upd" data-focus="upd">
       <div class="step-kicker">Step 8 · training</div>
@@ -1993,26 +1898,20 @@
 <p class="stage-hint">Focus the scene and use the ← → arrow keys to step through it.</p>
 
 <div class="callout-yellow">
-  <strong>Pitfall:</strong> the huge first row of <span class="math-inline" data-tex="\partial L/\partial \textcolor{#EA580C}{W_1}"></span> is not a computational
-  error: it comes from the area being measured in square metres, while the
-  number of rooms is a count. Without feature normalization, a learning rate that suits
-  some weights will be too large for others.
+  <strong>Pitfall:</strong> the large numbers in the first row of <span class="math-inline" data-tex="\partial L/\partial \textcolor{#EA580C}{W_1}"></span> are not a computational error: the area is measured in square meters, while the number of rooms is a count. Without feature normalization, a learning rate that suits some weights will be too large for others.
 </div>
 
 <div class="callout">
-  <strong>Key idea of this part:</strong> the backward pass opens the doll in
-  reverse order. On each shell the weight gradient is the layer's input,
-  transposed, times its <span class="math-inline" data-tex="\delta"></span>, and <span class="math-inline" data-tex="\delta"></span> is passed inward through <span class="math-inline" data-tex="W^{\top}"></span> and the derivative of the
-  activation.
+  <strong>Key point of this part:</strong> the backward pass opens the doll in reverse order. On each shell the weight gradient is the layer’s input, transposed, times its <span class="math-inline" data-tex="\delta"></span>, and <span class="math-inline" data-tex="\delta"></span> is passed inward through <span class="math-inline" data-tex="W^{\top}"></span> and the derivative of the activation.
 </div>
 
 <hr>
 
-<h2 id="part-8">Part 8. What you should be able to rebuild from memory</h2>
+<h2 id="part-8">Part 8. What you should be able to reproduce from memory</h2>
 
 <ol class="end-list">
   <li><strong>An object is a row:</strong> <span class="math-inline" data-tex="x \in \mathbb{R}^{1\times m}"></span>, the answer is a row of length <span class="math-inline" data-tex="K"></span>, the correct answer is written one-hot.</li>
-  <li><strong>A layer is a matrix:</strong> <span class="math-inline" data-tex="W"></span> of shape "inputs × neurons"; a row is everything leaving one input, a column is everything entering one neuron.</li>
+  <li><strong>A layer is a matrix:</strong> <span class="math-inline" data-tex="W"></span> of shape “inputs × neurons”; a row is everything leaving one input, a column is everything entering one neuron.</li>
   <li><strong>Indices <span class="math-inline" data-tex="w^{(k)}_{ij}"></span>:</strong> layer <span class="math-inline" data-tex="k"></span>, from input <span class="math-inline" data-tex="i"></span> to neuron <span class="math-inline" data-tex="j"></span>.</li>
   <li><strong>Shape dominoes:</strong> <span class="math-inline" data-tex="[1\times m][m\times H_1][H_1\times H_2]\dots[H_3\times K] \to [1\times K]"></span>; <span class="math-inline" data-tex="W"></span> has as many rows as there are neurons in the previous layer.</li>
   <li><strong>One convention for the whole network:</strong> either <span class="math-inline" data-tex="x W"></span> or <span class="math-inline" data-tex="W x"></span>. Mix them and the dominoes fall apart.</li>
@@ -2020,14 +1919,11 @@
   <li><strong>A network shell:</strong> <span class="math-inline" data-tex="\mathbf h^{(k)} = \sigma(\mathbf h^{(k-1)} W_k + b_k)"></span>, with softmax and cross-entropy at the output.</li>
   <li><strong>Batch:</strong> <span class="math-inline" data-tex="X \in \mathbb{R}^{B\times m}"></span>, shapes <span class="math-inline" data-tex="B \times H_k"></span>, the parameters do not depend on <span class="math-inline" data-tex="B"></span>.</li>
   <li><strong>Backward pass:</strong> <span class="math-inline" data-tex="\delta_4 = p - t"></span>, <span class="math-inline" data-tex="\partial L/\partial W_k = \mathbf h^{(k-1)\top}\,\delta_k"></span>, <span class="math-inline" data-tex="\delta_{k-1} = (\delta_k W_k^{\top}) \odot \sigma&#x27;(z_{k-1})"></span>.</li>
-  <li><strong>The chain runs through <span class="math-inline" data-tex="\mathbf h"></span>:</strong> <span class="math-inline" data-tex="\partial L/\partial \textcolor{#EA580C}{W_1}"></span> passes through every shell <span class="math-inline" data-tex="\partial \mathbf h^{(k)}/\partial \mathbf h^{(k-1)}"></span>, not through neighbouring weights.</li>
+  <li><strong>The chain runs through <span class="math-inline" data-tex="\mathbf h"></span>:</strong> <span class="math-inline" data-tex="\partial L/\partial \textcolor{#EA580C}{W_1}"></span> passes through every shell <span class="math-inline" data-tex="\partial \mathbf h^{(k)}/\partial \mathbf h^{(k-1)}"></span>, not through neighboring weights.</li>
 </ol>
 
 <p>
-  The picture to take away: a network is a nesting doll of identical shells
-  <span class="math-inline" data-tex="\sigma(\cdot\, W + b)"></span>. The forward pass nests them into one another from the inside out,
-  the activation keeps them from sticking together into a single doll, and the backward pass opens
-  them from the outside in, leaving on each shell the gradient for its weights.
+  The network is built from identical shells <span class="math-inline" data-tex="\sigma(\cdot\, W + b)"></span> nested inside one another like a nesting doll. The forward pass nests them from the inside out, the activation keeps them from sticking together into a single doll, and the backward pass opens them from the outside in, leaving on each shell the gradient for its weights.
 </p>
 
 <p class="tiny">The apartment parameters, weights and biases in the examples are illustrative. All numbers were computed with a NumPy script and rounded to 4 decimals; the gradients were checked against finite differences.</p>
