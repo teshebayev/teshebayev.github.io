@@ -1696,17 +1696,23 @@
   "slug": "transformer",
   "category": "deep-learning",
   "title": {
-    "ru": "Transformer: от токена до выходного слова"
+    "ru": "Transformer: от токена до выходного слова",
+    "en": "Transformer: from a token to the output word",
+    "kk": "Transformer: токеннен шығыс сөзге дейін"
   },
   "description": {
-    "ru": "Полный путь через классический encoder–decoder Transformer на одном сквозном примере «You are welcome → Добро пожаловать»: embedding и позиционный код, размерности батчей, энкодер с Add & Norm и Feed Forward, три места attention и источники Q, K, V, multi-head, маски, декодер, linear, softmax и cross-entropy на выходе — и вся модель на PyTorch с обучением и жадной генерацией."
+    "ru": "Полный путь через классический encoder–decoder Transformer на одном сквозном примере «You are welcome → Добро пожаловать»: embedding и позиционный код, размерности батчей, энкодер с Add & Norm и Feed Forward, три места attention и источники Q, K, V, multi-head, маски, декодер, linear, softmax и cross-entropy на выходе, а в конце вся модель на PyTorch с обучением и жадной генерацией.",
+    "en": "The full path through the classic encoder–decoder Transformer on one running example, “You are welcome → De nada”: embedding and positional encoding, batch dimensions, the encoder with Add & Norm and Feed Forward, the three places of attention and the sources of Q, K, V, multi-head, masks, the decoder, linear, softmax and cross-entropy at the output, and finally the whole model in PyTorch with training and greedy generation.",
+    "kk": "Классикалық encoder–decoder Transformer арқылы өтетін толық жол бір мысалда, «You are welcome → Қош келдіңіз»: embedding және позициялық код, батч өлшемдері, Add & Norm мен Feed Forward бар энкодер, attention қолданылатын үш орын және Q, K, V көздері, multi-head, маскалар, декодер, шығыстағы linear, softmax және cross-entropy, ал соңында PyTorch-тағы бүкіл модель, оны оқыту және ашкөз генерация."
   },
   "date": "2026-09-25",
   "reading_time": 75,
   "tags": ["ml-basics", "deep-learning"],
   "draft": false,
   "content": {
-    "ru": "content/articles/deep-learning/transformer.ru.md"
+    "ru": "content/articles/deep-learning/transformer.ru.md",
+    "en": "content/articles/deep-learning/transformer.en.md",
+    "kk": "content/articles/deep-learning/transformer.kk.md"
   }
 },
 {
@@ -1870,10 +1876,14 @@
       "slug": "word-vectors-count-based",
       "category": "llm",
       "title": {
-        "ru": "Векторы слов: как смысл превращается в числа"
+        "ru": "Векторы слов: как смысл превращается в числа",
+        "en": "Word vectors: how meaning turns into numbers",
+        "kk": "Сөз векторлары: мағына қалай сандарға айналады"
       },
       "description": {
-        "ru": "Счётные векторы слов на корпусе из двенадцати предложений (11 слов, 66 токенов): словарь, индекс и таблица эмбеддингов, one-hot (расстояние √2 и косинус 0 у любой пары), дистрибутивная гипотеза, матрица «слово × контекст» 11 × 11 при окне ±2 (192 пары, 63 нуля, cos(cat, dog) 0,9853), частые слова и PPMI (mat–on 2,0, cat–the 0,83), усечённый SVD до трёх направлений (72,8 % разброса, fish и bone с 0,8078 до 1,0000), LSA и tf-idf, геометрия аналогий king − man + woman и предел счётных векторов. 17 пошаговых интерактивов, код на NumPy и ноутбук для Google Colab."
+        "ru": "Счётные векторы слов на корпусе из двенадцати предложений (11 слов, 66 токенов): словарь, индекс и таблица эмбеддингов, one-hot (расстояние √2 и косинус 0 у любой пары), дистрибутивная гипотеза, матрица «слово × контекст» 11 × 11 при окне ±2 (192 пары, 63 нуля, cos(cat, dog) 0,9853), частые слова и PPMI (mat–on 2,0, cat–the 0,83), усечённый SVD до трёх направлений (72,8 % разброса, fish и bone с 0,8078 до 1,0000), LSA и tf-idf, геометрия аналогий king − man + woman и предел счётных векторов. 17 пошаговых интерактивов, код на NumPy и ноутбук для Google Colab.",
+        "en": "Count-based word vectors on a corpus of twelve sentences (11 words, 66 tokens): vocabulary, index and embedding table, one-hot (distance √2 and cosine 0 for any pair), the distributional hypothesis, the 11 × 11 word × context matrix with a ±2 window (192 pairs, 63 zeros, cos(cat, dog) 0,9853), frequent words and PPMI (mat–on 2,0, cat–the 0,83), truncated SVD down to three directions (72,8 % of the spread, fish and bone from 0,8078 to 1,0000), LSA and tf-idf, the geometry of the analogy king − man + woman and the limits of count-based vectors. 17 step-by-step interactives, NumPy code and a Google Colab notebook.",
+        "kk": "Он екі сөйлемдік корпустағы count-based сөз векторлары (11 сөз, 66 токен): сөздік, индекс және эмбеддингтер кестесі, one-hot (кез келген жұптың қашықтығы √2, косинусы 0), дистрибутивтік гипотеза, ±2 терезесі бар 11 × 11 сөз × контекст матрицасы (192 жұп, 63 нөл, cos(cat, dog) 0,9853), жиі сөздер мен PPMI (mat–on 2,0, cat–the 0,83), үш бағытқа дейін қысқартылған SVD (шашыраудың 72,8 %-ы, fish пен bone 0,8078-ден 1,0000-ге дейін), LSA және tf-idf, king − man + woman аналогиясының геометриясы және санақ векторларының шегі. 17 қадамдық интерактив, NumPy коды және Google Colab ноутбугі."
       },
       "date": "2026-12-02",
       "reading_time": 40,
@@ -1882,7 +1892,9 @@
       ],
       "draft": false,
       "content": {
-        "ru": "content/articles/llm/word-vectors-count-based.ru.md"
+        "ru": "content/articles/llm/word-vectors-count-based.ru.md",
+        "en": "content/articles/llm/word-vectors-count-based.en.md",
+        "kk": "content/articles/llm/word-vectors-count-based.kk.md"
       }
     },
     {
@@ -1946,10 +1958,14 @@
       "slug": "tool-calling-from-zero",
       "category": "llm",
       "title": {
-        "ru": "Инструменты LLM с нуля: как модель вызывает функции"
+        "ru": "Инструменты LLM с нуля: как модель вызывает функции",
+        "en": "LLM tools from scratch: how a model calls functions",
+        "kk": "Нөлден LLM құралдары: модель функцияларды қалай шақырады"
       },
       "description": {
-        "ru": "Как языковая модель пользуется инструментами, для новичков, на одной задаче: поездка в Астану. Когда инструмент нужен (17 423 × 892 = 15 541 316), вызов как обычные токены, разные протоколы Qwen, Mistral и DeepSeek, диспетчер обвязки и три источника сбоев, JSON Schema и четыре проверки, маска токенов (C 0,692, F 0,308) и стек скобок, библиотека, REST и MCP с ключами, параллельные вызовы (2,8 с вместо 6,4), код как инструмент (2 вызова модели вместо 9), тесты BFCL, шесть поломок и надёжность (0,8³ = 0,512). 6 пошаговых интерактивов, 7 живых виджетов и ноутбук для Google Colab на Qwen3-0.6B."
+        "ru": "Как языковая модель пользуется инструментами, для новичков, на одной задаче: поездка в Астану. Когда инструмент нужен (17 423 × 892 = 15 541 316), вызов как обычные токены, разные протоколы Qwen, Mistral и DeepSeek, диспетчер обвязки и три источника сбоев, JSON Schema и четыре проверки, маска токенов (C 0,692, F 0,308) и стек скобок, библиотека, REST и MCP с ключами, параллельные вызовы (2,8 с вместо 6,4), код как инструмент (2 вызова модели вместо 9), тесты BFCL, шесть поломок и надёжность (0,8³ = 0,512). 6 пошаговых интерактивов, 7 живых виджетов и ноутбук для Google Colab на Qwen3-0.6B.",
+        "en": "How a language model uses tools, for beginners, on one task: a trip to Astana. When a tool is needed (17 423 × 892 = 15 541 316), a call as ordinary tokens, the different protocols of Qwen, Mistral and DeepSeek, the harness dispatcher and three sources of failures, JSON Schema and four checks, a token mask (C 0,692, F 0,308) and a stack of brackets, a library, REST and MCP with their keys, parallel calls (2,8 s instead of 6,4), code as a tool (2 model calls instead of 9), BFCL tests, six failures and reliability (0,8³ = 0,512). 6 step-by-step interactives, 7 live widgets and a Google Colab notebook on Qwen3-0.6B.",
+        "kk": "Тілдік модельдің құралдарды қалай қолданатыны жаңадан бастаушыларға арналып, бір тапсырмамен түсіндіріледі: Астанаға сапар. Құрал қашан керек (17 423 × 892 = 15 541 316), кәдімгі токендермен жазылатын шақыру, Qwen, Mistral және DeepSeek-тің әртүрлі протоколдары, қаптама диспетчері мен сәтсіздіктің үш көзі, JSON Schema және төрт тексеру, токендер маскасы (C 0,692, F 0,308) мен жақшалар стегі, кітапхана, REST және MCP кілттерімен бірге, параллель шақырулар (6,4 орнына 2,8 с), код құрал ретінде (9 орнына модельді 2 рет шақыру), BFCL тестілері, алты сәтсіздік және сенімділік (0,8³ = 0,512). 6 қадамдық интерактив, 7 тірі виджет және Qwen3-0.6B негізіндегі Google Colab ноутбугы."
       },
       "date": "2026-12-02",
       "reading_time": 35,
@@ -1958,17 +1974,23 @@
       ],
       "draft": false,
       "content": {
-        "ru": "content/articles/llm/tool-calling-from-zero.ru.md"
+        "ru": "content/articles/llm/tool-calling-from-zero.ru.md",
+        "en": "content/articles/llm/tool-calling-from-zero.en.md",
+        "kk": "content/articles/llm/tool-calling-from-zero.kk.md"
       }
     },
     {
       "slug": "ai-agents-from-zero",
       "category": "llm",
       "title": {
-        "ru": "AI-агенты с нуля: от вызова LLM до агентного цикла"
+        "ru": "AI-агенты с нуля: от вызова LLM до агентного цикла",
+        "en": "AI agents from scratch: from an LLM call to the agent loop",
+        "kk": "Нөлден AI-агенттер: LLM шақыруынан агенттік циклге дейін"
       },
       "description": {
-        "ru": "Как устроен AI-агент, для новичков, на одной задаче: за сколько дней в репозитории закрывают баги про авторизацию. Пределы одного вызова LLM, агент против RPA и шкала агентности, когда нужен агент, а когда workflow, эталонный агент (LLM, инструменты, память, действия, среда), вызов инструмента по сообщениям, окно контекста (переполнение на 11-м шаге), harness, ReAct (среднее 6 дней, медиана 4), Plan-Execute с перепланированием, условия выхода из агентного цикла и квадратичный рост токенов (422 100 за 12 шагов), агентный цикл на Python. 6 пошаговых интерактивов и 3 живых виджета."
+        "ru": "Как устроен AI-агент, для новичков, на одной задаче: за сколько дней в репозитории закрывают баги про авторизацию. Пределы одного вызова LLM, агент против RPA и шкала агентности, когда нужен агент, а когда workflow, эталонный агент (LLM, инструменты, память, действия, среда), вызов инструмента по сообщениям, окно контекста (переполнение на 11-м шаге), harness, ReAct (среднее 6 дней, медиана 4), Plan-Execute с перепланированием, условия выхода из агентного цикла и квадратичный рост токенов (422 100 за 12 шагов), агентный цикл на Python. 6 пошаговых интерактивов и 3 живых виджета.",
+        "en": "How an AI agent works, for beginners, on one task: how many days it takes to close auth bugs in a repository. The limits of a single LLM call, agents versus RPA and the agency scale, when you need an agent and when a workflow, the reference agent (LLM, tools, memory, actions, environment), a tool call message by message, the context window (it overflows at step 11), the harness, ReAct (mean 6 days, median 4), Plan-Execute with replanning, exit conditions of the agent loop and the quadratic growth of tokens (422 100 over 12 steps), the agent loop in Python. 6 step-by-step interactives and 3 live widgets.",
+        "kk": "Жаңадан бастаушыларға AI-агенттің қалай құрылғаны бір тапсырма арқылы түсіндіріледі: репозиторийде авторизация туралы багтар неше күнде жабылады. LLM-ді бір рет шақырудың шектеулері, агент пен RPA айырмасы және агенттік деңгейлер шкаласы, агент қашан, workflow қашан керек, эталон агент (LLM, құралдар, жад, әрекеттер, орта), хабарламалар бойынша құралды шақыру, контекст терезесі (11-қадамда толып кетеді), harness, ReAct (орташа 6 күн, медиана 4), қайта жоспарлайтын Plan-Execute, агенттік циклден шығу шарттары және токендердің квадраттық өсуі (12 қадамда 422 100), Python-дағы агенттік цикл. 6 қадамдық интерактив және 3 тірі виджет."
       },
       "date": "2026-12-02",
       "reading_time": 35,
@@ -1977,7 +1999,9 @@
       ],
       "draft": false,
       "content": {
-        "ru": "content/articles/llm/ai-agents-from-zero.ru.md"
+        "ru": "content/articles/llm/ai-agents-from-zero.ru.md",
+        "en": "content/articles/llm/ai-agents-from-zero.en.md",
+        "kk": "content/articles/llm/ai-agents-from-zero.kk.md"
       }
     },
     {
