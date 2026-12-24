@@ -667,17 +667,23 @@
   "slug": "svm-full-cycle",
   "category": "machine-learning",
   "title": {
-    "ru": "Метод опорных векторов: полный цикл обучения от полосы до ядер"
+    "ru": "Метод опорных векторов: полный цикл обучения от полосы до ядер",
+    "en": "Support vector machines: the full training cycle from the margin to kernels",
+    "kk": "Тірек векторлар әдісі: жолақтан ядроларға дейінгі толық оқыту циклі"
   },
   "description": {
-    "ru": "Метод опорных векторов с нуля на тех же студентах, что в логистической регрессии: самая широкая полоса между классами, расстояние до прямой и ширина 2/||w||, hinge loss и штраф на длину весов, модель как один нейрон, прямой и обратный проход в формах и в числах с субградиентом hinge, шаг спуска и почему у hinge он короче, код на NumPy, в объектном стиле и на PyTorch со сверкой по sklearn, опорные векторы и параметр C, двойственная задача через множители Лагранжа, посчитанная руками, и ядра: от подъёма в параболу до RBF. Каждая формула посчитана руками; интерактивы: полоса с ползунками, параметр C на 150 студентах, ядро RBF на кольце."
+    "ru": "Метод опорных векторов с нуля на тех же студентах, что в логистической регрессии: самая широкая полоса между классами, расстояние до прямой и ширина 2/||w||, hinge loss и штраф на длину весов, модель как один нейрон, прямой и обратный проход в формах и в числах с субградиентом hinge, шаг спуска и почему у hinge он короче, код на NumPy, в объектном стиле и на PyTorch со сверкой по sklearn, опорные векторы и параметр C, двойственная задача через множители Лагранжа, посчитанная руками, и ядра: от подъёма в параболу до RBF. Каждая формула посчитана руками; интерактивы: полоса с ползунками, параметр C на 150 студентах, ядро RBF на кольце.",
+    "en": "Support vector machines from scratch on the same students as in logistic regression: the widest band between the classes, the distance to a line and the width 2/||w||, hinge loss and a penalty on the length of the weights, the model as a single neuron, forward and backward passes in shapes and in numbers with the hinge subgradient, the descent step and why it is shorter for hinge, code in NumPy, as a class and in PyTorch checked against sklearn, support vectors and the parameter C, the dual problem through Lagrange multipliers worked out by hand, and kernels: from lifting onto a parabola to RBF. Every formula is worked out by hand; the interactives are a band with sliders, the parameter C on 150 students, and the RBF kernel on a ring.",
+    "kk": "Тірек векторлар әдісі нөлден, логистикалық регрессиядағы студенттер мысалында: кластар арасындағы ең кең жолақ, түзуге дейінгі қашықтық және 2/||w|| ені, hinge loss және салмақтардың ұзындығына айыппұл, бір нейрон түріндегі модель, hinge субградиенті бар тура және кері өту пішіндермен және сандармен, түсу қадамы және оның hinge үшін неге қысқа болатыны, NumPy-дағы, класс түріндегі және PyTorch-тағы код, sklearn-мен салыстыру, тірек векторлар және C параметрі, Лагранж көбейткіштері арқылы қолмен есептелген түйіндес есеп және ядролар: параболаға көтеруден RBF-ке дейін. Әр формула қолмен есептелген; интерактивтер: жүгірткілері бар жолақ, 150 студенттегі C параметрі, сақинадағы RBF ядросы."
   },
   "date": "2026-11-28",
   "reading_time": 40,
   "tags": ["ml-basics"],
   "draft": false,
   "content": {
-    "ru": "content/articles/machine-learning/svm-full-cycle.ru.md"
+    "ru": "content/articles/machine-learning/svm-full-cycle.ru.md",
+    "en": "content/articles/machine-learning/svm-full-cycle.en.md",
+    "kk": "content/articles/machine-learning/svm-full-cycle.kk.md"
   }
 },
     {
@@ -1295,17 +1301,23 @@
   "slug": "backprop",
   "category": "under-the-hood",
   "title": {
-    "ru": "Обратное распространение ошибки: как читать сеть справа налево"
+    "ru": "Обратное распространение ошибки: как читать сеть справа налево",
+    "en": "Backpropagation: how to read a network from right to left",
+    "kk": "Қатені кері тарату: желіні оңнан солға қарай қалай оқу керек"
   },
   "description": {
-    "ru": "Чтобы узнать, как ошибка зависит от параметра, надо пройти по стрелкам от ошибки к параметру и перемножить то, что написано на каждом участке пути. Полный вывод всех градиентов сети 2-2-2: цепное правило, матричная форма, дельта слоя и затухающий градиент, 14 интерактивных разборов."
+    "ru": "Чтобы узнать, как ошибка зависит от параметра, надо пройти по стрелкам от ошибки к параметру и перемножить то, что написано на каждом участке пути. Полный вывод всех градиентов сети 2-2-2: цепное правило, матричная форма, дельта слоя и затухающий градиент, 14 интерактивных разборов.",
+    "en": "To find out how the error depends on a parameter, follow the arrows from the error to the parameter and multiply what is written on each segment of the path. A full derivation of all the gradients of a 2-2-2 network: the chain rule, the matrix form, the layer delta and the vanishing gradient, with 14 interactive walkthroughs.",
+    "kk": "Қатенің параметрге қалай тәуелді екенін білу үшін жебелермен қатеден параметрге дейін жүріп, маршруттың әр бөлігінде жазылғанды көбейту керек. 2-2-2 желісінің барлық градиентінің толық қорытылуы: тізбектік ереже, матрицалық түр, қабат дельтасы және градиенттің өшуі, 14 интерактивті талдау."
   },
   "date": "2026-09-21",
   "reading_time": 30,
   "tags": ["ml-basics", "deep-learning"],
   "draft": false,
   "content": {
-    "ru": "content/articles/under-the-hood/backprop.ru.md"
+    "ru": "content/articles/under-the-hood/backprop.ru.md",
+    "en": "content/articles/under-the-hood/backprop.en.md",
+    "kk": "content/articles/under-the-hood/backprop.kk.md"
   }
 },
     {

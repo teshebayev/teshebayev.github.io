@@ -603,7 +603,7 @@
           <div class="worked-trace-row">
             <div class="worked-trace-name">по весу</div>
             <div class="math-display worked-trace-math" data-tex="\frac{\partial E}{\partial w} = (-0.8511)\cdot 0.2445 \cdot 0.5 = -0.1040"></div>
-            <div class="worked-trace-note">три ребра пути E → a → z → w, перемноженные подряд</div>
+            <div class="worked-trace-note">три ребра пути E → h → z → w, перемноженные подряд</div>
           </div>
           <div class="worked-trace-row">
             <div class="worked-trace-name">по смещению</div>
@@ -798,7 +798,7 @@
     </div>
     <div class="step-panel" data-on="D1 D2 A1 A2 B1 B2 C1 C2 na2 gy ner mm5" data-focus="ner">
       <div class="step-kicker">Шаг 7 · ошибка</div>
-      <h4>Два частных промаха и один общий счёт</h4>
+      <h4>Две частные ошибки и их сумма</h4>
       <div class="math-display" data-tex="E = \tfrac{1}{2}\left(h^{(2)}_1 - y_1\right)^{2} + \tfrac{1}{2}\left(h^{(2)}_2 - y_2\right)^{2}"></div>
       <p><span class="math-inline" data-tex="E"></span> это сумма, поэтому производная <span class="math-inline" data-tex="E"></span> по любому отдельному
       <span class="math-inline" data-tex="e"></span> равна единице, и первый шаг назад ничего не добавит в произведение.</p>
@@ -941,7 +941,7 @@
     </div>
     <div class="step-panel" data-on="D1 D2 A1 A2 B1 B2 C1 C2 na2 gy ner mm5 vin vz1 va1 vz2 va2 ver" data-focus="ner">
       <div class="step-kicker">Шаг 7 · ошибка</div>
-      <h4>Второй выход виноват вдвое сильнее</h4>
+      <h4>Второй выход ошибся почти вдвое сильнее</h4>
       <div class="worked-example">
         <div class="worked-label">Числовой пример · где мы промахнулись</div>
         <div class="worked-grid">
@@ -999,7 +999,7 @@
 
   <div class="stage-notes">
     <div class="step-panel" data-on="dat e1 e2 e3 e4 e5 b1" data-focus="dat">
-      <div class="step-kicker">Шаг 1 · что лежит на столе</div>
+      <div class="step-kicker">Шаг 1 · исходные матрицы</div>
       <h4>Шесть матриц: вход, цель и параметры двух слоёв</h4>
       <p>Строка <span class="math-inline" data-tex="i"></span> матрицы <span class="math-inline" data-tex="\mathbf W^{(1)}"></span> собирает веса, ведущие в узел
       <span class="math-inline" data-tex="i"></span> следующего слоя, столбец <span class="math-inline" data-tex="j"></span> собирает веса, выходящие из
@@ -1748,7 +1748,7 @@
           <div class="worked-trace-row">
             <div class="worked-trace-name">сумма</div>
             <div class="math-display worked-trace-math" data-tex="-0.0583 + 0.0295 = -0.0288"></div>
-            <div class="worked-trace-note">побеждает первая ветвь, но с большим трудом</div>
+            <div class="worked-trace-note">первая ветвь по модулю чуть больше</div>
           </div>
         </div>
         <p class="worked-reading">К первому слою сигнал приходит ослабленным, потому что требования выходов частично
@@ -2086,7 +2086,7 @@
   <div class="stage-notes">
     <div class="step-panel" data-on="px py" data-focus="px">
       <div class="step-kicker">Шаг 1 · что дано</div>
-      <h4>На графе всего два внешних числа</h4>
+      <h4>Извне приходят только два вектора</h4>
       <p>Вход <span class="math-inline" data-tex="\mathbf x^{(0)}"></span> входит слева, цель <span class="math-inline" data-tex="\mathbf y"></span> приходит сверху справа, прямо в
       узел ошибки. Цель участвует в одной операции и потому появится в одном множителе
       градиента.</p>
@@ -2169,7 +2169,7 @@
       <p>Здесь сходятся две стрелки: предсказание и цель. Обратный путь начинается отсюда,
       поэтому смена функции потерь затрагивает один множитель, самый первый.</p>
       <div class="worked-example">
-        <div class="worked-label">Числовой пример · во что обошёлся этот прямой проход</div>
+        <div class="worked-label">Числовой пример · ошибка этого прямого прохода</div>
         <div class="worked-grid">
           <div class="worked-cell">
             <span>Промахи по компонентам</span>
@@ -2286,7 +2286,7 @@
       равен промаху <span class="math-inline" data-tex="\mathbf h^{(2)} - \mathbf y"></span>. Для кросс-энтропии он был бы другим, а остальной
       путь остался бы прежним.</p>
       <div class="worked-example">
-        <div class="worked-label">Числовой пример · стартовый импульс</div>
+        <div class="worked-label">Числовой пример · начало обратного прохода</div>
         <div class="worked-grid">
           <div class="worked-cell">
             <span>Предсказание и цель</span>
@@ -2686,9 +2686,7 @@
 </ol>
 
 <p>
-  Коротко: по схеме сети числа идут слева направо, а производная ошибки возвращается справа
-  налево. По дороге она умножается на то, что написано на рёбрах, и складывается на
-  развилках. Формулы бэкпропа записывают это движение.
+  Коротко: по схеме сети числа идут слева направо, а производная ошибки возвращается справа налево. По дороге она умножается на то, что написано на рёбрах, и складывается на развилках.
 </p>
 
 <p class="tiny">
