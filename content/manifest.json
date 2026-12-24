@@ -900,17 +900,23 @@
   "slug": "similarity-measures",
   "category": "machine-learning",
   "title": {
-    "ru": "Меры близости: от евклидова расстояния до Жаккара и Левенштейна"
+    "ru": "Меры близости: от евклидова расстояния до Жаккара и Левенштейна",
+    "en": "Similarity measures: from Euclidean distance to Jaccard and Levenshtein",
+    "kk": "Ұқсастық өлшемдері: евклидтік қашықтықтан Жаккар мен Левенштейнге дейін"
   },
   "description": {
-    "ru": "Меры близости на студентах, профилях подготовки, посещаемости и словах: аксиомы метрики и почему квадрат расстояния ей не является, семейство Минковского и его шары, расстояние Махаланобиса и поиск аномалий, косинусная мера и когда она вредит, Хэмминг против Жаккара, расстояние Левенштейна таблицей, как мера меняет ответ kNN, код на scipy и sklearn."
+    "ru": "Меры близости на студентах, профилях подготовки, посещаемости и словах: аксиомы метрики и почему квадрат расстояния ей не является, семейство Минковского и его шары, расстояние Махаланобиса и поиск аномалий, косинусная мера и когда она вредит, Хэмминг против Жаккара, расстояние Левенштейна таблицей, как мера меняет ответ kNN, код на scipy и sklearn.",
+    "en": "Similarity measures on students, study profiles, attendance and words: the axioms of a metric and why squared distance is not one, the Minkowski family and its balls, Mahalanobis distance and anomaly detection, cosine similarity and when it hurts, Hamming versus Jaccard, Levenshtein distance as a table, how the measure changes the kNN answer, code with scipy and sklearn.",
+    "kk": "Студенттерге, дайындық профильдеріне, дәріске қатысуға және сөздерге қолданылатын ұқсастық өлшемдері: метрика аксиомалары және қашықтықтың квадраты неге метрика емес, Минковский отбасы мен оның шарлары, Махаланобис қашықтығы және аномалия іздеу, косинустық өлшем және ол қашан зиян, Хэмминг пен Жаккар, кестемен есептелетін Левенштейн қашықтығы, өлшем kNN жауабын қалай өзгертеді, scipy және sklearn коды."
   },
   "date": "2026-11-27",
   "reading_time": 20,
   "tags": ["ml-basics"],
   "draft": false,
   "content": {
-    "ru": "content/articles/machine-learning/similarity-measures.ru.md"
+    "ru": "content/articles/machine-learning/similarity-measures.ru.md",
+    "en": "content/articles/machine-learning/similarity-measures.en.md",
+    "kk": "content/articles/machine-learning/similarity-measures.kk.md"
   }
 },
     {
@@ -991,17 +997,23 @@
   "slug": "how-computers-work",
   "category": "computer-science",
   "title": {
-    "ru": "Как устроен компьютер: от электронов до Python"
+    "ru": "Как устроен компьютер: от электронов до Python",
+    "en": "How a computer works: from electrons to Python",
+    "kk": "Компьютер қалай жұмыс істейді: электрондардан Python-ға дейін"
   },
   "description": {
-    "ru": "Полная цепочка работы компьютера снизу вверх: электроны, ток, транзисторы, логические вентили, двоичная система, процессор, ОС и языки программирования — через 19 интерактивных визуализаций."
+    "ru": "Полная цепочка работы компьютера снизу вверх: электроны, ток, транзисторы, логические вентили, двоичная система, процессор, ОС и языки программирования в 19 интерактивных визуализациях.",
+    "en": "The full chain of how a computer works, from the bottom up: electrons, current, transistors, logic gates, the binary system, the processor, the OS, and programming languages in 19 interactive visualizations.",
+    "kk": "Компьютер жұмысының төменнен жоғары толық тізбегі: электрондар, ток, транзисторлар, логикалық вентильдер, екілік жүйе, процессор, ОЖ және бағдарламалау тілдері 19 интерактивті визуализацияда."
   },
   "date": "2026-06-08",
   "reading_time": 35,
   "tags": ["computer-basics", "hardware", "programming"],
   "draft": false,
   "content": {
-    "ru": "content/articles/computer-science/how-computers-work.ru.md"
+    "ru": "content/articles/computer-science/how-computers-work.ru.md",
+    "en": "content/articles/computer-science/how-computers-work.en.md",
+    "kk": "content/articles/computer-science/how-computers-work.kk.md"
   }
 },
     {
@@ -1512,17 +1524,23 @@
   "slug": "self-attention",
   "category": "deep-learning",
   "title": {
-    "ru": "Self-attention: от RNN к query, key, value и матричной форме"
+    "ru": "Self-attention: от RNN к query, key, value и матричной форме",
+    "en": "Self-attention: from an RNN to query, key, value and the matrix form",
+    "kk": "Self-attention: RNN-нен query, key, value және матрицалық түрге дейін"
   },
   "description": {
-    "ru": "Self-attention проще понять не с готовой формулы, а как последовательность идей: сначала узкое место RNN с одним скрытым состоянием, затем обычный attention как взвешенная сумма, и только потом — запрос, ключ и значение для каждого слова. Сквозной пример «Я видел котю на мате» проходит путь от оценок, масштабирования и softmax до матричной формы Q/K/V; затем на фразе из трёх токенов forward и backward считаются руками, градиент сверяется с численным, и следуют три версии кода — numpy функциями, numpy классами и PyTorch."
+    "ru": "Self-attention проще понять как последовательность идей: сначала узкое место RNN с одним скрытым состоянием, затем обычный attention как взвешенная сумма, и только потом запрос, ключ и значение для каждого слова. Сквозной пример «Я видел котю на мате» проходит путь от оценок, масштабирования и softmax до матричной формы Q/K/V; затем на фразе из трёх токенов forward и backward считаются руками, градиент сверяется с численным, и следуют три версии кода: numpy функциями, numpy классами и PyTorch.",
+    "en": "Self-attention is easier to understand as a sequence of ideas: first the bottleneck of an RNN with a single hidden state, then ordinary attention as a weighted sum, and only then the query, key, and value of every word. The running example “I saw cats on mats” goes from scores, scaling, and softmax to the matrix form Q/K/V; then, on a sentence of three tokens, forward and backward are computed by hand, the gradient is checked against a numerical one, and three versions of the code follow: numpy functions, numpy classes, and PyTorch.",
+    "kk": "Self-attention-ді идеялар тізбегі ретінде түсіну оңайырақ: алдымен жалғыз жасырын күйі бар RNN-нің тар өткелі, содан кейін салмақталған қосынды түріндегі кәдімгі attention, тек содан соң әр сөздің сұранысы, кілті және мәні. «Ол көрді итті бұл үйде» деген ортақ мысал бағалардан, масштабтаудан және softmax-тан Q/K/V матрицалық түріне дейінгі жолдан өтеді; содан кейін үш токеннен тұратын сөйлемде forward пен backward қолмен есептеледі, градиент сандық градиентпен салыстырылады және кодтың үш нұсқасы беріледі: numpy функциялары, numpy кластары және PyTorch."
   },
   "date": "2026-09-23",
   "reading_time": 46,
   "tags": ["ml-basics", "deep-learning"],
   "draft": false,
   "content": {
-    "ru": "content/articles/deep-learning/self-attention.ru.md"
+    "ru": "content/articles/deep-learning/self-attention.ru.md",
+    "en": "content/articles/deep-learning/self-attention.en.md",
+    "kk": "content/articles/deep-learning/self-attention.kk.md"
   }
 },
     {

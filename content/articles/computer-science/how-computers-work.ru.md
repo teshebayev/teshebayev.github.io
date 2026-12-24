@@ -1,21 +1,21 @@
-Каждый день мы пользуемся компьютерами, смартфонами и тысячами устройств, внутри которых работают чипы. Мы знаем, как открыть браузер, как написать программу, как сохранить файл. Но что на самом деле происходит, когда вы нажимаете «Enter»?
+Каждый день мы пользуемся компьютерами, смартфонами и тысячами устройств, внутри которых работают чипы. Мы знаем, как открыть браузер, как написать программу, как сохранить файл. А что происходит внутри, когда вы нажимаете «Enter»?
 
-Эта статья — попытка пройти всю цепочку сверху донизу. От ЭВМ — к транзистору. От Python — к электронам, бегущим по проводам. Без формул, без хитрого жаргона, с одним только желанием понять, как же оно работает.
+В этой статье мы пройдём всю цепочку: от ЭВМ к транзистору, от Python к электронам, бегущим по проводам. Без формул и без хитрого жаргона.
 
-Поехали — снизу вверх.
+Идём снизу вверх.
 
 ---
 
 ## Часть 1. Что такое компьютер
 
-Начнём с самого простого вопроса: а что вообще такое компьютер?
+Начнём с самого простого вопроса: что такое компьютер?
 
-«Компьютер» — это английское слово. По-русски то же самое называется «ЭВМ». Это не два разных устройства, а одно и то же, только с разными именами. Сейчас разберём каждую букву в этой аббревиатуре — и сразу станет понятно, что компьютер из себя представляет.
+«Компьютер» пришёл к нам из английского языка. По-русски то же самое называется «ЭВМ». Это два имени одного устройства. Разберём каждую букву в этой аббревиатуре, и станет понятно, что компьютер из себя представляет.
 
 <figure class="embedded-interactive" id="section-viz-evm">
   <div class="interactive-meta">Интерактив 1</div>
   <h3>Компьютер = ЭВМ: расшифровываем по буквам</h3>
-  <p class="interactive-desc">6 шагов: расшифровка ЭВМ — Электронная Вычислительная Машина, разбор каждой буквы</p>
+  <p class="interactive-desc">6 шагов: расшифровка ЭВМ (Электронная Вычислительная Машина), разбор каждой буквы</p>
   <div class="interactive-svg-wrap">
 <svg id="viz-evm" viewBox="0 0 960 680" width="100%" role="img" aria-label="Что такое ЭВМ">
   <style>
@@ -73,7 +73,7 @@
 
       const steps = [
         {
-          title: "Шаг 1. Два названия — одно устройство",
+          title: "Шаг 1. Два названия, одно устройство",
           subtitle: "«Компьютер» по-английски и «ЭВМ» по-русски означают одно и то же",
           scene: `
             <rect x="80" y="220" width="360" height="180" class="box-blue"/>
@@ -86,12 +86,12 @@
 
             <rect x="520" y="220" width="360" height="180" class="box-yellow"/>
             <text x="700" y="280" text-anchor="middle" class="text" font-size="28" font-weight="800" fill="#C29E08">ЭВМ</text>
-            <text x="700" y="320" text-anchor="middle" class="small">по-русски — аббревиатура из</text>
+            <text x="700" y="320" text-anchor="middle" class="small">по-русски: аббревиатура из</text>
             <text x="700" y="345" text-anchor="middle" class="small">трёх слов</text>
-            <text x="700" y="375" text-anchor="middle" class="text" font-style="italic">сейчас узнаем каких</text>
+            <text x="700" y="375" text-anchor="middle" class="text" font-style="italic">сейчас узнаем, каких</text>
 
             <text x="480" y="475" text-anchor="middle" class="text">Изначально компьютером называли человека-вычислителя</text>
-            <text x="480" y="500" text-anchor="middle" class="small">«computer» — это тот, кто считает; работа такая была в XVIII веке</text>
+            <text x="480" y="500" text-anchor="middle" class="small">«computer» значит «тот, кто считает»; работа такая была в XVIII веке</text>
           `
         },
         {
@@ -107,7 +107,7 @@
 
             <text x="120" y="345" class="big-letter">В</text>
             <text x="180" y="310" class="text" font-size="22" font-weight="700">Вычислительная</text>
-            <text x="180" y="340" class="small">умеет считать — от простой</text>
+            <text x="180" y="340" class="small">умеет считать: от простой</text>
             <text x="180" y="362" class="small">арифметики до сложных алгоритмов</text>
 
             <line x1="100" y1="385" x2="900" y2="385" stroke="#e0e0e0" stroke-width="1"/>
@@ -121,7 +121,7 @@
           `
         },
         {
-          title: "Шаг 3. Э — Электронная",
+          title: "Шаг 3. Э: электронная",
           subtitle: "Все операции внутри компьютера происходят благодаря движению электронов",
           scene: `
             <text x="100" y="180" class="big-letter">Э</text>
@@ -131,13 +131,13 @@
             <text x="270" y="265" text-anchor="middle" class="text" font-weight="700" fill="#5E5850">До электроники</text>
 
             <rect x="120" y="290" width="300" height="50" fill="#ffffff" stroke="#5E5850" stroke-width="1" rx="6"/>
-            <text x="270" y="320" text-anchor="middle" class="small">Абак — деревянные шарики</text>
+            <text x="270" y="320" text-anchor="middle" class="small">Абак: деревянные шарики</text>
 
             <rect x="120" y="350" width="300" height="50" fill="#ffffff" stroke="#5E5850" stroke-width="1" rx="6"/>
-            <text x="270" y="380" text-anchor="middle" class="small">Арифмометр — шестерёнки</text>
+            <text x="270" y="380" text-anchor="middle" class="small">Арифмометр: шестерёнки</text>
 
             <rect x="120" y="410" width="300" height="50" fill="#ffffff" stroke="#5E5850" stroke-width="1" rx="6"/>
-            <text x="270" y="440" text-anchor="middle" class="small">Машина Бэббиджа — пар и металл</text>
+            <text x="270" y="440" text-anchor="middle" class="small">Машина Бэббиджа: пар и металл</text>
 
             <text x="270" y="490" text-anchor="middle" class="small">медленно, шумно, ломается</text>
 
@@ -159,19 +159,19 @@
           `
         },
         {
-          title: "Шаг 4. В — Вычислительная",
+          title: "Шаг 4. В: вычислительная",
           subtitle: "Любое действие компьютера сводится к вычислениям над числами",
           scene: `
             <text x="100" y="180" class="big-letter">В</text>
             <text x="180" y="170" class="text" font-size="20" font-weight="700">Вычислительная</text>
 
-            <text x="480" y="230" text-anchor="middle" class="text" font-weight="700">Всё в компьютере — это числа</text>
+            <text x="480" y="230" text-anchor="middle" class="text" font-weight="700">Всё в компьютере хранится как числа</text>
 
             <rect x="60" y="270" width="280" height="220" class="box-green"/>
             <text x="200" y="305" text-anchor="middle" class="text" font-weight="700" fill="#73B222">Что вы видите</text>
             <text x="200" y="345" text-anchor="middle" class="small">фото с котиком</text>
             <text x="200" y="375" text-anchor="middle" class="small">видео из тиктока</text>
-            <text x="200" y="405" text-anchor="middle" class="small">текст этой презентации</text>
+            <text x="200" y="405" text-anchor="middle" class="small">текст этой статьи</text>
             <text x="200" y="435" text-anchor="middle" class="small">музыка</text>
             <text x="200" y="465" text-anchor="middle" class="small">игра</text>
 
@@ -190,7 +190,7 @@
           `
         },
         {
-          title: "Шаг 5. М — Машина",
+          title: "Шаг 5. М: машина",
           subtitle: "Устройство, которое выполняет работу самостоятельно по заданной программе",
           scene: `
             <text x="100" y="180" class="big-letter">М</text>
@@ -203,10 +203,10 @@
             <text x="190" y="360" text-anchor="middle" class="small">программа:</text>
             <text x="190" y="385" text-anchor="middle" class="small">«стирка хлопка 60°»</text>
             <text x="190" y="425" text-anchor="middle" class="small">→ запустил и ушёл</text>
-            <text x="190" y="465" text-anchor="middle" class="small">сама знает что делать</text>
+            <text x="190" y="465" text-anchor="middle" class="small">сама знает, что делать</text>
 
             <rect x="340" y="280" width="260" height="220" class="box-blue"/>
-            <text x="470" y="320" text-anchor="middle" class="text" font-weight="700" fill="#3576C0">Кофе-машина</text>
+            <text x="470" y="320" text-anchor="middle" class="text" font-weight="700" fill="#3576C0">Кофемашина</text>
             <text x="470" y="360" text-anchor="middle" class="small">программа:</text>
             <text x="470" y="385" text-anchor="middle" class="small">«капучино»</text>
             <text x="470" y="425" text-anchor="middle" class="small">→ нажал кнопку</text>
@@ -219,34 +219,34 @@
             <text x="750" y="425" text-anchor="middle" class="small">→ запустил скрипт</text>
             <text x="750" y="465" text-anchor="middle" class="small">сам выполняет инструкции</text>
 
-            <text x="480" y="555" text-anchor="middle" class="text">Главное отличие — компьютер можно перепрограммировать на что угодно</text>
+            <text x="480" y="555" text-anchor="middle" class="text">Главное отличие: компьютер можно перепрограммировать на что угодно,</text>
             <text x="480" y="580" text-anchor="middle" class="small">а стиралка умеет только стирать</text>
           `
         },
         {
           title: "Шаг 6. Складываем всё вместе",
-          subtitle: "ЭВМ — машина, которая считает с помощью электричества по заданной программе",
+          subtitle: "ЭВМ: машина, которая считает с помощью электричества по заданной программе",
           scene: `
             <rect x="180" y="160" width="600" height="100" class="box-yellow"/>
             <text x="480" y="200" text-anchor="middle" class="text" font-size="22" font-weight="800" fill="#C29E08">ЭВМ = Электронная Вычислительная Машина</text>
             <text x="480" y="232" text-anchor="middle" class="small">= computer</text>
 
             <rect x="60" y="290" width="280" height="180" class="box-blue"/>
-            <text x="200" y="325" text-anchor="middle" class="text" font-weight="700" fill="#3576C0">Э — Электронная</text>
+            <text x="200" y="325" text-anchor="middle" class="text" font-weight="700" fill="#3576C0">Э: электронная</text>
             <line x1="80" y1="340" x2="320" y2="340" stroke="#e0e0e0" stroke-width="1"/>
             <text x="200" y="375" text-anchor="middle" class="small">работает на</text>
             <text x="200" y="397" text-anchor="middle" class="small">электрическом токе</text>
             <text x="200" y="435" text-anchor="middle" class="small">(дальше разберём что это)</text>
 
             <rect x="340" y="290" width="280" height="180" class="box-yellow"/>
-            <text x="480" y="325" text-anchor="middle" class="text" font-weight="700" fill="#C29E08">В — Вычислительная</text>
+            <text x="480" y="325" text-anchor="middle" class="text" font-weight="700" fill="#C29E08">В: вычислительная</text>
             <line x1="360" y1="340" x2="600" y2="340" stroke="#e0e0e0" stroke-width="1"/>
             <text x="480" y="375" text-anchor="middle" class="small">всё, что делает,</text>
             <text x="480" y="397" text-anchor="middle" class="small">сводит к вычислениям</text>
             <text x="480" y="435" text-anchor="middle" class="small">над числами в двоичном виде</text>
 
             <rect x="620" y="290" width="280" height="180" class="box-green"/>
-            <text x="760" y="325" text-anchor="middle" class="text" font-weight="700" fill="#73B222">М — Машина</text>
+            <text x="760" y="325" text-anchor="middle" class="text" font-weight="700" fill="#73B222">М: машина</text>
             <line x1="640" y1="340" x2="880" y2="340" stroke="#e0e0e0" stroke-width="1"/>
             <text x="760" y="375" text-anchor="middle" class="small">выполняет</text>
             <text x="760" y="397" text-anchor="middle" class="small">программу сама</text>
@@ -296,7 +296,7 @@
 </script>
 </figure>
 
-Главное, что мы вынесли: компьютер — это <strong>электронная</strong> машина. Все его операции происходят благодаря движению электронов. А движение электронов — это электрический ток.
+Компьютер оказался <strong>электронной</strong> машиной. Все его операции происходят благодаря движению электронов. А движение электронов и есть электрический ток.
 
 Значит, чтобы понять компьютер, нужно сначала понять ток.
 
@@ -304,13 +304,13 @@
 
 ## Часть 2. Электрический ток на пальцах
 
-Слово «ток» — от слова «течь». Что-то по проводам течёт. Самая удобная аналогия — вода в трубе. Если по трубе может течь вода, то по проводу — электроны. И почти все правила работают одинаково.
+Слово «ток» происходит от слова «течь». Что-то по проводам течёт. Самая удобная аналогия: вода в трубе. По трубе течёт вода, по проводу текут электроны. И почти все правила работают одинаково.
 
-Это объяснение во многом основано на <a href="https://thecode.media/gumanitarniy-tok/">статье Максима Ильяхова в журнале «Код»</a> — рекомендую её, если захотите углубиться.
+Это объяснение во многом основано на <a href="https://thecode.media/gumanitarniy-tok/">статье Максима Ильяхова в журнале «Код»</a>. Рекомендую её, если захотите углубиться.
 
 <figure class="embedded-interactive" id="section-viz-current">
   <div class="interactive-meta">Интерактив 2</div>
-  <h3>Электрический ток — гуманитарное объяснение</h3>
+  <h3>Электрический ток: гуманитарное объяснение</h3>
   <p class="interactive-desc">8 шагов: водяная аналогия → электрон → разность давлений и потенциалов → проводник vs изолятор → постоянный/переменный ток → применения → возврат к ЭВМ</p>
   <div class="interactive-svg-wrap">
 <svg id="viz-current" viewBox="0 0 960 680" width="100%" role="img" aria-label="Что такое электрический ток">
@@ -375,8 +375,8 @@
 
       const steps = [
         {
-          title: "Шаг 1. Ток — это что-то, что течёт",
-          subtitle: "Слово «ток» — от «течь». Сравнить с водой будет очень полезно",
+          title: "Шаг 1. Ток: что-то течёт",
+          subtitle: "Слово «ток» происходит от «течь», поэтому сравним его с водой",
           scene: `
             <text x="100" y="160" class="text" font-weight="700" font-size="18">Аналогия:</text>
 
@@ -419,11 +419,11 @@
 
             <text x="690" y="490" text-anchor="middle" class="small">электроны (e⁻) текут по проводу</text>
 
-            <text x="480" y="565" text-anchor="middle" class="text">Ток — это движение электронов по проводнику</text>
+            <text x="480" y="565" text-anchor="middle" class="text">Током называют движение электронов по проводнику</text>
           `
         },
         {
-          title: "Шаг 2. Электрон — частица с зарядом",
+          title: "Шаг 2. Электрон: частица с зарядом",
           subtitle: "Электрон переносит маленькую порцию энергии",
           scene: `
             <rect x="280" y="180" width="400" height="200" class="box-blue"/>
@@ -431,18 +431,18 @@
             <text x="480" y="285" text-anchor="middle" class="text" font-size="24" font-weight="800" fill="#3576C0">e⁻</text>
             <text x="480" y="365" text-anchor="middle" class="small">электрон</text>
 
-            <text x="480" y="430" text-anchor="middle" class="text">Электрон — элементарная частица</text>
-            <text x="480" y="455" text-anchor="middle" class="small">«элементарная» значит самая простая — на части не разбирается</text>
+            <text x="480" y="430" text-anchor="middle" class="text">Электрон: элементарная частица</text>
+            <text x="480" y="455" text-anchor="middle" class="small">«элементарная» значит самая простая: на части не разбирается</text>
 
             <text x="480" y="510" text-anchor="middle" class="text">Несёт минимальный возможный отрицательный заряд («−»)</text>
             <text x="480" y="535" text-anchor="middle" class="small">«Заряд» = кусочек энергии, который может заставить что-то крутиться, греться, светиться</text>
           `
         },
         {
-          title: "Шаг 3. Бак с водой — разность давлений",
+          title: "Шаг 3. Бак с водой: разность давлений",
           subtitle: "Чтобы вода потекла, нужен перепад: где-то много, где-то мало",
           scene: `
-            <text x="480" y="155" text-anchor="middle" class="text" font-weight="700">Вода течёт сверху вниз — из «много» в «мало»</text>
+            <text x="480" y="155" text-anchor="middle" class="text" font-weight="700">Вода течёт сверху вниз: из «много» в «мало»</text>
 
             <rect x="160" y="200" width="120" height="100" fill="#a8d4ff" stroke="#3576C0" stroke-width="2"/>
             <text x="220" y="190" text-anchor="middle" class="small">бак A (полный)</text>
@@ -463,17 +463,17 @@
             <text x="400" y="255" text-anchor="middle" class="small" fill="#3576C0">поток воды</text>
 
             <text x="700" y="290" class="text" font-weight="700">Чем больше</text>
-            <text x="700" y="315" class="text" font-weight="700">разница уровней —</text>
+            <text x="700" y="315" class="text" font-weight="700">разница уровней,</text>
             <text x="700" y="345" class="text" font-weight="700">тем сильнее поток</text>
-            <text x="700" y="395" class="small">если уровни сравняются —</text>
+            <text x="700" y="395" class="small">если уровни сравняются,</text>
             <text x="700" y="415" class="small">вода перестанет течь</text>
           `
         },
         {
           title: "Шаг 4. Электричество: то же самое, только с электронами",
-          subtitle: "Минус и плюс — это «полный» и «пустой» баки в мире электронов",
+          subtitle: "Минус и плюс похожи на «полный» и «пустой» баки в мире электронов",
           scene: `
-            <text x="480" y="155" text-anchor="middle" class="text" font-weight="700">Электроны бегут от «−» к «+» — там их избыток vs недостаток</text>
+            <text x="480" y="155" text-anchor="middle" class="text" font-weight="700">Электроны бегут от «−» к «+»: там их избыток, тут недостаток</text>
 
             <rect x="160" y="220" width="120" height="180" fill="#FFFBEB" stroke="#C29E08" stroke-width="2" rx="6"/>
             <text x="220" y="205" text-anchor="middle" class="small">«−» избыток электронов</text>
@@ -501,12 +501,12 @@
             <text x="740" y="335" text-anchor="middle" class="small">пусто</text>
 
             <text x="480" y="475" text-anchor="middle" class="text">Разность уровней электронов называется «напряжением» (V)</text>
-            <text x="480" y="500" text-anchor="middle" class="small">Чем больше напряжение — тем сильнее ток (как давление воды в шланге)</text>
+            <text x="480" y="500" text-anchor="middle" class="small">Чем больше напряжение, тем сильнее ток (как давление воды в шланге)</text>
           `
         },
         {
-          title: "Шаг 5. Проводник — труба для электронов",
-          subtitle: "Не любой материал пускает электроны бежать — нужна особая структура",
+          title: "Шаг 5. Проводник: труба для электронов",
+          subtitle: "Не любой материал пропускает электроны: нужна особая структура",
           scene: `
             <rect x="60" y="170" width="400" height="280" class="box-green"/>
             <text x="260" y="205" text-anchor="middle" class="text" font-weight="700" fill="#73B222">Проводники</text>
@@ -519,7 +519,7 @@
             <text x="260" y="335" text-anchor="middle" class="small">алюминий, золото, серебро</text>
 
             <rect x="100" y="360" width="320" height="40" fill="#F0FAF0" stroke="#73B222" stroke-width="1" rx="6"/>
-            <text x="260" y="385" text-anchor="middle" class="small">кремний (в чипах — особым образом)</text>
+            <text x="260" y="385" text-anchor="middle" class="small">кремний (в чипах, особым образом)</text>
 
             <text x="260" y="425" text-anchor="middle" class="small">по ним электроны проходят легко</text>
 
@@ -536,7 +536,7 @@
             <rect x="540" y="360" width="320" height="40" fill="#FFF2F2" stroke="#C30B0A" stroke-width="1" rx="6"/>
             <text x="700" y="385" text-anchor="middle" class="small">сухое дерево, керамика</text>
 
-            <text x="700" y="425" text-anchor="middle" class="small">используются чтобы изолировать провода</text>
+            <text x="700" y="425" text-anchor="middle" class="small">ими изолируют провода</text>
 
             <text x="480" y="510" text-anchor="middle" class="text">Поэтому провод = металл внутри + пластик снаружи</text>
             <text x="480" y="535" text-anchor="middle" class="small">металл проводит ток, пластик его удерживает</text>
@@ -577,7 +577,7 @@
             <text x="560" y="430" class="small">в зарядке телефона стоит</text>
             <text x="560" y="450" class="small">преобразователь AC → DC</text>
 
-            <text x="480" y="525" text-anchor="middle" class="small">Переменным удобнее передавать на большие расстояния — отсюда розетки</text>
+            <text x="480" y="525" text-anchor="middle" class="small">Переменный удобнее передавать на большие расстояния, поэтому он в розетках</text>
           `
         },
         {
@@ -612,7 +612,7 @@
             <text x="820" y="285" text-anchor="middle" class="small">микроскопические «двери»</text>
             <text x="820" y="315" text-anchor="middle" class="small">→ это и есть вычисления</text>
 
-            <text x="480" y="420" text-anchor="middle" class="text">Один и тот же ток делает разные вещи —</text>
+            <text x="480" y="420" text-anchor="middle" class="text">Один и тот же ток делает разные вещи</text>
             <text x="480" y="445" text-anchor="middle" class="text">в зависимости от устройства, в которое он попадает</text>
 
             <text x="480" y="510" text-anchor="middle" class="small">Компьютер использует ток как сигнал «1» (есть ток) или «0» (нет тока)</text>
@@ -620,7 +620,7 @@
         },
         {
           title: "Шаг 8. Возвращаемся к ЭВМ",
-          subtitle: "Теперь понятно, почему компьютер — «электронная» машина",
+          subtitle: "Теперь понятно, почему компьютер называют «электронной» машиной",
           scene: `
             <rect x="60" y="170" width="380" height="280" class="box-yellow"/>
             <text x="250" y="205" text-anchor="middle" class="text" font-weight="700" fill="#C29E08">Что происходит внутри</text>
@@ -638,13 +638,13 @@
             <text x="250" y="418" text-anchor="middle" class="small">все программы и данные</text>
 
             <rect x="480" y="170" width="420" height="280" class="box-green"/>
-            <text x="690" y="205" text-anchor="middle" class="text" font-weight="700" fill="#73B222">Почему это круто</text>
+            <text x="690" y="205" text-anchor="middle" class="text" font-weight="700" fill="#73B222">Почему это удобно</text>
 
             <text x="500" y="245" class="small">• скорость света → миллиарды операций/сек</text>
             <text x="500" y="280" class="small">• никаких движущихся деталей</text>
             <text x="500" y="315" class="small">• чипы можно делать микроскопическими</text>
             <text x="500" y="350" class="small">• мало энергии на одну операцию</text>
-            <text x="500" y="385" class="small">• надёжно — работает годами</text>
+            <text x="500" y="385" class="small">• надёжно: работает годами</text>
             <text x="500" y="420" class="small">• программируется на что угодно</text>
 
             <rect x="180" y="490" width="600" height="80" class="box-blue"/>
@@ -692,21 +692,21 @@
 </script>
 </figure>
 
-Теперь у нас есть фундамент: компьютер питается током, ток — это движущиеся электроны, и в проводах эти электроны можно либо пропустить, либо задержать.
+Мы выяснили: компьютер питается током, ток состоит из движущихся электронов, и в проводах эти электроны можно либо пропустить, либо задержать.
 
-Звучит просто, но именно из этой простой идеи — «пропустить или задержать» — вырастает всё остальное.
+На этих двух действиях, «пропустить» и «задержать», построено всё остальное.
 
 ---
 
-## Часть 3. Транзистор — крошечный переключатель
+## Часть 3. Транзистор: крошечный переключатель
 
-Идея гениальная: что если сделать устройство, которое управляет током <strong>другим током</strong>? Маленький управляющий сигнал открывает или закрывает «дверь» для большого потока электронов. Это и есть транзистор.
+Что если сделать устройство, которое управляет током <strong>другим током</strong>? Маленький управляющий сигнал открывает или закрывает «дверь» для большого потока электронов. Такое устройство называется транзистором.
 
-Транзистор — это сердце всей современной электроники. Без транзистора не было бы ни компьютеров, ни телефонов, ни даже банальной микроволновки. Давайте посмотрим, как он устроен.
+На транзисторах построена вся современная электроника. Без них не было бы ни компьютеров, ни телефонов, ни даже банальной микроволновки. Посмотрим, как транзистор устроен.
 
 <figure class="embedded-interactive" id="section-viz-tr1">
   <div class="interactive-meta">Интерактив 3</div>
-  <h3>Транзистор — крошечный переключатель тока</h3>
+  <h3>Транзистор: крошечный переключатель тока</h3>
   <p class="interactive-desc">7 шагов: аналогия с краном → три ножки транзистора (исток/сток/затвор) → закрытое состояние → открытое состояние → бит = 0 или 1 → размер транзистора через историю → 28 миллиардов транзисторов на чипе</p>
   <div class="interactive-svg-wrap">
 <svg id="viz-tr1" viewBox="0 0 960 680" width="100%" role="img" aria-label="Что такое транзистор">
@@ -805,12 +805,12 @@
 
             <text x="830" y="365" text-anchor="middle" class="small">→ → →</text>
 
-            <text x="480" y="540" text-anchor="middle" class="text">Транзистор — это такой же «кран», только для электрического тока</text>
+            <text x="480" y="540" text-anchor="middle" class="text">Транзистор работает как такой же «кран», только для электрического тока</text>
           `
         },
         {
           title: "Шаг 2. У транзистора три ножки",
-          subtitle: "Две — для тока, который мы хотим пропустить, третья — для управления",
+          subtitle: "Две для тока, который мы хотим пропустить, третья для управления",
           scene: `
             <rect x="280" y="180" width="400" height="320" class="box-blue"/>
             <text x="480" y="220" text-anchor="middle" class="text" font-weight="700" fill="#3576C0">Транзистор (упрощённо)</text>
@@ -820,12 +820,12 @@
             <line x1="370" y1="300" x2="380" y2="300" stroke="#3576C0" stroke-width="3"/>
             <circle cx="365" cy="300" r="5" fill="#3576C0"/>
             <text x="350" y="305" text-anchor="end" class="text" font-weight="700" fill="#3576C0">Исток</text>
-            <text x="350" y="325" text-anchor="end" class="small">сюда втекает ток</text>
+            <text x="350" y="325" text-anchor="end" class="small">вход тока</text>
 
             <line x1="580" y1="400" x2="590" y2="400" stroke="#3576C0" stroke-width="3"/>
             <circle cx="595" cy="400" r="5" fill="#3576C0"/>
             <text x="610" y="405" class="text" font-weight="700" fill="#3576C0">Сток</text>
-            <text x="610" y="425" class="small">отсюда вытекает ток</text>
+            <text x="610" y="425" class="small">выход тока</text>
 
             <line x1="480" y1="260" x2="480" y2="250" stroke="#C29E08" stroke-width="3"/>
             <circle cx="480" cy="245" r="5" fill="#C29E08"/>
@@ -851,7 +851,7 @@
             <circle cx="355" cy="300" r="4" fill="#3576C0"/>
 
             <line x1="580" y1="400" x2="640" y2="400" stroke="#5E5850" stroke-width="3" stroke-dasharray="4 4"/>
-            <text x="655" y="405" class="small" fill="#5E5850">Сток — сухо</text>
+            <text x="655" y="405" class="small" fill="#5E5850">Сток: сухо</text>
 
             <line x1="480" y1="260" x2="480" y2="220" stroke="#5E5850" stroke-width="3" stroke-dasharray="4 4"/>
             <text x="480" y="205" text-anchor="middle" class="small" fill="#5E5850">Затвор: 0 В</text>
@@ -860,7 +860,7 @@
             <line x1="540" y1="320" x2="420" y2="380" stroke="#C30B0A" stroke-width="3"/>
             <text x="480" y="365" text-anchor="middle" class="small" fill="#C30B0A">⊗ закрыто</text>
 
-            <text x="480" y="555" text-anchor="middle" class="text">Электроны не могут пройти — внутри транзистора барьер</text>
+            <text x="480" y="555" text-anchor="middle" class="text">Электроны не могут пройти: внутри транзистора барьер</text>
           `
         },
         {
@@ -882,17 +882,17 @@
             <circle cx="540" cy="380" r="4" fill="#73B222"/>
 
             <line x1="580" y1="400" x2="640" y2="400" stroke="#3576C0" stroke-width="3"/>
-            <text x="655" y="405" class="small">Сток — ток есть!</text>
+            <text x="655" y="405" class="small">Сток: ток есть!</text>
 
             <line x1="480" y1="260" x2="480" y2="220" stroke="#C29E08" stroke-width="3" marker-start="url(#tr1-arrowBlue)"/>
             <text x="480" y="205" text-anchor="middle" class="small" fill="#C29E08">Затвор: +5 В</text>
 
-            <text x="480" y="555" text-anchor="middle" class="text">Электроны проходят свободно — ток течёт от истока к стоку</text>
+            <text x="480" y="555" text-anchor="middle" class="text">Электроны проходят свободно: ток течёт от истока к стоку</text>
           `
         },
         {
           title: "Шаг 5. Два состояния = бит = 0 или 1",
-          subtitle: "Транзистор всегда либо «есть ток на выходе», либо «нет тока» — основа всего двоичного",
+          subtitle: "Транзистор всегда в одном из двух состояний: «есть ток на выходе» или «нет тока»",
           scene: `
             <rect x="60" y="170" width="400" height="300" class="box-red"/>
             <text x="260" y="205" text-anchor="middle" class="text" font-weight="700" fill="#C30B0A">Состояние: закрыт</text>
@@ -919,7 +919,7 @@
         },
         {
           title: "Шаг 6. Транзистор крошечный и быстрый",
-          subtitle: "Сейчас один транзистор — несколько нанометров. Это в 50 000 раз тоньше волоса",
+          subtitle: "Размер современного транзистора: несколько нанометров. Это в 50 000 раз тоньше волоса",
           scene: `
             <text x="480" y="150" text-anchor="middle" class="text" font-weight="700">Размер транзистора в современных чипах</text>
 
@@ -951,14 +951,14 @@
             <text x="760" y="256" text-anchor="middle" class="small" font-size="10">3 нм</text>
 
             <rect x="180" y="400" width="600" height="120" class="box-yellow"/>
-            <text x="480" y="437" text-anchor="middle" class="text" font-weight="700" fill="#C29E08">3 нанометра — это сколько?</text>
+            <text x="480" y="437" text-anchor="middle" class="text" font-weight="700" fill="#C29E08">3 нанометра: сколько это?</text>
             <text x="480" y="465" text-anchor="middle" class="small">диаметр волоса = ~70 000 нм</text>
             <text x="480" y="487" text-anchor="middle" class="small">размер одной молекулы ДНК = ~2 нм</text>
-            <text x="480" y="509" text-anchor="middle" class="small">современный транзистор — между этими двумя</text>
+            <text x="480" y="509" text-anchor="middle" class="small">современный транзистор по размеру между этими двумя</text>
           `
         },
         {
-          title: "Шаг 7. На одном чипе — миллиарды транзисторов",
+          title: "Шаг 7. На одном чипе миллиарды транзисторов",
           subtitle: "В современном CPU больше транзисторов, чем людей на Земле",
           scene: `
             <rect x="180" y="160" width="600" height="280" class="box-blue"/>
@@ -1005,7 +1005,7 @@
               <circle cx="730" cy="390" r="2"/>
             </g>
 
-            <text x="480" y="475" text-anchor="middle" class="text">каждая точка — один транзистор</text>
+            <text x="480" y="475" text-anchor="middle" class="text">каждая точка: один транзистор</text>
 
             <rect x="120" y="495" width="720" height="85" class="box-green"/>
             <text x="480" y="525" text-anchor="middle" class="text" font-weight="700" fill="#73B222">Apple M4 = 28 миллиардов транзисторов</text>
@@ -1052,21 +1052,21 @@
 </script>
 </figure>
 
-Запомните главное: <strong>один транзистор хранит один бит</strong>. Открыт — это «1», закрыт — это «0». Из этих нулей и единиц складывается всё, что вы видите на экране.
+Запомните: <strong>один транзистор хранит один бит</strong>. Открыт: «1», закрыт: «0». Из этих нулей и единиц складывается всё, что вы видите на экране.
 
-Но один транзистор сам по себе ничего особенного не умеет. Магия начинается, когда их соединяют вместе.
+Один транзистор умеет только открываться и закрываться. Чтобы получить логику, транзисторы соединяют вместе.
 
 ---
 
 ## Часть 4. Логические вентили: из транзисторов в логику
 
-Если соединить два-три транзистора по особой схеме, получится устройство, которое умеет принимать простейшие решения. Например: «выдай 1 только если оба входа единицы». Или: «выдай противоположное от того, что пришло на вход».
+Если соединить два-три транзистора по особой схеме, получится устройство, которое умеет принимать простейшие решения. Например: «выдай 1, только если оба входа единицы». Или: «выдай противоположное от того, что пришло на вход».
 
-Такие схемы называются <strong>логическими вентилями</strong>. Их всего три базовых — NOT, AND и OR — и этого достаточно, чтобы построить что угодно. Серьёзно — что угодно. Любой процессор, любая память, любое цифровое устройство в мире — всё в конечном счёте сводится к этим трём вентилям.
+Такие схемы называются <strong>логическими вентилями</strong>. Базовых всего три: NOT, AND и OR. Любой процессор, любая память, любое цифровое устройство в мире в конечном счёте сводится к этим трём вентилям.
 
 <figure class="embedded-interactive" id="section-viz-tr2">
   <div class="interactive-meta">Интерактив 4</div>
-  <h3>Из транзисторов — логические вентили</h3>
+  <h3>Из транзисторов в логические вентили</h3>
   <p class="interactive-desc">7 шагов: идея соединения транзисторов → NOT → AND → OR → из трёх вентилей любая логика → пример полусумматора (1+1=2) → большая картина</p>
   <div class="interactive-svg-wrap">
 <svg id="viz-tr2" viewBox="0 0 960 680" width="100%" role="img" aria-label="Логические вентили из транзисторов">
@@ -1126,7 +1126,7 @@
       const steps = [
         {
           title: "Шаг 1. Идея: соединить транзисторы вместе",
-          subtitle: "Один транзистор — просто переключатель. Несколько соединённых — это уже логика",
+          subtitle: "Один транзистор работает как переключатель. Несколько соединённых уже дают логику",
           scene: `
             <rect x="60" y="200" width="380" height="240" class="box-blue"/>
             <text x="250" y="240" text-anchor="middle" class="text" font-weight="700" fill="#3576C0">Один транзистор</text>
@@ -1159,10 +1159,10 @@
           `
         },
         {
-          title: "Шаг 2. NOT — переворачивает значение",
-          subtitle: "Если на входе 1 — на выходе 0. И наоборот",
+          title: "Шаг 2. NOT переворачивает значение",
+          subtitle: "Если на входе 1, на выходе 0. И наоборот",
           scene: `
-            <text x="480" y="155" text-anchor="middle" class="text" font-weight="700">NOT — «инвертор», самый простой вентиль</text>
+            <text x="480" y="155" text-anchor="middle" class="text" font-weight="700">NOT, или «инвертор»: самый простой вентиль</text>
 
             <rect x="80" y="200" width="400" height="240" class="box-blue"/>
             <text x="280" y="240" text-anchor="middle" class="small" fill="#3576C0">схема</text>
@@ -1198,8 +1198,8 @@
           `
         },
         {
-          title: "Шаг 3. AND — «И»: оба входа должны быть 1",
-          subtitle: "Как два выключателя последовательно — лампочка горит только когда оба нажаты",
+          title: "Шаг 3. AND («И»): оба входа должны быть 1",
+          subtitle: "Как два выключателя последовательно: лампочка горит, только когда оба нажаты",
           scene: `
             <rect x="80" y="170" width="400" height="270" class="box-blue"/>
             <text x="280" y="200" text-anchor="middle" class="small" fill="#3576C0">схема AND</text>
@@ -1217,7 +1217,7 @@
             <text x="415" y="320" class="text" font-weight="700">Y</text>
 
             <rect x="520" y="170" width="380" height="270" class="box-yellow"/>
-            <text x="710" y="200" text-anchor="middle" class="text" font-weight="700" fill="#C29E08">Y = 1 только если A=1 И B=1</text>
+            <text x="710" y="200" text-anchor="middle" class="text" font-weight="700" fill="#C29E08">Y = 1, только если A=1 И B=1</text>
 
             <text x="570" y="240" class="text">A</text>
             <text x="640" y="240" class="text">B</text>
@@ -1246,8 +1246,8 @@
           `
         },
         {
-          title: "Шаг 4. OR — «ИЛИ»: достаточно одного входа",
-          subtitle: "Как два выключателя параллельно — хотя бы один нажат → лампочка горит",
+          title: "Шаг 4. OR («ИЛИ»): достаточно одного входа",
+          subtitle: "Как два выключателя параллельно: хотя бы один нажат → лампочка горит",
           scene: `
             <rect x="80" y="170" width="400" height="270" class="box-blue"/>
             <text x="280" y="200" text-anchor="middle" class="small" fill="#3576C0">схема OR</text>
@@ -1265,7 +1265,7 @@
             <text x="415" y="320" class="text" font-weight="700">Y</text>
 
             <rect x="520" y="170" width="380" height="270" class="box-yellow"/>
-            <text x="710" y="200" text-anchor="middle" class="text" font-weight="700" fill="#C29E08">Y = 1 если A=1 ИЛИ B=1</text>
+            <text x="710" y="200" text-anchor="middle" class="text" font-weight="700" fill="#C29E08">Y = 1, если A=1 ИЛИ B=1</text>
 
             <text x="570" y="240" class="text">A</text>
             <text x="640" y="240" class="text">B</text>
@@ -1288,14 +1288,14 @@
             <text x="640" y="370" class="mono" fill="#73B222">1</text>
             <text x="800" y="370" text-anchor="middle" class="mono" fill="#73B222" font-weight="700">1</text>
 
-            <text x="710" y="415" text-anchor="middle" class="small">ноль только когда оба входа ноль</text>
+            <text x="710" y="415" text-anchor="middle" class="small">ноль, только когда оба входа ноль</text>
 
             <text x="480" y="545" text-anchor="middle" class="small">Аналогия: «свет включится, если щёлкнуть выключатель у двери ИЛИ у кровати»</text>
           `
         },
         {
-          title: "Шаг 5. Из трёх вентилей — любая логика",
-          subtitle: "NOT, AND, OR — этого достаточно, чтобы построить вообще всё",
+          title: "Шаг 5. Из трёх вентилей строится любая логика",
+          subtitle: "NOT, AND, OR достаточно, чтобы построить любую цифровую схему",
           scene: `
             <rect x="60" y="170" width="280" height="100" class="box-blue"/>
             <text x="200" y="210" text-anchor="middle" class="text" font-weight="700" fill="#3576C0">NOT</text>
@@ -1316,15 +1316,15 @@
             <text x="480" y="370" text-anchor="middle" class="text" font-weight="700" fill="#C29E08">Можно собрать что угодно</text>
 
             <text x="150" y="410" class="small">• XOR (исключающее ИЛИ) = (A OR B) AND NOT(A AND B)</text>
-            <text x="150" y="438" class="small">• сумматор — складывает два бита</text>
-            <text x="150" y="466" class="small">• триггер — запоминает 1 бит (это и есть ячейка памяти!)</text>
+            <text x="150" y="438" class="small">• сумматор: складывает два бита</text>
+            <text x="150" y="466" class="small">• триггер: запоминает 1 бит (это и есть ячейка памяти!)</text>
             <text x="150" y="494" class="small">• мультиплексор, дешифратор, счётчик…</text>
-            <text x="150" y="520" class="small">• в итоге — весь процессор</text>
+            <text x="150" y="520" class="small">• в итоге весь процессор</text>
           `
         },
         {
           title: "Шаг 6. Пример: складываем два бита",
-          subtitle: "Полусумматор (half-adder) — из XOR и AND. Складывает A + B",
+          subtitle: "Полусумматор (half-adder) состоит из XOR и AND. Складывает A + B",
           scene: `
             <rect x="80" y="170" width="800" height="260" class="box-blue"/>
             <text x="100" y="200" class="small" fill="#3576C0">схема полусумматора</text>
@@ -1355,12 +1355,12 @@
             <text x="640" y="427" class="small">старший бит</text>
 
             <text x="480" y="480" text-anchor="middle" class="text">A=1, B=1  →  XOR даёт 0, AND даёт 1  →  результат «10» (это двоичное 2!)</text>
-            <text x="480" y="510" text-anchor="middle" class="text">1 + 1 = 2 — посчитано без всяких чисел, одним только потоком тока через вентили</text>
+            <text x="480" y="510" text-anchor="middle" class="text">1 + 1 = 2: посчитано одним только потоком тока через вентили</text>
           `
         },
         {
           title: "Шаг 7. Что мы только что построили",
-          subtitle: "Транзисторы → вентили → сумматор — это уже зачатки арифметики CPU",
+          subtitle: "Транзисторы → вентили → сумматор: это уже зачатки арифметики CPU",
           scene: `
             <rect x="60" y="180" width="200" height="80" class="box-blue"/>
             <text x="160" y="220" text-anchor="middle" class="text" font-weight="700" fill="#3576C0">Транзистор</text>
@@ -1385,11 +1385,11 @@
             <text x="850" y="245" text-anchor="middle" class="small">вся арифметика</text>
 
             <rect x="180" y="320" width="600" height="200" class="box-green"/>
-            <text x="480" y="358" text-anchor="middle" class="text" font-weight="700" fill="#73B222">Невероятно, но факт</text>
+            <text x="480" y="358" text-anchor="middle" class="text" font-weight="700" fill="#73B222">Что происходит при сложении</text>
             <text x="480" y="392" text-anchor="middle" class="small">Когда вы складываете два числа в Python (a + b),</text>
             <text x="480" y="414" text-anchor="middle" class="small">внутри CPU миллионы транзисторов открываются и закрываются,</text>
-            <text x="480" y="436" text-anchor="middle" class="small">пропуская или останавливая ток —</text>
-            <text x="480" y="470" text-anchor="middle" class="text" font-weight="700">и из этой пляски тока получается результат</text>
+            <text x="480" y="436" text-anchor="middle" class="small">пропуская или останавливая ток.</text>
+            <text x="480" y="470" text-anchor="middle" class="text" font-weight="700">Так получается результат</text>
           `
         }
       ];
@@ -1432,17 +1432,17 @@
 </script>
 </figure>
 
-Маленький факт, который меня в своё время поразил: когда вы пишете <code>a + b</code> в Python, в недрах процессора миллионы транзисторов открываются и закрываются. И вся эта пляска тока даёт вам результат сложения. Не магия — чистая электроника.
+Когда вы пишете <code>a + b</code> в Python, в процессоре миллионы транзисторов открываются и закрываются, и на выходе получается результат сложения. Меня в своё время этот факт поразил.
 
-Но погоди. Мы только что говорили, что транзисторы оперируют нулями и единицами. А я хочу хранить число 305, написать слово «привет» и показать фото кота. Где здесь нули и единицы? Как из лампочек получаются настоящие данные?
+Но подождите. Транзисторы оперируют нулями и единицами, а я хочу хранить число 305, написать слово «привет» и показать фото кота. Где здесь нули и единицы? Как из лампочек получаются настоящие данные?
 
 ---
 
 ## Часть 5. Как ток превращается в числа
 
-Самое крошечное, что компьютер умеет хранить — это «есть ток / нет тока». Один транзистор, две лампочки на двери: горит — значит «да», не горит — значит «нет». Но мы хотим хранить миллион. Шестьсот сорок два. Минус восемнадцать. Это как?
+Самое маленькое, что компьютер умеет хранить: «есть ток» или «нет тока». Один транзистор похож на лампочку на двери: горит, значит «да», не горит, значит «нет». Но мы хотим хранить миллион. Шестьсот сорок два. Минус восемнадцать. Как это сделать?
 
-Хитрость в том, что несколько лампочек, поставленные в ряд, могут вместе обозначить любое число. Точно так же, как мы записываем число «305» тремя цифрами — компьютер записывает любое число несколькими битами.
+Несколько лампочек, поставленных в ряд, могут вместе обозначить любое число. Мы записываем число «305» тремя цифрами, а компьютер записывает любое число несколькими битами.
 
 <figure class="embedded-interactive" id="section-viz-bin">
   <div class="interactive-meta">Интерактив 5</div>
@@ -1539,7 +1539,7 @@
 
       const steps = [
         {
-          title: "Шаг 1. Транзистор — это «лампочка»",
+          title: "Шаг 1. Транзистор как «лампочка»",
           subtitle: "Каждый транзистор всегда в одном из двух состояний: ток есть или тока нет",
           scene: `
             <rect x="60" y="170" width="400" height="340" class="box-red"/>
@@ -1558,12 +1558,12 @@
             <rect x="600" y="475" width="200" height="25" fill="#F0FAF0" stroke="#73B222" stroke-width="1" rx="4"/>
             <text x="700" y="493" text-anchor="middle" class="mono" font-weight="700" fill="#73B222">1</text>
 
-            <text x="480" y="555" text-anchor="middle" class="text">Это и есть бит — одно из двух возможных состояний</text>
+            <text x="480" y="555" text-anchor="middle" class="text">Это и есть бит: одно из двух возможных состояний</text>
           `
         },
         {
           title: "Шаг 2. Одной лампочкой можно записать только 2 числа",
-          subtitle: "Не густо — нужно больше",
+          subtitle: "Этого мало, нужно больше",
           scene: `
             <rect x="180" y="180" width="600" height="280" class="box-blue"/>
             <text x="480" y="215" text-anchor="middle" class="text" font-weight="700" fill="#3576C0">1 лампочка = 1 бит = 2 варианта</text>
@@ -1581,8 +1581,8 @@
           `
         },
         {
-          title: "Шаг 3. Две лампочки — уже 4 числа",
-          subtitle: "Каждая комбинация — отдельное число",
+          title: "Шаг 3. Две лампочки: уже 4 числа",
+          subtitle: "Каждая комбинация обозначает отдельное число",
           scene: `
             <rect x="60" y="170" width="840" height="320" class="box-blue"/>
             <text x="480" y="205" text-anchor="middle" class="text" font-weight="700" fill="#3576C0">2 лампочки = 2 бита = 4 варианта</text>
@@ -1621,7 +1621,7 @@
         },
         {
           title: "Шаг 4. 3 лампочки = 8 чисел, 4 = 16, и так далее",
-          subtitle: "Удвоение на каждой добавленной лампочке — это степени двойки",
+          subtitle: "Каждая добавленная лампочка удваивает количество: получаются степени двойки",
           scene: `
             <text x="480" y="155" text-anchor="middle" class="text" font-weight="700">Сколько чисел можно записать N лампочками</text>
 
@@ -1658,14 +1658,14 @@
             <text x="790" y="362" text-anchor="middle" class="text" font-weight="700" fill="#73B222">~10¹⁹</text>
 
             <rect x="180" y="420" width="600" height="120" class="box-yellow"/>
-            <text x="480" y="455" text-anchor="middle" class="text" font-weight="700" fill="#C29E08">8 битов получили специальное имя — байт</text>
+            <text x="480" y="455" text-anchor="middle" class="text" font-weight="700" fill="#C29E08">8 битов получили специальное имя: байт</text>
             <text x="480" y="485" text-anchor="middle" class="small">1 байт = 8 битов = число от 0 до 255</text>
             <text x="480" y="510" text-anchor="middle" class="small">этого хватает на одну букву или один оттенок цвета</text>
           `
         },
         {
           title: "Шаг 5. Как читать число из лампочек",
-          subtitle: "Каждая позиция — степень двойки. Складываем включённые",
+          subtitle: "Каждая позиция равна степени двойки. Складываем включённые",
           scene: `
             <text x="480" y="150" text-anchor="middle" class="text" font-weight="700">Пример: 8 лампочек показывают число 53</text>
 
@@ -1720,8 +1720,8 @@
           `
         },
         {
-          title: "Шаг 6. То же самое, но в десятичной — мы делаем каждый день",
-          subtitle: "В обычной системе позиции — степени десятки. В компьютере — степени двойки",
+          title: "Шаг 6. То же самое в десятичной системе мы делаем каждый день",
+          subtitle: "В обычной системе позиции равны степеням десятки, в компьютере степеням двойки",
           scene: `
             <text x="480" y="150" text-anchor="middle" class="text" font-weight="700">Число 305 в привычной десятичной системе</text>
 
@@ -1742,15 +1742,15 @@
 
             <text x="480" y="345" text-anchor="middle" class="mono" font-size="18" fill="#C29E08">300 + 0 + 5 = 305</text>
 
-            <text x="480" y="410" text-anchor="middle" class="text">У компьютера 2 лампочки вместо 10 пальцев,</text>
-            <text x="480" y="435" text-anchor="middle" class="text">поэтому он считает не десятками, а двойками</text>
+            <text x="480" y="410" text-anchor="middle" class="text">У лампочки 2 состояния, а пальцев у нас 10,</text>
+            <text x="480" y="435" text-anchor="middle" class="text">поэтому компьютер считает двойками, а люди десятками</text>
 
             <text x="480" y="495" text-anchor="middle" class="small">десятичная: 10⁰=1, 10¹=10, 10²=100, 10³=1000…</text>
             <text x="480" y="520" text-anchor="middle" class="small">двоичная:    2⁰=1, 2¹=2,  2²=4,  2³=8,  2⁴=16…</text>
           `
         },
         {
-          title: "Шаг 7. Любое число — это лампочки",
+          title: "Шаг 7. Любое число можно записать лампочками",
           subtitle: "Так компьютер хранит, передаёт и считает с любым числом",
           scene: `
             <rect x="80" y="170" width="800" height="120" class="box-yellow"/>
@@ -1774,11 +1774,11 @@
 
             <rect x="80" y="320" width="800" height="220" class="box-green"/>
             <text x="480" y="355" text-anchor="middle" class="text" font-weight="700" fill="#73B222">Главная мысль</text>
-            <text x="480" y="390" text-anchor="middle" class="small">Каждый транзистор внутри CPU и RAM — это одна «лампочка»</text>
+            <text x="480" y="390" text-anchor="middle" class="small">Каждый транзистор внутри CPU и RAM работает как одна «лампочка»</text>
             <text x="480" y="415" text-anchor="middle" class="small">Группа транзисторов хранит число в двоичной форме</text>
             <text x="480" y="450" text-anchor="middle" class="small">CPU умеет складывать, сравнивать, передвигать эти числа</text>
-            <text x="480" y="490" text-anchor="middle" class="text" font-weight="700">Значит, всё что нужно — научиться кодировать данные числами</text>
-            <text x="480" y="515" text-anchor="middle" class="small">текст, картинки, звук — все они должны превратиться в числа</text>
+            <text x="480" y="490" text-anchor="middle" class="text" font-weight="700">Осталось научиться кодировать данные числами:</text>
+            <text x="480" y="515" text-anchor="middle" class="small">текст, картинки, звук должны превратиться в числа</text>
           `
         }
       ];
@@ -1821,20 +1821,20 @@
 </script>
 </figure>
 
-Теперь мы умеем хранить числа. Но компьютер показывает буквы. И картинки. И видео. Как же эти штуки превращаются в числа?
+Теперь мы умеем хранить числа. Но компьютер показывает буквы, картинки и видео. Как они превращаются в числа?
 
 ---
 
 ## Часть 6. Как кодируются текст и картинки
 
-Решение оказалось простым и красивым: <strong>всё на свете можно превратить в числа</strong>, если заранее договориться о правилах. Это называется кодированием.
+<strong>Любые данные можно превратить в числа</strong>, если заранее договориться о правилах. Это называется кодированием.
 
-Букве <code>A</code> присваиваем число 65. Букве <code>B</code> — 66. И так весь алфавит. Цвет красный — это три числа: 255 для красного, 0 для зелёного, 0 для синего. Каждый пиксель — три числа. Картинка — миллионы пикселей. И всё это уже умеет компьютер.
+Букве <code>A</code> присваиваем число 65, букве <code>B</code> 66, и так весь алфавит. Красный цвет записывается тремя числами: 255 для красного, 0 для зелёного, 0 для синего. Каждый пиксель занимает три числа, а картинка состоит из миллионов пикселей. Хранить числа компьютер уже умеет.
 
 <figure class="embedded-interactive" id="section-viz-enc">
   <div class="interactive-meta">Интерактив 6</div>
   <h3>Как кодируются текст и картинки</h3>
-  <p class="interactive-desc">8 шагов: проблема (CPU понимает только числа) → буква = номер → таблица ASCII → пример «Hi!» в битах → картинка = сетка пикселей → пиксель = RGB → фото = огромный список чисел → звук, видео, программы — тоже числа</p>
+  <p class="interactive-desc">8 шагов: проблема (CPU понимает только числа) → буква = номер → таблица ASCII → пример «Hi!» в битах → картинка = сетка пикселей → пиксель = RGB → фото = огромный список чисел → звук, видео, программы тоже числа</p>
   <div class="interactive-svg-wrap">
 <svg id="viz-enc" viewBox="0 0 960 680" width="100%" role="img" aria-label="Кодирование текста и изображений">
   <style>
@@ -1922,11 +1922,11 @@
           `
         },
         {
-          title: "Шаг 2. Буквы — каждой свой номер",
+          title: "Шаг 2. Буквы: каждой свой номер",
           subtitle: "Самый простой способ: пронумеровать алфавит и хранить эти номера",
           scene: `
             <rect x="180" y="170" width="600" height="380" class="box-yellow"/>
-            <text x="480" y="205" text-anchor="middle" class="text" font-weight="700" fill="#C29E08">Простейшая идея — таблица соответствий</text>
+            <text x="480" y="205" text-anchor="middle" class="text" font-weight="700" fill="#C29E08">Простейшая идея: таблица соответствий</text>
 
             <line x1="220" y1="230" x2="740" y2="230" stroke="#e0e0e0" stroke-width="1"/>
 
@@ -1966,8 +1966,8 @@
           `
         },
         {
-          title: "Шаг 3. ASCII — стандартная таблица символов",
-          subtitle: "Один байт (число от 0 до 255) кодирует один символ — буквы, цифры, знаки",
+          title: "Шаг 3. ASCII: стандартная таблица символов",
+          subtitle: "Один байт (число от 0 до 255) кодирует один символ: буквы, цифры, знаки",
           scene: `
             <rect x="60" y="160" width="840" height="320" class="box-yellow"/>
             <text x="80" y="190" class="text" font-size="16" font-weight="700" fill="#C29E08">ASCII (American Standard Code for Information Interchange)</text>
@@ -2054,14 +2054,14 @@
               <text x="100" y="38" text-anchor="middle" class="mono" fill="#73B222">00100001</text>
             </g>
 
-            <text x="480" y="555" text-anchor="middle" class="text">«Hi!» — это 3 байта = 24 бита в памяти компьютера</text>
+            <text x="480" y="555" text-anchor="middle" class="text">«Hi!» занимает 3 байта = 24 бита в памяти компьютера</text>
           `
         },
         {
-          title: "Шаг 5. Картинка — это сетка из пикселей",
-          subtitle: "Если приблизить любое фото — увидим квадратики. Каждый квадратик и есть пиксель",
+          title: "Шаг 5. Картинка состоит из сетки пикселей",
+          subtitle: "Если приблизить любое фото, увидим квадратики. Каждый квадратик и есть пиксель",
           scene: `
-            <text x="480" y="150" text-anchor="middle" class="text" font-weight="700">Картинка вблизи — это просто решётка из цветных точек</text>
+            <text x="480" y="150" text-anchor="middle" class="text" font-weight="700">Вблизи картинка похожа на решётку из цветных точек</text>
 
             <g transform="translate(280, 180)">
               <rect width="60" height="60" fill="#FFD93D"/>
@@ -2105,14 +2105,14 @@
               </g>
             </g>
 
-            <text x="480" y="475" text-anchor="middle" class="text">Этот «эмоджи» — 6×4 = 24 пикселя</text>
-            <text x="480" y="510" text-anchor="middle" class="small">Обычное фото в телефоне — миллионы пикселей</text>
-            <text x="480" y="540" text-anchor="middle" class="text">Если научимся хранить один пиксель — сможем хранить любую картинку</text>
+            <text x="480" y="475" text-anchor="middle" class="text">Этот «эмоджи»: 6×4 = 24 пикселя</text>
+            <text x="480" y="510" text-anchor="middle" class="small">В обычном фото с телефона миллионы пикселей</text>
+            <text x="480" y="540" text-anchor="middle" class="text">Если научимся хранить один пиксель, сможем хранить любую картинку</text>
           `
         },
         {
-          title: "Шаг 6. Каждый пиксель — три числа (RGB)",
-          subtitle: "Любой цвет — смесь красного, зелёного и синего. Каждого — от 0 до 255",
+          title: "Шаг 6. Каждый пиксель: три числа (RGB)",
+          subtitle: "Любой цвет получается смесью красного, зелёного и синего, каждого от 0 до 255",
           scene: `
             <text x="480" y="150" text-anchor="middle" class="text" font-weight="700">Один пиксель = три байта = три числа</text>
 
@@ -2142,7 +2142,7 @@
         },
         {
           title: "Шаг 7. Фото = огромный список чисел",
-          subtitle: "Фото 4000×3000 пикселей — это 4000 × 3000 × 3 = 36 миллионов чисел",
+          subtitle: "Фото 4000×3000 пикселей: 4000 × 3000 × 3 = 36 миллионов чисел",
           scene: `
             <rect x="80" y="160" width="320" height="240" class="box-blue"/>
             <text x="240" y="190" text-anchor="middle" class="small" fill="#3576C0">фото</text>
@@ -2201,12 +2201,12 @@
             <rect x="180" y="430" width="600" height="120" class="box-green"/>
             <text x="480" y="465" text-anchor="middle" class="text" font-weight="700" fill="#73B222">Реальные размеры</text>
             <text x="480" y="495" text-anchor="middle" class="small">Фото с iPhone (4032 × 3024) = ~36 миллионов чисел = ~36 МБ</text>
-            <text x="480" y="520" text-anchor="middle" class="small">Поэтому фото сжимают: JPEG, HEIC, PNG — это умные способы хранить меньше чисел</text>
+            <text x="480" y="520" text-anchor="middle" class="small">Поэтому фото сжимают: JPEG, HEIC и PNG хранят меньше чисел</text>
           `
         },
         {
-          title: "Шаг 8. Звук, видео, программы — тоже числа",
-          subtitle: "Любые данные на компьютере — это просто длинная последовательность чисел",
+          title: "Шаг 8. Звук, видео, программы тоже числа",
+          subtitle: "Любые данные на компьютере хранятся как длинная последовательность чисел",
           scene: `
             <rect x="60" y="170" width="200" height="160" class="box-blue"/>
             <text x="160" y="205" text-anchor="middle" class="text" font-weight="700" fill="#3576C0">Текст</text>
@@ -2234,7 +2234,7 @@
 
             <rect x="60" y="350" width="440" height="160" class="box-yellow"/>
             <text x="280" y="385" text-anchor="middle" class="text" font-weight="700" fill="#C29E08">Программа</text>
-            <text x="280" y="420" text-anchor="middle" class="small">каждая инструкция CPU —</text>
+            <text x="280" y="420" text-anchor="middle" class="small">каждая инструкция CPU</text>
             <text x="280" y="442" text-anchor="middle" class="small">тоже число (опкод)</text>
             <text x="280" y="478" text-anchor="middle" class="mono" fill="#C29E08">10110000  01100001</text>
 
@@ -2244,7 +2244,7 @@
             <text x="710" y="442" text-anchor="middle" class="small">ни картинок, ни песен</text>
             <text x="710" y="478" text-anchor="middle" class="text" font-weight="700" fill="#73B222">только числа в двоичной форме</text>
 
-            <text x="480" y="585" text-anchor="middle" class="text">А числа — это просто комбинации лампочек, которые горят или не горят</text>
+            <text x="480" y="585" text-anchor="middle" class="text">А числа хранятся как комбинации лампочек, которые горят или не горят</text>
           `
         }
       ];
@@ -2287,21 +2287,21 @@
 </script>
 </figure>
 
-И вот тут вся картина наконец складывается. <strong>Всё, что есть в компьютере — это числа.</strong> Текст, который вы сейчас читаете, фото в галерее, песня в наушниках, даже сама программа, которая всё это показывает — внутри это просто длинная цепочка нулей и единиц. А нули и единицы — это лампочки, которые горят или не горят. А лампочки — это транзисторы. А транзисторы — это электроны, бегущие по проводу.
+Теперь можно собрать всю картину. <strong>Всё, что есть в компьютере, хранится как числа.</strong> Текст, который вы сейчас читаете, фото в галерее, песня в наушниках, даже сама программа, которая всё это показывает: внутри это длинная цепочка нулей и единиц. Нули и единицы похожи на лампочки, которые горят или не горят. Роль лампочек играют транзисторы. А транзисторы управляют электронами, бегущими по проводу.
 
-Круг замкнулся.
+Так данные на экране связаны с электронами в проводах.
 
 ---
 
 ## Часть 7. От транзистора до целого процессора
 
-Хорошо, у нас есть транзисторы и вентили. Как из них собрать целый процессор?
+У нас есть транзисторы и вентили. Как из них собрать целый процессор?
 
-Ответ: послойно. Каждый следующий уровень собирается из элементов нижнего. Транзисторы → вентили → сумматоры и триггеры → ALU и регистры → CPU.
+Послойно. Каждый следующий уровень собирается из элементов нижнего. Транзисторы → вентили → сумматоры и триггеры → ALU и регистры → CPU.
 
 <figure class="embedded-interactive" id="section-viz-tr3">
   <div class="interactive-meta">Интерактив 7</div>
-  <h3>От транзистора — до целого процессора</h3>
+  <h3>От транзистора до целого процессора</h3>
   <p class="interactive-desc">7 шагов: лестница абстракций → сумматор стал ALU → триггер стал регистром → CU из вентилей → весь CPU в сборе → закон Мура → большая картина</p>
   <div class="interactive-svg-wrap">
 <svg id="viz-tr3" viewBox="0 0 960 680" width="100%" role="img" aria-label="Как из транзисторов собирается CPU">
@@ -2360,7 +2360,7 @@
 
       const steps = [
         {
-          title: "Шаг 1. Лестница абстракций — снизу доверху",
+          title: "Шаг 1. Лестница абстракций снизу доверху",
           subtitle: "Каждый следующий уровень собирается из предыдущего",
           scene: `
             <rect x="280" y="160" width="400" height="60" class="box-green"/>
@@ -2396,7 +2396,7 @@
         },
         {
           title: "Шаг 2. Сумматор → весь ALU",
-          subtitle: "Сумматоры, вычитатели, сравниватели — соединены в одно арифметическое устройство",
+          subtitle: "Сумматоры, вычитатели, сравниватели соединены в одно арифметическое устройство",
           scene: `
             <rect x="60" y="180" width="380" height="260" class="box-yellow"/>
             <text x="250" y="215" text-anchor="middle" class="text" font-weight="700" fill="#C29E08">Один сумматор</text>
@@ -2433,7 +2433,7 @@
         },
         {
           title: "Шаг 3. Триггер → ячейка памяти → регистр",
-          subtitle: "Комбинация вентилей, которая помнит один бит, — это уже память",
+          subtitle: "Комбинация вентилей, которая помнит один бит, уже работает как память",
           scene: `
             <rect x="60" y="170" width="280" height="280" class="box-yellow"/>
             <text x="200" y="205" text-anchor="middle" class="text" font-weight="700" fill="#C29E08">Триггер</text>
@@ -2490,12 +2490,12 @@
             <text x="725" y="362" class="mono">IP:</text>
             <text x="855" y="362" text-anchor="end" class="mono">0xF1</text>
 
-            <text x="480" y="510" text-anchor="middle" class="small">Регистры CPU — это просто очень быстрая память из триггеров</text>
+            <text x="480" y="510" text-anchor="middle" class="small">Регистры CPU: очень быстрая память из триггеров</text>
           `
         },
         {
-          title: "Шаг 4. CU — тоже куча вентилей",
-          subtitle: "Control Unit декодирует инструкции — это большая логическая схема",
+          title: "Шаг 4. CU тоже состоит из вентилей",
+          subtitle: "Control Unit декодирует инструкции: это большая логическая схема",
           scene: `
             <rect x="60" y="170" width="380" height="280" class="box-yellow"/>
             <text x="250" y="205" text-anchor="middle" class="text" font-weight="700" fill="#C29E08">Вход CU</text>
@@ -2513,7 +2513,7 @@
             <text x="480" y="320" text-anchor="middle" font-size="36" font-weight="800" fill="#5E5850">→</text>
 
             <rect x="520" y="170" width="380" height="280" class="box-green"/>
-            <text x="710" y="205" text-anchor="middle" class="text" font-weight="700" fill="#73B222">Выход CU — сигналы управления</text>
+            <text x="710" y="205" text-anchor="middle" class="text" font-weight="700" fill="#73B222">Выход CU: сигналы управления</text>
 
             <rect x="540" y="225" width="340" height="40" class="box-green"/>
             <text x="710" y="252" text-anchor="middle" class="small">«ALU, сложи»</text>
@@ -2527,12 +2527,12 @@
             <rect x="540" y="375" width="340" height="40" class="box-green"/>
             <text x="710" y="402" text-anchor="middle" class="small">«RAM, прочитай по адресу…»</text>
 
-            <text x="480" y="510" text-anchor="middle" class="text">CU — это огромная логическая схема, превращающая биты в команды для остальных блоков</text>
+            <text x="480" y="510" text-anchor="middle" class="text">CU: огромная логическая схема, превращающая биты в команды для остальных блоков</text>
           `
         },
         {
           title: "Шаг 5. Собираем весь процессор",
-          subtitle: "ALU + регистры + CU + шины — это и есть CPU. И всё это — из транзисторов",
+          subtitle: "ALU + регистры + CU + шины = CPU. И всё это собрано из транзисторов",
           scene: `
             <rect x="60" y="140" width="840" height="420" class="box-blue"/>
             <text x="80" y="170" class="text" font-size="16" font-weight="700" fill="#3576C0">CPU</text>
@@ -2555,18 +2555,18 @@
             <line x1="220" y1="340" x2="740" y2="340" stroke="#5E5850" stroke-width="2"/>
 
             <rect x="280" y="360" width="400" height="80" class="box-yellow"/>
-            <text x="480" y="395" text-anchor="middle" class="text" font-weight="700" fill="#C29E08">Шины — провода между блоками</text>
+            <text x="480" y="395" text-anchor="middle" class="text" font-weight="700" fill="#C29E08">Шины: провода между блоками</text>
             <text x="480" y="420" text-anchor="middle" class="small">по ним блоки обмениваются данными</text>
 
             <rect x="180" y="470" width="600" height="70" class="box-blue"/>
             <text x="480" y="505" text-anchor="middle" class="small">+ кеши, контроллеры памяти, декодеры…</text>
-            <text x="480" y="525" text-anchor="middle" class="small">в сумме — миллиарды транзисторов на одном чипе</text>
+            <text x="480" y="525" text-anchor="middle" class="small">в сумме миллиарды транзисторов на одном чипе</text>
 
-            <text x="480" y="595" text-anchor="middle" class="text" font-weight="700">Все эти блоки — просто разные схемы из тех же трёх вентилей</text>
+            <text x="480" y="595" text-anchor="middle" class="text" font-weight="700">Все эти блоки собраны из тех же трёх вентилей</text>
           `
         },
         {
-          title: "Шаг 6. Закон Мура — почему всё стало быстрее",
+          title: "Шаг 6. Закон Мура: почему всё стало быстрее",
           subtitle: "Каждые ~2 года количество транзисторов на чипе удваивается",
           scene: `
             <text x="480" y="150" text-anchor="middle" class="text" font-weight="700">Транзисторов на одном CPU (по годам)</text>
@@ -2577,7 +2577,7 @@
             <text x="120" y="195" class="small" fill="#5E5850">28 млрд</text>
             <text x="120" y="290" class="small" fill="#5E5850">1 млрд</text>
             <text x="120" y="390" class="small" fill="#5E5850">42 млн</text>
-            <text x="120" y="450" class="small" fill="#5E5850">3.1 млн</text>
+            <text x="120" y="450" class="small" fill="#5E5850">3,1 млн</text>
             <text x="120" y="495" class="small" fill="#5E5850">2 300</text>
 
             <circle cx="170" cy="498" r="6" fill="#3576C0"/>
@@ -2604,12 +2604,12 @@
 
             <text x="700" y="240" class="small" fill="#C29E08">экспонента</text>
 
-            <text x="480" y="615" text-anchor="middle" class="small">за 50 лет количество транзисторов выросло в 12 000 000 раз</text>
+            <text x="480" y="615" text-anchor="middle" class="small">за 50 лет рост в 12 000 000 раз</text>
           `
         },
         {
           title: "Шаг 7. Большая картина",
-          subtitle: "Когда вы запускаете программу — на самом деле миллиарды транзисторов открывают и закрывают двери для тока",
+          subtitle: "Когда вы запускаете программу, миллиарды транзисторов открывают и закрывают двери для тока",
           scene: `
             <rect x="60" y="140" width="200" height="80" class="box-blue"/>
             <text x="160" y="178" text-anchor="middle" class="text" font-weight="700" fill="#3576C0">Программа</text>
@@ -2647,7 +2647,7 @@
             <text x="480" y="500" text-anchor="middle" class="small">микроскопические переключатели, которые пропускают</text>
             <text x="480" y="525" text-anchor="middle" class="small">или останавливают поток электронов</text>
 
-            <text x="480" y="600" text-anchor="middle" class="text" font-weight="700">Программа = пляска электронов через миллиарды крошечных дверей</text>
+            <text x="480" y="600" text-anchor="middle" class="text" font-weight="700">Программа = поток электронов</text>
           `
         }
       ];
@@ -2690,15 +2690,15 @@
 </script>
 </figure>
 
-Закон Мура — отдельная красота. За пятьдесят лет количество транзисторов в одном процессоре выросло в двенадцать миллионов раз. Двенадцать. Миллионов. Раз. Поэтому компьютер, лежащий в кармане, мощнее, чем тот, что отправлял людей на Луну.
+По закону Мура количество транзисторов на чипе удваивается примерно каждые два года. За пятьдесят лет количество транзисторов в одном процессоре выросло в двенадцать миллионов раз. Поэтому компьютер, лежащий в кармане, мощнее, чем тот, что отправлял людей на Луну.
 
-Теперь у нас есть процессор. Но процессор сам по себе ничего не делает — ему нужны программы. Откуда они берутся?
+Теперь у нас есть процессор. Сам по себе он ничего не делает: ему нужны программы. Откуда они берутся?
 
 ---
 
 ## Часть 8. Как работает компьютер целиком
 
-Прежде чем нырять в программирование, давайте окинем взглядом всю систему. Компьютер — это не только CPU. Это CPU + память (RAM, ROM) + диск + устройства ввода-вывода. И всё это связано в одно работающее целое.
+Прежде чем перейти к программированию, посмотрим на всю систему. Компьютер состоит из CPU, памяти (RAM, ROM), диска и устройств ввода-вывода, и все они работают вместе.
 
 <figure class="embedded-interactive" id="section-viz-arch">
   <div class="interactive-meta">Интерактив 8</div>
@@ -2774,11 +2774,11 @@
             <text x="700" y="333" text-anchor="middle" class="text" font-size="22" font-weight="700" fill="#C29E08">система</text>
             <text x="700" y="430" text-anchor="middle" class="small">Software</text>
 
-            <text x="480" y="510" text-anchor="middle" class="text">Hardware можно потрогать, Software — нет</text>
+            <text x="480" y="510" text-anchor="middle" class="text">Hardware можно потрогать, Software нельзя</text>
           `
         },
         {
-          title: "Шаг 2. Hardware — это железо",
+          title: "Шаг 2. Hardware: железо",
           subtitle: "Физические компоненты: процессор, память, диски, устройства",
           scene: `
             <rect x="180" y="170" width="600" height="340" class="box-blue"/>
@@ -2808,7 +2808,7 @@
           `
         },
         {
-          title: "Шаг 3. Software — это программы",
+          title: "Шаг 3. Software: программы",
           subtitle: "Главная программа компьютера называется операционной системой",
           scene: `
             <rect x="180" y="170" width="600" height="320" class="box-yellow"/>
@@ -2816,7 +2816,7 @@
 
             <rect x="220" y="230" width="240" height="100" class="box-yellow"/>
             <text x="340" y="275" text-anchor="middle" class="text">Управляет памятью</text>
-            <text x="340" y="300" text-anchor="middle" class="small">распределяет RAM между программами</text>
+            <text x="340" y="300" text-anchor="middle" class="small">делит RAM между программами</text>
 
             <rect x="500" y="230" width="240" height="100" class="box-yellow"/>
             <text x="620" y="275" text-anchor="middle" class="text">Запускает программы</text>
@@ -2834,8 +2834,8 @@
           `
         },
         {
-          title: "Шаг 4. Драйвер — переводчик",
-          subtitle: "ОС не разговаривает с железом напрямую — нужен драйвер",
+          title: "Шаг 4. Драйвер как переводчик",
+          subtitle: "ОС не разговаривает с железом напрямую: нужен драйвер",
           scene: `
             <rect x="60" y="240" width="220" height="160" class="box-blue"/>
             <text x="170" y="305" text-anchor="middle" class="text" font-weight="700" fill="#3576C0">Компьютер</text>
@@ -2858,12 +2858,12 @@
             <line x1="680" y1="335" x2="590" y2="335" stroke="#5E5850" stroke-width="2" marker-end="url(#a-arrowGray)"/>
 
             <text x="480" y="495" text-anchor="middle" class="text">Драйвер переводит команды ОС в сигналы для железа</text>
-            <text x="480" y="520" text-anchor="middle" class="small">У каждого устройства — свой драйвер</text>
+            <text x="480" y="520" text-anchor="middle" class="small">У каждого устройства свой драйвер</text>
           `
         },
         {
-          title: "Шаг 5. Программы — поверх ОС",
-          subtitle: "Браузеры, игры, редакторы — все они запускаются внутри ОС",
+          title: "Шаг 5. Программы поверх ОС",
+          subtitle: "Браузеры, игры, редакторы: все они запускаются внутри ОС",
           scene: `
             <rect x="40" y="300" width="180" height="130" class="box-blue"/>
             <text x="130" y="360" text-anchor="middle" class="text" font-weight="700" fill="#3576C0">Железо</text>
@@ -2943,7 +2943,7 @@
 </script>
 </figure>
 
-Внутри компьютера несколько ключевых компонентов, и каждый делает своё дело.
+Внутри компьютера несколько ключевых компонентов, у каждого своя работа.
 
 <figure class="embedded-interactive" id="section-viz-int">
   <div class="interactive-meta">Интерактив 9</div>
@@ -3029,7 +3029,7 @@
           `
         },
         {
-          title: "Шаг 2. CPU — процессор",
+          title: "Шаг 2. CPU: процессор",
           subtitle: "Мозг компьютера: читает инструкции и выполняет их",
           scene: `
             <rect x="270" y="170" width="420" height="360" class="box-blue"/>
@@ -3041,12 +3041,12 @@
 
             <text x="480" y="390" text-anchor="middle" class="text">Выполняет миллиарды операций в секунду</text>
             <text x="480" y="420" text-anchor="middle" class="small">сложение, сравнение, перемещение данных…</text>
-            <text x="480" y="475" text-anchor="middle" class="small">Но самому CPU негде хранить данные надолго —</text>
+            <text x="480" y="475" text-anchor="middle" class="small">Но самому CPU негде хранить данные надолго:</text>
             <text x="480" y="495" text-anchor="middle" class="small">ему нужна память</text>
           `
         },
         {
-          title: "Шаг 3. RAM — оперативная память",
+          title: "Шаг 3. RAM: оперативная память",
           subtitle: "Быстрая память, в которой CPU держит текущие данные",
           scene: `
             <rect x="270" y="170" width="420" height="360" class="box-blue"/>
@@ -3067,7 +3067,7 @@
           `
         },
         {
-          title: "Шаг 4. ROM — постоянная память",
+          title: "Шаг 4. ROM: постоянная память",
           subtitle: "Хранит данные, даже когда компьютер выключен",
           scene: `
             <rect x="270" y="140" width="420" height="400" class="box-blue"/>
@@ -3094,7 +3094,7 @@
         },
         {
           title: "Шаг 5. RAM vs ROM",
-          subtitle: "Разные роли — разные правила работы с памятью",
+          subtitle: "Разные роли, разные правила работы с памятью",
           scene: `
             <text x="240" y="160" text-anchor="middle" class="text" font-size="18" font-weight="700" fill="#5E5850">ROM (ПЗУ)</text>
             <text x="240" y="183" text-anchor="middle" class="small">тұрақты жады</text>
@@ -3127,8 +3127,8 @@
           `
         },
         {
-          title: "Шаг 6. I/O — связь с внешним миром",
-          subtitle: "Клавиатура, экран, диски — всё подключается через устройства ввода-вывода",
+          title: "Шаг 6. I/O: связь с внешним миром",
+          subtitle: "Клавиатура, экран, диски подключаются через устройства ввода-вывода",
           scene: `
             <rect x="380" y="170" width="380" height="380" class="box-blue"/>
             <text x="405" y="200" class="text" font-size="18" font-weight="700" fill="#3576C0">ЭВМ</text>
@@ -3162,7 +3162,7 @@
         },
         {
           title: "Шаг 7. Как CPU читает RAM",
-          subtitle: "Процессор отправляет адрес — память возвращает данные",
+          subtitle: "Процессор отправляет адрес, память возвращает данные",
           scene: `
             <rect x="160" y="240" width="240" height="200" class="box-blue"/>
             <text x="280" y="350" text-anchor="middle" class="text" font-size="28" font-weight="800" fill="#3576C0">CPU</text>
@@ -3224,7 +3224,7 @@
 
 ## Часть 9. Откуда берётся программа
 
-Программа в компьютере проходит интересный путь. Сначала программист пишет текст — обычный читаемый код. Потом этот текст превращается в машинные инструкции. Потом загружается в память. И только потом начинает работать.
+Сначала программист пишет текст: обычный читаемый код. Потом этот текст превращается в машинные инструкции. Потом загружается в память. И только потом начинает работать.
 
 <figure class="embedded-interactive" id="section-viz-life">
   <div class="interactive-meta">Интерактив 10</div>
@@ -3306,7 +3306,7 @@
             <text x="320" y="381" class="mono">    return 0;</text>
             <text x="320" y="404" class="mono">}</text>
 
-            <text x="480" y="490" text-anchor="middle" class="text">Просто текстовый файл на диске (HDD/SSD)</text>
+            <text x="480" y="490" text-anchor="middle" class="text">Обычный текстовый файл на диске (HDD/SSD)</text>
             <text x="480" y="515" text-anchor="middle" class="small">CPU пока что не понимает этот код напрямую</text>
           `
         },
@@ -3334,7 +3334,7 @@
             <text x="790" y="328" text-anchor="middle" class="small">program.exe</text>
             <text x="790" y="355" text-anchor="middle" class="mono">01101001…</text>
 
-            <text x="480" y="470" text-anchor="middle" class="text">Из текста — в инструкции, понятные процессору</text>
+            <text x="480" y="470" text-anchor="middle" class="text">Из текста в инструкции, понятные процессору</text>
           `
         },
         {
@@ -3353,7 +3353,7 @@
           `
         },
         {
-          title: "Шаг 4. Запуск — загрузка в RAM",
+          title: "Шаг 4. Запуск: загрузка в RAM",
           subtitle: "ОС копирует программу с диска в оперативную память",
           scene: `
             <rect x="60" y="240" width="280" height="200" class="box-gray"/>
@@ -3372,7 +3372,7 @@
             <text x="760" y="345" text-anchor="middle" class="text" font-weight="700" fill="#C29E08">копия программы</text>
             <text x="760" y="375" text-anchor="middle" class="small">в памяти</text>
 
-            <text x="480" y="510" text-anchor="middle" class="text">Программа должна быть в RAM — оттуда CPU читает её быстрее всего</text>
+            <text x="480" y="510" text-anchor="middle" class="text">Программа должна быть в RAM: оттуда CPU читает её быстрее всего</text>
           `
         },
         {
@@ -3421,7 +3421,7 @@
           `
         },
         {
-          title: "Шаг 7. Весь путь — от текста до работы",
+          title: "Шаг 7. Весь путь: от текста до работы",
           subtitle: "Полная цепочка превращения исходного кода в работающую программу",
           scene: `
             <rect x="40" y="230" width="150" height="110" class="box-blue"/>
@@ -3501,17 +3501,17 @@
 </script>
 </figure>
 
-Здесь важный момент: программа на компьютере — это не магия и не отдельная сущность. Это просто куча байтов в памяти, которые CPU читает один за другим и выполняет.
+Программа хранится как набор байтов в памяти. CPU читает их один за другим и выполняет.
 
-Но как именно текст превращается в эти байты? Тут начинается отдельная история — про языки программирования.
+Как именно текст превращается в эти байты? Для этого разберём языки программирования.
 
 ---
 
 ## Часть 10. Языки программирования и машинный код
 
-Процессор понимает только машинный код — последовательность нулей и единиц. Человек писать в нулях и единицах не хочет (и не должен). Поэтому придумали языки программирования: понятные человеку, и инструменты, которые переводят их в понятные процессору.
+Процессор понимает только машинный код: последовательность нулей и единиц. Человек писать в нулях и единицах не хочет (и не должен). Поэтому придумали понятные человеку языки программирования и инструменты, которые переводят их в понятный процессору код.
 
-Этих инструментов два типа: <strong>компиляторы</strong> и <strong>интерпретаторы</strong>. Принципиальная разница между ними — когда происходит перевод. Но сначала разберёмся, зачем перевод вообще нужен.
+Этих инструментов два типа: <strong>компиляторы</strong> и <strong>интерпретаторы</strong>. Они отличаются тем, когда происходит перевод. Но сначала посмотрим, зачем перевод вообще нужен.
 
 <figure class="embedded-interactive" id="section-viz-lang1">
   <div class="interactive-meta">Интерактив 11</div>
@@ -3595,7 +3595,7 @@
         },
         {
           title: "Шаг 2. Что понимает процессор",
-          subtitle: "CPU читает только двоичные инструкции — нули и единицы",
+          subtitle: "CPU читает только двоичные инструкции: нули и единицы",
           scene: `
             <rect x="240" y="220" width="480" height="180" class="box-blue"/>
             <text x="480" y="265" text-anchor="middle" class="text" font-size="18" font-weight="700" fill="#3576C0">Машинный код</text>
@@ -3605,12 +3605,12 @@
             <text x="480" y="375" text-anchor="middle" class="small">единицы и нули, понятные только CPU</text>
 
             <text x="480" y="465" text-anchor="middle" class="text">Это и есть «язык» процессора</text>
-            <text x="480" y="495" text-anchor="middle" class="small">Каждая инструкция — одно простое действие: сложить, скопировать, сравнить</text>
+            <text x="480" y="495" text-anchor="middle" class="small">Каждая инструкция делает одно простое действие: сложить, скопировать, сравнить</text>
           `
         },
         {
-          title: "Шаг 3. Между ними — пропасть",
-          subtitle: "Человеку не удобно писать в нулях, а CPU не понимает текст",
+          title: "Шаг 3. Между ними пропасть",
+          subtitle: "Человеку неудобно писать в нулях, а CPU не понимает текст",
           scene: `
             <rect x="40" y="240" width="280" height="160" class="box-blue"/>
             <text x="180" y="285" text-anchor="middle" class="text" font-weight="700" fill="#3576C0">Человек</text>
@@ -3631,7 +3631,7 @@
         },
         {
           title: "Шаг 4. Два способа перевода",
-          subtitle: "Компилятор и интерпретатор — две стратегии превращения кода в инструкции CPU",
+          subtitle: "Компилятор и интерпретатор: две стратегии превращения кода в инструкции CPU",
           scene: `
             <rect x="380" y="140" width="200" height="80" class="box-blue"/>
             <text x="480" y="187" text-anchor="middle" class="text" font-weight="700" fill="#3576C0">Код высокого уровня</text>
@@ -3642,7 +3642,7 @@
             <rect x="80" y="290" width="280" height="140" class="box-yellow"/>
             <text x="220" y="335" text-anchor="middle" class="text" font-size="18" font-weight="700" fill="#C29E08">Компилятор</text>
             <text x="220" y="365" text-anchor="middle" class="small">переводит всю программу</text>
-            <text x="220" y="385" text-anchor="middle" class="small">сразу — один раз</text>
+            <text x="220" y="385" text-anchor="middle" class="small">сразу, один раз</text>
             <text x="220" y="412" text-anchor="middle" class="small">C, C++, Rust, Go</text>
 
             <rect x="600" y="290" width="280" height="140" class="box-yellow"/>
@@ -3659,7 +3659,7 @@
           `
         },
         {
-          title: "Шаг 5. У разных процессоров — разные «языки»",
+          title: "Шаг 5. У разных процессоров разные «языки»",
           subtitle: "x86 и ARM не понимают инструкции друг друга, как русский и японский",
           scene: `
             <rect x="60" y="200" width="240" height="160" class="box-blue"/>
@@ -3680,12 +3680,12 @@
             <text x="780" y="300" text-anchor="middle" class="small">электроника</text>
             <text x="780" y="335" text-anchor="middle" class="mono">li $t0, 5</text>
 
-            <text x="480" y="430" text-anchor="middle" class="text">Одна и та же операция «положи 5 в регистр» — но три разные команды</text>
-            <text x="480" y="460" text-anchor="middle" class="small">Каждая архитектура — это отдельная система команд</text>
+            <text x="480" y="430" text-anchor="middle" class="text">Одна и та же операция «положи 5 в регистр», но три разные команды</text>
+            <text x="480" y="460" text-anchor="middle" class="small">У каждой архитектуры своя система команд</text>
           `
         },
         {
-          title: "Шаг 6. Один язык — много целевых процессоров",
+          title: "Шаг 6. Один язык, много целевых процессоров",
           subtitle: "Чтобы Python работал везде, нужны разные «переводы» под каждую архитектуру",
           scene: `
             <rect x="380" y="160" width="200" height="80" class="box-green"/>
@@ -3789,7 +3789,7 @@
 <figure class="embedded-interactive" id="section-viz-lang2">
   <div class="interactive-meta">Интерактив 12</div>
   <h3>Компилятор: переводим всё заранее</h3>
-  <p class="interactive-desc">6 шагов: программист пишет исходник → компилятор обрабатывает файл целиком → результат — исполняемый файл → запуск с данными → преимущества → проблема платформ</p>
+  <p class="interactive-desc">6 шагов: программист пишет исходник → компилятор обрабатывает файл целиком → результат: исполняемый файл → запуск с данными → преимущества → проблема платформ</p>
   <div class="interactive-svg-wrap">
 <svg id="viz-lang2" viewBox="0 0 960 680" width="100%" role="img" aria-label="Как работает компилятор">
   <style>
@@ -3851,7 +3851,7 @@
       const steps = [
         {
           title: "Шаг 1. Программист пишет исходник",
-          subtitle: "Текстовый файл с программой — для языков типа C, C++, Rust, Go",
+          subtitle: "Текстовый файл с программой для языков типа C, C++, Rust, Go",
           scene: `
             <rect x="280" y="220" width="400" height="220" class="box-blue"/>
             <text x="480" y="265" text-anchor="middle" class="text" font-size="18" font-weight="700" fill="#3576C0">Исходный код</text>
@@ -3863,7 +3863,7 @@
             <text x="320" y="385" class="mono">    return 0;</text>
             <text x="320" y="410" class="mono">}</text>
 
-            <text x="480" y="500" text-anchor="middle" class="text">Это обычный текст — CPU его пока выполнить не может</text>
+            <text x="480" y="500" text-anchor="middle" class="text">Это обычный текст: CPU его пока выполнить не может</text>
           `
         },
         {
@@ -3873,7 +3873,7 @@
             <rect x="60" y="270" width="240" height="120" class="box-blue"/>
             <text x="180" y="315" text-anchor="middle" class="text" font-weight="700" fill="#3576C0">Исходник</text>
             <text x="180" y="345" text-anchor="middle" class="mono">program.c</text>
-            <text x="180" y="370" text-anchor="middle" class="small">весь файл — на вход</text>
+            <text x="180" y="370" text-anchor="middle" class="small">весь файл на вход</text>
 
             <line x1="300" y1="330" x2="360" y2="330" stroke="#5E5850" stroke-width="2.5" marker-end="url(#l2-arrowGray)"/>
 
@@ -3890,12 +3890,12 @@
             <text x="780" y="370" text-anchor="middle" class="small">готовый файл</text>
 
             <text x="480" y="465" text-anchor="middle" class="text">Один прогон → один полностью переведённый файл</text>
-            <text x="480" y="495" text-anchor="middle" class="small">если в коде есть ошибки — компилятор не выпустит .exe</text>
+            <text x="480" y="495" text-anchor="middle" class="small">если в коде есть ошибки, компилятор не выпустит .exe</text>
           `
         },
         {
-          title: "Шаг 3. Результат — исполняемый файл",
-          subtitle: ".exe лежит на диске и готов к запуску — больше компилятор не нужен",
+          title: "Шаг 3. Результат: исполняемый файл",
+          subtitle: ".exe лежит на диске и готов к запуску, больше компилятор не нужен",
           scene: `
             <rect x="220" y="180" width="520" height="320" class="box-gray"/>
             <text x="245" y="210" class="text" font-size="16" font-weight="700" fill="#5E5850">Диск (HDD / SSD)</text>
@@ -3906,7 +3906,7 @@
             <text x="480" y="400" text-anchor="middle" class="mono">10110000 01100001 11010010…</text>
             <text x="480" y="430" text-anchor="middle" class="small">файл полностью самостоятельный</text>
 
-            <text x="480" y="555" text-anchor="middle" class="text">Можно запускать сколько угодно раз — компилятор больше не участвует</text>
+            <text x="480" y="555" text-anchor="middle" class="text">Можно запускать сколько угодно раз: компилятор больше не участвует</text>
           `
         },
         {
@@ -3930,13 +3930,13 @@
             <text x="810" y="318" text-anchor="middle" class="text" font-weight="700" fill="#73B222">Результат</text>
             <text x="810" y="343" text-anchor="middle" class="small">вывод программы</text>
 
-            <text x="480" y="460" text-anchor="middle" class="text">Внутри .exe — только инструкции CPU, никакого «переводчика» при запуске нет</text>
+            <text x="480" y="460" text-anchor="middle" class="text">Внутри .exe только инструкции CPU, никакого «переводчика» при запуске нет,</text>
             <text x="480" y="490" text-anchor="middle" class="small">поэтому скомпилированные программы работают очень быстро</text>
           `
         },
         {
           title: "Шаг 5. Преимущества компиляции",
-          subtitle: "Главные плюсы — скорость и контроль",
+          subtitle: "Главные плюсы: скорость и контроль",
           scene: `
             <rect x="80" y="180" width="380" height="120" class="box-green"/>
             <text x="270" y="220" text-anchor="middle" class="text" font-weight="700" fill="#73B222">Быстро на старте</text>
@@ -3956,7 +3956,7 @@
             <rect x="500" y="330" width="380" height="120" class="box-green"/>
             <text x="690" y="370" text-anchor="middle" class="text" font-weight="700" fill="#73B222">Готовый продукт</text>
             <text x="690" y="400" text-anchor="middle" class="small">пользователю достаточно .exe</text>
-            <text x="690" y="425" text-anchor="middle" class="small">— исходники не нужны</text>
+            <text x="690" y="425" text-anchor="middle" class="small">(исходники не нужны)</text>
 
             <text x="480" y="510" text-anchor="middle" class="small">Поэтому игры, операционные системы и драйверы пишут на компилируемых языках</text>
           `
@@ -4106,8 +4106,8 @@
 
       const steps = [
         {
-          title: "Шаг 1. Скрипт на Python — без отдельной сборки",
-          subtitle: "Просто текстовый файл .py — никаких .exe не создаётся",
+          title: "Шаг 1. Скрипт на Python: без отдельной сборки",
+          subtitle: "Обычный текстовый файл .py, никаких .exe не создаётся",
           scene: `
             <rect x="280" y="220" width="400" height="220" class="box-blue"/>
             <text x="480" y="265" text-anchor="middle" class="text" font-size="18" font-weight="700" fill="#3576C0">Скрипт Python</text>
@@ -4119,12 +4119,12 @@
             <text x="320" y="385" class="mono">print(x + y)</text>
 
             <text x="480" y="490" text-anchor="middle" class="text">Запускаем командой: python script.py</text>
-            <text x="480" y="515" text-anchor="middle" class="small">никакого этапа компиляции нет — что дальше?</text>
+            <text x="480" y="515" text-anchor="middle" class="small">никакого этапа компиляции нет. Что дальше?</text>
           `
         },
         {
           title: "Шаг 2. Интерпретатор читает строку за строкой",
-          subtitle: "Программу разбирает специальная программа — сам Python",
+          subtitle: "Программу разбирает специальная программа: сам Python",
           scene: `
             <rect x="60" y="180" width="280" height="320" class="box-blue"/>
             <text x="200" y="210" text-anchor="middle" class="small" fill="#3576C0">script.py</text>
@@ -4149,11 +4149,11 @@
           `
         },
         {
-          title: "Шаг 3. Каждую строку — сразу выполняет",
+          title: "Шаг 3. Каждую строку сразу выполняет",
           subtitle: "Перевёл одну строку → выполнил → перешёл к следующей",
           scene: `
             <rect x="80" y="170" width="800" height="340" class="box-yellow"/>
-            <text x="100" y="200" class="small" fill="#C29E08">Интерпретатор — цикл</text>
+            <text x="100" y="200" class="small" fill="#C29E08">Интерпретатор: цикл</text>
 
             <rect x="120" y="240" width="180" height="80" class="box-blue"/>
             <text x="210" y="278" text-anchor="middle" class="small" fill="#3576C0">читает строку</text>
@@ -4215,7 +4215,7 @@
           `
         },
         {
-          title: "Шаг 5. Один скрипт — на любом процессоре",
+          title: "Шаг 5. Один скрипт на любом процессоре",
           subtitle: "Если на платформе есть интерпретатор, скрипт запустится без изменений",
           scene: `
             <rect x="380" y="140" width="200" height="80" class="box-blue"/>
@@ -4250,7 +4250,7 @@
             <rect x="620" y="440" width="280" height="70" class="box-green"/>
             <text x="760" y="482" text-anchor="middle" class="text" font-weight="700" fill="#73B222">тот же результат</text>
 
-            <text x="480" y="560" text-anchor="middle" class="small">Скрипт один и тот же — разные только интерпретаторы. Их пишут авторы языка</text>
+            <text x="480" y="560" text-anchor="middle" class="small">Скрипт один и тот же, разные только интерпретаторы. Их пишут авторы языка</text>
           `
         },
         {
@@ -4270,7 +4270,7 @@
 
             <rect x="60" y="280" width="360" height="80" class="box-green"/>
             <text x="240" y="315" text-anchor="middle" class="text" font-weight="700">Быстро менять и пробовать</text>
-            <text x="240" y="340" text-anchor="middle" class="small">сохранил файл — сразу запустил</text>
+            <text x="240" y="340" text-anchor="middle" class="small">сохранил файл, сразу запустил</text>
 
             <rect x="540" y="280" width="360" height="80" class="box-red"/>
             <text x="720" y="315" text-anchor="middle" class="text" font-weight="700">Нужен интерпретатор у пользователя</text>
@@ -4289,7 +4289,7 @@
         },
         {
           title: "Шаг 7. Компилятор vs Интерпретатор",
-          subtitle: "Главное отличие — когда происходит перевод",
+          subtitle: "Главное отличие: когда происходит перевод",
           scene: `
             <text x="240" y="155" text-anchor="middle" class="text" font-size="20" font-weight="700" fill="#C29E08">Компилятор</text>
             <text x="720" y="155" text-anchor="middle" class="text" font-size="20" font-weight="700" fill="#C29E08">Интерпретатор</text>
@@ -4298,7 +4298,7 @@
 
             <rect x="60" y="190" width="360" height="80" class="box-yellow"/>
             <text x="240" y="225" text-anchor="middle" class="text" font-weight="700">Переводит ВСЮ программу</text>
-            <text x="240" y="248" text-anchor="middle" class="text" font-weight="700">один раз — заранее</text>
+            <text x="240" y="248" text-anchor="middle" class="text" font-weight="700">один раз, заранее</text>
 
             <rect x="540" y="190" width="360" height="80" class="box-yellow"/>
             <text x="720" y="225" text-anchor="middle" class="text" font-weight="700">Переводит ПО ОДНОЙ строке</text>
@@ -4363,20 +4363,20 @@
 </script>
 </figure>
 
-Кратко: C/C++/Rust компилируются — поэтому быстрые, но привязаны к платформе. Python/JavaScript интерпретируются — поэтому медленнее, но работают везде, где есть интерпретатор.
+Кратко: C/C++/Rust компилируются, поэтому они быстрые, но привязаны к платформе. Python/JavaScript интерпретируются, поэтому они медленнее, но работают везде, где есть интерпретатор.
 
 ---
 
 ## Часть 11. Что делает операционная система
 
-Пока программа одна — всё просто. Запустил, поработала, закрыл. Но что если программ нужно несколько? Кто будет распределять между ними процессорное время, память, доступ к диску? Кто переключит вас с браузера на YouTube без перезагрузки?
+Пока программа одна, всё просто: запустил, поработала, закрыл. А если программ несколько? Кто будет распределять между ними процессорное время, память, доступ к диску? Кто переключит вас с браузера на YouTube без перезагрузки?
 
-Эту работу делает операционная система — Windows, macOS, Linux, Android. Без неё современный компьютер не может работать.
+Эту работу делает операционная система: Windows, macOS, Linux, Android. Без неё современный компьютер не может работать.
 
 <figure class="embedded-interactive" id="section-viz-os1">
   <div class="interactive-meta">Интерактив 14</div>
   <h3>Зачем нужна операционная система</h3>
-  <p class="interactive-desc">6 шагов: история — одна программа за раз → конфликт за ресурсы → ОС как универсальный интерфейс → функции ОС → многозадачность → ОС-посредник между всеми</p>
+  <p class="interactive-desc">6 шагов: история (одна программа за раз) → конфликт за ресурсы → ОС как универсальный интерфейс → функции ОС → многозадачность → ОС-посредник между всеми</p>
   <div class="interactive-svg-wrap">
 <svg id="viz-os1" viewBox="0 0 960 680" width="100%" role="img" aria-label="Зачем нужна операционная система">
   <style>
@@ -4438,7 +4438,7 @@
       const steps = [
         {
           title: "Шаг 1. Раньше: одна программа за раз",
-          subtitle: "Один компьютер мог работать только с одной программой — остальные ждали",
+          subtitle: "Один компьютер мог работать только с одной программой, остальные ждали",
           scene: `
             <rect x="80" y="220" width="280" height="220" class="box-blue"/>
             <text x="220" y="270" text-anchor="middle" class="text" font-size="20" font-weight="700" fill="#3576C0">ЭВМ</text>
@@ -4449,13 +4449,13 @@
 
             <text x="510" y="240" class="small" fill="#5E5850">очередь ожидания:</text>
             <rect x="430" y="260" width="320" height="50" class="box-gray"/>
-            <text x="590" y="291" text-anchor="middle" class="text" fill="#5E5850">Программа B — ждёт…</text>
+            <text x="590" y="291" text-anchor="middle" class="text" fill="#5E5850">Программа B ждёт…</text>
             <rect x="430" y="320" width="320" height="50" class="box-gray"/>
-            <text x="590" y="351" text-anchor="middle" class="text" fill="#5E5850">Программа C — ждёт…</text>
+            <text x="590" y="351" text-anchor="middle" class="text" fill="#5E5850">Программа C ждёт…</text>
             <rect x="430" y="380" width="320" height="50" class="box-gray"/>
-            <text x="590" y="411" text-anchor="middle" class="text" fill="#5E5850">Программа D — ждёт…</text>
+            <text x="590" y="411" text-anchor="middle" class="text" fill="#5E5850">Программа D ждёт…</text>
 
-            <text x="480" y="495" text-anchor="middle" class="text">Дорогой компьютер часто простаивает — это очень неэффективно</text>
+            <text x="480" y="495" text-anchor="middle" class="text">Дорогой компьютер часто простаивает: это очень неэффективно</text>
           `
         },
         {
@@ -4489,7 +4489,7 @@
           `
         },
         {
-          title: "Шаг 3. Решение: ОС — универсальный интерфейс",
+          title: "Шаг 3. Решение: ОС как универсальный интерфейс",
           subtitle: "ОС встаёт между железом, программами и пользователем",
           scene: `
             <rect x="380" y="150" width="200" height="80" class="box-blue"/>
@@ -4519,7 +4519,7 @@
         },
         {
           title: "Шаг 4. Что именно делает ОС",
-          subtitle: "Главные обязанности — управление ресурсами компьютера",
+          subtitle: "Главные обязанности: управление ресурсами компьютера",
           scene: `
             <rect x="380" y="280" width="200" height="120" class="box-yellow"/>
             <text x="480" y="328" text-anchor="middle" class="text" font-size="20" font-weight="800" fill="#C29E08">ОС</text>
@@ -4547,14 +4547,14 @@
             <line x1="380" y1="375" x2="320" y2="455" stroke="#5E5850" stroke-width="1.3"/>
             <line x1="580" y1="375" x2="640" y2="455" stroke="#5E5850" stroke-width="1.3"/>
 
-            <text x="480" y="580" text-anchor="middle" class="small">Плюс — безопасность, сеть, время, пользователи…</text>
+            <text x="480" y="580" text-anchor="middle" class="small">Плюс безопасность, сеть, время, пользователи…</text>
           `
         },
         {
-          title: "Шаг 5. Многозадачность — иллюзия одновременности",
+          title: "Шаг 5. Многозадачность: иллюзия одновременности",
           subtitle: "ОС очень быстро переключается между программами, и кажется, что они работают параллельно",
           scene: `
-            <text x="480" y="150" text-anchor="middle" class="text" font-weight="700">Одно ядро CPU — несколько программ</text>
+            <text x="480" y="150" text-anchor="middle" class="text" font-weight="700">Одно ядро CPU, несколько программ</text>
 
             <line x1="60" y1="330" x2="900" y2="330" stroke="#5E5850" stroke-width="2" marker-end="url(#os1-arrowGray)"/>
             <text x="895" y="357" class="small" text-anchor="end">время</text>
@@ -4576,7 +4576,7 @@
             <rect x="830" y="200" width="70" height="50" fill="none" stroke="#5E5850" stroke-width="1.2" stroke-dasharray="4 3" rx="14"/>
             <text x="865" y="231" text-anchor="middle" class="small" fill="#5E5850">…</text>
 
-            <text x="480" y="400" text-anchor="middle" class="small">каждая полоска — несколько миллисекунд</text>
+            <text x="480" y="400" text-anchor="middle" class="small">каждая полоска длится несколько миллисекунд</text>
 
             <rect x="280" y="440" width="20" height="20" class="box-yellow"/>
             <text x="312" y="456" class="small">Программа A</text>
@@ -4585,11 +4585,11 @@
             <rect x="580" y="440" width="20" height="20" class="box-blue"/>
             <text x="612" y="456" class="small">Программа C</text>
 
-            <text x="480" y="525" text-anchor="middle" class="text">Глаз и не успевает заметить — для нас всё работает одновременно</text>
+            <text x="480" y="525" text-anchor="middle" class="text">Глаз не успевает заметить: для нас всё работает одновременно</text>
           `
         },
         {
-          title: "Шаг 6. ОС — посредник между всеми",
+          title: "Шаг 6. ОС как посредник между всеми",
           subtitle: "Программы, пользователи и устройства разговаривают друг с другом через ОС",
           scene: `
             <rect x="320" y="260" width="320" height="180" class="box-yellow"/>
@@ -4735,7 +4735,7 @@
             <text x="320" y="320" class="mono">x = 5</text>
             <text x="320" y="350" class="mono">print(x)</text>
 
-            <text x="480" y="485" text-anchor="middle" class="text">Вы нажали «запустить» — что должна сделать ОС?</text>
+            <text x="480" y="485" text-anchor="middle" class="text">Вы нажали «запустить»: что должна сделать ОС?</text>
             <text x="480" y="515" text-anchor="middle" class="small">CPU не понимает текст программы напрямую</text>
           `
         },
@@ -4758,12 +4758,12 @@
             <text x="735" y="325" text-anchor="middle" class="text" font-weight="700" fill="#73B222">Процесс</text>
             <text x="735" y="355" text-anchor="middle" class="small">копия программы + состояние</text>
 
-            <text x="480" y="490" text-anchor="middle" class="text">Процесс — это запущенный экземпляр программы в RAM</text>
+            <text x="480" y="490" text-anchor="middle" class="text">Процесс: запущенный экземпляр программы в RAM</text>
           `
         },
         {
           title: "Шаг 3. Программа превращается в инструкции",
-          subtitle: "Текст программы — это для человека; для CPU нужны двоичные инструкции",
+          subtitle: "Текст программы нужен человеку; для CPU нужны двоичные инструкции",
           scene: `
             <rect x="60" y="270" width="200" height="120" class="box-blue"/>
             <text x="160" y="315" text-anchor="middle" class="text" font-weight="700" fill="#3576C0">Программа</text>
@@ -4784,13 +4784,13 @@
             <text x="800" y="345" text-anchor="middle" class="mono">01010010…</text>
             <text x="800" y="370" text-anchor="middle" class="mono">11010011…</text>
 
-            <text x="480" y="450" text-anchor="middle" class="text">Готовые инструкции лежат в оперативной памяти —</text>
+            <text x="480" y="450" text-anchor="middle" class="text">Готовые инструкции лежат в оперативной памяти,</text>
             <text x="480" y="475" text-anchor="middle" class="text">CPU теперь может их выполнять</text>
           `
         },
         {
           title: "Шаг 4. CPU читает инструкции из RAM",
-          subtitle: "Процессор отправляет адрес — RAM возвращает инструкцию",
+          subtitle: "Процессор отправляет адрес, RAM возвращает инструкцию",
           scene: `
             <rect x="180" y="280" width="240" height="140" class="box-yellow"/>
             <text x="300" y="335" text-anchor="middle" class="text" font-size="20" font-weight="700" fill="#C29E08">RAM</text>
@@ -4806,12 +4806,12 @@
             <rect x="540" y="280" width="240" height="140" class="box-blue"/>
             <text x="660" y="355" text-anchor="middle" class="text" font-size="22" font-weight="800" fill="#3576C0">CPU</text>
 
-            <text x="480" y="490" text-anchor="middle" class="text">Так миллиарды раз в секунду — инструкция за инструкцией</text>
+            <text x="480" y="490" text-anchor="middle" class="text">Так миллиарды раз в секунду, инструкция за инструкцией</text>
           `
         },
         {
           title: "Шаг 5. Что внутри CPU",
-          subtitle: "Процессор — это не один блок, а несколько связанных устройств",
+          subtitle: "Процессор состоит из нескольких связанных устройств",
           scene: `
             <rect x="160" y="160" width="640" height="380" class="box-blue"/>
             <text x="185" y="190" class="text" font-size="18" font-weight="700" fill="#3576C0">CPU</text>
@@ -4829,7 +4829,7 @@
             <text x="630" y="345" text-anchor="middle" class="small">и адресов</text>
 
             <rect x="230" y="390" width="540" height="120" class="box-blue"/>
-            <text x="500" y="432" text-anchor="middle" class="text" font-weight="700">CU — Control Unit (управляющее устройство)</text>
+            <text x="500" y="432" text-anchor="middle" class="text" font-weight="700">CU: Control Unit (управляющее устройство)</text>
             <text x="500" y="460" text-anchor="middle" class="small">читает инструкцию из RAM, расшифровывает её</text>
             <text x="500" y="480" text-anchor="middle" class="small">и говорит ALU и регистрам, что делать</text>
 
@@ -4870,18 +4870,18 @@
             <line x1="602" y1="310" x2="720" y2="295" stroke="#5E5850" stroke-width="1.5" marker-end="url(#os2-arrowGray)"/>
             <line x1="602" y1="330" x2="720" y2="365" stroke="#5E5850" stroke-width="1.5" marker-end="url(#os2-arrowGray)"/>
 
-            <text x="480" y="490" text-anchor="middle" class="text">Никакая программа не идёт к железу напрямую — только через ОС</text>
+            <text x="480" y="490" text-anchor="middle" class="text">Никакая программа не идёт к железу напрямую, только через ОС</text>
           `
         },
         {
-          title: "Шаг 7. Программа работает — ОС следит",
+          title: "Шаг 7. Программа работает, ОС следит",
           subtitle: "Программа выполняется, а ОС незаметно держит всё под контролем",
           scene: `
             <rect x="120" y="140" width="720" height="400" class="box-blue"/>
             <text x="140" y="170" class="small" fill="#3576C0">Hardware (CPU, RAM, устройства)</text>
 
             <rect x="180" y="200" width="600" height="300" class="box-yellow"/>
-            <text x="200" y="230" class="small" fill="#C29E08">ОС — управляет, защищает, переключает</text>
+            <text x="200" y="230" class="small" fill="#C29E08">ОС управляет, защищает, переключает</text>
 
             <rect x="240" y="260" width="240" height="200" class="box-green"/>
             <text x="260" y="290" class="small" fill="#73B222">Программа A</text>
@@ -4893,7 +4893,7 @@
             <text x="620" y="370" text-anchor="middle" class="text" font-weight="700">работает</text>
             <text x="620" y="395" text-anchor="middle" class="mono">y = input()</text>
 
-            <text x="480" y="585" text-anchor="middle" class="small">ОС незаметно держит весь зоопарк под контролем</text>
+            <text x="480" y="585" text-anchor="middle" class="small">ОС управляет всеми программами сразу</text>
           `
         }
       ];
@@ -4936,7 +4936,7 @@
 </script>
 </figure>
 
-И финальное про ОС — как одновременно работают десятки программ, хотя ядер у процессора всего несколько.
+Последний вопрос про ОС: как одновременно работают десятки программ, хотя ядер у процессора всего несколько?
 
 <figure class="embedded-interactive" id="section-viz-os3">
   <div class="interactive-meta">Интерактив 16</div>
@@ -4998,8 +4998,8 @@
 
       const steps = [
         {
-          title: "Шаг 1. Процесс — это запущенная программа",
-          subtitle: "Файл на диске и работающая программа — это разные вещи",
+          title: "Шаг 1. Процесс: запущенная программа",
+          subtitle: "Файл на диске и работающая программа: разные вещи",
           scene: `
             <rect x="80" y="240" width="320" height="180" class="box-blue"/>
             <text x="240" y="290" text-anchor="middle" class="text" font-weight="700" fill="#3576C0">Программа</text>
@@ -5015,13 +5015,13 @@
             <text x="720" y="360" text-anchor="middle" class="mono">PID: 4521</text>
             <text x="720" y="390" text-anchor="middle" class="small">работает прямо сейчас</text>
 
-            <text x="480" y="495" text-anchor="middle" class="text">Один файл программы можно запустить много раз —</text>
+            <text x="480" y="495" text-anchor="middle" class="text">Один файл программы можно запустить много раз:</text>
             <text x="480" y="520" text-anchor="middle" class="text">каждый раз будет новый процесс</text>
           `
         },
         {
           title: "Шаг 2. Что хранит процесс",
-          subtitle: "Процесс — это код плюс всё его текущее состояние",
+          subtitle: "Процесс хранит код и всё своё текущее состояние",
           scene: `
             <rect x="180" y="160" width="600" height="400" class="box-yellow"/>
             <text x="200" y="190" class="text" font-size="18" font-weight="700" fill="#C29E08">Процесс</text>
@@ -5048,8 +5048,8 @@
           `
         },
         {
-          title: "Шаг 3. Один поток — последовательное выполнение",
-          subtitle: "Поток — это «нить» выполнения внутри процесса, идущая шаг за шагом",
+          title: "Шаг 3. Один поток: последовательное выполнение",
+          subtitle: "Потоком называют «нить» выполнения внутри процесса, идущую шаг за шагом",
           scene: `
             <rect x="200" y="170" width="560" height="200" class="box-yellow"/>
             <text x="220" y="200" class="small" fill="#C29E08">Процесс</text>
@@ -5070,7 +5070,7 @@
             <rect x="500" y="420" width="200" height="40" class="box-green"/>
             <text x="600" y="445" text-anchor="middle" class="small">print(y)</text>
 
-            <text x="480" y="525" text-anchor="middle" class="text">Один поток выполняет команды по очереди — никакой параллельности</text>
+            <text x="480" y="525" text-anchor="middle" class="text">Один поток выполняет команды по очереди, без параллельности</text>
           `
         },
         {
@@ -5096,13 +5096,13 @@
             <text x="750" y="315" text-anchor="middle" class="mono">print(y + z)</text>
 
             <text x="480" y="400" text-anchor="middle" class="text">Все потоки живут в одном процессе и делят его память</text>
-            <text x="480" y="425" text-anchor="middle" class="small">но выполняются как будто независимо — каждый занимается своим делом</text>
+            <text x="480" y="425" text-anchor="middle" class="small">но выполняются как будто независимо: каждый занимается своим делом</text>
 
             <text x="480" y="500" text-anchor="middle" class="small">Это нужно, когда программе надо делать несколько вещей сразу</text>
           `
         },
         {
-          title: "Шаг 5. Пример: браузер — один процесс, много потоков",
+          title: "Шаг 5. Пример: браузер, один процесс, много потоков",
           subtitle: "Браузер не «застывает», пока загружается видео, потому что у него много потоков",
           scene: `
             <rect x="100" y="140" width="760" height="420" class="box-yellow"/>
@@ -5133,14 +5133,14 @@
             <text x="610" y="392" text-anchor="middle" class="small">декодирует кадры</text>
             <text x="610" y="412" text-anchor="middle" class="small">YouTube</text>
 
-            <text x="480" y="500" text-anchor="middle" class="small">Пока один поток ждёт интернет — другой уже рисует то, что пришло</text>
+            <text x="480" y="500" text-anchor="middle" class="small">Пока один поток ждёт интернет, другой уже рисует то, что пришло</text>
           `
         },
         {
-          title: "Шаг 6. Многозадачность — много процессов сразу",
-          subtitle: "Каждое запущенное приложение — это отдельный процесс",
+          title: "Шаг 6. Многозадачность: много процессов сразу",
+          subtitle: "Каждое запущенное приложение работает как отдельный процесс",
           scene: `
-            <text x="480" y="155" text-anchor="middle" class="text" font-weight="700">Несколько программ — несколько процессов</text>
+            <text x="480" y="155" text-anchor="middle" class="text" font-weight="700">Несколько программ, несколько процессов</text>
 
             <rect x="60" y="195" width="200" height="125" class="box-yellow"/>
             <text x="160" y="230" text-anchor="middle" class="text" font-weight="700" fill="#C29E08">Браузер</text>
@@ -5169,16 +5169,16 @@
 
             <rect x="370" y="410" width="220" height="80" class="box-blue"/>
             <text x="480" y="448" text-anchor="middle" class="text" font-weight="700" fill="#3576C0">CPU</text>
-            <text x="480" y="473" text-anchor="middle" class="small">один (или несколько ядер)</text>
+            <text x="480" y="473" text-anchor="middle" class="small">один (или несколько) ядер</text>
 
             <text x="480" y="545" text-anchor="middle" class="small">Все процессы хотят CPU одновременно. Кто решает, кому когда давать?</text>
           `
         },
         {
           title: "Шаг 7. Планировщик ОС переключает контекст",
-          subtitle: "ОС делит время CPU между процессами — каждый получает свой «кусочек»",
+          subtitle: "ОС делит время CPU между процессами: каждый получает свой «кусочек»",
           scene: `
-            <text x="480" y="150" text-anchor="middle" class="text" font-weight="700">CPU выполняет процессы по очереди — каждому несколько миллисекунд</text>
+            <text x="480" y="150" text-anchor="middle" class="text" font-weight="700">CPU выполняет процессы по очереди, каждому несколько миллисекунд</text>
 
             <line x1="60" y1="320" x2="900" y2="320" stroke="#5E5850" stroke-width="2" marker-end="url(#os3-arrowGray)"/>
             <text x="895" y="347" class="small" text-anchor="end">время</text>
@@ -5250,7 +5250,7 @@
 </script>
 </figure>
 
-Когда вам кажется, что браузер, музыка и редактор работают «одновременно», на самом деле планировщик ОС переключает их сотни раз в секунду. И всё это так быстро, что иллюзия параллельности безупречна.
+Когда вам кажется, что браузер, музыка и редактор работают «одновременно», на самом деле планировщик ОС переключает их сотни раз в секунду. Это происходит так быстро, что переключения незаметны.
 
 ---
 
@@ -5261,7 +5261,7 @@
 <figure class="embedded-interactive" id="section-viz-exec1">
   <div class="interactive-meta">Интерактив 17</div>
   <h3>Что находится внутри процессора</h3>
-  <p class="interactive-desc">6 шагов: три компонента CPU → ALU считает → регистры держат данные → CU дирижирует → ISA как язык процессора → разные ISA для разных архитектур</p>
+  <p class="interactive-desc">6 шагов: три компонента CPU → ALU считает → регистры держат данные → CU управляет → ISA как язык процессора → разные ISA для разных архитектур</p>
   <div class="interactive-svg-wrap">
 <svg id="viz-exec1" viewBox="0 0 960 680" width="100%" role="img" aria-label="Внутреннее устройство процессора">
   <style>
@@ -5322,8 +5322,8 @@
 
       const steps = [
         {
-          title: "Шаг 1. CPU — не монолит, а команда из трёх частей",
-          subtitle: "Внутри процессора три ключевых устройства, каждое со своей ролью",
+          title: "Шаг 1. CPU состоит из трёх частей",
+          subtitle: "Внутри процессора три ключевых устройства, у каждого своя роль",
           scene: `
             <rect x="180" y="160" width="600" height="380" class="box-blue"/>
             <text x="200" y="190" class="text" font-size="18" font-weight="700" fill="#3576C0">CPU</text>
@@ -5340,14 +5340,14 @@
 
             <rect x="220" y="370" width="540" height="140" class="box-blue"/>
             <text x="490" y="415" text-anchor="middle" class="text" font-weight="700">CU — Control Unit</text>
-            <text x="490" y="440" text-anchor="middle" class="small">управляющее устройство — «дирижёр»</text>
+            <text x="490" y="440" text-anchor="middle" class="small">управляющее устройство, «дирижёр»</text>
             <text x="490" y="465" text-anchor="middle" class="small">говорит ALU и регистрам, что делать</text>
 
             <text x="480" y="585" text-anchor="middle" class="small">Разберём каждую часть по отдельности</text>
           `
         },
         {
-          title: "Шаг 2. ALU — арифметика и логика",
+          title: "Шаг 2. ALU: арифметика и логика",
           subtitle: "Здесь происходят все вычисления процессора",
           scene: `
             <rect x="180" y="170" width="600" height="380" class="box-blue" stroke-dasharray="3 3"/>
@@ -5365,12 +5365,12 @@
 
             <text x="120" y="595" class="text" font-weight="700">Что умеет ALU:</text>
             <text x="270" y="595" class="small">+ − × ÷ · сравнения · И/ИЛИ/НЕ · сдвиги бит</text>
-            <text x="120" y="620" class="small">Например: получает на вход 7 и 5 — возвращает 12</text>
+            <text x="120" y="620" class="small">Например: получает на вход 7 и 5, возвращает 12</text>
           `
         },
         {
-          title: "Шаг 3. Регистры — самая быстрая память",
-          subtitle: "Несколько ячеек прямо внутри CPU — для текущих чисел и адресов",
+          title: "Шаг 3. Регистры: самая быстрая память",
+          subtitle: "Несколько ячеек прямо внутри CPU для текущих чисел и адресов",
           scene: `
             <rect x="180" y="170" width="600" height="380" class="box-blue" stroke-dasharray="3 3"/>
             <text x="200" y="200" class="text" font-size="16" fill="#5E5850">CPU</text>
@@ -5400,11 +5400,11 @@
             <rect x="220" y="370" width="540" height="140" fill="none" stroke="#cccccc" stroke-width="1" stroke-dasharray="3 3" rx="14"/>
             <text x="490" y="440" text-anchor="middle" class="small" fill="#cccccc">CU</text>
 
-            <text x="480" y="590" text-anchor="middle" class="small">RAM далеко и медленно, регистры — здесь и сейчас (в десятки раз быстрее)</text>
+            <text x="480" y="590" text-anchor="middle" class="small">RAM далеко и медленно, регистры прямо в CPU (в десятки раз быстрее)</text>
           `
         },
         {
-          title: "Шаг 4. CU — управляющее устройство",
+          title: "Шаг 4. CU: управляющее устройство",
           subtitle: "Дирижёр оркестра: читает инструкцию и говорит остальным, что делать",
           scene: `
             <rect x="180" y="170" width="600" height="380" class="box-blue" stroke-dasharray="3 3"/>
@@ -5425,12 +5425,12 @@
             <line x1="350" y1="370" x2="350" y2="340" stroke="#3576C0" stroke-width="1.5" marker-end="url(#e1-arrowBlue)"/>
             <line x1="630" y1="370" x2="630" y2="340" stroke="#3576C0" stroke-width="1.5" marker-end="url(#e1-arrowBlue)"/>
 
-            <text x="480" y="595" text-anchor="middle" class="small">Сам CU ничего не считает — он только координирует работу остальных</text>
+            <text x="480" y="595" text-anchor="middle" class="small">Сам CU ничего не считает, он только координирует работу остальных</text>
           `
         },
         {
-          title: "Шаг 5. ISA — словарь команд процессора",
-          subtitle: "Instruction Set Architecture — список инструкций, которые CPU умеет выполнять",
+          title: "Шаг 5. ISA: словарь команд процессора",
+          subtitle: "Instruction Set Architecture: список инструкций, которые CPU умеет выполнять",
           scene: `
             <rect x="280" y="140" width="400" height="80" class="box-yellow"/>
             <text x="480" y="175" text-anchor="middle" class="text" font-size="18" font-weight="700" fill="#C29E08">ISA</text>
@@ -5441,7 +5441,7 @@
 
             <rect x="150" y="310" width="320" height="40" fill="#ffffff" stroke="#3576C0" stroke-width="1" rx="6"/>
             <text x="170" y="335" class="mono">MOV EAX, 7</text>
-            <text x="320" y="335" class="small">→ положить 7 в регистр EAX</text>
+            <text x="320" y="335" class="small">→ положить 7 в EAX</text>
 
             <rect x="490" y="310" width="320" height="40" fill="#ffffff" stroke="#3576C0" stroke-width="1" rx="6"/>
             <text x="510" y="335" class="mono">ADD EAX, EBX</text>
@@ -5453,11 +5453,11 @@
 
             <rect x="490" y="360" width="320" height="40" fill="#ffffff" stroke="#3576C0" stroke-width="1" rx="6"/>
             <text x="510" y="385" class="mono">JMP 0xF4</text>
-            <text x="660" y="385" class="small">→ прыгнуть на адрес 0xF4</text>
+            <text x="660" y="385" class="small">→ прыгнуть на 0xF4</text>
 
             <rect x="150" y="410" width="320" height="40" fill="#ffffff" stroke="#3576C0" stroke-width="1" rx="6"/>
             <text x="170" y="435" class="mono">PUSH EAX</text>
-            <text x="320" y="435" class="small">→ положить EAX на стек</text>
+            <text x="320" y="435" class="small">→ EAX на стек</text>
 
             <rect x="490" y="410" width="320" height="40" fill="#ffffff" stroke="#3576C0" stroke-width="1" rx="6"/>
             <text x="510" y="435" class="mono">RET</text>
@@ -5465,12 +5465,12 @@
 
             <text x="480" y="475" text-anchor="middle" class="small">…и ещё несколько сотен подобных команд</text>
 
-            <text x="480" y="570" text-anchor="middle" class="text">ISA — это «язык» процессора, на котором с ним разговаривают программы</text>
+            <text x="480" y="570" text-anchor="middle" class="text">ISA: «язык» процессора, на котором с ним разговаривают программы</text>
           `
         },
         {
-          title: "Шаг 6. Разные процессоры — разные ISA",
-          subtitle: "x86, ARM, RISC-V — у каждой архитектуры свой набор команд",
+          title: "Шаг 6. Разные процессоры, разные ISA",
+          subtitle: "x86, ARM, RISC-V: у каждой архитектуры свой набор команд",
           scene: `
             <rect x="40" y="170" width="280" height="200" class="box-blue"/>
             <text x="180" y="210" text-anchor="middle" class="text" font-size="18" font-weight="700" fill="#3576C0">x86 / x64</text>
@@ -5496,10 +5496,10 @@
             <text x="780" y="310" text-anchor="middle" class="mono">add x5, x5, x6</text>
             <text x="780" y="340" text-anchor="middle" class="small">~50 базовых</text>
 
-            <text x="480" y="430" text-anchor="middle" class="text">Одна и та же операция — «положить 7 в регистр и прибавить другой» —</text>
+            <text x="480" y="430" text-anchor="middle" class="text">Одна и та же операция «положить 7 в регистр и прибавить другой»</text>
             <text x="480" y="460" text-anchor="middle" class="text">записывается по-разному в разных ISA</text>
 
-            <text x="480" y="525" text-anchor="middle" class="small">Поэтому файлы программ для x86 не запустятся на ARM — нужна перекомпиляция</text>
+            <text x="480" y="525" text-anchor="middle" class="small">Поэтому файлы программ для x86 не запустятся на ARM: нужна перекомпиляция</text>
           `
         }
       ];
@@ -5542,13 +5542,13 @@
 </script>
 </figure>
 
-У каждого процессора есть свой «словарь» — набор команд, которые он понимает. Это называется ISA (Instruction Set Architecture). У Intel свой, у ARM свой, у RISC-V свой. Поэтому программа, скомпилированная под Intel, не запустится на iPhone — там другая ISA.
+У каждого процессора есть свой «словарь»: набор команд, которые он понимает. Он называется ISA (Instruction Set Architecture). У Intel свой, у ARM свой, у RISC-V свой. Поэтому программа, скомпилированная под Intel, не запустится на iPhone: там другая ISA.
 
 ---
 
 ## Часть 13. Как процессор выполняет инструкции
 
-Каждая инструкция, которую процессор когда-либо выполнял, прошла через один и тот же цикл из четырёх фаз. Он повторяется миллиарды раз в секунду — и за этим простым циклом стоят все ваши приложения, игры и тиктоки.
+Каждая инструкция проходит через один и тот же цикл из четырёх фаз. Он повторяется миллиарды раз в секунду, и на нём работают все ваши приложения, игры и тиктоки.
 
 <figure class="embedded-interactive" id="section-viz-exec2">
   <div class="interactive-meta">Интерактив 18</div>
@@ -5621,7 +5621,7 @@
       const steps = [
         {
           title: "Шаг 1. Любая инструкция проходит четыре фазы",
-          subtitle: "CPU крутит один и тот же цикл — снова и снова, для каждой инструкции",
+          subtitle: "CPU крутит один и тот же цикл снова и снова, для каждой инструкции",
           scene: `
             <rect x="60" y="280" width="180" height="100" class="box-blue"/>
             <text x="150" y="320" text-anchor="middle" class="text" font-weight="700" fill="#3576C0">Fetch</text>
@@ -5646,13 +5646,13 @@
             <text x="840" y="345" text-anchor="middle" class="small">сохранить</text>
 
             <path d="M 840,380 Q 840,460 480,460 Q 150,460 150,380" fill="none" stroke="#5E5850" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#e2-arrowGray)"/>
-            <text x="480" y="485" text-anchor="middle" class="small">после Writeback — снова Fetch следующей инструкции</text>
+            <text x="480" y="485" text-anchor="middle" class="small">после Writeback снова Fetch следующей инструкции</text>
 
             <text x="480" y="555" text-anchor="middle" class="text">Этот цикл повторяется миллиарды раз в секунду</text>
           `
         },
         {
-          title: "Шаг 2. FETCH — взять инструкцию из памяти",
+          title: "Шаг 2. FETCH: взять инструкцию из памяти",
           subtitle: "Instruction Pointer (IP) указывает, какая инструкция следующая",
           scene: `
             <rect x="80" y="170" width="320" height="280" class="box-blue"/>
@@ -5692,13 +5692,13 @@
           `
         },
         {
-          title: "Шаг 3. DECODE — расшифровать команду",
+          title: "Шаг 3. DECODE: расшифровать команду",
           subtitle: "Сырые байты превращаются в понятную инструкцию + её аргументы",
           scene: `
             <rect x="80" y="180" width="320" height="160" class="box-blue"/>
             <text x="240" y="220" text-anchor="middle" class="small">из RAM пришло:</text>
             <text x="240" y="260" text-anchor="middle" class="mono" font-size="18">10111000 00000111</text>
-            <text x="240" y="295" text-anchor="middle" class="small">просто 16 бит — ещё ничего не значат</text>
+            <text x="240" y="295" text-anchor="middle" class="small">просто 16 бит, ещё ничего не значат</text>
 
             <line x1="400" y1="260" x2="560" y2="260" stroke="#C29E08" stroke-width="2.5" marker-end="url(#e2-arrowYellow)"/>
             <text x="480" y="245" text-anchor="middle" class="small" fill="#C29E08">CU декодирует</text>
@@ -5714,11 +5714,11 @@
             <text x="480" y="468" text-anchor="middle" class="small">какую операцию делать (MOV) · откуда брать данные (число 7)</text>
             <text x="480" y="490" text-anchor="middle" class="small">куда складывать результат (регистр EAX)</text>
 
-            <text x="480" y="575" text-anchor="middle" class="small">Разные ISA имеют разные форматы — поэтому ARM-биты декодируются иначе</text>
+            <text x="480" y="575" text-anchor="middle" class="small">Разные ISA имеют разные форматы, поэтому ARM-биты декодируются иначе</text>
           `
         },
         {
-          title: "Шаг 4. EXECUTE — выполнить операцию",
+          title: "Шаг 4. EXECUTE: выполнить операцию",
           subtitle: "CU отправляет команду в ALU или прямо в регистры",
           scene: `
             <rect x="80" y="170" width="800" height="350" class="box-blue"/>
@@ -5737,7 +5737,7 @@
             <text x="570" y="315" text-anchor="middle" class="small">результат</text>
 
             <rect x="140" y="370" width="650" height="120" class="box-blue"/>
-            <text x="465" y="410" text-anchor="middle" class="text" font-weight="700">CU — отдал приказ</text>
+            <text x="465" y="410" text-anchor="middle" class="text" font-weight="700">CU отдал приказ</text>
             <text x="465" y="438" text-anchor="middle" class="small">«ALU, сложи EAX и EBX»</text>
             <text x="465" y="462" text-anchor="middle" class="small">и подождал результат</text>
 
@@ -5748,7 +5748,7 @@
           `
         },
         {
-          title: "Шаг 5. WRITEBACK — записать результат",
+          title: "Шаг 5. WRITEBACK: записать результат",
           subtitle: "Результат сохраняется обратно в регистр или в RAM",
           scene: `
             <rect x="80" y="170" width="320" height="280" class="box-blue"/>
@@ -5821,7 +5821,7 @@
             <rect x="720" y="335" width="160" height="80" class="box-green"/>
             <text x="800" y="370" text-anchor="middle" class="text" font-weight="700" fill="#73B222">Writeback</text>
 
-            <text x="480" y="490" text-anchor="middle" class="text">Цикл начинается заново — и так пока программа не закончится</text>
+            <text x="480" y="490" text-anchor="middle" class="text">Цикл начинается заново, и так пока программа не закончится</text>
           `
         },
         {
@@ -5848,12 +5848,12 @@
             <rect x="800" y="220" width="100" height="50" fill="none" stroke="#5E5850" stroke-width="1.2" stroke-dasharray="3 3" rx="14"/>
             <text x="850" y="251" text-anchor="middle" class="small" fill="#5E5850">Fetch…</text>
 
-            <text x="480" y="335" text-anchor="middle" class="small">один такой цикл — это примерно 0.3 наносекунды</text>
+            <text x="480" y="335" text-anchor="middle" class="small">один такой цикл длится примерно 0,3 наносекунды</text>
 
             <rect x="180" y="380" width="600" height="120" class="box-red"/>
-            <text x="480" y="418" text-anchor="middle" class="text" font-weight="700" fill="#C30B0A">Современный фокус</text>
+            <text x="480" y="418" text-anchor="middle" class="text" font-weight="700" fill="#C30B0A">Конвейер (pipeline)</text>
             <text x="480" y="448" text-anchor="middle" class="small">реальные CPU выполняют несколько инструкций одновременно (pipeline)</text>
-            <text x="480" y="472" text-anchor="middle" class="small">пока одна Execute — следующая уже Decode, а ещё одна Fetch</text>
+            <text x="480" y="472" text-anchor="middle" class="small">пока одна Execute, следующая уже Decode, а ещё одна Fetch</text>
 
             <text x="480" y="580" text-anchor="middle" class="small">Поэтому скорость ≫ простой формулы «частота × 1 инструкция за цикл»</text>
           `
@@ -5898,7 +5898,7 @@
 </script>
 </figure>
 
-И самое наглядное — посмотрим, как небольшая программа из четырёх строчек реально проходит через CPU, такт за тактом.
+Посмотрим, как небольшая программа из четырёх строчек проходит через CPU такт за тактом.
 
 <figure class="embedded-interactive" id="section-viz-exec3">
   <div class="interactive-meta">Интерактив 19</div>
@@ -6036,34 +6036,34 @@
             eax: "—", ebx: "—", ecx: "—",
             out: "",
             highlight: null,
-            note: "Регистры пусты, IP смотрит на первую инструкцию — готовы стартовать"
+            note: "Регистры пусты, IP смотрит на первую инструкцию: готовы стартовать"
           })
         },
         {
-          title: "Шаг 2. Такт 1 — выполняем a = 7  (адрес 0xF1)",
+          title: "Шаг 2. Такт 1: выполняем a = 7  (адрес 0xF1)",
           subtitle: "Fetch 0xF1 → Decode MOV EAX,7 → Execute (просто значение) → Writeback в EAX",
           scene: layout({
             ip: "0xF1 → 0xF2",
             eax: "7", ebx: "—", ecx: "—",
             out: "",
             highlight: "0xF1",
-            note: "EAX = 7. IP сдвигается на 0xF2 — следующая инструкция готова"
+            note: "EAX = 7. IP сдвигается на 0xF2: следующая инструкция готова"
           })
         },
         {
-          title: "Шаг 3. Такт 2 — выполняем b = 5  (адрес 0xF2)",
+          title: "Шаг 3. Такт 2: выполняем b = 5  (адрес 0xF2)",
           subtitle: "Тот же цикл из 4 фаз, но другая инструкция и другой регистр",
           scene: layout({
             ip: "0xF2 → 0xF3",
             eax: "7", ebx: "5", ecx: "—",
             out: "",
             highlight: "0xF2",
-            note: "EBX = 5. EAX не тронут — он по-прежнему 7"
+            note: "EBX = 5. EAX не тронут, он по-прежнему 7"
           })
         },
         {
-          title: "Шаг 4. Такт 3 — вычисляем c = a + b  (адрес 0xF3)",
-          subtitle: "Самое интересное — ADD: впервые в работу включается ALU",
+          title: "Шаг 4. Такт 3: вычисляем c = a + b  (адрес 0xF3)",
+          subtitle: "ADD: впервые в работу включается ALU",
           scene: layout({
             ip: "0xF3 → 0xF4",
             eax: "12", ebx: "5", ecx: "—",
@@ -6076,8 +6076,8 @@
           `
         },
         {
-          title: "Шаг 5. Такт 4 — выводим результат  (адрес 0xF4)",
-          subtitle: "PRINT EAX — CPU отправляет значение из EAX устройству вывода",
+          title: "Шаг 5. Такт 4: выводим результат  (адрес 0xF4)",
+          subtitle: "PRINT EAX: CPU отправляет значение из EAX устройству вывода",
           scene: layout({
             ip: "0xF4 → конец",
             eax: "12", ebx: "5", ecx: "—",
@@ -6088,13 +6088,13 @@
         },
         {
           title: "Шаг 6. Что осталось после программы",
-          subtitle: "Регистры всё ещё хранят последние значения — но программа завершена",
+          subtitle: "Регистры всё ещё хранят последние значения, но программа завершена",
           scene: layout({
             ip: "конец программы",
             eax: "12", ebx: "5", ecx: "—",
             out: "12",
             highlight: null,
-            note: "Заметьте: переменной c в регистрах нет — компилятор оптимизировал её в EAX"
+            note: "Переменной c в регистрах нет: компилятор оптимизировал её в EAX"
           })
         },
         {
@@ -6166,37 +6166,37 @@
 </script>
 </figure>
 
-Вот и всё. Простая программа <code>a=7; b=5; c=a+b; print(c)</code> прошла через четыре цикла Fetch-Decode-Execute-Writeback. CPU прочитал инструкции, ALU сложило числа, регистры подержали промежуточные значения, результат вывелся на экран. И всё это — на электронах, бегущих через транзисторы.
+Программа <code>a=7; b=5; c=a+b; print(c)</code> прошла через четыре цикла Fetch-Decode-Execute-Writeback. CPU прочитал инструкции, ALU сложило числа, регистры подержали промежуточные значения, результат вывелся на экран. Всю эту работу сделали электроны, бегущие через транзисторы.
 
 ---
 
 ## Заключение: вся картина целиком
 
-Давайте окинем взглядом то, что мы прошли:
+Соберём вместе всё, что мы прошли:
 
-- Внизу — <strong>электроны</strong>. Маленькие частицы с отрицательным зарядом, которые могут двигаться по проводам.
-- Их движение — это <strong>электрический ток</strong>, который мы научились включать и выключать.
-- Самый простой управляемый переключатель тока — <strong>транзистор</strong>. Маленькая штучка с тремя ножками.
+- Внизу <strong>электроны</strong>: маленькие частицы с отрицательным зарядом, которые могут двигаться по проводам.
+- Их движение называется <strong>электрическим током</strong>. Ток мы научились включать и выключать.
+- Самый простой управляемый переключатель тока: <strong>транзистор</strong>, маленькая деталь с тремя ножками.
 - Соединив транзисторы определёнными способами, получаем <strong>логические вентили</strong>: NOT, AND, OR. Они уже умеют принимать решения над нулями и единицами.
-- Из этих нулей и единиц по правилам <strong>двоичной системы</strong> складываются числа. Несколько транзисторов рядом — это число.
-- А любые данные — текст, картинки, звук — можно <strong>закодировать числами</strong>. Каждая буква, каждый пиксель, каждый звук имеют свой числовой код.
-- Из вентилей собираются более сложные блоки: <strong>сумматоры, триггеры, мультиплексоры</strong>. Это уже арифметика и память.
+- Из этих нулей и единиц по правилам <strong>двоичной системы</strong> складываются числа. Несколько транзисторов рядом хранят число.
+- Любые данные (текст, картинки, звук) можно <strong>закодировать числами</strong>. Каждая буква, каждый пиксель, каждый звук имеют свой числовой код.
+- Из вентилей собираются более сложные блоки: <strong>сумматоры, триггеры, мультиплексоры</strong>. Они дают арифметику и память.
 - Из этих блоков складываются <strong>функциональные узлы CPU</strong>: ALU (считает), регистры (хранят данные), CU (управляет).
-- Из узлов в сборе — <strong>процессор</strong>, который умеет выполнять инструкции из своего «словаря» ISA.
+- Узлы в сборе образуют <strong>процессор</strong>, который умеет выполнять инструкции из своего «словаря» ISA.
 - Процессор работает с <strong>памятью</strong> (RAM, ROM) и <strong>устройствами ввода-вывода</strong> через драйверы.
-- Всем этим хозяйством управляет <strong>операционная система</strong> — распределяет ресурсы, запускает программы, переключает контекст.
+- Всем этим управляет <strong>операционная система</strong>: распределяет ресурсы, запускает программы, переключает контекст.
 - Программы пишутся на <strong>языках программирования</strong>: их код переводится в машинный либо заранее (компилятор), либо на лету (интерпретатор).
-- Запущенная программа — это <strong>процесс</strong>, у которого может быть много <strong>потоков</strong> выполнения.
-- Когда CPU реально работает, он крутит цикл <strong>Fetch-Decode-Execute-Writeback</strong> — миллиарды раз в секунду.
+- Запущенная программа называется <strong>процессом</strong>, у него может быть много <strong>потоков</strong> выполнения.
+- Когда CPU работает, он крутит цикл <strong>Fetch-Decode-Execute-Writeback</strong> миллиарды раз в секунду.
 
-И вот, когда вы пишете в Python обычное <code>print('Hello world')</code> — за кулисами происходит вся эта цепочка. Интерпретатор переводит вашу строчку в байт-код, потом в машинные инструкции. ОС загружает процесс в память. CPU читает инструкции одну за другой, ALU и регистры обмениваются данными, миллионы транзисторов открываются и закрываются. И на вашем экране появляются буквы.
+Когда вы пишете в Python обычное <code>print('Hello world')</code>, срабатывает вся эта цепочка. Интерпретатор переводит вашу строчку в байт-код, потом в машинные инструкции. ОС загружает процесс в память. CPU читает инструкции одну за другой, ALU и регистры обмениваются данными, миллионы транзисторов открываются и закрываются. И на вашем экране появляются буквы.
 
-Компьютер — это не магия. Это <strong>пляска электронов через миллиарды крошечных дверей</strong>. И мы теперь знаем, как она устроена.
+Работа компьютера сводится к <strong>потоку электронов через миллиарды крошечных дверей</strong>, и теперь вы знаете каждый уровень между ними и программой.
 
 ---
 
 ## Что почитать дальше
 
-- <a href="https://thecode.media/gumanitarniy-tok/">Статья Максима Ильяхова про ток</a> — гуманитарное объяснение электричества, на котором основано второе интерактивное объяснение.
-- <a href="https://www.youtube.com/watch?v=oI_X2cMHNe0">Видео Veritasium о том, как на самом деле движется ток</a> — для тех, кто хочет узнать, что объяснение через «электроны текут как вода» — это упрощение.
-- <a href="https://www.felixcloutier.com/x86/index.html">Felix Cloutier's x86 instruction reference</a> — справочник всех инструкций ISA Intel x86, если интересно посмотреть на реальный «язык» процессора.
+- <a href="https://thecode.media/gumanitarniy-tok/">Статья Максима Ильяхова про ток</a>: гуманитарное объяснение электричества, на котором основано второе интерактивное объяснение.
+- <a href="https://www.youtube.com/watch?v=oI_X2cMHNe0">Видео Veritasium о том, как на самом деле движется ток</a>: для тех, кто хочет узнать, где упрощает аналогия «электроны текут как вода».
+- <a href="https://www.felixcloutier.com/x86/index.html">Felix Cloutier's x86 instruction reference</a>: справочник всех инструкций ISA Intel x86, если интересно посмотреть на реальный «язык» процессора.
