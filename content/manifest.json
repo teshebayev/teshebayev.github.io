@@ -581,17 +581,23 @@
   "slug": "linear-regression-full-cycle",
   "category": "machine-learning",
   "title": {
-    "ru": "Линейная регрессия: полный цикл обучения на трёх числах"
+    "ru": "Линейная регрессия: полный цикл обучения на трёх числах",
+    "en": "Linear regression: the full training cycle on three numbers",
+    "kk": "Сызықтық регрессия: үш сандағы толық оқыту циклі"
   },
   "description": {
-    "ru": "Линейная регрессия с нуля и без единой готовой формулы: градиент выводится из определения производной, прямой и обратный проход разобраны в числах и в матрицах на сквозном примере, а цикл обучения написан в трёх версиях — NumPy, объектный стиль и PyTorch. 13 частей и более десятка интерактивных схем, включая анатомию обучения, общую для всех ML-моделей."
+    "ru": "Линейная регрессия с нуля и без единой готовой формулы: градиент выводится из определения производной, прямой и обратный проход разобраны в числах и в матрицах на сквозном примере, а цикл обучения написан в трёх версиях: NumPy, объектный стиль и PyTorch. 13 частей и более десятка интерактивных схем, включая анатомию обучения, общую для всех ML-моделей.",
+    "en": "Linear regression from scratch without a single ready-made formula: the gradient is derived from the definition of the derivative, the forward and backward passes are worked out in numbers and in matrices on a running example, and the training loop is written in three versions: NumPy, a class, and PyTorch. 13 parts and more than ten interactive diagrams, including the anatomy of training shared by all ML models.",
+    "kk": "Сызықтық регрессия нөлден, бірде-бір дайын формуласыз: градиент туындының анықтамасынан қорытылады, тура және кері өту бір мысалда сандармен және матрицалармен талданады, ал оқыту циклі үш нұсқада жазылған: NumPy, объектілік стиль және PyTorch. 13 бөлім және барлық ML-модельге ортақ оқыту анатомиясын қоса алғанда оннан астам интерактивті схема."
   },
   "date": "2026-09-21",
   "reading_time": 32,
   "tags": ["ml-basics"],
   "draft": false,
   "content": {
-    "ru": "content/articles/machine-learning/linear-regression-full-cycle.ru.md"
+    "ru": "content/articles/machine-learning/linear-regression-full-cycle.ru.md",
+    "en": "content/articles/machine-learning/linear-regression-full-cycle.en.md",
+    "kk": "content/articles/machine-learning/linear-regression-full-cycle.kk.md"
   }
 },
     {
@@ -615,34 +621,46 @@
   "slug": "ridge-lasso-full-cycle",
   "category": "machine-learning",
   "title": {
-    "ru": "Регуляризация: переобучение, Ridge и Lasso на десяти домах"
+    "ru": "Регуляризация: переобучение, Ridge и Lasso на десяти домах",
+    "en": "Regularization: overfitting, Ridge and Lasso on ten houses",
+    "kk": "Регуляризация: он үйдегі шамадан тыс үйрену, Ridge және Lasso"
   },
   "description": {
-    "ru": "Почему многочлен девятой степени на десяти домах даёт ноль ошибки на обучении и 8,5 на новых данных, смещение и разброс на двухстах выборках, Ridge как штраф на квадрат весов: формула в закрытом виде, затухание весов на шаге спуска и касание окружности, Lasso как штраф на модули: излом в нуле, мягкий порог и вершина ромба, Elastic Net и скруглённый ромб, пути коэффициентов, выбор λ кросс-валидацией, код на NumPy с координатным спуском, sklearn с пересчётом alpha и PyTorch. Каждая формула посчитана руками на домах из статьи про линейную регрессию; интерактивы: степень многочлена, переход от круга к ромбу и λ для Ridge и Lasso."
+    "ru": "Почему многочлен девятой степени на десяти домах даёт ноль ошибки на обучении и 8,5 на новых данных, смещение и разброс на двухстах выборках, Ridge как штраф на квадрат весов: формула в закрытом виде, затухание весов на шаге спуска и касание окружности, Lasso как штраф на модули: излом в нуле, мягкий порог и вершина ромба, Elastic Net и скруглённый ромб, пути коэффициентов, выбор λ кросс-валидацией, код на NumPy с координатным спуском, sklearn с пересчётом alpha и PyTorch. Каждая формула посчитана руками на домах из статьи про линейную регрессию; интерактивы: степень многочлена, переход от круга к ромбу и λ для Ridge и Lasso.",
+    "en": "Why a degree 9 polynomial on ten houses gives zero training error and 8,5 on new data, bias and variance over two hundred samples, Ridge as a penalty on squared weights: the closed-form formula, weight decay in a descent step and the point where the ellipse touches the circle, Lasso as a penalty on absolute values: the kink at zero, soft thresholding and the vertex of the diamond, Elastic Net and the rounded diamond, coefficient paths, choosing λ by cross-validation, code in NumPy with coordinate descent, in sklearn with alpha converted, and in PyTorch. Every formula is worked out by hand on the houses from the linear regression article; the interactives cover the degree of the polynomial, the change from circle to diamond, and λ for Ridge and Lasso.",
+    "kk": "Он үйдегі тоғызыншы дәрежелі көпмүше неліктен оқытуда нөл қате, ал жаңа деректерде 8,5 береді, екі жүз жиындағы ығысу мен шашырау, салмақ квадратына айыппұл ретіндегі Ridge: жабық түрдегі формула, түсу қадамындағы салмақтардың кемуі және шеңбермен жанасу, модульдерге айыппұл ретіндегі Lasso: нөлдегі сынық, жұмсақ шек және ромбтың төбесі, Elastic Net және дөңестелген ромб, коэффициенттердің траекториялары, λ мәнін кросс-валидациямен таңдау, координаттық түсуі бар NumPy коды, alpha қайта есептелген sklearn және PyTorch. Әр формула сызықтық регрессия туралы мақаладағы үйлермен қолмен есептелген; интерактивтер: көпмүше дәрежесі, дөңгелектен ромбқа өту, Ridge мен Lasso үшін λ."
   },
   "date": "2026-11-28",
   "reading_time": 35,
   "tags": ["ml-basics"],
   "draft": false,
   "content": {
-    "ru": "content/articles/machine-learning/ridge-lasso-full-cycle.ru.md"
+    "ru": "content/articles/machine-learning/ridge-lasso-full-cycle.ru.md",
+    "en": "content/articles/machine-learning/ridge-lasso-full-cycle.en.md",
+    "kk": "content/articles/machine-learning/ridge-lasso-full-cycle.kk.md"
   }
 },
     {
   "slug": "logistic-regression-full-cycle",
   "category": "machine-learning",
   "title": {
-    "ru": "Логистическая регрессия: полный цикл обучения на четырёх студентах"
+    "ru": "Логистическая регрессия: полный цикл обучения на четырёх студентах",
+    "en": "Logistic regression: the full training cycle on four students",
+    "kk": "Логистикалық регрессия: төрт студенттегі толық оқыту циклі"
   },
   "description": {
-    "ru": "Логистическая регрессия с нуля и без единой готовой формулы: сигмоида, log loss, вывод градиента с сокращением производной сигмоиды, прямой и обратный проход в числах и в матрицах на сквозном примере, цикл обучения на NumPy, в объектном стиле и на PyTorch. 13 частей и более десятка интерактивных схем, включая анатомию обучения, общую для всех ML-моделей."
+    "ru": "Логистическая регрессия с нуля и без единой готовой формулы: сигмоида, log loss, вывод градиента с сокращением производной сигмоиды, прямой и обратный проход в числах и в матрицах на сквозном примере, цикл обучения на NumPy, в объектном стиле и на PyTorch. 13 частей и более десятка интерактивных схем, включая анатомию обучения, общую для всех ML-моделей.",
+    "en": "Logistic regression from scratch with no ready-made formulas: the sigmoid, log loss, a gradient derivation in which the derivative of the sigmoid cancels, forward and backward passes in numbers and in matrices on a running example, and the training loop in NumPy, as a class and in PyTorch. 13 parts and more than ten interactive diagrams, including the anatomy of training shared by all ML models.",
+    "kk": "Логистикалық регрессия нөлден, бірде-бір дайын формуласыз: сигмоида, log loss, сигмоиданың туындысы қысқаратын градиентті қорыту, ортақ мысалда сандармен және матрицалармен тура және кері өту, NumPy-дағы, класс түріндегі және PyTorch-тағы оқыту циклі. 13 бөлім және оннан астам интерактивті сызба, соның ішінде барлық ML-модельге ортақ оқыту анатомиясы."
   },
   "date": "2026-09-21",
   "reading_time": 32,
   "tags": ["ml-basics"],
   "draft": false,
   "content": {
-    "ru": "content/articles/machine-learning/logistic-regression-full-cycle.ru.md"
+    "ru": "content/articles/machine-learning/logistic-regression-full-cycle.ru.md",
+    "en": "content/articles/machine-learning/logistic-regression-full-cycle.en.md",
+    "kk": "content/articles/machine-learning/logistic-regression-full-cycle.kk.md"
   }
 },
     {
@@ -1317,10 +1335,14 @@
       "slug": "print-sep-end",
       "category": "python",
       "title": {
-        "ru": "sep и end: что print добавляет к вашим данным"
+        "ru": "sep и end: что print добавляет к вашим данным",
+        "en": "sep and end: what print adds to your data",
+        "kk": "sep және end: print деректеріңізге не қосады"
       },
       "description": {
-        "ru": "Продолжение статьи про print(). Три потока программы (stdin, stdout, stderr) и перенаправление > out.txt, подпись print(*args, sep=' ', end='\\n', file=None, flush=False), sep между аргументами (заменяет пробел, а не добавляется), end после последнего аргумента и прилипшее приглашение терминала, цепочка из четырёх команд и модель курсора, задача из пяти вызовов: 15 букв + 10 разделителей + 13 символов хвостов = 38. Восемь пошаговых сцен с лентой символов, сборщик вывода из аргументов, sep и end, учебный терминал и пять заданий с ответами."
+        "ru": "Продолжение статьи про print(). Три потока программы (stdin, stdout, stderr) и перенаправление > out.txt, подпись print(*args, sep=' ', end='\\n', file=None, flush=False), sep между аргументами (заменяет пробел, а не добавляется), end после последнего аргумента и прилипшее приглашение терминала, цепочка из четырёх команд и модель курсора, задача из пяти вызовов: 15 букв + 10 разделителей + 13 символов хвостов = 38. Семь пошаговых сцен с лентой символов, сборщик вывода из аргументов, sep и end, учебный терминал и пять заданий с ответами.",
+        "en": "A follow-up to the article about print(). The three streams of a program (stdin, stdout, stderr) and the redirection > out.txt, the signature print(*args, sep=' ', end='\\n', file=None, flush=False), sep between the arguments (it replaces the space, it is not added to it), end after the last argument and the terminal prompt stuck to the output, a chain of four commands and the cursor model, a problem with five calls: 15 letters + 10 separators + 13 tail characters = 38. Seven step-by-step scenes with a tape of characters, a builder that assembles output from arguments, sep, and end, a practice terminal, and five tasks with answers.",
+        "kk": "print() туралы мақаланың жалғасы. Бағдарламаның үш ағыны (stdin, stdout, stderr) және > out.txt бағыттауы, print(*args, sep=' ', end='\\n', file=None, flush=False) сигнатурасы, аргументтер арасындағы sep (бос орынға қосылмайды, оны ауыстырады), соңғы аргументтен кейінгі end және шығысқа жабысып қалған терминалдың $ белгісі, төрт командадан тұратын тізбек пен курсор моделі, бес шақырудан тұратын есеп: 15 әріп + 10 бөлгіш + 13 құйрық таңбасы = 38. Таңбалар таспасы бар жеті қадамдық көрініс, аргументтерден, sep пен end-тен шығыс құрастырғыш, оқу терминалы және жауаптарымен бес тапсырма."
       },
       "date": "2026-12-10",
       "reading_time": 25,
@@ -1330,7 +1352,9 @@
       ],
       "draft": false,
       "content": {
-        "ru": "content/articles/python/print-sep-end.ru.md"
+        "ru": "content/articles/python/print-sep-end.ru.md",
+        "en": "content/articles/python/print-sep-end.en.md",
+        "kk": "content/articles/python/print-sep-end.kk.md"
       }
     },
     {
@@ -1363,17 +1387,23 @@
   "slug": "python-computer-intro",
   "category": "python",
   "title": {
-    "ru": "Как работает компьютер: от кнопки «Запустить» до результата на экране"
+    "ru": "Как работает компьютер: от кнопки «Запустить» до результата на экране",
+    "en": "How a computer works: from the Run button to the result on the screen",
+    "kk": "Компьютер қалай жұмыс істейді: «Іске қосу» батырмасынан экрандағы нәтижеге дейін"
   },
   "description": {
-    "ru": "Вводная статья к циклу про Python. Из каких частей состоит компьютер, почему памяти несколько, как процессор разговаривает с оперативной памятью, что у него внутри и как он выполняет программу по кругу «выборка — разбор — исполнение — запись». Что происходит при запуске программы и где во всём этом интерпретатор Python. Семь пошаговых сцен, никакой подготовки не нужно."
+    "ru": "Вводная статья к циклу про Python. Из каких частей состоит компьютер, почему памяти несколько, как процессор разговаривает с оперативной памятью, что у него внутри и как он выполняет программу по кругу: выборка, разбор, исполнение, запись. Что происходит при запуске программы и где во всём этом интерпретатор Python. Семь пошаговых сцен, никакой подготовки не нужно.",
+    "en": "An introduction to the Python series. What parts a computer is made of, why there are several kinds of memory, how the processor talks to main memory, what is inside it, and how it executes a program in a cycle: fetch, decode, execute, write back. What happens when a program starts and where the Python interpreter fits in. Seven step-by-step scenes, no background needed.",
+    "kk": "Python туралы мақалалар топтамасының кіріспесі. Компьютер қандай бөліктерден тұрады, жад неге бірнешеу, процессор жедел жадпен қалай сөйлеседі, оның ішінде не бар және ол бағдарламаны айналыммен қалай орындайды: алу, талдау, орындау, жазу. Бағдарламаны іске қосқанда не болады және осының ішінде Python интерпретаторы қай жерде. Жеті қадамдық сызба, ешқандай дайындық қажет емес."
   },
   "date": "2026-09-30",
   "reading_time": 15,
   "tags": ["programming", "computer-basics"],
   "draft": false,
   "content": {
-    "ru": "content/articles/python/python-computer-intro.ru.md"
+    "ru": "content/articles/python/python-computer-intro.ru.md",
+    "en": "content/articles/python/python-computer-intro.en.md",
+    "kk": "content/articles/python/python-computer-intro.kk.md"
   }
 },
     {
@@ -1817,10 +1847,14 @@
       "slug": "gpt-pretraining-finetuning",
       "category": "llm",
       "title": {
-        "ru": "GPT: языковое моделирование, предобучение и дообучение"
+        "ru": "GPT: языковое моделирование, предобучение и дообучение",
+        "en": "GPT: language modeling, pretraining and fine-tuning",
+        "kk": "GPT: тілдік модельдеу, алдын ала оқыту және қосымша оқыту"
       },
       "description": {
-        "ru": "Как GPT учится на тексте без меток и как её доучивают на задачи, на крошечной GPT из 548 параметров, обученной на игрушечном языке: цепное правило против независимых слов, почему не таблица частот (21 начало из 37 449), только декодер и причинная маска, стек блоков с общей матрицей эмбеддингов, подсчёт 116 534 784 параметров GPT-1, предобучение с teacher forcing (потеря 2,754 → 0,4399 при границе 0,4392), дообучение на тональность с головой на последнем токене, код на NumPy и PyTorch. 8 пошаговых интерактивов и 3 живых виджета."
+        "ru": "Как GPT учится на тексте без меток и как её доучивают на задачи, на крошечной GPT из 548 параметров, обученной на игрушечном языке: цепное правило против независимых слов, почему не таблица частот (21 начало из 37 449), только декодер и причинная маска, стек блоков с общей матрицей эмбеддингов, подсчёт 116 534 784 параметров GPT-1, предобучение с teacher forcing (потеря 2,754 → 0,4399 при границе 0,4392), дообучение на тональность с головой на последнем токене, код на NumPy и PyTorch. 8 пошаговых интерактивов и 3 живых виджета.",
+        "en": "How GPT learns from text without labels and how it is fine-tuned for tasks, shown on a tiny GPT with 548 parameters trained on a toy language: the chain rule versus independent words, why not a frequency table (21 prefixes out of 37 449), decoder only and the causal mask, a stack of blocks with a shared embedding matrix, the count of 116 534 784 GPT-1 parameters, pre-training with teacher forcing (loss 2,754 → 0,4399 with a bound of 0,4392), fine-tuning for sentiment with a head on the last token, code in NumPy and PyTorch. 8 step-by-step interactives and 3 live widgets.",
+        "kk": "GPT белгілемесіз мәтінде қалай үйренеді және оны тапсырмаларға қалай қосымша оқытады, ойыншық тілде оқытылған 548 параметрлі кішкентай GPT мысалында: тізбектік ереже және тәуелсіз сөздер, неге жиіліктер кестесі емес (37 449 префикстің 21-і), тек декодер және себептік маска, эмбеддингтер матрицасы ортақ блоктар стегі, GPT-1-дің 116 534 784 параметрін санау, teacher forcing бар алдын ала оқыту (шығын 2,754 → 0,4399, шегі 0,4392), соңғы токендегі баспен тональдікке қосымша оқыту, NumPy және PyTorch коды. 8 қадамдық интерактив және 3 тірі виджет."
       },
       "date": "2026-11-30",
       "reading_time": 40,
@@ -1829,7 +1863,9 @@
       ],
       "draft": false,
       "content": {
-        "ru": "content/articles/llm/gpt-pretraining-finetuning.ru.md"
+        "ru": "content/articles/llm/gpt-pretraining-finetuning.ru.md",
+        "en": "content/articles/llm/gpt-pretraining-finetuning.en.md",
+        "kk": "content/articles/llm/gpt-pretraining-finetuning.kk.md"
       }
     },
     {

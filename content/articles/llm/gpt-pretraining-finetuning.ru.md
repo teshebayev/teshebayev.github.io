@@ -27,7 +27,7 @@
   .prose .sv-note { font-size: 13px; color: #5E5850; margin: 0; line-height: 1.5; }
   .prose .sv-stack { grid-template-columns: 1fr; }
   .prose .sv-stack .sv-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 20px; }
-  .prose .sv-stack .sv-metrics { grid-column: 1 / -1; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .prose .sv-stack .sv-metrics { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .prose .sv-stack .sv-btns, .prose .sv-stack .sv-note { grid-column: 1 / -1; }
   @media (max-width: 820px) { .prose .sv-live-grid { grid-template-columns: 1fr; }
     .prose .sv-stack .sv-controls { grid-template-columns: 1fr; } .prose .sv-stack .sv-metrics { grid-template-columns: 1fr 1fr; } }
@@ -101,9 +101,7 @@
 </div>
 
 <div class="callout-blue">
-  <strong>Обозначения.</strong> Токены фразы <span class="math-inline" data-tex="x_1, \dots, x_n"></span>, перед ними служебный <span class="math-inline" data-tex="x_0 = \langle\text{н}\rangle"></span>, после последнего слова идёт
-  <span class="math-inline" data-tex="\langle\text{к}\rangle"></span>. Модель с параметрами <span class="math-inline" data-tex="\theta"></span> выдаёт <span class="math-inline" data-tex="p_\theta(x_t\mid x_{&lt;t})"></span>, где <span class="math-inline" data-tex="x_{&lt;t}"></span> значит все токены левее <span class="math-inline" data-tex="t"></span>. Векторы записаны строками
-  и умножаются на матрицы справа, как в статьях про трансформер. Ширину векторов пишем <span class="math-inline" data-tex="d"></span> (в литературе <span class="math-inline" data-tex="d_{model}"></span>).
+  <strong>Обозначения.</strong> Токены фразы <span class="math-inline" data-tex="x_1, \dots, x_n"></span>, перед ними служебный <span class="math-inline" data-tex="x_0 = \langle\text{н}\rangle"></span>, после последнего слова идёт <span class="math-inline" data-tex="\langle\text{к}\rangle"></span>. Модель с параметрами <span class="math-inline" data-tex="\theta"></span> выдаёт <span class="math-inline" data-tex="p_\theta(x_t\mid x_{&lt;t})"></span>, где <span class="math-inline" data-tex="x_{&lt;t}"></span> значит все токены левее <span class="math-inline" data-tex="t"></span>. Векторы записаны строками и умножаются на матрицы справа, как в статьях про трансформер. Ширину векторов обозначаем <span class="math-inline" data-tex="d"></span> (в литературе <span class="math-inline" data-tex="d_{model}"></span>).
 </div>
 
 <div class="callout-blue">
@@ -177,10 +175,7 @@
 ## Часть 2. Языковая модель: вероятность фразы
 
 <p>
-  Пусть <span class="math-inline" data-tex="\mathcal V"></span> равно словарю, то есть множеству всех токенов. Фраза есть последовательность <span class="math-inline" data-tex="x_1, \dots, x_n"></span>, где каждый <span class="math-inline" data-tex="x_t \in \mathcal V"></span>.
-  Интуитивно одни последовательности вероятнее других: «я люблю кофе» встречается в текстах, «кофе люблю я» почти нет, «люблю люблю чай» нет совсем.
-  «Вероятнее» значит «в очень большом корпусе встречается чаще». Языковая модель равна функции, которая любой последовательности сопоставляет
-  её вероятность <span class="math-inline" data-tex="P(x_1, \dots, x_n)"></span>, так что сумма по всем последовательностям равна 1.
+  Обозначим <span class="math-inline" data-tex="\mathcal V"></span> словарь, то есть множество всех токенов. Фраза записывается последовательностью <span class="math-inline" data-tex="x_1, \dots, x_n"></span>, где каждый <span class="math-inline" data-tex="x_t \in \mathcal V"></span>. Интуитивно одни последовательности вероятнее других: «я люблю кофе» встречается в текстах, «кофе люблю я» почти нет, «люблю люблю чай» нет совсем. «Вероятнее» значит «в очень большом корпусе встречается чаще». Языковая модель задаёт функцию, которая любой последовательности сопоставляет её вероятность <span class="math-inline" data-tex="P(x_1, \dots, x_n)"></span>, причём сумма по всем последовательностям равна 1.
 </p>
 
 <p>
@@ -239,9 +234,7 @@
 <div class="callout-blue">
 <p><b>Справка: условная вероятность и цепное правило</b></p>
 <p>
-  <span class="math-inline" data-tex="p(B\mid A)"></span> читается «вероятность <span class="math-inline" data-tex="B"></span> при условии <span class="math-inline" data-tex="A"></span>»: среди случаев, где произошло <span class="math-inline" data-tex="A"></span>, доля тех, где произошло и <span class="math-inline" data-tex="B"></span>. Отсюда <span class="math-inline" data-tex="P(A, B) = P(A)\,p(B\mid A)"></span>.
-  Применяя это правило раз за разом, получаем цепное правило: <span class="math-inline" data-tex="P(x_1, x_2, x_3) = p(x_1)\,p(x_2\mid x_1)\,p(x_3\mid x_1, x_2)"></span>. Это тождество, оно верно для любых
-  вероятностей. Предположение о независимости <span class="math-inline" data-tex="p(x_2\mid x_1) = p(x_2)"></span> уже допущение, и для языка оно неверно.
+  <span class="math-inline" data-tex="p(B\mid A)"></span> читается «вероятность <span class="math-inline" data-tex="B"></span> при условии <span class="math-inline" data-tex="A"></span>»: среди случаев, где произошло <span class="math-inline" data-tex="A"></span>, доля тех, где произошло и <span class="math-inline" data-tex="B"></span>. Отсюда <span class="math-inline" data-tex="P(A, B) = P(A)\,p(B\mid A)"></span>. Применяя это правило раз за разом, получаем цепное правило: <span class="math-inline" data-tex="P(x_1, x_2, x_3) = p(x_1)\,p(x_2\mid x_1)\,p(x_3\mid x_1, x_2)"></span>. Это тождество, оно верно для любых вероятностей. Независимость <span class="math-inline" data-tex="p(x_2\mid x_1) = p(x_2)"></span> уже допущение, и для языка оно неверно.
 </p>
 </div>
 
@@ -336,7 +329,7 @@
 <div class="worked-trace-row"><div class="worked-trace-name">в корпусе</div><div class="math-display worked-trace-math" data-tex="21\ \text{разных начал}"></div><div class="worked-trace-note">девять фраз дают 21 разное начало</div></div>
 <div class="worked-trace-row"><div class="worked-trace-name">GPT-1</div><div class="math-display worked-trace-math" data-tex="40\,478^{511} = 10^{511\cdot\lg 40\,478} \approx 10^{2354}"></div><div class="worked-trace-note">полный контекст из 511 токенов</div></div>
 </div>
-<p class="worked-reading">Таблица подсчёта знает 21 начал из 37 449. Для остальных <span class="math-inline" data-tex="c(x_{&lt;t}) = 0"></span>, и множитель <span class="math-inline" data-tex="\tfrac00"></span> не определён. У GPT-1 число возможных начал записывается числом из 2355 цифр, ни один корпус не покроет и ничтожную их долю.</p>
+<p class="worked-reading">Таблица подсчёта знает 21 начало из 37 449. Для остальных <span class="math-inline" data-tex="c(x_{&lt;t}) = 0"></span>, и множитель <span class="math-inline" data-tex="\tfrac00"></span> не определён. У GPT-1 число возможных начал записывается числом из 2355 цифр, ни один корпус не покроет и ничтожную их долю.</p>
 </div>
 
 <p>
@@ -491,8 +484,7 @@
 <p>
   Соберём модель целиком. Токены фразы <span class="math-inline" data-tex="x_1, \dots, x_n"></span> записывают строками one-hot векторов в матрицу <span class="math-inline" data-tex="U"></span> размера <span class="math-inline" data-tex="n\times V"></span>. Дальше
 <div class="math-display" data-tex="H_0 = UW_e + W_p,\qquad H_l = \mathrm{block}_l(H_{l-1}),\ l = 1, \dots, L,\qquad \hat P = \mathrm{softmax}(H_L W_e^{\top})."></div>
-  <span class="math-inline" data-tex="W_e"></span> (<span class="math-inline" data-tex="V\times d"></span>) хранит эмбеддинги токенов, <span class="math-inline" data-tex="W_p"></span> (<span class="math-inline" data-tex="n_{ctx}\times d"></span>) эмбеддинги позиций, <span class="math-inline" data-tex="\mathrm{block}_l"></span> есть блок из части 4 со своими параметрами.
-  Строка <span class="math-inline" data-tex="t"></span> матрицы <span class="math-inline" data-tex="\hat P"></span> равна распределению <span class="math-inline" data-tex="p_\theta(\,\cdot\mid x_{\le t})"></span>. Посмотрим пошагово, как меняются формы.
+  <span class="math-inline" data-tex="W_e"></span> (<span class="math-inline" data-tex="V\times d"></span>) хранит эмбеддинги токенов, <span class="math-inline" data-tex="W_p"></span> (<span class="math-inline" data-tex="n_{ctx}\times d"></span>) эмбеддинги позиций, <span class="math-inline" data-tex="\mathrm{block}_l"></span> обозначает блок из части 4 со своими параметрами. Строка <span class="math-inline" data-tex="t"></span> матрицы <span class="math-inline" data-tex="\hat P"></span> равна распределению <span class="math-inline" data-tex="p_\theta(\,\cdot\mid x_{\le t})"></span>. Посмотрим пошагово, как меняются формы.
 </p>
 
 
@@ -565,7 +557,7 @@
 
 <div class="callout-blue">
 <p><b>Справка: LayerNorm и GELU</b></p>
-<p>LayerNorm нормирует каждый вектор отдельно: вычитает среднее его <span class="math-inline" data-tex="d"></span> чисел, делит на стандартное отклонение и умножает на обучаемый множитель <span class="math-inline" data-tex="\boldsymbol\gamma"></span>, потом прибавляет сдвиг <span class="math-inline" data-tex="\boldsymbol\beta"></span>: <span class="math-inline" data-tex="\mathrm{LN}(\mathbf x) = \boldsymbol\gamma\odot\frac{\mathbf x - \mu}{\sqrt{\sigma^2 + \varepsilon}} + \boldsymbol\beta"></span>. Подробно в статье про <a href="article.html?slug=batchnorm-layernorm-residual">BatchNorm и LayerNorm</a>. GELU работает как сглаженный ReLU: <span class="math-inline" data-tex="\mathrm{GELU}(x) = x\,\Phi(x)"></span>, где <span class="math-inline" data-tex="\Phi"></span> равна функции распределения стандартного нормального закона; при больших <span class="math-inline" data-tex="x"></span> это почти <span class="math-inline" data-tex="x"></span>, при больших отрицательных почти 0.</p>
+<p>LayerNorm нормирует каждый вектор отдельно: вычитает среднее его <span class="math-inline" data-tex="d"></span> чисел, делит на стандартное отклонение и умножает на обучаемый множитель <span class="math-inline" data-tex="\boldsymbol\gamma"></span>, потом прибавляет сдвиг <span class="math-inline" data-tex="\boldsymbol\beta"></span>: <span class="math-inline" data-tex="\mathrm{LN}(\mathbf x) = \boldsymbol\gamma\odot\frac{\mathbf x - \mu}{\sqrt{\sigma^2 + \varepsilon}} + \boldsymbol\beta"></span>. Подробно в статье про <a href="article.html?slug=batchnorm-layernorm-residual">BatchNorm и LayerNorm</a>. GELU работает как сглаженный ReLU: <span class="math-inline" data-tex="\mathrm{GELU}(x) = x\,\Phi(x)"></span>, где <span class="math-inline" data-tex="\Phi"></span> обозначает функцию распределения стандартного нормального закона; при больших <span class="math-inline" data-tex="x"></span> это почти <span class="math-inline" data-tex="x"></span>, при больших отрицательных почти 0.</p>
 </div>
 
 <div class="callout">
