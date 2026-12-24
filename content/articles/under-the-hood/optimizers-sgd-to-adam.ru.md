@@ -47,16 +47,11 @@
 </p>
 
 <p>
-  Это продолжение <a href="article.html?slug=gradient-descent">статьи «Градиентный спуск: как модель находит минимум ошибки»</a>. Данные оттуда же: две точки (1; 2) и (2; 3), прямая <span class="math-inline" data-tex="\hat y = w_0 + w_1 x"></span> и вытянутая долина
-  потерь с минимумом в (1; 1). Для адаптивных методов понадобится вторая долина из тех же точек, вытянутая вдоль оси, а в конце
-  все методы соревнуются на настоящей задаче: сеть из статьи <a href="article.html?slug=how-network-learns">«Как обучается нейросеть»</a> учится распознавать цифры 8 × 8.
+  Это продолжение <a href="article.html?slug=gradient-descent">статьи «Градиентный спуск на двух точках»</a>. Данные оттуда же: две точки (1; 2) и (2; 3), прямая <span class="math-inline" data-tex="\hat y = w_0 + w_1 x"></span> и вытянутая долина потерь с минимумом в (1; 1). Для адаптивных методов понадобится вторая долина из тех же точек, вытянутая вдоль оси, а в конце все методы соревнуются на настоящей задаче: сеть из статьи <a href="article.html?slug=how-network-learns">«Как обучается нейросеть»</a> учится распознавать цифры 8 × 8.
 </p>
 
 <p>
-  Порядок такой. Сначала разберём, почему обычный спуск упирается в стену и почему подбор <span class="math-inline" data-tex="\eta"></span> её не убирает. Потом SGD
-  и расписания скорости, инерция и Nesterov. Дальше методы, у которых своя скорость для каждого параметра: AdaGrad, RMSprop
-  и Adam, с поправкой смещения и затуханием весов AdamW. Затем честно о том, где они не помогают, гонка на цифрах и код на
-  NumPy и PyTorch.
+  Порядок такой. Сначала разберём, почему обычный спуск на узкой долине медленный и почему подбор <span class="math-inline" data-tex="\eta"></span> этого не исправляет. Потом SGD и расписания скорости, инерция и Nesterov. Дальше методы, у которых своя скорость для каждого параметра: AdaGrad, RMSprop и Adam, с поправкой смещения и затуханием весов AdamW. Затем случаи, где они не помогают, гонка на цифрах и код на NumPy и PyTorch.
 </p>
 
 <div class="callout-blue">
@@ -73,7 +68,7 @@
 ---
 
 
-## Часть 1. Одна строка и стена
+## Часть 1. Одна строка и предел скорости
 
 <p>
   Обучение в статье про спуск уложилось в четыре строки цикла: предсказать, оценить, продифференцировать, шагнуть.
@@ -83,10 +78,7 @@
 <div class="math-display" data-tex="\theta_t = \theta_{t-1} - \eta\,\nabla L(\theta_{t-1})"></div>
 
 <p>
-  Здесь <span class="math-inline" data-tex="\theta = (w_0;\ w_1)"></span> обозначает все параметры сразу, <span class="math-inline" data-tex="t"></span> номер итерации. Чтобы понять, чего этой строке не хватает,
-  надо увидеть, что она делает с каждым направлением по отдельности. Для квадратичной потери это можно сделать точно:
-  любую ошибку <span class="math-inline" data-tex="\theta - \theta^{*}"></span> можно разложить на два собственных направления матрицы вторых производных, и шаг спуска
-  умножает каждую из двух частей на своё число. Посмотрим пошагово.
+  Здесь <span class="math-inline" data-tex="\theta = (w_0;\ w_1)"></span> обозначает все параметры сразу, <span class="math-inline" data-tex="t"></span> номер итерации. Чтобы понять, чего этой строке не хватает, посмотрим, что она делает с каждым направлением по отдельности. Для квадратичной потери это можно сделать точно: любую ошибку <span class="math-inline" data-tex="\theta - \theta^{*}"></span> можно разложить на два собственных направления матрицы вторых производных, и шаг спуска умножает каждую из двух частей на своё число.
 </p>
 
 
@@ -129,8 +121,8 @@
       <div class="math-display" data-tex="|1 - \eta\lambda_{\max}| &lt; 1 \iff \eta &lt; \frac{2}{\lambda_{\max}} = \frac{2}{6{,}854} = 0{,}2918"></div><p>При <span class="math-inline" data-tex="\eta = 0{,}3"></span> множитель поперёк <span class="math-inline" data-tex="-1{,}0562"></span>: по модулю больше 1, и спуск расходится. Значит, допустимую <span class="math-inline" data-tex="\eta"></span> определяет самое крутое направление, а вдоль дна с такой <span class="math-inline" data-tex="\eta"></span> спуск идёт медленно.</p>
     </div>
     <div class="step-panel" data-on="min dirs gd gd28 gdopt" data-focus="gdopt">
-      <div class="step-kicker">Шаг 6 · стена</div>
-      <h4>Лучшая постоянная η не спасает</h4>
+      <div class="step-kicker">Шаг 6 · предел</div>
+      <h4>Лучшая постоянная η тоже медленная</h4>
       <div class="math-display" data-tex="\eta^{*} = \frac{2}{\lambda_{\max} + \lambda_{\min}} = 0{,}2857,\qquad |1 - \eta^{*}\lambda| = \frac{\kappa - 1}{\kappa + 1} = 0{,}9583"></div><p>Лучшая постоянная <span class="math-inline" data-tex="\eta"></span> уравнивает оба множителя по модулю, но и тогда ошибка теряет за шаг только 4 %: 117 итераций. Предел задаёт число <span class="math-inline" data-tex="\kappa"></span>, и подбором <span class="math-inline" data-tex="\eta"></span> его не обойти. Остаётся менять само правило шага.</p>
     </div>
   </div>
@@ -153,7 +145,7 @@
 <div class="worked-trace-row"><div class="worked-trace-name">условие</div><div class="math-display worked-trace-math" data-tex="0{,}325\cdot 0{,}98541^{\,t} &lt; 0{,}01"></div><div class="worked-trace-note">поперечная часть исчезнет раньше</div></div>
 <div class="worked-trace-row"><div class="worked-trace-name">итерации</div><div class="math-display worked-trace-math" data-tex="t > \frac{\ln(0{,}01/0{,}325)}{\ln 0{,}98541} = \frac{-3{,}481}{-0{,}01470} = 236{,}8"></div><div class="worked-trace-note">округляем вверх: 237</div></div>
 </div>
-<p class="worked-reading">Оценка по одной продольной компоненте даёт ровно то число итераций, которое насчитал код в статье про спуск. Медленность целиком сидит в направлении с малым собственным числом.</p>
+<p class="worked-reading">Оценка по одной продольной компоненте даёт ровно то число итераций, которое насчитал код в статье про спуск. Медленная сходимость целиком объясняется направлением с малым собственным числом.</p>
 </div>
 
 <p>
@@ -181,8 +173,7 @@
 </p>
 
 <p>
-  У разброса есть неприятное следствие, которое видно уже на двух объектах: в минимуме среднего градиенты отдельных объектов
-  не равны нулю. Посмотрим пошагово, что из этого выходит и как это лечат расписанием <span class="math-inline" data-tex="\eta"></span>.
+  Следствие разброса видно уже на двух объектах: в минимуме среднего градиенты отдельных объектов не равны нулю. Посмотрим пошагово, что из этого выходит и как это исправляют расписанием <span class="math-inline" data-tex="\eta"></span>.
 </p>
 
 
@@ -212,7 +203,7 @@
     <div class="step-panel" data-on="inv einv" data-focus="inv einv">
       <div class="step-kicker">Шаг 3 · затухание</div>
       <h4>Убывающая η гасит шум</h4>
-      <div class="math-display" data-tex="\eta_t = \frac{\eta_0}{1 + t/10}"></div><p>Через 10 шагов скорость вдвое меньше, через 30 вчетверо. Отклонение от 1,6 за последние 10 шагов 0,0176 вместо 0,0762, а к шагу 400 уже 0,00175. Сумма всех <span class="math-inline" data-tex="\eta_t"></span> бесконечна, поэтому спуск дойдёт куда угодно, а шаги стремятся к нулю, поэтому шум затихает.</p>
+      <div class="math-display" data-tex="\eta_t = \frac{\eta_0}{1 + t/10}"></div><p>Через 10 шагов скорость вдвое меньше, через 30 вчетверо. Отклонение от 1,6 за последние 10 шагов 0,0176 вместо 0,0762, а к шагу 400 уже 0,00175. Сумма всех <span class="math-inline" data-tex="\eta_t"></span> бесконечна, поэтому спуск дойдёт до минимума с любого расстояния, а шаги стремятся к нулю, поэтому шум затихает.</p>
     </div>
     <div class="step-panel" data-on="step estep" data-focus="step estep">
       <div class="step-kicker">Шаг 4 · ступеньки</div>
@@ -397,7 +388,7 @@
     <div class="step-panel" data-on="wts const alt ac al" data-focus="al">
       <div class="step-kicker">Шаг 5 · вдоль</div>
       <h4>Вдоль долины скорость копится</h4>
-      <p>Вдоль дна градиент крошечный и почти постоянный: 0,047; 0,047; 0,045; 0,044; 0,041. Скорость вдоль растёт с каждой итерацией: 0,005; 0,009; 0,013; 0,016; 0,018; 0,02. Это и нужно: обычный спуск сдвигался вдоль дна на <span class="math-inline" data-tex="0{,}1\cdot 0{,}047 = 0{,}0047"></span> за шаг, а инерция разгоняется до 0,02 и больше.</p>
+      <p>Вдоль дна градиент крошечный и почти постоянный: 0,047; 0,047; 0,045; 0,044; 0,041. Скорость вдоль растёт с каждой итерацией: 0,005; 0,009; 0,013; 0,016; 0,018; 0,02. Обычный спуск сдвигался вдоль дна на <span class="math-inline" data-tex="0{,}1\cdot 0{,}047 = 0{,}0047"></span> за шаг, а инерция разгоняется до 0,02 и больше.</p>
     </div>
     <div class="step-panel" data-on="wts const alt ac al" data-focus="">
       <div class="step-kicker">Шаг 6 · итог</div>
@@ -516,7 +507,7 @@
     <div class="step-panel" data-on="s1 la gla" data-focus="gla">
       <div class="step-kicker">Шаг 4 · градиент впереди</div>
       <h4>Впереди склон уже поднимается</h4>
-      <div class="math-display" data-tex="\nabla L(\tilde\theta) = (1{,}46;\ 2{,}45)"></div><p>Обе компоненты положительны, а в <span class="math-inline" data-tex="\theta_1"></span> были отрицательны: <span class="math-inline" data-tex="(-1{,}6;\ -2{,}5)"></span>. Точка заглядывания лежит за дном, и градиент там говорит «назад». Обычная инерция узнает об этом только на следующей итерации.</p>
+      <div class="math-display" data-tex="\nabla L(\tilde\theta) = (1{,}46;\ 2{,}45)"></div><p>Обе компоненты положительны, а в <span class="math-inline" data-tex="\theta_1"></span> были отрицательны: <span class="math-inline" data-tex="(-1{,}6;\ -2{,}5)"></span>. Точка заглядывания лежит за дном, и градиент там уже направляет шаг назад. Обычная инерция узнает об этом только на следующей итерации.</p>
     </div>
     <div class="step-panel" data-on="s1 la gla n2" data-focus="n2">
       <div class="step-kicker">Шаг 5 · шаг Nesterov</div>
@@ -526,7 +517,7 @@
     <div class="step-panel" data-on="s1 m2 la gla n2 curves" data-focus="curves">
       <div class="step-kicker">Шаг 6 · итог</div>
       <h4>Меньше перелётов, меньше итераций</h4>
-      <p>С <span class="math-inline" data-tex="\eta = 0{,}1"></span> и <span class="math-inline" data-tex="\beta = 0{,}9"></span> инерция доходит до порога за 48 итераций, Nesterov за 18. Разница растёт с <span class="math-inline" data-tex="\beta"></span>: при 0,95 143 против 15, при 0,99 530 против 39. Поправка гасит именно перелёты, а их тем больше, чем сильнее инерция.</p>
+      <p>С <span class="math-inline" data-tex="\eta = 0{,}1"></span> и <span class="math-inline" data-tex="\beta = 0{,}9"></span> инерция доходит до порога за 48 итераций, Nesterov за 18. Разница растёт с <span class="math-inline" data-tex="\beta"></span>: при 0,95 это 143 против 15, при 0,99 это 530 против 39. Поправка гасит именно перелёты, а их тем больше, чем сильнее инерция.</p>
     </div>
   </div>
 </div>
@@ -578,7 +569,7 @@
     <div class="step-panel" data-on="min g0" data-focus="g0">
       <div class="step-kicker">Шаг 2 · градиент</div>
       <h4>Градиент указывает не туда</h4>
-      <div class="math-display" data-tex="\nabla L(0;\ 0) = (-5;\ -10),\qquad \theta^{*} - \theta_0 = (2{,}5;\ 0{,}05)"></div><p>По градиенту <span class="math-inline" data-tex="w_1"></span> надо сдвигать вдвое сильнее, чем <span class="math-inline" data-tex="w_0"></span>. На самом деле <span class="math-inline" data-tex="w_0"></span> должен пройти в 50 раз больше. Градиент несёт наклон, а нужное расстояние зависит ещё и от кривизны, и кривизны у двух координат разные: 2 и 200.</p>
+      <div class="math-display" data-tex="\nabla L(0;\ 0) = (-5;\ -10),\qquad \theta^{*} - \theta_0 = (2{,}5;\ 0{,}05)"></div><p>По градиенту <span class="math-inline" data-tex="w_1"></span> надо сдвигать вдвое сильнее, чем <span class="math-inline" data-tex="w_0"></span>. На самом деле <span class="math-inline" data-tex="w_0"></span> должен пройти в 50 раз больше. Градиент сообщает только наклон, а нужное расстояние зависит ещё и от кривизны, и кривизны у двух координат разные: 2 и 200.</p>
     </div>
     <div class="step-panel" data-on="min gd" data-focus="gd">
       <div class="step-kicker">Шаг 3 · обычный спуск</div>
@@ -671,7 +662,7 @@
     <div class="step-panel" data-on="sum" data-focus="sum">
       <div class="step-kicker">Шаг 1 · сумма</div>
       <h4>Накопитель AdaGrad только растёт</h4>
-      <div class="math-display" data-tex="s_t = g_1^2 + g_2^2 + \ldots + g_t^2"></div><p>Для <span class="math-inline" data-tex="w_1"></span>: 100, 36200, 36295, … и дальше почти не меняется. Один всплеск градиента 190 на втором шаге определил шаг на все остальные итерации. Даже при постоянном градиенте <span class="math-inline" data-tex="s_t = t g^2"></span>, и шаг <span class="math-inline" data-tex="\eta g/\sqrt{t g^2} = \eta/\sqrt t"></span> падает сам: к итерации 10 000 он в 100 раз меньше первого. В выпуклой задаче это терпимо, в сети обучение просто останавливается.</p>
+      <div class="math-display" data-tex="s_t = g_1^2 + g_2^2 + \ldots + g_t^2"></div><p>Для <span class="math-inline" data-tex="w_1"></span>: 100, 36200, 36295, … и дальше почти не меняется. Один всплеск градиента 190 на втором шаге определил шаг на все остальные итерации. Даже при постоянном градиенте <span class="math-inline" data-tex="s_t = t g^2"></span>, и шаг <span class="math-inline" data-tex="\eta g/\sqrt{t g^2} = \eta/\sqrt t"></span> падает сам: к итерации 10 000 он в 100 раз меньше первого. В выпуклой задаче это терпимо, а в сети обучение останавливается.</p>
     </div>
     <div class="step-panel" data-on="sum ema" data-focus="ema">
       <div class="step-kicker">Шаг 2 · среднее</div>
@@ -691,7 +682,7 @@
     <div class="step-panel" data-on="sum ema band rall adam" data-focus="adam">
       <div class="step-kicker">Шаг 5 · Adam</div>
       <h4>Добавим инерцию к RMSprop</h4>
-      <p>Красная линия: Adam, это RMSprop, у которого в числителе не текущий градиент, а его скользящее среднее. Вблизи минимума градиент <span class="math-inline" data-tex="w_1"></span> меняет знак, среднее таких градиентов близко к нулю, и шаг сжимается. Колебание затухает. Как устроен один шаг Adam, разберём в части 7.</p>
+      <p>Красная линия показывает Adam: это RMSprop, у которого в числителе не текущий градиент, а его скользящее среднее. Вблизи минимума градиент <span class="math-inline" data-tex="w_1"></span> меняет знак, среднее таких градиентов близко к нулю, и шаг сжимается. Колебание затухает. Как устроен один шаг Adam, разберём в части 7.</p>
     </div>
   </div>
 </div>
@@ -709,10 +700,7 @@
 <p>Первый шаг вышел <span class="math-inline" data-tex="0{,}01\cdot 5/\sqrt{2{,}5} = 0{,}0316"></span>, то есть <span class="math-inline" data-tex="3{,}16\,\eta"></span>, а не <span class="math-inline" data-tex="\eta"></span>: накопитель стартует с нуля и в начале занижен в 10 раз (<span class="math-inline" data-tex="s_1 = 0{,}1\,g^2"></span>). Это то смещение, которое Adam исправляет делением на <span class="math-inline" data-tex="1 - \beta^t"></span>. У RMSprop такой поправки нет.</p>
 
 <div class="callout">
-  <strong>Главная мысль части:</strong> RMSprop хранит <span class="math-inline" data-tex="s_t = \rho s_{t-1} + (1-\rho)g_t^2"></span> и помнит около <span class="math-inline" data-tex="1/(1-\rho) = 10"></span> последних квадратов.
-  При устойчивом градиенте шаг каждой координаты около <span class="math-inline" data-tex="\eta"></span>, поэтому масштаб параметров не важен. У этого же свойства две
-  стороны: первый шаг <span class="math-inline" data-tex="3{,}16\,\eta"></span> из-за пустого накопителя, а вблизи минимума постоянная <span class="math-inline" data-tex="\eta = 0{,}03"></span> оставляет колебание
-  <span class="math-inline" data-tex="0{,}05 \pm 0{,}015"></span>, и порог 0,01 не достигается.
+  <strong>Главная мысль части:</strong> RMSprop хранит <span class="math-inline" data-tex="s_t = \rho s_{t-1} + (1-\rho)g_t^2"></span> и помнит около <span class="math-inline" data-tex="1/(1-\rho) = 10"></span> последних квадратов. При устойчивом градиенте шаг каждой координаты около <span class="math-inline" data-tex="\eta"></span>, поэтому масштаб параметров не важен. Недостатков два: первый шаг равен <span class="math-inline" data-tex="3{,}16\,\eta"></span> из-за пустого накопителя, а вблизи минимума постоянная <span class="math-inline" data-tex="\eta = 0{,}03"></span> оставляет колебание <span class="math-inline" data-tex="0{,}05 \pm 0{,}015"></span>, и порог 0,01 не достигается.
 </div>
 
 ---
@@ -730,7 +718,7 @@
 <div class="stage" id="stageAdam" tabindex="0">
   <div class="stage-figure">
 <svg id="ad" viewBox="0 0 960 500" role="img" aria-label="Один шаг Adam: градиент, первый и второй моменты, поправка смещения, шаг"><style>#ad { font-family: Helvetica, Arial, sans-serif; }</style><defs><marker id="ad-arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5E5850"/></marker><marker id="ad-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#C30B0A"/></marker><marker id="ad-arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#3576C0"/></marker><marker id="ad-ary" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8F7406"/></marker><marker id="ad-arg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#73B222"/></marker></defs>
-<text x="40" y="34" font-size="13" fill="#2A5E9B" text-anchor="start" font-weight="700">среднее градиента (как инерция)</text><text x="40" y="234" font-size="13" fill="#7B4FA8" text-anchor="start" font-weight="700">среднее квадрата градиента (как RMSprop)</text><g data-key="g"><rect x="40" y="50" width="150" height="110" rx="12" fill="#FDECEC" stroke="#C30B0A" stroke-width="2"/><text x="52" y="72" font-size="13" fill="#C30B0A" text-anchor="start" font-weight="700">градиент</text><foreignObject x="48" y="86" width="134" height="62"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:15px;color:#111111;font-weight:400" data-tex="g_t = \nabla L(\theta_{t-1})"></div></foreignObject><rect x="40" y="250" width="150" height="110" rx="12" fill="#FDECEC" stroke="#C30B0A" stroke-width="2"/><text x="52" y="272" font-size="13" fill="#C30B0A" text-anchor="start" font-weight="700">квадрат</text><foreignObject x="48" y="286" width="134" height="62"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:17px;color:#111111;font-weight:400" data-tex="g_t^2"></div></foreignObject><line x1="115" y1="160" x2="115" y2="250" stroke="#C30B0A" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#ad-arr)"/></g><g data-key="m"><line x1="190" y1="105" x2="230" y2="105" stroke="#3576C0" stroke-width="2" marker-end="url(#ad-arb)"/><rect x="232" y="50" width="250" height="110" rx="12" fill="#E6EEF8" stroke="#3576C0" stroke-width="2"/><text x="244" y="72" font-size="13" fill="#3576C0" text-anchor="start" font-weight="700">первый момент</text><foreignObject x="240" y="86" width="234" height="62"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:15px;color:#111111;font-weight:400" data-tex="m_t = \beta_1 m_{t-1} + (1-\beta_1)\,g_t"></div></foreignObject></g><g data-key="mh"><line x1="482" y1="105" x2="522" y2="105" stroke="#3576C0" stroke-width="2" marker-end="url(#ad-arb)"/><rect x="524" y="50" width="180" height="110" rx="12" fill="#E6EEF8" stroke="#3576C0" stroke-width="2"/><text x="536" y="72" font-size="13" fill="#3576C0" text-anchor="start" font-weight="700">поправка</text><foreignObject x="532" y="86" width="164" height="62"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:16px;color:#111111;font-weight:400" data-tex="\hat m_t = \frac{m_t}{1 - \beta_1^{\,t}}"></div></foreignObject></g><g data-key="v"><line x1="190" y1="305" x2="230" y2="305" stroke="#5E5850" stroke-width="2" marker-end="url(#ad-arw)"/><rect x="232" y="250" width="250" height="110" rx="12" fill="#F1ECF8" stroke="#7B4FA8" stroke-width="2"/><text x="244" y="272" font-size="13" fill="#7B4FA8" text-anchor="start" font-weight="700">второй момент</text><foreignObject x="240" y="286" width="234" height="62"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:15px;color:#111111;font-weight:400" data-tex="v_t = \beta_2 v_{t-1} + (1-\beta_2)\,g_t^2"></div></foreignObject></g><g data-key="vh"><line x1="482" y1="305" x2="522" y2="305" stroke="#5E5850" stroke-width="2" marker-end="url(#ad-arw)"/><rect x="524" y="250" width="180" height="110" rx="12" fill="#F1ECF8" stroke="#7B4FA8" stroke-width="2"/><text x="536" y="272" font-size="13" fill="#7B4FA8" text-anchor="start" font-weight="700">поправка</text><foreignObject x="532" y="286" width="164" height="62"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:16px;color:#111111;font-weight:400" data-tex="\hat v_t = \frac{v_t}{1 - \beta_2^{\,t}}"></div></foreignObject></g><g data-key="step"><line x1="704" y1="105" x2="760" y2="150" stroke="#3576C0" stroke-width="2" marker-end="url(#ad-arb)"/><line x1="704" y1="305" x2="760" y2="230" stroke="#5E5850" stroke-width="2" marker-end="url(#ad-arw)"/><rect x="762" y="130" width="170" height="120" rx="12" fill="#E6F2D8" stroke="#73B222" stroke-width="2"/><text x="774" y="152" font-size="13" fill="#73B222" text-anchor="start" font-weight="700">шаг</text><foreignObject x="770" y="171" width="154" height="62"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:16px;color:#111111;font-weight:400" data-tex="\Delta_t = \eta\,\frac{\hat m_t}{\sqrt{\hat v_t} + \varepsilon}"></div></foreignObject></g><g data-key="th"><line x1="847" y1="250" x2="847" y2="392" stroke="#73B222" stroke-width="2" marker-end="url(#ad-arg)"/><rect x="732" y="394" width="200" height="80" rx="12" fill="#E6F2D8" stroke="#73B222" stroke-width="2"/><text x="744" y="416" font-size="13" fill="#73B222" text-anchor="start" font-weight="700">параметры</text><foreignObject x="740" y="415" width="184" height="62"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:16px;color:#111111;font-weight:400" data-tex="\theta_t = \theta_{t-1} - \Delta_t"></div></foreignObject></g><text x="40" y="410" font-size="13" fill="#5E5850" text-anchor="start" font-weight="700">значения по умолчанию:</text><foreignObject x="40" y="425" width="520" height="30"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:15px;color:#111111;font-weight:400" data-tex="\beta_1 = 0{,}9,\ \ \beta_2 = 0{,}999,\ \ \varepsilon = 10^{-8},\ \ m_0 = v_0 = 0"></div></foreignObject><text x="40" y="478" font-size="12.5" fill="#5E5850" text-anchor="start" font-weight="400">все операции поэлементные: у каждого параметра свои m и v · числа шага t = 2 на растянутой долине стоят в описании</text>
+<text x="40" y="34" font-size="13" fill="#2A5E9B" text-anchor="start" font-weight="700">среднее градиента (как инерция)</text><text x="40" y="234" font-size="13" fill="#7B4FA8" text-anchor="start" font-weight="700">среднее квадрата градиента (как RMSprop)</text><g data-key="g"><rect x="40" y="50" width="150" height="110" rx="12" fill="#FDECEC" stroke="#C30B0A" stroke-width="2"/><text x="52" y="72" font-size="13" fill="#C30B0A" text-anchor="start" font-weight="700">градиент</text><foreignObject x="48" y="86" width="134" height="62"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:15px;color:#111111;font-weight:400" data-tex="g_t = \nabla L(\theta_{t-1})"></div></foreignObject><rect x="40" y="250" width="150" height="110" rx="12" fill="#FDECEC" stroke="#C30B0A" stroke-width="2"/><text x="52" y="272" font-size="13" fill="#C30B0A" text-anchor="start" font-weight="700">квадрат</text><foreignObject x="48" y="286" width="134" height="62"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:17px;color:#111111;font-weight:400" data-tex="g_t^2"></div></foreignObject><line x1="115" y1="160" x2="115" y2="250" stroke="#C30B0A" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#ad-arr)"/></g><g data-key="m"><line x1="190" y1="105" x2="230" y2="105" stroke="#3576C0" stroke-width="2" marker-end="url(#ad-arb)"/><rect x="232" y="50" width="250" height="110" rx="12" fill="#E6EEF8" stroke="#3576C0" stroke-width="2"/><text x="244" y="72" font-size="13" fill="#3576C0" text-anchor="start" font-weight="700">первый момент</text><foreignObject x="240" y="86" width="234" height="62"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:15px;color:#111111;font-weight:400" data-tex="m_t = \beta_1 m_{t-1} + (1-\beta_1)\,g_t"></div></foreignObject></g><g data-key="mh"><line x1="482" y1="105" x2="522" y2="105" stroke="#3576C0" stroke-width="2" marker-end="url(#ad-arb)"/><rect x="524" y="50" width="180" height="110" rx="12" fill="#E6EEF8" stroke="#3576C0" stroke-width="2"/><text x="536" y="72" font-size="13" fill="#3576C0" text-anchor="start" font-weight="700">поправка</text><foreignObject x="532" y="86" width="164" height="62"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:16px;color:#111111;font-weight:400" data-tex="\hat m_t = \frac{m_t}{1 - \beta_1^{\,t}}"></div></foreignObject></g><g data-key="v"><line x1="190" y1="305" x2="230" y2="305" stroke="#5E5850" stroke-width="2" marker-end="url(#ad-arw)"/><rect x="232" y="250" width="250" height="110" rx="12" fill="#F1ECF8" stroke="#7B4FA8" stroke-width="2"/><text x="244" y="272" font-size="13" fill="#7B4FA8" text-anchor="start" font-weight="700">второй момент</text><foreignObject x="240" y="286" width="234" height="62"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:15px;color:#111111;font-weight:400" data-tex="v_t = \beta_2 v_{t-1} + (1-\beta_2)\,g_t^2"></div></foreignObject></g><g data-key="vh"><line x1="482" y1="305" x2="522" y2="305" stroke="#5E5850" stroke-width="2" marker-end="url(#ad-arw)"/><rect x="524" y="250" width="180" height="110" rx="12" fill="#F1ECF8" stroke="#7B4FA8" stroke-width="2"/><text x="536" y="272" font-size="13" fill="#7B4FA8" text-anchor="start" font-weight="700">поправка</text><foreignObject x="532" y="286" width="164" height="62"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:16px;color:#111111;font-weight:400" data-tex="\hat v_t = \frac{v_t}{1 - \beta_2^{\,t}}"></div></foreignObject></g><g data-key="step"><line x1="704" y1="105" x2="760" y2="150" stroke="#3576C0" stroke-width="2" marker-end="url(#ad-arb)"/><line x1="704" y1="305" x2="760" y2="230" stroke="#5E5850" stroke-width="2" marker-end="url(#ad-arw)"/><rect x="762" y="130" width="170" height="120" rx="12" fill="#E6F2D8" stroke="#73B222" stroke-width="2"/><text x="774" y="152" font-size="13" fill="#73B222" text-anchor="start" font-weight="700">шаг</text><foreignObject x="770" y="171" width="154" height="62"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:16px;color:#111111;font-weight:400" data-tex="\Delta_t = \eta\,\frac{\hat m_t}{\sqrt{\hat v_t} + \varepsilon}"></div></foreignObject></g><g data-key="th"><line x1="847" y1="250" x2="847" y2="392" stroke="#73B222" stroke-width="2" marker-end="url(#ad-arg)"/><rect x="732" y="394" width="200" height="80" rx="12" fill="#E6F2D8" stroke="#73B222" stroke-width="2"/><text x="744" y="416" font-size="13" fill="#73B222" text-anchor="start" font-weight="700">параметры</text><foreignObject x="740" y="415" width="184" height="62"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:16px;color:#111111;font-weight:400" data-tex="\theta_t = \theta_{t-1} - \Delta_t"></div></foreignObject></g><text x="40" y="410" font-size="13" fill="#5E5850" text-anchor="start" font-weight="700">значения по умолчанию:</text><foreignObject x="40" y="425" width="520" height="30"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:15px;color:#111111;font-weight:400" data-tex="\beta_1 = 0{,}9,\ \ \beta_2 = 0{,}999,\ \ \varepsilon = 10^{-8},\ \ m_0 = v_0 = 0"></div></foreignObject><text x="40" y="478" font-size="12.5" fill="#5E5850" text-anchor="start" font-weight="400">все операции поэлементные: у каждого параметра свои m и v · числа шага t = 2 на растянутой долине в описании</text>
 </svg>
   </div>
   <div class="stage-bar">
@@ -793,10 +781,7 @@
 <p>Числитель приходит к 1 за десятки шагов, знаменатель за тысячи. Пока второй момент не набрался, шаги были бы в 3–6,5 раза длиннее задуманного, как раз в начале обучения, когда сеть случайная и градиенты большие. С поправкой шаг при постоянном градиенте равен ровно <span class="math-inline" data-tex="\eta"></span> с первого шага. Разогрев (warmup), когда <span class="math-inline" data-tex="\eta"></span> первые сотни шагов растёт от нуля, страхует от той же проблемы ещё раз: второй момент по первым шагам оценён по малому числу градиентов.</p>
 
 <p>
-  На растянутой долине Adam с <span class="math-inline" data-tex="\eta = 0{,}1"></span> доходит до порога за 67 итераций, и, как AdaGrad, при любом растяжении признака
-  (таблица части 5). Отношение <span class="math-inline" data-tex="\hat m/\sqrt{\hat v}"></span> безразмерно: если градиент координаты умножить на число, оно
-  сократится. Поэтому <span class="math-inline" data-tex="\eta"></span> у Adam задаёт длину шага в единицах самих параметров, примерно «на сколько сдвинуть вес за шаг»,
-  и <span class="math-inline" data-tex="\eta = 0{,}001"></span> работает на очень разных сетях.
+  На растянутой долине Adam с <span class="math-inline" data-tex="\eta = 0{,}1"></span> доходит до порога за 67 итераций, и это число, как у AdaGrad, не меняется при любом растяжении признака (таблица части 5). Отношение <span class="math-inline" data-tex="\hat m/\sqrt{\hat v}"></span> безразмерно: если градиент координаты умножить на число, оно сократится. Поэтому <span class="math-inline" data-tex="\eta"></span> у Adam задаёт длину шага в единицах самих параметров, примерно «на сколько сдвинуть вес за шаг», и <span class="math-inline" data-tex="\eta = 0{,}001"></span> работает на очень разных сетях.
 </p>
 
 
@@ -813,8 +798,7 @@
 ## Часть 8. Где адаптивные методы не помогают
 
 <p>
-  На растянутой долине AdaGrad, RMSprop и Adam выглядели сильно. Проверим их на долине из части 1, где узость устроена иначе,
-  и разберём одну ловушку со штрафом за большие веса.
+  На растянутой долине AdaGrad, RMSprop и Adam обогнали обычный спуск. Проверим их на долине из части 1, где узость устроена иначе, и разберём одну ловушку со штрафом за большие веса.
 </p>
 
 
@@ -866,10 +850,7 @@
 <p class="stage-hint">Наведите фокус на сцену и листайте стрелками ← →.</p>
 
 <p>
-  Ту же мысль можно проверить в чистом виде. Возьмём растянутую долину и повернём её: заменим признаки 1 и <span class="math-inline" data-tex="z"></span> их смесями
-  <span class="math-inline" data-tex="\cos\varphi\cdot 1 + \sin\varphi\cdot z"></span> и <span class="math-inline" data-tex="-\sin\varphi\cdot 1 + \cos\varphi\cdot z"></span>. Модель описывает ту же прямую, кривизны долины те же
-  2 и 200, меняется только её направление относительно осей. Скорости те же, что в частях 5–7: спуск <span class="math-inline" data-tex="\eta = 0{,}009"></span>,
-  инерция <span class="math-inline" data-tex="\eta = 0{,}0009"></span> и <span class="math-inline" data-tex="\beta = 0{,}9"></span>, AdaGrad 1, RMSprop 0,01, Adam 0,1.
+  Проверим это отдельно от выбора старта. Возьмём растянутую долину и повернём её: заменим признаки 1 и <span class="math-inline" data-tex="z"></span> их смесями <span class="math-inline" data-tex="\cos\varphi\cdot 1 + \sin\varphi\cdot z"></span> и <span class="math-inline" data-tex="-\sin\varphi\cdot 1 + \cos\varphi\cdot z"></span>. Модель описывает ту же прямую, кривизны долины те же 2 и 200, меняется только её направление относительно осей. Скорости те же, что в частях 5–7: спуск <span class="math-inline" data-tex="\eta = 0{,}009"></span>, инерция <span class="math-inline" data-tex="\eta = 0{,}0009"></span> и <span class="math-inline" data-tex="\beta = 0{,}9"></span>, AdaGrad 1, RMSprop 0,01, Adam 0,1.
 </p>
 
 
@@ -910,7 +891,7 @@
 <div class="worked-trace-row"><div class="worked-trace-name">AdamW</div><div class="math-display worked-trace-math" data-tex="\Delta = \eta\Big(\frac{\hat m_1}{\sqrt{\hat v_1}} + \lambda\theta\Big) = 0{,}1\cdot\big((-1;\ 1) + (0{,}1;\ 0{,}1)\big) = (-0{,}09;\ 0{,}11)"></div><div class="worked-trace-note">штраф вычитается отдельно</div></div>
 <div class="worked-trace-row"><div class="worked-trace-name">после шага</div><div class="math-display worked-trace-math" data-tex="\theta^{L2} = (1{,}1;\ 0{,}9),\qquad \theta^{W} = (1{,}09;\ 0{,}89)"></div><div class="worked-trace-note"></div></div>
 </div>
-<p class="worked-reading">В первом шаге Adam от штрафа L2 не осталось ничего: деление на корень из второго момента съело добавку <span class="math-inline" data-tex="\lambda\theta"></span> вместе с градиентом. В следующих шагах штраф виден, но делится на <span class="math-inline" data-tex="\sqrt{\hat v}"></span>: координата с большими градиентами (здесь <span class="math-inline" data-tex="w_1"></span>) получает в <span class="math-inline" data-tex="\sqrt{\hat v}"></span> раз меньшее сжатие. AdamW сжимает каждый вес на долю <span class="math-inline" data-tex="\eta\lambda"></span> за шаг, одинаково для всех. Так работает и затухание весов у обычного SGD.</p>
+<p class="worked-reading">В первом шаге Adam от штрафа L2 не осталось ничего: при делении на корень из второго момента добавка <span class="math-inline" data-tex="\lambda\theta"></span> сократилась вместе с градиентом. В следующих шагах штраф виден, но делится на <span class="math-inline" data-tex="\sqrt{\hat v}"></span>: координата с большими градиентами (здесь <span class="math-inline" data-tex="w_1"></span>) получает в <span class="math-inline" data-tex="\sqrt{\hat v}"></span> раз меньшее сжатие. AdamW сжимает каждый вес на долю <span class="math-inline" data-tex="\eta\lambda"></span> за шаг, одинаково для всех. Так работает и затухание весов у обычного SGD.</p>
 </div>
 
 <p>
@@ -1091,12 +1072,12 @@
     <div class="step-panel" data-on="sgd bax lsgd" data-focus="sgd lsgd">
       <div class="step-kicker">Шаг 1 · SGD</div>
       <h4>SGD: узкое окно у края расходимости</h4>
-      <p>Сеть из статьи «Как обучается нейросеть»: 64 входа, 32 нейрона с ReLU, 10 выходов, батч 32, 30 эпох. Для каждого метода <span class="math-inline" data-tex="\eta"></span> перебрана от 0,0003 до 3 и выбрана по 270 картинкам, отложенным из обучающих.</p><p>SGD лучше всего работал при <span class="math-inline" data-tex="\eta = 1"></span> (97 % на проверке), а при 3 уже расходился. На полной выборке те же <span class="math-inline" data-tex="\eta = 1"></span> в двух сидах из пяти взорвались: тонкие линии. Поэтому взята <span class="math-inline" data-tex="\eta = 0{,}3"></span> с запасом. Как и в части 1, лучшая <span class="math-inline" data-tex="\eta"></span> лежит рядом с порогом расходимости.</p>
+      <p>Сеть из статьи «Как обучается нейросеть»: 64 входа, 32 нейрона с ReLU, 10 выходов, батч 32, 30 эпох. Для каждого метода <span class="math-inline" data-tex="\eta"></span> перебрана от 0,0003 до 3 и выбрана по 270 картинкам, отложенным из обучающих.</p><p>SGD лучше всего работал при <span class="math-inline" data-tex="\eta = 1"></span> (97 % на проверке), а при 3 уже расходился. На полной выборке те же <span class="math-inline" data-tex="\eta = 1"></span> в двух сидах из пяти разошлись: тонкие линии. Поэтому взята <span class="math-inline" data-tex="\eta = 0{,}3"></span> с запасом. Как и в части 1, лучшая <span class="math-inline" data-tex="\eta"></span> лежит рядом с порогом расходимости.</p>
     </div>
     <div class="step-panel" data-on="sgd bax lsgd mom nag lmom lnag" data-focus="mom nag lmom lnag">
       <div class="step-kicker">Шаг 2 · инерция</div>
       <h4>Инерция сдвигает окно влево</h4>
-      <p>С <span class="math-inline" data-tex="\beta = 0{,}9"></span> лучшая <span class="math-inline" data-tex="\eta"></span> в 10 раз меньше: 0,1. Это та же формула <span class="math-inline" data-tex="1/(1-\beta) = 10"></span> из части 3: инерция удлиняет шаг вдесятеро, и <span class="math-inline" data-tex="\eta"></span> приходится столько же уменьшить. Nesterov почти совпадает с обычной инерцией. Потеря падает заметно быстрее, чем у SGD: после 5 эпох 0,102 против 0,425.</p>
+      <p>С <span class="math-inline" data-tex="\beta = 0{,}9"></span> лучшая <span class="math-inline" data-tex="\eta"></span> в 10 раз меньше: 0,1. Это та же формула <span class="math-inline" data-tex="1/(1-\beta) = 10"></span> из части 3: инерция удлиняет шаг вдесятеро, и <span class="math-inline" data-tex="\eta"></span> приходится во столько же раз уменьшить. Nesterov почти совпадает с обычной инерцией. Потеря падает заметно быстрее, чем у SGD: после 5 эпох 0,102 против 0,425.</p>
     </div>
     <div class="step-panel" data-on="sgd bax lsgd mom nag lmom lnag ada rms lada lrms" data-focus="ada rms lada lrms">
       <div class="step-kicker">Шаг 3 · адаптивные</div>
@@ -1394,8 +1375,7 @@ for name, kw in [('sgd', dict(solver='sgd', learning_rate_init=0.3, momentum=0.0
   <ol>
     <li>Оптимизатор меняет только правило шага. Обычный спуск: <span class="math-inline" data-tex="\theta \leftarrow \theta - \eta\nabla L"></span>; вдоль собственного направления
     ошибка умножается на <span class="math-inline" data-tex="1 - \eta\lambda"></span>, порог <span class="math-inline" data-tex="\eta &lt; 2/\lambda_{\max}"></span>, скорость задаёт <span class="math-inline" data-tex="\kappa = \lambda_{\max}/\lambda_{\min}"></span>.</li>
-    <li>SGD и мини-батч: градиент по части объектов, в среднем верный. В минимуме среднего градиенты объектов не нулевые, поэтому
-    с постоянной <span class="math-inline" data-tex="\eta"></span> SGD качается в полосе ширины порядка <span class="math-inline" data-tex="\eta"></span>; лечат убывающей <span class="math-inline" data-tex="\eta"></span> (затухание, ступеньки, косинус).</li>
+    <li>SGD и мини-батч: градиент по части объектов, в среднем верный. В минимуме среднего градиенты объектов не нулевые, поэтому с постоянной <span class="math-inline" data-tex="\eta"></span> SGD качается в полосе ширины порядка <span class="math-inline" data-tex="\eta"></span>; колебание гасят убывающей <span class="math-inline" data-tex="\eta"></span> (затухание, ступеньки, косинус).</li>
     <li>Инерция: <span class="math-inline" data-tex="v \leftarrow \beta v + \eta g"></span>, <span class="math-inline" data-tex="\theta \leftarrow \theta - v"></span>. Скорость равна <span class="math-inline" data-tex="\eta\sum_k\beta^k g_{t-k}"></span>: постоянный
     градиент даёт шаг в <span class="math-inline" data-tex="1/(1-\beta)"></span> раз длиннее, знакопеременный гасится. Для квадратичной долины вместо <span class="math-inline" data-tex="\kappa"></span> работает <span class="math-inline" data-tex="\sqrt\kappa"></span>.</li>
     <li>Nesterov: градиент в точке <span class="math-inline" data-tex="\theta - \beta v"></span>, куда несёт инерция; тормозит на шаг раньше, меньше перелётов.</li>

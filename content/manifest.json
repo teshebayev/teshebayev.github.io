@@ -1062,17 +1062,23 @@
   "slug": "computer-architecture",
   "category": "computer-science",
   "title": {
-    "ru": "Из каких частей состоит компьютер и почему именно из таких"
+    "ru": "Из каких частей состоит компьютер и почему именно из таких",
+    "en": "What parts a computer is made of, and why these parts",
+    "kk": "Компьютер қандай бөліктерден тұрады және неге дәл солардан"
   },
   "description": {
-    "ru": "Архитектура компьютера как ответ на один факт: процессор в сотни тысяч раз быстрее всего остального. Центральная часть и периферия, системная шина, фон Нейман и Гарвард, кэши и чипсет — и путь сигнала от клика мышью до кадра на мониторе, дважды пройденный целиком."
+    "ru": "Архитектура компьютера как ответ на один факт: процессор в сотни тысяч раз быстрее всего остального. Центральная часть и периферия, системная шина, фон Нейман и Гарвард, кэши и чипсет, а в конце путь сигнала от клика мышью до кадра на мониторе, дважды пройденный целиком.",
+    "en": "Computer architecture as an answer to one fact: the processor is hundreds of thousands of times faster than everything else. The central part and peripherals, the system bus, von Neumann and Harvard, caches and the chipset, and at the end the signal path from a mouse click to a frame on the monitor, walked through twice.",
+    "kk": "Компьютер архитектурасы бір жайтқа жауап ретінде: процессор қалғанының бәрінен жүздеген мың есе жылдам. Орталық бөлік пен перифериялық құрылғылар, жүйелік шина, фон Нейман мен Гарвард, кэштер мен чипсет, соңында тінтуірді шертуден монитордағы кадрға дейінгі сигнал жолы екі рет толық жүріп өтіледі."
   },
   "date": "2026-09-21",
   "reading_time": 20,
   "tags": ["computer-basics", "hardware"],
   "draft": false,
   "content": {
-    "ru": "content/articles/computer-science/computer-architecture.ru.md"
+    "ru": "content/articles/computer-science/computer-architecture.ru.md",
+    "en": "content/articles/computer-science/computer-architecture.en.md",
+    "kk": "content/articles/computer-science/computer-architecture.kk.md"
   }
 },
     {
@@ -1096,17 +1102,23 @@
   "slug": "how-programs-run",
   "category": "computer-science",
   "title": {
-    "ru": "Как компьютер исполняет вашу программу"
+    "ru": "Как компьютер исполняет вашу программу",
+    "en": "How a computer executes your program",
+    "kk": "Компьютер бағдарламаңызды қалай орындайды"
   },
   "description": {
-    "ru": "Строчка total += x не исполняется — исполняется поток машинных команд, в который её превращают компилятор, цикл интерпретатора и сам процессор. Байткод, конвейер, кэш, несколько ядер, процессы, потоки и GIL — с измерениями на реальной машине на каждом этаже."
+    "ru": "Строчка total += x сама не исполняется: исполняется поток машинных команд, в который её превращают компилятор, цикл интерпретатора и сам процессор. Байткод, конвейер, кэш, несколько ядер, процессы, потоки и GIL с измерениями на реальной машине на каждом этаже.",
+    "en": "The line total += x is not what runs: what runs is a stream of machine instructions that the compiler, the interpreter loop, and the processor itself turn it into. Bytecode, the pipeline, the cache, several cores, processes, threads, and the GIL, with measurements on a real machine on every floor.",
+    "kk": "total += x жолының өзі орындалмайды: оны компилятор, интерпретатор циклі және процессордың өзі машиналық командалар ағынына айналдырады, орындалатыны сол ағын. Байткод, конвейер, кэш, бірнеше ядро, процестер, ағындар және GIL, әр қабатта нақты машинадағы өлшемдермен."
   },
   "date": "2026-09-21",
   "reading_time": 25,
   "tags": ["computer-basics", "programming"],
   "draft": false,
   "content": {
-    "ru": "content/articles/computer-science/how-programs-run.ru.md"
+    "ru": "content/articles/computer-science/how-programs-run.ru.md",
+    "en": "content/articles/computer-science/how-programs-run.en.md",
+    "kk": "content/articles/computer-science/how-programs-run.kk.md"
   }
 },
     {
@@ -1207,51 +1219,69 @@
       "slug": "overfitting-dropout-regularization",
       "category": "under-the-hood",
       "title": {
-        "ru": "Переобучение сети: затухание весов, ранняя остановка, dropout и аугментация"
+        "ru": "Переобучение сети: затухание весов, ранняя остановка, dropout и аугментация",
+        "en": "Overfitting in networks: weight decay, early stopping, dropout and augmentation",
+        "kk": "Желінің шамадан тыс үйренуі: салмақтардың кемуі, ерте тоқтату, dropout және аугментация"
       },
       "description": {
-        "ru": "Сеть на 500 картинках цифр, у 151 из которых метка испорчена, заучивает все ошибки: совпадение с обучающими метками 100 %, тест 67,1 % против 96,4 % на чистых метках. Как это видно по кривым (лучшая проверка на эпохе 7, потом заучивание), затухание весов с шагом (1 − ηλ)w и узким окном около λ = 0,01 (тест 85,2 %), ранняя остановка с терпением (87,6 %, лучшая среди отдельных приёмов), dropout вперёд и назад на четырёх студентах, как ансамбль восьми подсетей (среднее выходов точно равно выходу без dropout, после сигмоиды 0,412 против 0,372), на digits при p = 0,5 (81,2 %, норма весов растёт, а не падает), сдвиги на пиксель (84,0 %), сглаживание меток, которое снижает уверенность, но не мешает заучиванию, почему приёмы не складываются (затухание со сдвигами 68,5 %), сдвиг дисперсии при dropout перед BatchNorm, код на NumPy, PyTorch и sklearn. Два живых виджета: ранняя остановка на пяти запусках и маски dropout."
+        "ru": "Сеть на 500 картинках цифр, у 151 из которых метка испорчена, заучивает все ошибки: совпадение с обучающими метками 100 %, тест 67,1 % против 96,4 % на чистых метках. Как это видно по кривым (лучшая проверка на эпохе 7, потом заучивание), затухание весов с шагом (1 − ηλ)w и узким окном около λ = 0,01 (тест 85,2 %), ранняя остановка с терпением (87,6 %, лучшая среди отдельных приёмов), dropout вперёд и назад на четырёх студентах, как ансамбль восьми подсетей (среднее выходов точно равно выходу без dropout, после сигмоиды 0,412 против 0,372), на digits при p = 0,5 (81,2 %, норма весов растёт, а не падает), сдвиги на пиксель (84,0 %), сглаживание меток, которое снижает уверенность, но не мешает заучиванию, почему приёмы не складываются (затухание со сдвигами 68,5 %), сдвиг дисперсии при dropout перед BatchNorm, код на NumPy, PyTorch и sklearn. Два живых виджета: ранняя остановка на пяти запусках и маски dropout.",
+        "en": "A network trained on 500 digit images, 151 of them with a corrupted label, memorizes every error: agreement with the training labels is 100 %, the test is 67,1 % against 96,4 % on clean labels. How the curves show it (best validation at epoch 7, then memorization), weight decay with the step (1 − ηλ)w and a narrow window around λ = 0,01 (test 85,2 %), early stopping with patience (87,6 %, the best of the individual methods), dropout forward and backward on four students, as an ensemble of eight subnetworks (the average output is exactly the output without dropout, after the sigmoid 0,412 against 0,372), on digits at p = 0,5 (81,2 %, the weight norm grows instead of falling), one-pixel shifts (84,0 %), label smoothing, which lowers confidence but does not stop memorization, why the methods do not add up (weight decay with shifts 68,5 %), the variance shift with dropout before BatchNorm, and code in NumPy, PyTorch and sklearn. Two live widgets: early stopping on five runs and dropout masks.",
+        "kk": "Цифрлардың 500 суретінде оқытылған, 151-інің белгілемесі бүлінген желі барлық қатені жаттап алады: оқыту белгілемелерімен сәйкестік 100 %, тест 67,1 %, ал таза белгілемелерде 96,4 %. Мұның қисықтардан қалай көрінетіні (ең жақсы валидация 7-дәуірде, одан кейін жаттап алу), (1 − ηλ)w қадамымен салмақтардың кемуі және λ = 0,01 маңындағы тар аралық (тест 85,2 %), төзімі бар ерте тоқтату (87,6 %, жеке тәсілдердің ең жақсысы), төрт студенттегі dropout-тың тура және кері өтуі, сегіз ішкі желіден тұратын ансамбль (шығыстардың орташасы dropout-сыз шығысқа дәл тең, сигмоидадан кейін 0,412 және 0,372), digits-те p = 0,5 болғандағы нәтиже (81,2 %, салмақтар нормасы кемімейді, өседі), бір пиксельге жылжыту (84,0 %), сенімділікті азайтатын, бірақ жаттап алуға кедергі жасамайтын белгілемелерді тегістеу, тәсілдердің әсері неге қосылмайтыны (кему мен жылжыту бірге 68,5 %), BatchNorm алдындағы dropout-тан болатын дисперсия ығысуы, NumPy, PyTorch және sklearn-дегі код. Екі тірі виджет: бес іске қосудағы ерте тоқтату және dropout маскалары."
       },
       "date": "2026-11-29",
       "reading_time": 40,
       "tags": ["ml-basics", "deep-learning"],
       "draft": false,
       "content": {
-        "ru": "content/articles/under-the-hood/overfitting-dropout-regularization.ru.md"
+        "ru": "content/articles/under-the-hood/overfitting-dropout-regularization.ru.md",
+        "en": "content/articles/under-the-hood/overfitting-dropout-regularization.en.md",
+        "kk": "content/articles/under-the-hood/overfitting-dropout-regularization.kk.md"
       }
     },
     {
       "slug": "batchnorm-layernorm-residual",
       "category": "under-the-hood",
       "title": {
-        "ru": "Почему глубокая сеть не учится: инициализация, BatchNorm, LayerNorm и остаточные связи"
+        "ru": "Почему глубокая сеть не учится: инициализация, BatchNorm, LayerNorm и остаточные связи",
+        "en": "Why a deep network does not learn: initialization, BatchNorm, LayerNorm and residual connections",
+        "kk": "Терең желі неге үйренбейді: инициализация, BatchNorm, LayerNorm және қалдық байланыстар"
       },
       "description": {
-        "ru": "Сеть из восьми слоёв на digits с инициализацией PyTorch по умолчанию не учится вообще (10 %), и вот почему и что это лечит. Мёртвый нейрон на четырёх студентах и стандартизация по батчу; сигнал через восемь слоёв ReLU при пяти инициализациях (от 3·10⁻¹² до 3·10⁴) и вывод He Var(w) = 2/n руками; градиенты по слоям, сигмоида гасит их в 12 тысяч раз даже с Xavier, обрезка градиента (при η = 1 с 10 до 94,7 %); BatchNorm вперёд и назад на матрице 4 × 3 с численной проверкой (сумма градиентов по батчу ноль, смещение перед BN не нужно); скользящие средние и три ловушки: батч из двух даёт только ±1, хвост из трёх картинок роняет сеть до 8,7 %, забытый eval при батчах по 4 даёт 58 %; на digits BatchNorm поднимает сеть до 97,3–97,6 % и расширяет окно η до 0,03–1; LayerNorm по строкам и почему он в трансформерах; остаточные связи на 20 слоях (10 % без них, 97,5 % с ними и BatchNorm); код на NumPy и PyTorch. Два живых виджета: сигнал через восемь слоёв и BatchNorm на выбранном составе батча."
+        "ru": "Сеть из восьми слоёв на digits с инициализацией PyTorch по умолчанию не учится вообще (10 %): разбираем, почему так и что помогает. Мёртвый нейрон на четырёх студентах и стандартизация по батчу; сигнал через восемь слоёв ReLU при пяти инициализациях (от 3·10⁻¹² до 3·10⁴) и вывод He Var(w) = 2/n руками; градиенты по слоям, сигмоида гасит их в 12 тысяч раз даже с Xavier, обрезка градиента (при η = 1 с 10 до 94,7 %); BatchNorm вперёд и назад на матрице 4 × 3 с численной проверкой (сумма градиентов по батчу ноль, смещение перед BN не нужно); скользящие средние и три ловушки: батч из двух даёт только ±1, хвост из трёх картинок роняет сеть до 8,7 %, забытый eval при батчах по 4 даёт 58 %; на digits BatchNorm поднимает сеть до 97,3–97,6 % и расширяет окно η до 0,03–1; LayerNorm по строкам и почему он в трансформерах; остаточные связи на 20 слоях (10 % без них, 97,5 % с ними и BatchNorm); код на NumPy и PyTorch. Два живых виджета: сигнал через восемь слоёв и BatchNorm на выбранном составе батча.",
+        "en": "An eight-layer network on digits with PyTorch’s default initialization does not learn at all (10 %): we look at why and what helps. A dead neuron on four students and standardization over the batch; the signal through eight ReLU layers under five initializations (from 3·10⁻¹² to 3·10⁴) and the He formula Var(w) = 2/n derived by hand; gradients by layer, which the sigmoid shrinks 12 thousand times even with Xavier, and gradient clipping (at η = 1 from 10 to 94,7 %); BatchNorm forward and backward on a 4 × 3 matrix with a numerical check (the gradients over the batch sum to zero, no bias is needed before BN); running averages and three traps: a batch of two gives only ±1, a tail of three images drops the network to 8,7 %, a forgotten eval with batches of 4 gives 58 %; on digits BatchNorm raises the network to 97,3–97,6 % and widens the η window to 0,03–1; LayerNorm over rows and why transformers use it; residual connections on 20 layers (10 % without them, 97,5 % with them and BatchNorm); code in NumPy and PyTorch. Two live widgets: the signal through eight layers and BatchNorm on a batch you choose.",
+        "kk": "digits жиынындағы сегіз қабатты желі PyTorch-тың әдепкі инициализациясымен мүлде үйренбейді (10 %): неге олай болатынын және не көмектесетінін талдаймыз. Төрт студенттегі өлі нейрон және батч бойынша стандарттау; бес инициализацияда сегіз ReLU қабаты арқылы өтетін сигнал (3·10⁻¹²-ден 3·10⁴-ке дейін) және He формуласы Var(w) = 2/n қолмен қорытылуы; қабаттар бойынша градиенттер, сигмоида оларды Xavier кезінде де 12 мың есе өшіреді, градиентті қию (η = 1 болғанда 10-нан 94,7 %-ға); 4 × 3 матрицадағы BatchNorm-ның тура және кері өтуі, сандық тексерумен (батч бойынша градиенттер қосындысы нөл, BN алдында ығысу керек емес); жылжымалы орташалар және үш тұзақ: екі объектілік батч тек ±1 береді, үш суреттік құйрық желіні 8,7 %-ға құлатады, батч 4 болғанда ұмытылған eval 58 % береді; digits-те BatchNorm желіні 97,3–97,6 %-ға көтеріп, η аралығын 0,03–1-ге дейін кеңейтеді; жолдар бойынша LayerNorm және оның трансформерлерде тұру себебі; 20 қабаттағы қалдық байланыстар (оларсыз 10 %, олармен және BatchNorm-мен 97,5 %); NumPy мен PyTorch коды. Екі тірі виджет: сегіз қабаттан өтетін сигнал және таңдалған батч құрамындағы BatchNorm."
       },
       "date": "2026-11-29",
       "reading_time": 45,
       "tags": ["ml-basics", "deep-learning"],
       "draft": false,
       "content": {
-        "ru": "content/articles/under-the-hood/batchnorm-layernorm-residual.ru.md"
+        "ru": "content/articles/under-the-hood/batchnorm-layernorm-residual.ru.md",
+        "en": "content/articles/under-the-hood/batchnorm-layernorm-residual.en.md",
+        "kk": "content/articles/under-the-hood/batchnorm-layernorm-residual.kk.md"
       }
     },
     {
       "slug": "optimizers-sgd-to-adam",
       "category": "under-the-hood",
       "title": {
-        "ru": "От SGD до Adam: как оптимизаторы меняют одну строку спуска"
+        "ru": "От SGD до Adam: как оптимизаторы меняют одну строку спуска",
+        "en": "From SGD to Adam: how optimizers change one line of descent",
+        "kk": "SGD-ден Adam-ға дейін: оптимизаторлар түсудің бір жолын қалай өзгертеді"
       },
       "description": {
-        "ru": "Все оптимизаторы меняют одну строку обучения: правило шага. На долине из статьи про спуск: почему обычный спуск упирается в κ = 47 (237 итераций, лучшая постоянная η даёт 117), почему SGD с постоянной η застревает на цикле 1,5238 ↔ 1,6190 и как его гасят расписания, инерция как сумма прошлых градиентов (48 итераций, 31 при оптимальных η = 4/9 и β = 5/9), Nesterov (18), AdaGrad на растянутом признаке (15 итераций против 304 у спуска при любом растяжении), RMSprop и его раскачка с постоянной η, Adam по шагам с поправкой смещения (без неё первый шаг в 3,16 раза длиннее), где адаптивные методы не помогают (совпадение старта, поворот долины, AdamW вместо L2), гонка шести методов на сети для цифр 8 × 8 (96,8–97,6 % после подбора η) и код на NumPy, PyTorch и sklearn. Два живых виджета: расписания SGD и любой метод на двух долинах."
+        "ru": "Все оптимизаторы меняют одну строку обучения: правило шага. На долине из статьи про спуск: почему обычный спуск упирается в κ = 47 (237 итераций, лучшая постоянная η даёт 117), почему SGD с постоянной η застревает на цикле 1,5238 ↔ 1,6190 и как его гасят расписания, инерция как сумма прошлых градиентов (48 итераций, 31 при оптимальных η = 4/9 и β = 5/9), Nesterov (18), AdaGrad на растянутом признаке (304 итерации у спуска против 15, и эти 15 не зависят от растяжения), RMSprop и его раскачка с постоянной η, Adam по шагам с поправкой смещения (без неё первый шаг в 3,16 раза длиннее), где адаптивные методы не помогают (совпадение старта, поворот долины, AdamW вместо L2), гонка шести методов на сети для цифр 8 × 8 (96,8–97,6 % после подбора η) и код на NumPy, PyTorch и sklearn. Два живых виджета: расписания SGD и любой метод на двух долинах.",
+        "en": "All optimizers change one line of training: the step rule. In the valley from the descent article: why plain descent runs into κ = 47 (237 iterations, the best constant η gives 117), why SGD with a constant η gets stuck in the cycle 1,5238 ↔ 1,6190 and how schedules damp it, momentum as a sum of past gradients (48 iterations, 31 with the optimal η = 4/9 and β = 5/9), Nesterov (18), AdaGrad on a stretched feature (304 iterations for descent versus 15, and these 15 do not depend on the stretch), RMSprop and its swinging with a constant η, Adam step by step with bias correction (without it the first step is 3,16 times longer), where adaptive methods do not help (a lucky start, a rotated valley, AdamW instead of L2), a race of six methods on a network for 8 × 8 digits (96,8–97,6% after tuning η), and code in NumPy, PyTorch and sklearn. Two live widgets: SGD schedules and any method in two valleys.",
+        "kk": "Барлық оптимизатор оқытудың бір ғана жолын, қадам ережесін өзгертеді. Түсу туралы мақаладағы аңғарда: кәдімгі түсу неге κ = 47 шегіне тіреледі (237 итерация, ең жақсы тұрақты η 117 береді), тұрақты η болатын SGD неге 1,5238 ↔ 1,6190 циклінде қалып қояды және оны кестелер қалай басады, өткен градиенттердің қосындысы ретіндегі инерция (48 итерация, оңтайлы η = 4/9 және β = 5/9 болғанда 31), Nesterov (18), созылған белгідегі AdaGrad (түсуде 304 итерация, мұнда 15, әрі бұл 15 созуға тәуелді емес), RMSprop және оның тұрақты η болғандағы тербелісі, ығысуды түзетумен Adam қадамдап (түзетусіз бірінші қадам 3,16 есе ұзын), адаптивті әдістер көмектеспейтін жерлер (бастаудың сәйкес келуі, аңғарды бұру, L2 орнына AdamW), 8 × 8 цифрларға арналған желіде алты әдістің жарысы (η таңдалғаннан кейін 96,8–97,6 %) және NumPy, PyTorch, sklearn коды. Екі тірі виджет: SGD кестелері және екі аңғардағы кез келген әдіс."
       },
       "date": "2026-11-29",
       "reading_time": 45,
       "tags": ["ml-basics", "deep-learning"],
       "draft": false,
       "content": {
-        "ru": "content/articles/under-the-hood/optimizers-sgd-to-adam.ru.md"
+        "ru": "content/articles/under-the-hood/optimizers-sgd-to-adam.ru.md",
+        "en": "content/articles/under-the-hood/optimizers-sgd-to-adam.en.md",
+        "kk": "content/articles/under-the-hood/optimizers-sgd-to-adam.kk.md"
       }
     },
     {
@@ -1607,17 +1637,23 @@
   "slug": "multi-head-attention",
   "category": "deep-learning",
   "title": {
-    "ru": "Multi-head attention: несколько голов вместо одной"
+    "ru": "Multi-head attention: несколько голов вместо одной",
+    "en": "Multi-head attention: several heads instead of one",
+    "kk": "Multi-head attention: бір бастың орнына бірнеше бас"
   },
   "description": {
-    "ru": "Multi-head attention — тот же self-attention, в котором q, k и v разрезаны на h частей: каждая голова считает свою softmax-строку весов, а W_O переводит ответы голов в общее пространство модели и складывает. На той же фразе «Я видел котю на мате» и тех же матрицах Q, K, V: разрез на головы, независимые softmax, сетка запросов и ключей, что делает W_O, forward и backward матрицами, Feed Forward после внимания, формы тензоров и код на numpy и PyTorch."
+    "ru": "Multi-head attention устроен как self-attention, в котором q, k и v разрезаны на h частей: каждая голова считает свою softmax-строку весов, а W_O переводит ответы голов в общее пространство модели и складывает. На той же фразе «Я видел котю на мате» и тех же матрицах Q, K, V: разрез на головы, независимые softmax, сетка запросов и ключей, что делает W_O, forward и backward матрицами, Feed Forward после внимания, формы тензоров и код на numpy и PyTorch.",
+    "en": "Multi-head attention works like self-attention in which q, k and v are cut into h parts: each head computes its own softmax row of weights, and W_O translates the heads’ answers into the shared model space and adds them up. On the same sentence “I saw cats on mats” and the same matrices Q, K, V: the split into heads, independent softmaxes, the grid of queries and keys, what W_O does, forward and backward in matrices, Feed Forward after attention, tensor shapes, and code in numpy and PyTorch.",
+    "kk": "Multi-head attention self-attention сияқты, тек q, k және v h бөлікке кесілген: әр бас өзінің softmax салмақтар жолын есептейді, ал W_O бастардың жауаптарын модельдің ортақ кеңістігіне ауыстырып, қосады. Сол «Ол көрді итті бұл үйде» сөйлемінде және сол Q, K, V матрицаларында: бастарға кесу, тәуелсіз softmax, сұраныстар мен кілттер торы, W_O не істейді, матрицалармен forward пен backward, зейіннен кейінгі Feed Forward, тензорлардың пішіндері, numpy мен PyTorch-тағы код."
   },
   "date": "2026-09-25",
   "reading_time": 42,
   "tags": ["ml-basics", "deep-learning"],
   "draft": false,
   "content": {
-    "ru": "content/articles/deep-learning/multi-head-attention.ru.md"
+    "ru": "content/articles/deep-learning/multi-head-attention.ru.md",
+    "en": "content/articles/deep-learning/multi-head-attention.en.md",
+    "kk": "content/articles/deep-learning/multi-head-attention.kk.md"
   }
 },
     {
