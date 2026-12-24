@@ -39,9 +39,7 @@
 </style>
 
 <p class="lead">
-  Softmax-регрессия устроена как логистическая, только выход у неё не один, а по одному на каждый класс. Разберём её полный цикл
-  на тех же студентах, только исходов теперь три: не сдал, сдал, сдал на «отлично». В конце окажется, что эта модель целиком
-  сидит в выходном слое любой многослойной сети, которая выбирает один класс из нескольких.
+  Softmax-регрессия устроена как логистическая, только выход у неё не один, а по одному на каждый класс. Разберём её полный цикл на тех же студентах, только исходов теперь три: не сдал, сдал, сдал на «отлично». В конце окажется, что эта же модель стоит в выходном слое любой многослойной сети, которая выбирает один класс из нескольких.
 </p>
 
 <p>
@@ -179,7 +177,7 @@
     <div class="step-panel" data-on="pts l0 h0 l2 h2 l1 card c0 c1 c2 sum s2" data-focus="c0 c1 c2 sum">
       <div class="step-kicker">Шаг 4 · сумма</div>
       <h4>Три числа не складываются в единицу</h4>
-      <p>У студента 2 три сигмоиды: <span class="math-inline" data-tex="0{,}0304 + 0{,}2503 + 0{,}9371 = 1{,}2178"></span>. Каждая регрессия училась сама по себе и ничего не знает о двух других, поэтому сумме не с чего быть единицей.</p><p>По всем 150 студентам сумма гуляет от 0,3875 до 1,3365.</p>
+      <p>У студента 2 три сигмоиды: <span class="math-inline" data-tex="0{,}0304 + 0{,}2503 + 0{,}9371 = 1{,}2178"></span>. Каждая регрессия училась сама по себе и ничего не знает о двух других, поэтому сумма не обязана равняться единице.</p><p>По всем 150 студентам сумма гуляет от 0,3875 до 1,3365.</p>
     </div>
     <div class="step-panel" data-on="pts l0 h0 l2 h2 l1 gap card c0 c1 c2 sum s2" data-focus="gap">
       <div class="step-kicker">Шаг 5 · дыра</div>
@@ -262,7 +260,7 @@
     <div class="step-panel" data-on="bz a0 be sum bp" data-focus="sum">
       <div class="step-kicker">Шаг 3 · сумма</div>
       <h4>Складываем три экспоненты</h4>
-      <div class="math-display" data-tex="\Sigma = 0{,}0907 + 1 + 4{,}0552 = 5{,}1459"></div><p>Сумма понадобится как общий знаменатель. Именно она связывает три класса между собой: изменится один логит, изменится и сумма, а с ней все три вероятности.</p>
+      <div class="math-display" data-tex="\Sigma = 0{,}0907 + 1 + 4{,}0552 = 5{,}1459"></div><p>Сумма понадобится как общий знаменатель. Она связывает три класса между собой: изменится один логит, изменится и сумма, а с ней все три вероятности.</p>
     </div>
     <div class="step-panel" data-on="bz a0 be sum a1 bp" data-focus="bp a1">
       <div class="step-kicker">Шаг 4 · нормировка</div>
@@ -272,12 +270,12 @@
     <div class="step-panel" data-on="shift a0 shiftE a1 bp" data-focus="shift shiftE bp">
       <div class="step-kicker">Шаг 5 · сдвиг</div>
       <h4>Прибавим ко всем логитам единицу</h4>
-      <p>Каждая экспонента выросла в <span class="math-inline" data-tex="e \approx 2{,}7183"></span> раза, сумма тоже: 5,1459 · 2,7183 = 13,9881. При делении множитель сокращается, и вероятности остаются прежними.</p><div class="math-display" data-tex="\frac{e^{z_k + c}}{\sum_j e^{z_j + c}} = \frac{e^{c}\, e^{z_k}}{e^{c}\sum_j e^{z_j}} = \hat y_k"></div><p>Значит, softmax зависит только от разностей логитов. Поэтому у класса «сдал» в части 5 все веса нулевые, и это ничего не ограничивает: его логит служит точкой отсчёта для двух других.</p>
+      <p>Каждая экспонента выросла в <span class="math-inline" data-tex="e \approx 2{,}7183"></span> раза, сумма тоже: 5,1459 · 2,7183 = 13,9881. При делении множитель сокращается, и вероятности остаются прежними.</p><div class="math-display" data-tex="\frac{e^{z_k + c}}{\sum_j e^{z_j + c}} = \frac{e^{c}\, e^{z_k}}{e^{c}\sum_j e^{z_j}} = \hat y_k"></div><p>Значит, softmax зависит только от разностей логитов. Поэтому нулевые веса у класса «сдал» в части 5 ничего не ограничивают: его логит служит точкой отсчёта для двух других.</p>
     </div>
     <div class="step-panel" data-on="bz a0 be a1 bp hard" data-focus="hard bp">
       <div class="step-kicker">Шаг 6 · мягкий максимум</div>
       <h4>Почему функция называется softmax</h4>
-      <p>Если просто выбрать класс с наибольшим логитом, получится строка <span class="math-inline" data-tex="(0;\ 0;\ 1)"></span>: функция argmax. Её производная почти везде равна нулю, и спуску не за что зацепиться.</p><p>Softmax даёт «мягкую» версию того же ответа: <span class="math-inline" data-tex="(0{,}0176;\ 0{,}1943;\ 0{,}7880)"></span>. Большая часть массы у наибольшего логита, но каждая вероятность плавно меняется при сдвиге любого логита.</p>
+      <p>Если просто выбрать класс с наибольшим логитом, получится строка <span class="math-inline" data-tex="(0;\ 0;\ 1)"></span>: функция argmax. Её производная почти везде равна нулю, и градиентный спуск не получает от неё направления.</p><p>Softmax даёт «мягкую» версию того же ответа: <span class="math-inline" data-tex="(0{,}0176;\ 0{,}1943;\ 0{,}7880)"></span>. Большая часть массы у наибольшего логита, но каждая вероятность плавно меняется при сдвиге любого логита.</p>
     </div>
   </div>
 </div>
@@ -298,10 +296,10 @@
 <div class="worked-trace-row"><div class="worked-trace-name">«не сдал»</div><div class="math-display worked-trace-math" data-tex="\hat y_1 = \frac{0{,}0907}{5{,}1459} = 0{,}0176"></div><div class="worked-trace-note"></div></div>
 <div class="worked-trace-row"><div class="worked-trace-name">«сдал»</div><div class="math-display worked-trace-math" data-tex="\hat y_2 = \frac{1}{5{,}1459} = 0{,}1943"></div><div class="worked-trace-note"></div></div>
 <div class="worked-trace-row"><div class="worked-trace-name">«отлично»</div><div class="math-display worked-trace-math" data-tex="\hat y_3 = \frac{4{,}0552}{5{,}1459} = 0{,}7880"></div><div class="worked-trace-note"></div></div>
-<div class="worked-trace-row"><div class="worked-trace-name">проверка</div><div class="math-display worked-trace-math" data-tex="0{,}0176 + 0{,}1943 + 0{,}7880 = 0{,}9999 \approx 1"></div><div class="worked-trace-note">четвёртый знак съело округление</div></div>
+<div class="worked-trace-row"><div class="worked-trace-name">проверка</div><div class="math-display worked-trace-math" data-tex="0{,}0176 + 0{,}1943 + 0{,}7880 = 0{,}9999 \approx 1"></div><div class="worked-trace-note">последний знак потерян при округлении</div></div>
 <div class="worked-trace-row"><div class="worked-trace-name">отношение</div><div class="math-display worked-trace-math" data-tex="\frac{\hat y_3}{\hat y_2} = \frac{0{,}7880}{0{,}1943} = 4{,}056 = e^{1{,}4 - 0}"></div><div class="worked-trace-note">зависит только от разности логитов</div></div>
 </div>
-<p class="worked-reading">Последняя строка показывает свойство, которое стоит запомнить: отношение двух вероятностей равно экспоненте разности их логитов. Разница логитов 1,4 означает, что один класс вероятнее другого в четыре раза.</p>
+<p class="worked-reading">Последняя строка показывает общее свойство: отношение двух вероятностей равно экспоненте разности их логитов. Разница логитов 1,4 означает, что один класс вероятнее другого в четыре раза.</p>
 </div>
 
 ### Считаем руками: при двух классах softmax становится сигмоидой
@@ -317,7 +315,7 @@
 <p class="worked-reading">Логистическая регрессия совпадает с softmax-регрессией на двух классах, у которой логит второго класса закреплён в нуле. Её единственный логит <span class="math-inline" data-tex="z = \mathbf w\cdot\mathbf x + b"></span> соответствует разности <span class="math-inline" data-tex="z_1 - z_2"></span>, а веса соответствуют разности столбцов <span class="math-inline" data-tex="\mathbf w_{\cdot 1} - \mathbf w_{\cdot 2}"></span>.</p>
 </div>
 
-<p>Подвигайте логиты сами. Особенно полезно нажать «все логиты +1»: вероятности не шелохнутся.</p>
+<p>Подвигайте логиты сами. Особенно полезно нажать «все логиты +1»: вероятности не изменятся.</p>
 
 
 <div class="sv-live" id="softLive">
@@ -438,7 +436,7 @@
     <div class="step-panel" data-on="curve p1 p3" data-focus="p3">
       <div class="step-kicker">Шаг 3 · студент 4</div>
       <h4>Студент 4: уверенная ошибка дорога</h4>
-      <p>У студента 4 <span class="math-inline" data-tex="\hat{\mathbf y} = (0{,}8368;\ 0{,}1529;\ 0{,}0103)"></span>, а сдал он без отличия: <span class="math-inline" data-tex="\mathbf y = (0;\ 1;\ 0)"></span>.</p><div class="math-display" data-tex="\begin{gathered}\ell = -\big(0\cdot\ln 0{,}8368 + 1\cdot\ln 0{,}1529 + 0\cdot\ln 0{,}0103\big)\\ = -\ln 0{,}1529 = 1{,}8781\end{gathered}"></div><p>Модель отдала 0,8368 неверному классу «не сдал», и на верный осталось 0,1529. Потеря 1,8781 в 7,88 раза больше, чем у студента 2. Заметьте: 0,8368 у неверного класса в формулу не входит, она влияет только через то, что отняла у верного.</p>
+      <p>У студента 4 <span class="math-inline" data-tex="\hat{\mathbf y} = (0{,}8368;\ 0{,}1529;\ 0{,}0103)"></span>, а сдал он без отличия: <span class="math-inline" data-tex="\mathbf y = (0;\ 1;\ 0)"></span>.</p><div class="math-display" data-tex="\begin{gathered}\ell = -\big(0\cdot\ln 0{,}8368 + 1\cdot\ln 0{,}1529 + 0\cdot\ln 0{,}0103\big)\\ = -\ln 0{,}1529 = 1{,}8781\end{gathered}"></div><p>Модель отдала 0,8368 неверному классу «не сдал», и на верный осталось 0,1529. Потеря 1,8781 в 7,88 раза больше, чем у студента 2. Сама вероятность 0,8368 у неверного класса в формулу не входит, она влияет только через то, что отняла у верного.</p>
     </div>
     <div class="step-panel" data-on="curve p0 p1 p2 p3 mean" data-focus="mean p0 p2">
       <div class="step-kicker">Шаг 4 · среднее</div>
@@ -885,9 +883,7 @@
 </div>
 
 <div class="callout">
-  <strong>Главная мысль части:</strong> якобиан softmax <span class="math-inline" data-tex="\partial\hat y_i/\partial z_j = \hat y_i(\delta_{ij} - \hat y_j)"></span> образует матрицу <span class="math-inline" data-tex="K\times K"></span>, но в паре с кросс-энтропией
-  он схлопывается: <span class="math-inline" data-tex="\partial\ell/\partial\mathbf z = \hat{\mathbf y} - \mathbf y"></span>. Дальше градиент по весам считается как внешнее произведение
-  <span class="math-inline" data-tex="\mathbf x^\top(\hat{\mathbf y} - \mathbf y)"></span>, как в логистической регрессии.
+  <strong>Главная мысль части:</strong> якобиан softmax <span class="math-inline" data-tex="\partial\hat y_i/\partial z_j = \hat y_i(\delta_{ij} - \hat y_j)"></span> образует матрицу <span class="math-inline" data-tex="K\times K"></span>, но в паре с кросс-энтропией всё упрощается до разности: <span class="math-inline" data-tex="\partial\ell/\partial\mathbf z = \hat{\mathbf y} - \mathbf y"></span>. Дальше градиент по весам считается как внешнее произведение <span class="math-inline" data-tex="\mathbf x^\top(\hat{\mathbf y} - \mathbf y)"></span>, как в логистической регрессии.
 </div>
 
 ---
@@ -924,7 +920,7 @@
     <div class="step-panel" data-on="Yh Y PY rs dZ XT dZr dW db form" data-focus="PY rs">
       <div class="step-kicker">Шаг 2 · разность</div>
       <h4>Разность ŷ − y построчно</h4>
-      <p>Часть 9 дала для одного студента <span class="math-inline" data-tex="\partial\ell/\partial\mathbf z = \hat{\mathbf y} - \mathbf y"></span>. Для батча то же самое по строкам. В каждой строке сумма равна нулю: вероятности дают 1, one-hot метка тоже 1.</p><p>Самая большая клетка у студента 4: −0,8471 в столбце «сдал». Его логит «сдал» сильнее всех просит подрасти.</p>
+      <p>Часть 9 дала для одного студента <span class="math-inline" data-tex="\partial\ell/\partial\mathbf z = \hat{\mathbf y} - \mathbf y"></span>. Для батча то же самое по строкам. В каждой строке сумма равна нулю: вероятности дают 1, one-hot метка тоже 1.</p><p>Самая большая по модулю клетка у студента 4: −0,8471 в столбце «сдал». Значит, сильнее всего надо увеличить его логит «сдал».</p>
     </div>
     <div class="step-panel" data-on="Yh Y PY dZ XT dZr dW db form" data-focus="dZ div">
       <div class="step-kicker">Шаг 3 · делим на N</div>
@@ -934,7 +930,7 @@
     <div class="step-panel" data-on="Yh Y PY dZ XT dZr up dW db hl form" data-focus="hl XT dZ">
       <div class="step-kicker">Шаг 4 · одна клетка</div>
       <h4>Одна клетка градиента</h4>
-      <div class="math-display" data-tex="\begin{gathered}\frac{\partial L}{\partial w_{1,\,2}} = \sum_n x_{n,\,1}\, dZ_{n,\,2}\\ = 2{,}0\cdot0{,}0871 + 4{,}0\cdot0{,}0486 + 3{,}0\cdot0{,}0649 + 2{,}0\cdot(-0{,}2118)\\ = 0{,}1395\end{gathered}"></div><p>Строка признака «часы» умножается на столбец класса «сдал». Студенты 1–3 голосуют за то, чтобы уменьшить этот вес, студент 4 за то, чтобы увеличить, и он в сумме проигрывает.</p>
+      <div class="math-display" data-tex="\begin{gathered}\frac{\partial L}{\partial w_{1,\,2}} = \sum_n x_{n,\,1}\, dZ_{n,\,2}\\ = 2{,}0\cdot0{,}0871 + 4{,}0\cdot0{,}0486 + 3{,}0\cdot0{,}0649 + 2{,}0\cdot(-0{,}2118)\\ = 0{,}1395\end{gathered}"></div><p>Строка признака «часы» умножается на столбец класса «сдал». Слагаемые студентов 1–3 положительны: по ним этот вес надо уменьшить. Слагаемое студента 4 отрицательно: по нему вес надо увеличить. В сумме перевешивают первые три.</p>
     </div>
     <div class="step-panel" data-on="Yh Y PY dZ XT dZr up dW db form" data-focus="dW">
       <div class="step-kicker">Шаг 5 · весь градиент</div>
@@ -967,7 +963,7 @@
 <div class="worked-trace-row"><div class="worked-trace-name">наклон</div><div class="math-display worked-trace-math" data-tex="\frac{0{,}755212 - 0{,}754933}{0{,}002} = 0{,}1395"></div><div class="worked-trace-note"></div></div>
 <div class="worked-trace-row"><div class="worked-trace-name">по формуле</div><div class="math-display worked-trace-math" data-tex="(X^\top dZ)_{1,\,2} = 0{,}1395"></div><div class="worked-trace-note">совпало</div></div>
 </div>
-<p class="worked-reading">Так же совпадают все девять чисел: шесть весов и три сдвига. Код проверки есть в части 13. Численная разность требует двух прямых проходов на каждый параметр, поэтому для обучения её не используют, а для проверки формул она незаменима.</p>
+<p class="worked-reading">Так же совпадают все девять чисел: шесть весов и три сдвига. Код проверки есть в части 13. Численная разность требует двух прямых проходов на каждый параметр, поэтому для обучения её не используют, а формулы проверяют именно ею.</p>
 </div>
 
 <div class="callout">
@@ -1435,8 +1431,7 @@ print(layer.bias.detach().numpy().round(4), ' L =', round(loss.item(), 4))
 ## Часть 14. Мост к многослойной сети
 
 <p>
-  Softmax-регрессия годится и для большего числа признаков и классов. Возьмём настоящие картинки: тот же набор цифр 8 × 8,
-  на котором в статье «Как учится нейросеть» обучалась сеть 64 → 32 → 10. Уберём из этой сети скрытый слой. Останется ровно модель этой статьи.
+  Softmax-регрессия годится и для большего числа признаков и классов. Возьмём настоящие картинки: тот же набор цифр 8 × 8, на котором в статье «Как обучается нейросеть» обучалась сеть 64 → 32 → 10. Уберём из этой сети скрытый слой. Останется ровно модель этой статьи.
 </p>
 
 
@@ -1456,7 +1451,7 @@ print(layer.bias.detach().numpy().round(4), ' L =', round(loss.item(), 4))
     <div class="step-panel" data-on="t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 img zs k1" data-focus="img k1">
       <div class="step-kicker">Шаг 1 · цифры</div>
       <h4>Десять классов вместо трёх</h4>
-      <p>Возьмём набор digits из статьи «Как учится нейросеть»: рукописные цифры 8 × 8, в каждой клетке число от 0 до 16. Растянем картинку в строку из 64 чисел и обучим ту же softmax-регрессию, только с <span class="math-inline" data-tex="P"></span> = 64 и <span class="math-inline" data-tex="K"></span> = 10.</p>
+      <p>Возьмём набор digits из статьи «Как обучается нейросеть»: рукописные цифры 8 × 8, в каждой клетке число от 0 до 16. Растянем картинку в строку из 64 чисел и обучим ту же softmax-регрессию, только с <span class="math-inline" data-tex="P"></span> = 64 и <span class="math-inline" data-tex="K"></span> = 10.</p>
     </div>
     <div class="step-panel" data-on="t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 ring3 img zs k2" data-focus="t3 ring3 k2">
       <div class="step-kicker">Шаг 2 · шаблон</div>
@@ -1507,7 +1502,7 @@ print(layer.bias.detach().numpy().round(4), ' L =', round(loss.item(), 4))
     </div>
     <div class="step-panel" data-on="lin pts0 pts1 acc0 f1" data-focus="lin acc0 f1">
       <div class="step-kicker">Шаг 2 · softmax-регрессия</div>
-      <h4>Линейная модель сдаётся: 42,9 %</h4>
+      <h4>Линейная модель не справляется: 42,9 %</h4>
       <p>Область каждого класса у softmax-регрессии выпуклая, а кольцо невыпукло: отрезок между двумя зелёными точками на противоположных сторонах проходит через красный центр. Ни зелёное, ни фиолетовое кольцо одной выпуклой областью не накрыть.</p><p>Лучшее, что нашла модель: везде отвечать «фиолетовый», самый многочисленный класс: 90 точек из 210, 42,9 %. Любая прямая режет кольца пополам и потерю не уменьшает, поэтому все три логита почти не зависят от координат.</p>
     </div>
     <div class="step-panel" data-on="lin pts0 pts1 acc0 f2" data-focus="f2">
@@ -1523,7 +1518,7 @@ print(layer.bias.detach().numpy().round(4), ' L =', round(loss.item(), 4))
     <div class="step-panel" data-on="lin mlp pts0 pts1 acc0 acc1 f3" data-focus="f3">
       <div class="step-kicker">Шаг 5 · мост</div>
       <h4>Что осталось от этой статьи внутри сети</h4>
-      <p>Выходной слой многослойной сети устроен как softmax-регрессия, у которой на входе не <span class="math-inline" data-tex="X"></span>, а <span class="math-inline" data-tex="H"></span>. Прямой проход заканчивается теми же <span class="math-inline" data-tex="Z = HW^{(2)} + \mathbf b^{(2)}"></span> и softmax, потеря остаётся той же кросс-энтропией, обратный проход начинается с той же <span class="math-inline" data-tex="dZ = (\hat Y - Y)/N"></span>.</p><p>Новое в сети только то, что градиент идёт дальше: через <span class="math-inline" data-tex="W^{(2)}"></span> к <span class="math-inline" data-tex="H"></span>, через ReLU к первому слою. Это разобрано в статьях «Как учится нейросеть» и «Математика нейросети».</p>
+      <p>Выходной слой многослойной сети устроен как softmax-регрессия, у которой на входе не <span class="math-inline" data-tex="X"></span>, а <span class="math-inline" data-tex="H"></span>. Прямой проход заканчивается теми же <span class="math-inline" data-tex="Z = HW^{(2)} + \mathbf b^{(2)}"></span> и softmax, потеря остаётся той же кросс-энтропией, обратный проход начинается с той же <span class="math-inline" data-tex="dZ = (\hat Y - Y)/N"></span>.</p><p>Новое в сети только то, что градиент идёт дальше: через <span class="math-inline" data-tex="W^{(2)}"></span> к <span class="math-inline" data-tex="H"></span>, через ReLU к первому слою. Это разобрано в статьях «Как обучается нейросеть» и «Математика нейросети».</p>
     </div>
   </div>
 </div>

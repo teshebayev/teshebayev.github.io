@@ -276,6 +276,7 @@
 <p><b>Анықтама: центрлеу.</b></p>
 <p>Белгіден оның орташасын, бағадан оның орташасын азайтамыз. Центрленген деректер арқылы өтетін түзу координаталар бас нүктесінен өтеді, сондықтан бос мүше есептен шығып қалады. Оқытудан кейін оны қайтарады: <span class="math-inline" data-tex="b = \bar y - w\bar x"></span>. sklearn де осылай істейді. Бұл регуляризация үшін маңызды: айыппұл тек салмақтарға салынады, ал бос мүше бағалардың орташа деңгейіне жауап береді, оны кішірейтудің қажеті жоқ.</p>
 </div>
+
 ### Қолмен есептейік: бір белгісі бар Ridge
 
 <p>Сызықтық регрессия туралы мақаладағы төрт үй, белгі біреу: ауданы. Орташа аудан <span class="math-inline" data-tex="\bar x = 7"></span>, орташа баға <span class="math-inline" data-tex="\bar y = 6{,}61"></span>.</p>
@@ -307,6 +308,7 @@
 <p><b>Анықтама: 2×2 кері матрица.</b></p>
 <p><span class="math-inline" data-tex="\begin{bmatrix}a &amp; b\\ c &amp; d\end{bmatrix}"></span> матрицасына кері матрица: <span class="math-inline" data-tex="\frac{1}{ad - bc}\begin{bmatrix}d &amp; -b\\ -c &amp; a\end{bmatrix}"></span>. Диагональ элементтері орындарын ауыстырады, қалғандарының таңбасы өзгереді, бәрі <span class="math-inline" data-tex="ad - bc"></span> анықтауышына бөлінеді. Тексеру: бастапқы матрица мен кері матрицаның көбейтіндісі бірлік матрицаны береді.</p>
 </div>
+
 ### Қолмен есептейік: екі белгісі бар Ridge
 
 <p>Сол төрт үй, белгілері: ауданы мен жасы. Жасы <span class="math-inline" data-tex="(2;\ 1;\ 4;\ 2)"></span>, орташасы 2,25, центрленгені <span class="math-inline" data-tex="(-0{,}25;\ -1{,}25;\ 1{,}75;\ -0{,}25)"></span>. Екі белгі үшін Ridge шешімі бір өлшемді жағдайдағыдай жазылады, тек бөлудің орнына кері матрица келеді:</p><div class="math-display" data-tex="\mathbf w = \bigl(X^\top X + N\lambda I\bigr)^{-1}X^\top\mathbf y"></div>
@@ -369,6 +371,7 @@
 <p><b>Анықтама: модуль және оның туындысы.</b></p>
 <p><span class="math-inline" data-tex="w \ge 0"></span> болғанда <span class="math-inline" data-tex="|w| = w"></span>, ал <span class="math-inline" data-tex="w &lt; 0"></span> болғанда <span class="math-inline" data-tex="-w"></span>. Туынды нөлдің оң жағында <span class="math-inline" data-tex="+1"></span>, сол жағында <span class="math-inline" data-tex="-1"></span>. Нөлде график сынады, туынды жоқ: <span class="math-inline" data-tex="-1"></span> мен <span class="math-inline" data-tex="1"></span> аралығындағы кез келген сан жарайды (тірек векторлар әдісі туралы мақаладағы hinge сияқты субградиент). Минимумның дәл нөлде тұрып қалуына осы сынық мүмкіндік береді.</p>
 </div>
+
 ### Қолмен есептейік: бір белгісі бар Lasso
 
 <p>Сол центрленген деректер: <span class="math-inline" data-tex="\sum xy = 19{,}18"></span>, <span class="math-inline" data-tex="\sum x^2 = 20"></span>, <span class="math-inline" data-tex="N = 4"></span>.</p>

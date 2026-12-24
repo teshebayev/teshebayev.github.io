@@ -287,6 +287,7 @@
 <p><b>Справка: центрирование.</b></p>
 <p>Вычтем из признака его среднее, а из цены её среднюю. Прямая через центрированные данные проходит через начало координат, и сдвиг из задачи исчезает. После обучения его возвращают: <span class="math-inline" data-tex="b = \bar y - w\bar x"></span>. Так делают и в sklearn. Это важно для регуляризации: штраф накладывают только на веса, а сдвиг отвечает за средний уровень цен и сжимать его незачем.</p>
 </div>
+
 ### Считаем руками: Ridge с одним признаком
 
 <p>Четыре дома из статьи про линейную регрессию, признак один: площадь. Средняя площадь <span class="math-inline" data-tex="\bar x = 7"></span>, средняя цена <span class="math-inline" data-tex="\bar y = 6{,}61"></span>.</p>
@@ -318,6 +319,7 @@
 <p><b>Справка: обратная матрица 2×2.</b></p>
 <p>Для <span class="math-inline" data-tex="\begin{bmatrix}a &amp; b\\ c &amp; d\end{bmatrix}"></span> обратная равна <span class="math-inline" data-tex="\frac{1}{ad - bc}\begin{bmatrix}d &amp; -b\\ -c &amp; a\end{bmatrix}"></span>: диагональные элементы меняются местами, у остальных меняется знак, всё делится на определитель <span class="math-inline" data-tex="ad - bc"></span>. Проверка: произведение исходной и обратной даёт единичную матрицу.</p>
 </div>
+
 ### Считаем руками: Ridge с двумя признаками
 
 <p>Те же четыре дома, признаки: площадь и возраст. Возраст <span class="math-inline" data-tex="(2;\ 1;\ 4;\ 2)"></span>, среднее 2,25, центрированный <span class="math-inline" data-tex="(-0{,}25;\ -1{,}25;\ 1{,}75;\ -0{,}25)"></span>. Для двух признаков решение Ridge записывается так же, как в одномерном случае, только деление заменяется обратной матрицей:</p><div class="math-display" data-tex="\mathbf w = \bigl(X^\top X + N\lambda I\bigr)^{-1}X^\top\mathbf y"></div>
@@ -382,6 +384,7 @@
 <p><b>Справка: модуль и его производная.</b></p>
 <p><span class="math-inline" data-tex="|w| = w"></span> при <span class="math-inline" data-tex="w \ge 0"></span> и <span class="math-inline" data-tex="-w"></span> при <span class="math-inline" data-tex="w &lt; 0"></span>. Производная равна <span class="math-inline" data-tex="+1"></span> справа от нуля и <span class="math-inline" data-tex="-1"></span> слева. В нуле график ломается, и производной нет: подходит любое число от <span class="math-inline" data-tex="-1"></span> до <span class="math-inline" data-tex="1"></span> (субградиент, как у hinge в статье про метод опорных векторов). Именно этот излом позволяет минимуму застрять ровно в нуле.</p>
 </div>
+
 ### Считаем руками: Lasso с одним признаком
 
 <p>Те же центрированные данные: <span class="math-inline" data-tex="\sum xy = 19{,}18"></span>, <span class="math-inline" data-tex="\sum x^2 = 20"></span>, <span class="math-inline" data-tex="N = 4"></span>.</p>

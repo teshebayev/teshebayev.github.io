@@ -101,7 +101,7 @@
   скрытых слоя, и они присутствуют в каждом forward и backward ниже.
 </p>
 
-### Сначала — один нейрон
+### Сначала один нейрон
 
 <p>
   Нейрон устроен как логистическая регрессия: он умножает признаки на веса,
@@ -157,7 +157,7 @@
   </div>
 </div>
 
-### Из одного нейрона — линейный слой
+### Из одного нейрона в линейный слой
 
 <p>
   Один нейрон возвращает одно число, а слою нужно несколько. Поставим нейроны рядом:
@@ -325,7 +325,7 @@
 </div>
 
 <p>
-  У ReLU есть простая локальная производная: справа от нуля она равна 1, слева —
+  У ReLU есть простая локальная производная: справа от нуля она равна 1, а слева равна
   0. Поэтому в backward активный нейрон пропускает градиент, а неактивный
   возвращает ноль.
 </p>
@@ -341,9 +341,7 @@
 ## Часть 3. Почему без нелинейности глубина исчезает
 
 <p>
-  Два линейных слоя подряд выглядят глубже, но вычисляют всё ту же линейную
-  функцию. Нелинейность разрывает это схлопывание. Именно поэтому ReLU стоит
-  <em>между</em> полносвязными слоями, а не только в самом конце.
+  Два линейных слоя подряд по-прежнему вычисляют линейную функцию. Нелинейность не даёт им объединиться в один слой, поэтому ReLU стоит <em>между</em> полносвязными слоями, а не только в самом конце.
 </p>
 
 <div class="stage" id="stageDepth" tabindex="0" aria-label="Почему несколько линейных слоёв без активации эквивалентны одному">
@@ -367,17 +365,14 @@
     <div class="step-panel" data-on="lin" data-focus="lin"><div class="step-kicker">Шаг 1 · два линейных слоя</div><h4>Пока между слоями нет активации</h4><div class="math-display" data-tex="\mathbf z^{(2)}=(\mathbf x\mathbf W^{(1)}+\mathbf b^{(1)})\mathbf W^{(2)}+\mathbf b^{(2)}"></div><p>Скобки можно раскрыть.</p></div>
     <div class="step-panel" data-on="lin col" data-focus="col"><div class="step-kicker">Шаг 2 · схлопывание</div><h4>Произведения и сдвиги объединяются</h4><div class="math-display" data-tex="\mathbf W^*=\mathbf W^{(1)}\mathbf W^{(2)},\qquad \mathbf b^*=\mathbf b^{(1)}\mathbf W^{(2)}+\mathbf b^{(2)}"></div><p>Два линейных слоя считают то же, что один слой с параметрами <span class="math-inline" data-tex="\mathbf W^*,\mathbf b^*"></span>.</p></div>
     <div class="step-panel" data-on="lin rel" data-focus="rel"><div class="step-kicker">Шаг 3 · вставляем ReLU</div><h4>Теперь объединить матрицы нельзя</h4><div class="math-display" data-tex="\mathbf h^{(1)}=\operatorname{ReLU}(\mathbf x\mathbf W^{(1)}+\mathbf b^{(1)})"></div><p>ReLU обнуляет разные координаты у разных объектов, поэтому одной общей матрицей это не заменить.</p></div>
-    <div class="step-panel" data-on="lin rel res" data-focus="res"><div class="step-kicker">Шаг 4 · настоящая глубина</div><h4>Каждый следующий слой комбинирует уже построенные признаки</h4><div class="math-display" data-tex="f(\mathbf x)=\operatorname{ReLU}\!\left(\operatorname{ReLU}(\mathbf x\mathbf W^{(1)}+\mathbf b^{(1)})\mathbf W^{(2)}+\mathbf b^{(2)}\right)\mathbf W^{(3)}+\mathbf b^{(3)}"></div><p>Этим многослойная сеть и отличается от одной логистической регрессии: граница решений перестаёт быть одной прямой.</p></div>
+    <div class="step-panel" data-on="lin rel res" data-focus="res"><div class="step-kicker">Шаг 4 · зачем нужна глубина</div><h4>Каждый следующий слой комбинирует уже построенные признаки</h4><div class="math-display" data-tex="f(\mathbf x)=\operatorname{ReLU}\!\left(\operatorname{ReLU}(\mathbf x\mathbf W^{(1)}+\mathbf b^{(1)})\mathbf W^{(2)}+\mathbf b^{(2)}\right)\mathbf W^{(3)}+\mathbf b^{(3)}"></div><p>Этим многослойная сеть и отличается от одной логистической регрессии: граница решений перестаёт быть одной прямой.</p></div>
   </div>
 </div>
 
 ## Часть 4. Softmax и cross-entropy: одна строка превращается в loss
 
 <p>
-  Выходной слой возвращает логиты <span class="math-inline" data-tex="\mathbf s"></span>.
-  Softmax превращает их в распределение вероятностей, а cross-entropy берёт
-  отрицательный логарифм вероятности правильного класса. Для one-hot метки формула
-  снова становится очень короткой.
+  Выходной слой возвращает логиты <span class="math-inline" data-tex="\mathbf s"></span>. Softmax превращает их в распределение вероятностей, а cross-entropy берёт отрицательный логарифм вероятности правильного класса. Для one-hot метки формула снова короткая.
 </p>
 
 <div class="math-display" data-tex="\mathbf p=\operatorname{softmax}(\mathbf s),\qquad \ell=-\sum_{c=1}^{C}y_c\log p_c=-\log p_{\text{true}}"></div>
@@ -561,13 +556,13 @@
     <div class="step-panel" data-on="ff-l1 ff-a1 ff-eq-a1" data-focus="ff-a1 ff-eq-a1"><div class="step-kicker">Шаг 3 · ReLU 1</div><h4>Активация применяется покоординатно</h4><div class="math-display" data-tex="h^{(1)}_j=\max(0,z^{(1)}_j)"></div><p>Форма не меняется: <span class="math-inline" data-tex="\mathbf z^{(1)},\mathbf h^{(1)}\in\mathbb R^{1\times H_1}"></span>.</p></div>
     <div class="step-panel" data-on="ff-a1 ff-l2 ff-eq-l2" data-focus="ff-l2 ff-eq-l2"><div class="step-kicker">Шаг 4 · Linear 2</div><h4>Второй слой получает уже скрытые признаки</h4><div class="math-display" data-tex="z^{(2)}_k=\sum_{j=1}^{H_1}h^{(1)}_jW^{(2)}_{jk}+b^{(2)}_k"></div><p>Операция та же, но роль входа теперь играет <span class="math-inline" data-tex="\mathbf h^{(1)}"></span>.</p></div>
     <div class="step-panel" data-on="ff-l2 ff-a2 ff-eq-a2" data-focus="ff-a2 ff-eq-a2"><div class="step-kicker">Шаг 5 · ReLU 2</div><h4>Вторая ReLU даёт <span class="math-inline" data-tex="\mathbf h^{(2)}"></span></h4><div class="math-display" data-tex="h^{(2)}_k=\max(0,z^{(2)}_k)"></div><p>Эти значения поступят в выходной слой.</p></div>
-    <div class="step-panel" data-on="ff-a2 ff-out ff-eq-out" data-focus="ff-out ff-eq-out"><div class="step-kicker">Шаг 6 · выходной Linear</div><h4>Для каждого класса появляется свой логит</h4><div class="math-display" data-tex="s_c=\sum_{k=1}^{H_2}h^{(2)}_kW^{(3)}_{kc}+b^{(3)}_c"></div><p>Здесь <span class="math-inline" data-tex="c=1,\ldots,C"></span> — индекс класса.</p></div>
+    <div class="step-panel" data-on="ff-a2 ff-out ff-eq-out" data-focus="ff-out ff-eq-out"><div class="step-kicker">Шаг 6 · выходной Linear</div><h4>Для каждого класса появляется свой логит</h4><div class="math-display" data-tex="s_c=\sum_{k=1}^{H_2}h^{(2)}_kW^{(3)}_{kc}+b^{(3)}_c"></div><p>Здесь <span class="math-inline" data-tex="c=1,\ldots,C"></span> обозначает класс.</p></div>
     <div class="step-panel" data-on="ff-out ff-prob ff-eq-prob" data-focus="ff-prob ff-eq-prob"><div class="step-kicker">Шаг 7 · softmax</div><h4>Логиты становятся вероятностями</h4><div class="math-display" data-tex="\mathbf p=\operatorname{softmax}(\mathbf s)"></div><p>Устойчивая реализация softmax вычитает <span class="math-inline" data-tex="\max_c s_c"></span> перед экспонентой; вероятность от этого не меняется.</p></div>
     <div class="step-panel" data-on="ff-input ff-l1 ff-a1 ff-l2 ff-a2 ff-out ff-prob ff-loss ff-eq-loss" data-focus="ff-loss ff-eq-loss"><div class="step-kicker">Шаг 8 · cross-entropy</div><h4>Вся сеть заканчивается одним числом ошибки</h4><div class="math-display" data-tex="\ell=-\log p_{\text{true}}"></div><p>Следующая часть проведёт это число обратно через те же слои и получит градиенты.</p></div>
   </div>
 </div>
 
-### Подставляем числа — тем же маршрутом
+### Подставляем числа тем же маршрутом
 
 <p>
   Используем объект <span class="math-inline" data-tex="\mathbf x=[2,1]"></span> и
@@ -770,7 +765,7 @@
   </div>
   <div class="stage-notes">
     <div class="step-panel" data-on="bf-map bf-eq-map" data-focus="bf-map bf-eq-map"><div class="step-kicker">Шаг 1 · сохранённая карта</div><h4>Backward использует значения из forward</h4><div class="math-display" data-tex="\mathbf x,\mathbf z^{(1)},\mathbf h^{(1)},\mathbf z^{(2)},\mathbf h^{(2)},\mathbf p,\mathbf y"></div><p>Каждому локальному backward нужны вход или выход соответствующего forward-блока.</p></div>
-    <div class="step-panel" data-on="bf-map bf-d3 bf-eq-d3" data-focus="bf-d3 bf-eq-d3"><div class="step-kicker">Шаг 2 · выходной сигнал</div><h4>Softmax и cross-entropy сокращаются до <span class="math-inline" data-tex="\mathbf p-\mathbf y"></span></h4><div class="math-display" data-tex="\delta^{(3)}_c=p_c-y_c"></div><p>Правильный класс получает отрицательный сигнал, ошибочные — положительный.</p></div>
+    <div class="step-panel" data-on="bf-map bf-d3 bf-eq-d3" data-focus="bf-d3 bf-eq-d3"><div class="step-kicker">Шаг 2 · выходной сигнал</div><h4>Softmax и cross-entropy сокращаются до <span class="math-inline" data-tex="\mathbf p-\mathbf y"></span></h4><div class="math-display" data-tex="\delta^{(3)}_c=p_c-y_c"></div><p>Правильный класс получает отрицательный сигнал, ошибочные получают положительный.</p></div>
     <div class="step-panel" data-on="bf-map bf-d3 bf-w3 bf-eq-w3" data-focus="bf-w3 bf-eq-w3"><div class="step-kicker">Шаг 3 · Linear 3 backward</div><h4>Считаем градиенты параметров и сигнал влево</h4><div class="math-display" data-tex="d\mathbf W^{(3)}=(\mathbf h^{(2)})^\top\boldsymbol\delta^{(3)},\quad d\mathbf b^{(3)}=\boldsymbol\delta^{(3)},\quad d\mathbf h^{(2)}=\boldsymbol\delta^{(3)}(\mathbf W^{(3)})^\top"></div><p>Один linear backward всегда возвращает эти три семейства производных.</p></div>
     <div class="step-panel" data-on="bf-map bf-w3 bf-relu2 bf-eq-r2" data-focus="bf-relu2 bf-eq-r2"><div class="step-kicker">Шаг 4 · ReLU 2 backward</div><h4>Градиент проходит только через активные координаты</h4><div class="math-display" data-tex="\boldsymbol\delta^{(2)}=d\mathbf h^{(2)}\odot\mathbb 1[\mathbf z^{(2)}>0]"></div><p>Маска берётся из <span class="math-inline" data-tex="\mathbf z^{(2)}"></span>, сохранённого на forward.</p></div>
     <div class="step-panel" data-on="bf-map bf-relu2 bf-w2 bf-eq-w2" data-focus="bf-w2 bf-eq-w2"><div class="step-kicker">Шаг 5 · Linear 2 backward</div><h4>Та же тройка формул повторяется для второго слоя</h4><div class="math-display" data-tex="d\mathbf W^{(2)}=(\mathbf h^{(1)})^\top\boldsymbol\delta^{(2)},\quad d\mathbf h^{(1)}=\boldsymbol\delta^{(2)}(\mathbf W^{(2)})^\top"></div><p>Bias получает тот же сигнал <span class="math-inline" data-tex="d\mathbf b^{(2)}=\boldsymbol\delta^{(2)}"></span>.</p></div>
@@ -782,10 +777,7 @@
 ### Проверяем backward на тех же числах
 
 <p>
-  Возвращаемся к объекту <span class="math-inline" data-tex="[2,1]"></span>.
-  Числовой backward начнётся с вероятностей, полученных выше, и пройдёт через
-  обе ReLU-маски. Важно заметить: координаты, обнулённые в forward, дают нулевые
-  градиенты на соответствующих путях.
+  Возвращаемся к объекту <span class="math-inline" data-tex="[2,1]"></span>. Числовой backward начнётся с вероятностей, полученных выше, и пройдёт через обе ReLU-маски. Координаты, обнулённые в forward, дают нулевые градиенты на соответствующих путях.
 </p>
 
 <div class="stage" id="stageBackwardNumeric" tabindex="0" aria-label="Пошаговая числовая проверка backpropagation">
@@ -840,18 +832,13 @@
 </div>
 
 <div class="callout-red">
-  <strong>Backpropagation и gradient descent — не одно и то же.</strong>
-  Backpropagation вычисляет <span class="math-inline" data-tex="d\mathbf W,d\mathbf b"></span>;
-  gradient descent использует их, чтобы изменить параметры.
+  <strong>Backpropagation и gradient descent делают разное.</strong> Backpropagation вычисляет <span class="math-inline" data-tex="d\mathbf W,d\mathbf b"></span>; gradient descent использует их, чтобы изменить параметры.
 </div>
 
 ## Часть 7. Батч и gradient descent: строки меняются, модель остаётся общей
 
 <p>
-  Для одного объекта все промежуточные значения были строками. Батч просто
-  складывает несколько объектов в матрицу <span class="math-inline" data-tex="\mathbf X"></span>.
-  Матрицы весов не копируются: один и тот же параметр участвует в расчёте каждой
-  строки, поэтому в backward получает сумму вкладов объектов.
+  Для одного объекта все промежуточные значения были строками. Батч складывает несколько объектов в матрицу <span class="math-inline" data-tex="\mathbf X"></span>. Матрицы весов не копируются: один и тот же параметр участвует в расчёте каждой строки, поэтому в backward получает сумму вкладов объектов.
 </p>
 
 <div class="stage" id="stageBatchFormula" tabindex="0" aria-label="Forward и backward батча в формулах">
@@ -962,7 +949,7 @@
 <foreignObject x="480" y="222.04" width="240" height="38"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:15px;color:#111111;font-weight:400" data-tex="y_{2,1}"></div></foreignObject>
 <foreignObject x="540" y="222.04" width="240" height="38"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:15px;color:#111111;font-weight:400" data-tex="y_{2,2}"></div></foreignObject>
 <foreignObject x="510" y="154.32" width="240" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:13px;color:#5E5850;font-weight:700" data-tex="2\times 2"></div></foreignObject>
-<foreignObject x="250" y="261.96" width="760" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#111111;font-weight:700"><span><span data-tex="\mathbf Y"></span> · верные классы</span></div></foreignObject><foreignObject x="100" y="288.32" width="760" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:13px;color:#5E5850;font-weight:400"><span>строка <span data-tex="n"></span> — объект <span data-tex="n"></span>, столбец <span data-tex="c"></span> — класс <span data-tex="c"></span>; в каждой строке <span data-tex="\mathbf Y"></span> ровно одна единица</span></div></foreignObject></g>
+<foreignObject x="250" y="261.96" width="760" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#111111;font-weight:700"><span><span data-tex="\mathbf Y"></span> · верные классы</span></div></foreignObject><foreignObject x="100" y="288.32" width="760" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:13px;color:#5E5850;font-weight:400"><span>строка <span data-tex="n"></span>: объект <span data-tex="n"></span>, столбец <span data-tex="c"></span>: класс <span data-tex="c"></span>; в каждой строке <span data-tex="\mathbf Y"></span> ровно одна единица</span></div></foreignObject></g>
 <g data-key="e2" data-only="1"><rect x="60" y="175" width="108" height="64" fill="#3576C0" fill-opacity="0.1"/>
 <line x1="114" y1="175" x2="114" y2="239" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.85"/>
 <line x1="60" y1="207" x2="168" y2="207" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.85"/>
@@ -1000,7 +987,7 @@
 <foreignObject x="441" y="203.72" width="240" height="38"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:15px;color:#111111;font-weight:400" data-tex="z_{2,1}"></div></foreignObject>
 <foreignObject x="495" y="203.72" width="240" height="38"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:15px;color:#111111;font-weight:400" data-tex="z_{2,2}"></div></foreignObject>
 <foreignObject x="468" y="139.32" width="240" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:13px;color:#5E5850;font-weight:700" data-tex="2\times 2"></div></foreignObject>
-<foreignObject x="468" y="242.96" width="240" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#111111;font-weight:700" data-tex="\mathbf Z^{(1)}"></div></foreignObject><foreignObject x="420" y="174.32" width="760" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:13px;color:#5E5850;font-weight:400"><span>одни и те же <span data-tex="\mathbf W"></span> и <span data-tex="\mathbf b"></span></span></div></foreignObject><text x="800" y="216" text-anchor="middle" font-size="13" fill="#5E5850">обрабатывают обе строки;</text><text x="800" y="236" text-anchor="middle" font-size="13" fill="#5E5850">строки между собой не смешиваются</text><text x="480" y="300" text-anchor="middle" font-size="13" fill="#5E5850">дальше ReLU, второй скрытый слой и выходной — те же три операции</text></g>
+<foreignObject x="468" y="242.96" width="240" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#111111;font-weight:700" data-tex="\mathbf Z^{(1)}"></div></foreignObject><foreignObject x="420" y="174.32" width="760" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:13px;color:#5E5850;font-weight:400"><span>одни и те же <span data-tex="\mathbf W"></span> и <span data-tex="\mathbf b"></span></span></div></foreignObject><text x="800" y="216" text-anchor="middle" font-size="13" fill="#5E5850">обрабатывают обе строки;</text><text x="800" y="236" text-anchor="middle" font-size="13" fill="#5E5850">строки между собой не смешиваются</text><text x="480" y="300" text-anchor="middle" font-size="13" fill="#5E5850">дальше ReLU, второй скрытый слой и выходной: те же три операции</text></g>
 <g data-key="h2" data-only="1"><rect x="60" y="207" width="108" height="32" fill="#D83BB9" fill-opacity="0.2" stroke="#D83BB9" stroke-width="2"/><rect x="218" y="175" width="54" height="64" fill="#D83BB9" fill-opacity="0.2" stroke="#D83BB9" stroke-width="2"/><rect x="534" y="207" width="54" height="32" fill="#D83BB9" fill-opacity="0.28" stroke="#D83BB9" stroke-width="2.2"/></g>
 <g data-key="e3" data-only="1"><rect x="190" y="178" width="128" height="72" fill="#73B222" fill-opacity="0.1"/>
 <line x1="254" y1="178" x2="254" y2="250" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.85"/>
@@ -1012,7 +999,7 @@
 <foreignObject x="102" y="213.36" width="240" height="38"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:15px;color:#111111;font-weight:400" data-tex="p_{2,1}"></div></foreignObject>
 <foreignObject x="166" y="213.36" width="240" height="38"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:15px;color:#111111;font-weight:400" data-tex="p_{2,2}"></div></foreignObject>
 <foreignObject x="134" y="142.32" width="240" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:13px;color:#5E5850;font-weight:700" data-tex="2\times 2"></div></foreignObject>
-<foreignObject x="-126" y="253.96" width="760" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#111111;font-weight:700"><span><span data-tex="\mathbf P"></span> · вероятности</span></div></foreignObject><path d="M 340 214 L 396 214" fill="none" stroke="#C30B0A" stroke-width="2.4" marker-end="url(#mlp-batchn-arrow)"/><rect x="404" y="172" width="176" height="38" rx="9" fill="#FFF4F4" stroke="#C30B0A" stroke-width="1.6"/><foreignObject x="372" y="172.96" width="240" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#111111;font-weight:400" data-tex="\ell_1=-\log p_{1,1}"></div></foreignObject><rect x="404" y="220" width="176" height="38" rx="9" fill="#FFF4F4" stroke="#C30B0A" stroke-width="1.6"/><foreignObject x="372" y="220.96" width="240" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#111111;font-weight:400" data-tex="\ell_2=-\log p_{2,2}"></div></foreignObject><path d="M 580 214 L 636 214" fill="none" stroke="#C30B0A" stroke-width="2.4" marker-end="url(#mlp-batchn-arrow)"/><rect x="644" y="180" width="170" height="70" rx="11" fill="#FFF4F4" stroke="#C30B0A" stroke-width="1.6"/><foreignObject x="609" y="184.6" width="240" height="38"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:15px;color:#111111;font-weight:700" data-tex="L"></div></foreignObject><foreignObject x="609" y="210.64" width="240" height="35"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:13.5px;color:#5E5850;font-weight:400" data-tex="(\ell_1+\ell_2)/2"></div></foreignObject><rect x="190" y="178" width="64" height="36" fill="#D83BB9" fill-opacity="0.28" stroke="#D83BB9" stroke-width="2.2"/><rect x="254" y="214" width="64" height="36" fill="#D83BB9" fill-opacity="0.28" stroke="#D83BB9" stroke-width="2.2"/><foreignObject x="100" y="286.32" width="760" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:13px;color:#5E5850;font-weight:400"><span>из каждой строки <span data-tex="\mathbf P"></span> берётся ровно одна клетка — та, где в <span data-tex="\mathbf Y"></span> стоит единица</span></div></foreignObject></g>
+<foreignObject x="-126" y="253.96" width="760" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#111111;font-weight:700"><span><span data-tex="\mathbf P"></span> · вероятности</span></div></foreignObject><path d="M 340 214 L 396 214" fill="none" stroke="#C30B0A" stroke-width="2.4" marker-end="url(#mlp-batchn-arrow)"/><rect x="404" y="172" width="176" height="38" rx="9" fill="#FFF4F4" stroke="#C30B0A" stroke-width="1.6"/><foreignObject x="372" y="172.96" width="240" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#111111;font-weight:400" data-tex="\ell_1=-\log p_{1,1}"></div></foreignObject><rect x="404" y="220" width="176" height="38" rx="9" fill="#FFF4F4" stroke="#C30B0A" stroke-width="1.6"/><foreignObject x="372" y="220.96" width="240" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#111111;font-weight:400" data-tex="\ell_2=-\log p_{2,2}"></div></foreignObject><path d="M 580 214 L 636 214" fill="none" stroke="#C30B0A" stroke-width="2.4" marker-end="url(#mlp-batchn-arrow)"/><rect x="644" y="180" width="170" height="70" rx="11" fill="#FFF4F4" stroke="#C30B0A" stroke-width="1.6"/><foreignObject x="609" y="184.6" width="240" height="38"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:15px;color:#111111;font-weight:700" data-tex="L"></div></foreignObject><foreignObject x="609" y="210.64" width="240" height="35"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:13.5px;color:#5E5850;font-weight:400" data-tex="(\ell_1+\ell_2)/2"></div></foreignObject><rect x="190" y="178" width="64" height="36" fill="#D83BB9" fill-opacity="0.28" stroke="#D83BB9" stroke-width="2.2"/><rect x="254" y="214" width="64" height="36" fill="#D83BB9" fill-opacity="0.28" stroke="#D83BB9" stroke-width="2.2"/><foreignObject x="100" y="286.32" width="760" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:13px;color:#5E5850;font-weight:400"><span>из каждой строки <span data-tex="\mathbf P"></span> берётся ровно одна клетка: та, где в <span data-tex="\mathbf Y"></span> стоит единица</span></div></foreignObject></g>
 <g data-key="e4" data-only="1"><rect x="110" y="180" width="116" height="68" fill="#73B222" fill-opacity="0.1"/>
 <line x1="168" y1="180" x2="168" y2="248" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.85"/>
 <line x1="110" y1="214" x2="226" y2="214" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.85"/>
@@ -1135,7 +1122,7 @@
 <foreignObject x="712" y="212.16" width="240" height="32"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:12px;color:#111111;font-weight:400" data-tex="\partial b_{1}"></div></foreignObject>
 <foreignObject x="756" y="212.16" width="240" height="32"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:12px;color:#111111;font-weight:400" data-tex="\partial b_{2}"></div></foreignObject>
 <foreignObject x="734" y="178.32" width="240" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:13px;color:#5E5850;font-weight:700" data-tex="1\times 2"></div></foreignObject>
-<foreignObject x="734" y="259.96" width="240" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#111111;font-weight:700" data-tex="d\mathbf b^{(3)}"></div></foreignObject><text x="480" y="320" text-anchor="middle" font-size="13" fill="#5E5850">эти шесть матриц — весь результат backward; их получает оптимизатор</text></g>
+<foreignObject x="734" y="259.96" width="240" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#111111;font-weight:700" data-tex="d\mathbf b^{(3)}"></div></foreignObject><text x="480" y="320" text-anchor="middle" font-size="13" fill="#5E5850">эти шесть матриц и есть весь результат backward; их получает оптимизатор</text></g>
 </g>
 </svg>
   </div>
@@ -1146,10 +1133,10 @@
     <div class="stage-counter"></div>
   </div>
   <div class="stage-notes">
-    <div class="step-panel" data-on="mm0 e1" data-focus="e1"><div class="step-kicker">Шаг 1 &#183; что дано</div><h4>Батч — это матрица <span class="math-inline" data-tex="2\times2"></span>: строка на объект</h4><div class="math-display" data-mlp-tex="batchData"></div><p>Второй объект — <span class="math-inline" data-tex="[0.5,\,2]"></span> с верным классом 2. Параметры сети те же, что и в разделе про один объект: меняется только число строк на входе.</p></div>
+    <div class="step-panel" data-on="mm0 e1" data-focus="e1"><div class="step-kicker">Шаг 1 &#183; что дано</div><h4>Батч это матрица <span class="math-inline" data-tex="2\times2"></span>: строка на объект</h4><div class="math-display" data-mlp-tex="batchData"></div><p>Второй объект равен <span class="math-inline" data-tex="[0.5,\,2]"></span>, его верный класс 2. Параметры сети те же, что и в разделе про один объект: меняется только число строк на входе.</p></div>
     <div class="step-panel" data-on="mm1 e2 h2" data-focus="h2"><div class="step-kicker">Шаг 2 &#183; одна клетка результата</div><h4><span class="math-inline" data-tex="z^{(1)}_{2,1}"></span>: сумма двух произведений плюс смещение</h4><div class="math-display" data-mlp-tex="batchCellForm"></div><div class="math-display" data-mlp-tex="batchCellNum"></div><p>Подсвечены строка 2 матрицы <span class="math-inline" data-tex="\mathbf X"></span>, столбец 1 матрицы <span class="math-inline" data-tex="\mathbf W^{(1)}"></span> и клетка, которая из них получается. Правило одно на все четыре клетки <span class="math-inline" data-tex="\mathbf Z^{(1)}"></span>.</p></div>
-    <div class="step-panel" data-on="mm2 e3" data-focus="e3"><div class="step-kicker">Шаг 3 &#183; вероятности и средний loss</div><h4>Каждая строка получает свою вероятность и свой штраф</h4><div class="math-display" data-mlp-tex="batchForward"></div><div class="math-display" data-mlp-tex="batchLoss"></div><p>Первый объект распознан уверенно, второй — уверенно неверно, поэтому в среднем loss почти всё приходит от второй строки.</p></div>
-    <div class="step-panel" data-on="mm3 e4 h4" data-focus="h4"><div class="step-kicker">Шаг 4 &#183; выходной сигнал</div><h4>Вычитаем метки и сразу делим на <span class="math-inline" data-tex="B=2"></span></h4><div class="math-display" data-mlp-tex="batchD3"></div><p>Деление на размер батча появляется здесь ровно потому, что loss усреднён. Если бы мы складывали ошибки без деления, множитель <span class="math-inline" data-tex="1/B"></span> пропал бы и из градиентов.</p></div>
+    <div class="step-panel" data-on="mm2 e3" data-focus="e3"><div class="step-kicker">Шаг 3 &#183; вероятности и средний loss</div><h4>Каждая строка получает свою вероятность и свой штраф</h4><div class="math-display" data-mlp-tex="batchForward"></div><div class="math-display" data-mlp-tex="batchLoss"></div><p>Первый объект распознан уверенно, второй уверенно неверно, поэтому средний loss почти целиком приходит от второй строки.</p></div>
+    <div class="step-panel" data-on="mm3 e4 h4" data-focus="h4"><div class="step-kicker">Шаг 4 &#183; выходной сигнал</div><h4>Вычитаем метки и сразу делим на <span class="math-inline" data-tex="B=2"></span></h4><div class="math-display" data-mlp-tex="batchD3"></div><p>Деление на размер батча появляется здесь потому, что loss усреднён. Если бы мы складывали ошибки без деления, множитель <span class="math-inline" data-tex="1/B"></span> пропал бы и из градиентов.</p></div>
     <div class="step-panel" data-on="mm4 e5 h5" data-focus="h5"><div class="step-kicker">Шаг 5 &#183; выходной слой</div><h4><span class="math-inline" data-tex="(\mathbf H^{(2)})^\top"></span> складывает вклады обоих объектов</h4><div class="math-display" data-mlp-tex="batchDW3cell"></div><div class="math-display" data-mlp-tex="batchW3"></div><p>Форма результата совпадает с формой <span class="math-inline" data-tex="\mathbf W^{(3)}"></span>. Смещение получает сумму строк <span class="math-inline" data-tex="\boldsymbol\Delta^{(3)}"></span>: <span class="math-inline" data-tex="\mathbf b^{(3)}"></span> участвовал в обеих строках одинаково.</p></div>
     <div class="step-panel" data-on="mm5 e6" data-focus="e6"><div class="step-kicker">Шаг 6 &#183; все слои</div><h4>Дальше повторяется маска ReLU и тот же linear backward</h4><div class="math-display" data-mlp-tex="batchAll"></div><p>Формулы те же, что для одного объекта; добавилась только ось строк, по которой идёт суммирование.</p></div>
   </div>
@@ -1167,13 +1154,13 @@
 <svg class="viz-svg" id="mlp-uf-svg" viewBox="0 0 960 442" role="img" aria-label="Шаг спуска: параметры, градиенты той же формы и обновлённые параметры">
 <defs><marker id="mlp-uf-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#C30B0A"/></marker><marker id="mlp-uf-arrow2" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#C29E08"/></marker></defs>
 <rect x="24" y="18" width="174.4" height="26" rx="5" fill="#FFFFFF" stroke="#D8D4C8" stroke-width="1.2"/>
-<foreignObject x="-268.8" y="14.68" width="760" height="32"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:12px;color:#5E5850;font-weight:400"><span><span data-tex="\theta"></span> — что меняем</span></div></foreignObject>
+<foreignObject x="-268.8" y="14.68" width="760" height="32"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:12px;color:#5E5850;font-weight:400"><span><span data-tex="\theta"></span>: что меняем</span></div></foreignObject>
 <rect x="208.4" y="18" width="174.4" height="26" rx="5" fill="#FFFFFF" stroke="#D8D4C8" stroke-width="1.2"/>
-<foreignObject x="-84.4" y="14.68" width="760" height="32"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:12px;color:#5E5850;font-weight:400"><span><span data-tex="\nabla_\theta L"></span> — куда</span></div></foreignObject>
+<foreignObject x="-84.4" y="14.68" width="760" height="32"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:12px;color:#5E5850;font-weight:400"><span><span data-tex="\nabla_\theta L"></span>: куда</span></div></foreignObject>
 <rect x="392.8" y="18" width="174.4" height="26" rx="5" fill="#FFFFFF" stroke="#D8D4C8" stroke-width="1.2"/>
 <text x="480" y="35" text-anchor="middle" font-size="12" fill="#5E5850">правило клетки</text>
 <rect x="577.2" y="18" width="174.4" height="26" rx="5" fill="#FFFFFF" stroke="#D8D4C8" stroke-width="1.2"/>
-<foreignObject x="284.4" y="14.68" width="760" height="32"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:12px;color:#5E5850;font-weight:400"><span><span data-tex="\theta'"></span> — новое состояние</span></div></foreignObject>
+<foreignObject x="284.4" y="14.68" width="760" height="32"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:12px;color:#5E5850;font-weight:400"><span><span data-tex="\theta'"></span>: новое состояние</span></div></foreignObject>
 <rect x="761.6" y="18" width="174.4" height="26" rx="5" fill="#FFFFFF" stroke="#D8D4C8" stroke-width="1.2"/>
 <text x="848.8" y="35" text-anchor="middle" font-size="12" fill="#5E5850">новый forward</text>
 <g data-key="mm0" data-only="1"><rect x="22" y="16" width="178.4" height="30" rx="6" fill="none" stroke="#C30B0A" stroke-width="2"/></g>
@@ -1181,8 +1168,8 @@
 <g data-key="mm2" data-only="1"><rect x="390.8" y="16" width="178.4" height="30" rx="6" fill="none" stroke="#C30B0A" stroke-width="2"/></g>
 <g data-key="mm3" data-only="1"><rect x="575.2" y="16" width="178.4" height="30" rx="6" fill="none" stroke="#C30B0A" stroke-width="2"/></g>
 <g data-key="mm4" data-only="1"><rect x="759.6" y="16" width="178.4" height="30" rx="6" fill="none" stroke="#C30B0A" stroke-width="2"/></g>
-<text x="480" y="62" text-anchor="middle" font-size="13" fill="#5E5850">форма градиента всегда совпадает с формой параметра — поэтому вычитание поклеточное</text>
-<g data-key="uf-theta" data-only="1"><foreignObject x="20" y="91" width="760" height="33"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:12.5px;color:#5E5850;font-weight:400"><span><span data-tex="\theta"></span> — обучаемые числа</span></div></foreignObject><rect x="40" y="120" width="76" height="52" fill="#C29E08" fill-opacity="0.16"/>
+<text x="480" y="62" text-anchor="middle" font-size="13" fill="#5E5850">форма градиента всегда совпадает с формой параметра, поэтому вычитание поклеточное</text>
+<g data-key="uf-theta" data-only="1"><foreignObject x="20" y="91" width="760" height="33"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:12.5px;color:#5E5850;font-weight:400"><span><span data-tex="\theta"></span>: обучаемые числа</span></div></foreignObject><rect x="40" y="120" width="76" height="52" fill="#C29E08" fill-opacity="0.16"/>
 <line x1="78" y1="120" x2="78" y2="172" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.85"/>
 <line x1="40" y1="146" x2="116" y2="146" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.85"/>
 <path d="M 39 115 L 29 115 L 29 177 L 39 177" fill="none" stroke="#C29E08" stroke-width="1.8"/>
@@ -1336,9 +1323,9 @@
   </div>
   <div class="stage-notes">
     <div class="step-panel" data-on="mm0 uf-theta" data-focus="uf-theta"><div class="step-kicker">Шаг 1 &#183; текущее состояние</div><h4>Все обучаемые числа собраны в один набор <span class="math-inline" data-tex="\boldsymbol\theta"></span></h4><div class="math-display" data-tex="\boldsymbol\theta=\{\mathbf W^{(1)},\mathbf b^{(1)},\mathbf W^{(2)},\mathbf b^{(2)},\mathbf W^{(3)},\mathbf b^{(3)}\}"></div><p>Входы, значения скрытых слоёв и вероятности в <span class="math-inline" data-tex="\boldsymbol\theta"></span> не входят: они пересчитываются заново на каждом forward.</p></div>
-    <div class="step-panel" data-on="mm1 uf-theta uf-grad uf-arrow1" data-focus="uf-grad"><div class="step-kicker">Шаг 2 &#183; направление</div><h4>Backward вернул матрицы ровно тех же форм</h4><div class="math-display" data-tex="\nabla_{\boldsymbol\theta}L=\{d\mathbf W^{(1)},d\mathbf b^{(1)},d\mathbf W^{(2)},d\mathbf b^{(2)},d\mathbf W^{(3)},d\mathbf b^{(3)}\}"></div><p>Совпадение форм градиента и параметра — проверка: если формы разошлись, где-то забыто транспонирование или суммирование по батчу.</p></div>
+    <div class="step-panel" data-on="mm1 uf-theta uf-grad uf-arrow1" data-focus="uf-grad"><div class="step-kicker">Шаг 2 &#183; направление</div><h4>Backward вернул матрицы ровно тех же форм</h4><div class="math-display" data-tex="\nabla_{\boldsymbol\theta}L=\{d\mathbf W^{(1)},d\mathbf b^{(1)},d\mathbf W^{(2)},d\mathbf b^{(2)},d\mathbf W^{(3)},d\mathbf b^{(3)}\}"></div><p>Совпадение форм градиента и параметра служит проверкой: если формы разошлись, где-то забыто транспонирование или суммирование по батчу.</p></div>
     <div class="step-panel" data-on="mm2 uf-theta uf-grad uf-new uf-arrow1 uf-arrow2 uf-rule uf-hl" data-focus="uf-rule"><div class="step-kicker">Шаг 3 &#183; правило клетки</div><h4>Каждое число уменьшается на свою производную с множителем <span class="math-inline" data-tex="\eta"></span></h4><div class="math-display" data-tex="w^{(l)}_{ij}\;\leftarrow\;w^{(l)}_{ij}-\eta\,\frac{\partial L}{\partial w^{(l)}_{ij}}"></div><p>Градиент показывает направление роста loss, поэтому мы идём в противоположную сторону. Для обновления клетки нужны только её значение и её производная.</p></div>
-    <div class="step-panel" data-on="mm3 uf-theta uf-grad uf-new uf-arrow1 uf-arrow2 uf-all" data-focus="uf-all"><div class="step-kicker">Шаг 4 &#183; обновление</div><h4>Одно и то же вычитание применяется ко всем слоям</h4><div class="math-display" data-tex="\boldsymbol\theta' = \boldsymbol\theta-\eta\,\nabla_{\boldsymbol\theta}L"></div><p>Никакой очерёдности нет: слои обновляются из градиентов, посчитанных до шага, а не по цепочке друг за другом.</p></div>
+    <div class="step-panel" data-on="mm3 uf-theta uf-grad uf-new uf-arrow1 uf-arrow2 uf-all" data-focus="uf-all"><div class="step-kicker">Шаг 4 &#183; обновление</div><h4>Одно и то же вычитание применяется ко всем слоям</h4><div class="math-display" data-tex="\boldsymbol\theta' = \boldsymbol\theta-\eta\,\nabla_{\boldsymbol\theta}L"></div><p>Очерёдности нет: слои обновляются из градиентов, посчитанных до шага, а не по цепочке друг за другом.</p></div>
     <div class="step-panel" data-on="mm4 uf-theta uf-grad uf-new uf-arrow1 uf-arrow2 uf-check" data-focus="uf-check"><div class="step-kicker">Шаг 5 &#183; проверка</div><h4>Новый loss узнаём только новым forward</h4><div class="math-display" data-tex="L(\boldsymbol\theta')&lt;L(\boldsymbol\theta)\quad\text{при достаточно малом }\eta"></div><p>Слишком большой шаг перескакивает через область уменьшения: спад гарантирован только при достаточно малом <span class="math-inline" data-tex="\eta"></span>.</p></div>
   </div>
 </div>
@@ -1346,10 +1333,7 @@
 ### Проверяем обновление на числах
 
 <p>
-  Берём средние градиенты батча и learning rate
-  <span class="math-inline" data-tex="\eta=0.1"></span>. Проследим одну клетку —
-  <span class="math-inline" data-tex="W^{(3)}_{1,1}"></span> — от градиента до нового
-  значения, а затем запустим новый forward для того же батча.
+  Берём средние градиенты батча и learning rate <span class="math-inline" data-tex="\eta=0.1"></span>. Проследим одну клетку, <span class="math-inline" data-tex="W^{(3)}_{1,1}"></span>, от градиента до нового значения, а затем запустим новый forward для того же батча.
 </p>
 
 <div class="stage" id="stageUpdateNumeric" tabindex="0" aria-label="Числовая проверка одного шага gradient descent">
@@ -1371,9 +1355,9 @@
 <g data-key="mm2" data-only="1"><rect x="390.8" y="16" width="178.4" height="30" rx="6" fill="none" stroke="#C30B0A" stroke-width="2"/></g>
 <g data-key="mm3" data-only="1"><rect x="575.2" y="16" width="178.4" height="30" rx="6" fill="none" stroke="#C30B0A" stroke-width="2"/></g>
 <g data-key="mm4" data-only="1"><rect x="759.6" y="16" width="178.4" height="30" rx="6" fill="none" stroke="#C30B0A" stroke-width="2"/></g>
-<text x="480" y="62" text-anchor="middle" font-size="13" fill="#5E5850">в клетках стоят только имена — все числа собраны в описании шага под сценой</text>
+<text x="480" y="62" text-anchor="middle" font-size="13" fill="#5E5850">в клетках стоят только имена, все числа собраны в описании шага под сценой</text>
 <g transform="translate(0,-34)">
-<g data-key="un1" data-only="1"><line x1="300" y1="292" x2="700" y2="292" stroke="#C9C2B8" stroke-width="1.4"/><rect x="360" y="284" width="62" height="8" fill="#C30B0A" fill-opacity="0.55" stroke="#C30B0A" stroke-width="1.5"/><foreignObject x="11" y="290.32" width="760" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:13px;color:#5E5850;font-weight:400"><span><span data-tex="\ell_1"></span> · объект 1</span></div></foreignObject><rect x="500" y="136" width="62" height="156" fill="#C30B0A" fill-opacity="0.55" stroke="#C30B0A" stroke-width="1.5"/><foreignObject x="151" y="290.32" width="760" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:13px;color:#5E5850;font-weight:400"><span><span data-tex="\ell_2"></span> · объект 2</span></div></foreignObject><line x1="320" y1="210" x2="680" y2="210" stroke="#111111" stroke-width="1.6" stroke-dasharray="6 4"/><foreignObject x="690" y="192.32" width="760" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:13px;color:#111111;font-weight:700"><span><span data-tex="L"></span> — среднее</span></div></foreignObject><text x="480" y="340" text-anchor="middle" font-size="13" fill="#5E5850">почти весь средний loss приходит от второго объекта — он и потянет градиент</text></g>
+<g data-key="un1" data-only="1"><line x1="300" y1="292" x2="700" y2="292" stroke="#C9C2B8" stroke-width="1.4"/><rect x="360" y="284" width="62" height="8" fill="#C30B0A" fill-opacity="0.55" stroke="#C30B0A" stroke-width="1.5"/><foreignObject x="11" y="290.32" width="760" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:13px;color:#5E5850;font-weight:400"><span><span data-tex="\ell_1"></span> · объект 1</span></div></foreignObject><rect x="500" y="136" width="62" height="156" fill="#C30B0A" fill-opacity="0.55" stroke="#C30B0A" stroke-width="1.5"/><foreignObject x="151" y="290.32" width="760" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:13px;color:#5E5850;font-weight:400"><span><span data-tex="\ell_2"></span> · объект 2</span></div></foreignObject><line x1="320" y1="210" x2="680" y2="210" stroke="#111111" stroke-width="1.6" stroke-dasharray="6 4"/><foreignObject x="690" y="192.32" width="760" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit" style="font-size:13px;color:#111111;font-weight:700"><span><span data-tex="L"></span>, среднее</span></div></foreignObject><text x="480" y="340" text-anchor="middle" font-size="13" fill="#5E5850">почти весь средний loss приходит от второго объекта, он и потянет градиент</text></g>
 <g data-key="un2" data-only="1"><rect x="250" y="176" width="120" height="68" fill="#C30B0A" fill-opacity="0.1"/>
 <line x1="310" y1="176" x2="310" y2="244" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.85"/>
 <line x1="250" y1="210" x2="370" y2="210" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.85"/>
@@ -1391,7 +1375,7 @@
 <foreignObject x="470" y="191.04" width="240" height="38"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:15px;color:#111111;font-weight:400" data-tex="\partial b_{1}"></div></foreignObject>
 <foreignObject x="530" y="191.04" width="240" height="38"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:15px;color:#111111;font-weight:400" data-tex="\partial b_{2}"></div></foreignObject>
 <foreignObject x="500" y="157.32" width="240" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:13px;color:#5E5850;font-weight:700" data-tex="1\times 2"></div></foreignObject>
-<foreignObject x="500" y="246.96" width="240" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#111111;font-weight:700" data-tex="d\mathbf b^{(3)}"></div></foreignObject><foreignObject x="100" y="298.32" width="760" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:13px;color:#5E5850;font-weight:400"><span>форма <span data-tex="d\mathbf W^{(3)}"></span> совпадает с формой <span data-tex="\mathbf W^{(3)}"></span>, форма <span data-tex="d\mathbf b^{(3)}"></span> — с формой <span data-tex="\mathbf b^{(3)}"></span></span></div></foreignObject></g>
+<foreignObject x="500" y="246.96" width="240" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#111111;font-weight:700" data-tex="d\mathbf b^{(3)}"></div></foreignObject><foreignObject x="100" y="298.32" width="760" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:13px;color:#5E5850;font-weight:400"><span>форма <span data-tex="d\mathbf W^{(3)}"></span> совпадает с формой <span data-tex="\mathbf W^{(3)}"></span>, форма <span data-tex="d\mathbf b^{(3)}"></span> с формой <span data-tex="\mathbf b^{(3)}"></span></span></div></foreignObject></g>
 <g data-key="un-hl2" data-only="1"><rect x="250" y="176" width="60" height="34" fill="#D83BB9" fill-opacity="0.28" stroke="#D83BB9" stroke-width="2.2"/></g>
 <g data-key="un3" data-only="1"><foreignObject x="76" y="187.52" width="240" height="44"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:18px;color:#111111;font-weight:400" data-tex="\eta\ \times"></div></foreignObject><rect x="240" y="176" width="112" height="64" fill="#C30B0A" fill-opacity="0.1"/>
 <line x1="296" y1="176" x2="296" y2="240" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.85"/>
@@ -1413,7 +1397,7 @@
 <foreignObject x="338" y="207.44" width="240" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:13px;color:#111111;font-weight:400" data-tex="\eta\,\partial w_{2,1}"></div></foreignObject>
 <foreignObject x="394" y="207.44" width="240" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:13px;color:#111111;font-weight:400" data-tex="\eta\,\partial w_{2,2}"></div></foreignObject>
 <foreignObject x="366" y="140.32" width="240" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:13px;color:#5E5850;font-weight:700" data-tex="2\times 2"></div></foreignObject>
-<foreignObject x="366" y="243.96" width="240" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#111111;font-weight:700" data-tex="\eta\cdot d\mathbf W^{(3)}"></div></foreignObject><foreignObject x="340" y="178.32" width="760" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:13px;color:#5E5850;font-weight:400"><span><span data-tex="\eta=0.1"></span> — длина шага;</span></div></foreignObject><text x="720" y="220" text-anchor="middle" font-size="13" fill="#5E5850">направление задал градиент,</text><foreignObject x="340" y="218.32" width="760" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:13px;color:#5E5850;font-weight:400"><span><span data-tex="\eta"></span> отвечает только за масштаб</span></div></foreignObject></g>
+<foreignObject x="366" y="243.96" width="240" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#111111;font-weight:700" data-tex="\eta\cdot d\mathbf W^{(3)}"></div></foreignObject><foreignObject x="340" y="178.32" width="760" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:13px;color:#5E5850;font-weight:400"><span><span data-tex="\eta=0.1"></span>: длина шага;</span></div></foreignObject><text x="720" y="220" text-anchor="middle" font-size="13" fill="#5E5850">направление задал градиент,</text><foreignObject x="340" y="218.32" width="760" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:13px;color:#5E5850;font-weight:400"><span><span data-tex="\eta"></span> отвечает только за масштаб</span></div></foreignObject></g>
 <g data-key="un-hl3" data-only="1"><rect x="240" y="176" width="56" height="32" fill="#D83BB9" fill-opacity="0.28" stroke="#D83BB9" stroke-width="2.2"/><rect x="430" y="176" width="56" height="32" fill="#D83BB9" fill-opacity="0.28" stroke="#D83BB9" stroke-width="2.2"/></g>
 <g data-key="un4" data-only="1"><rect x="90" y="176" width="112" height="64" fill="#C29E08" fill-opacity="0.16"/>
 <line x1="146" y1="176" x2="146" y2="240" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.85"/>
@@ -1447,7 +1431,7 @@
 <foreignObject x="374" y="140.32" width="240" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:13px;color:#5E5850;font-weight:700" data-tex="2\times 2"></div></foreignObject>
 <foreignObject x="374" y="243.96" width="240" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:14px;color:#111111;font-weight:700" data-tex="\mathbf W^{(3)\prime}"></div></foreignObject><foreignObject x="360" y="170.32" width="760" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:13px;color:#5E5850;font-weight:400"><span><span data-tex="\mathbf b^{(3)}"></span>, <span data-tex="\mathbf W^{(2)}"></span>, <span data-tex="\mathbf b^{(2)}"></span>,</span></div></foreignObject><foreignObject x="360" y="190.32" width="760" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:13px;color:#5E5850;font-weight:400"><span><span data-tex="\mathbf W^{(1)}"></span> и <span data-tex="\mathbf b^{(1)}"></span> обновляются</span></div></foreignObject><text x="740" y="232" text-anchor="middle" font-size="13" fill="#5E5850">этой же строкой кода</text><text x="480" y="320" text-anchor="middle" font-size="13" fill="#5E5850">операция поклеточная: клетка (1,1) слева даёт клетку (1,1) справа</text></g>
 <g data-key="un-hl4" data-only="1"><rect x="90" y="176" width="56" height="32" fill="#D83BB9" fill-opacity="0.28" stroke="#D83BB9" stroke-width="2.2"/><rect x="264" y="176" width="56" height="32" fill="#D83BB9" fill-opacity="0.28" stroke="#D83BB9" stroke-width="2.2"/><rect x="438" y="176" width="56" height="32" fill="#D83BB9" fill-opacity="0.28" stroke="#D83BB9" stroke-width="2.2"/></g>
-<g data-key="un5" data-only="1"><line x1="300" y1="292" x2="700" y2="292" stroke="#C9C2B8" stroke-width="1.4"/><rect x="370" y="152" width="74" height="140" fill="#C30B0A" fill-opacity="0.55" stroke="#C30B0A" stroke-width="1.5"/><foreignObject x="27" y="289.64" width="760" height="35"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:13.5px;color:#111111;font-weight:700"><span><span data-tex="L"></span> — до шага</span></div></foreignObject><path d="M 470 192 L 536 192" fill="none" stroke="#73B222" stroke-width="2.4" marker-end="url(#mlp-un-arrow)"/><rect x="556" y="220" width="74" height="72" fill="#73B222" fill-opacity="0.55" stroke="#73B222" stroke-width="1.5"/><foreignObject x="213" y="289.64" width="760" height="35"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:13.5px;color:#111111;font-weight:700"><span><span data-tex="L'"></span> — после шага</span></div></foreignObject><foreignObject x="100" y="318.32" width="760" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:13px;color:#5E5850;font-weight:400"><span>это проверка одного шага, а не обещание монотонного спуска при любом <span data-tex="\eta"></span></span></div></foreignObject></g>
+<g data-key="un5" data-only="1"><line x1="300" y1="292" x2="700" y2="292" stroke="#C9C2B8" stroke-width="1.4"/><rect x="370" y="152" width="74" height="140" fill="#C30B0A" fill-opacity="0.55" stroke="#C30B0A" stroke-width="1.5"/><foreignObject x="27" y="289.64" width="760" height="35"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:13.5px;color:#111111;font-weight:700"><span><span data-tex="L"></span>: до шага</span></div></foreignObject><path d="M 470 192 L 536 192" fill="none" stroke="#73B222" stroke-width="2.4" marker-end="url(#mlp-un-arrow)"/><rect x="556" y="220" width="74" height="72" fill="#73B222" fill-opacity="0.55" stroke="#73B222" stroke-width="1.5"/><foreignObject x="213" y="289.64" width="760" height="35"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:13.5px;color:#111111;font-weight:700"><span><span data-tex="L'"></span>: после шага</span></div></foreignObject><foreignObject x="100" y="318.32" width="760" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="svg-math svg-math-fit svg-math-center" style="font-size:13px;color:#5E5850;font-weight:400"><span>это проверка одного шага, а не обещание монотонного спуска при любом <span data-tex="\eta"></span></span></div></foreignObject></g>
 </g>
 </svg>
   </div>
@@ -1461,7 +1445,7 @@
     <div class="step-panel" data-on="mm0 un1" data-focus="un1"><div class="step-kicker">Шаг 1 &#183; исходное состояние</div><h4>Средний loss до шага</h4><div class="math-display" data-mlp-tex="updateOld"></div><p>Столбики нарисованы в одном масштабе: первый объект почти не штрафуется, второй даёт больше двух с половиной единиц.</p></div>
     <div class="step-panel" data-on="mm1 un2 un-hl2" data-focus="un-hl2"><div class="step-kicker">Шаг 2 &#183; градиенты батча</div><h4>Берём результаты batch backward как есть</h4><div class="math-display" data-mlp-tex="updateGrad"></div><p>Подсвечена клетка (1,1): дальше проследим именно её. В коде все клетки обрабатываются одной операцией над массивами.</p></div>
     <div class="step-panel" data-on="mm2 un3 un-hl3" data-focus="un-hl3"><div class="step-kicker">Шаг 3 &#183; масштаб</div><h4><span class="math-inline" data-tex="\eta=0.1"></span> сжимает шаг в десять раз</h4><div class="math-display" data-mlp-tex="updateScaled"></div><p>Знаки не меняются: умножение на положительное число сохраняет направление, поэтому <span class="math-inline" data-tex="\eta"></span> отвечает только за длину шага.</p></div>
-    <div class="step-panel" data-on="mm3 un4 un-hl4" data-focus="un-hl4"><div class="step-kicker">Шаг 4 &#183; вычитаем</div><h4>Показываем обновление <span class="math-inline" data-tex="\mathbf W^{(3)}"></span> и <span class="math-inline" data-tex="\mathbf b^{(3)}"></span> полностью</h4><div class="math-display" data-mlp-tex="updateCellNum"></div><div class="math-display" data-mlp-tex="updateNew"></div><p>Одновременно тем же правилом обновлены <span class="math-inline" data-tex="W^{(1)},b^{(1)},W^{(2)},b^{(2)}"></span> — всего 18 чисел.</p></div>
+    <div class="step-panel" data-on="mm3 un4 un-hl4" data-focus="un-hl4"><div class="step-kicker">Шаг 4 &#183; вычитаем</div><h4>Показываем обновление <span class="math-inline" data-tex="\mathbf W^{(3)}"></span> и <span class="math-inline" data-tex="\mathbf b^{(3)}"></span> полностью</h4><div class="math-display" data-mlp-tex="updateCellNum"></div><div class="math-display" data-mlp-tex="updateNew"></div><p>Одновременно тем же правилом обновлены <span class="math-inline" data-tex="W^{(1)},b^{(1)},W^{(2)},b^{(2)}"></span>, всего 18 чисел.</p></div>
     <div class="step-panel" data-on="mm4 un5" data-focus="un5"><div class="step-kicker">Шаг 5 &#183; новый forward</div><h4>Средний loss уменьшился почти вдвое</h4><div class="math-display" data-mlp-tex="updateCheck"></div><p>Дальше цикл повторяется: новый forward, новый loss, новый backward, новый шаг.</p></div>
   </div>
 </div>
@@ -1475,10 +1459,7 @@
 ## Часть 8. Размерности end to end: от x до dW и db
 
 <p>
-  Обозначения статьи сохранены: <span class="math-inline" data-tex="\mathbf x"></span> — строка признаков одного объекта,
-  <span class="math-inline" data-tex="P"></span> — число признаков, <span class="math-inline" data-tex="H_1,H_2"></span> — ширины скрытых слоёв,
-  <span class="math-inline" data-tex="C"></span> — число классов. Один объект — это <em>строка</em>, поэтому все векторы
-  здесь имеют форму <span class="math-inline" data-tex="[1,\cdot]"></span>, а не столбца.
+  Обозначения статьи сохранены: <span class="math-inline" data-tex="\mathbf x"></span> это строка признаков одного объекта, <span class="math-inline" data-tex="P"></span> число признаков, <span class="math-inline" data-tex="H_1,H_2"></span> ширины скрытых слоёв, <span class="math-inline" data-tex="C"></span> число классов. Один объект занимает <em>строку</em>, поэтому все векторы здесь имеют форму <span class="math-inline" data-tex="[1,\cdot]"></span>, а не столбца.
 </p>
 <div class="callout-blue">
   <strong>Про числа.</strong> Сквозной пример статьи это сеть <span class="math-inline" data-tex="2\to2\to2\to2"></span>,
@@ -1487,7 +1468,7 @@
 </div>
 <div class="stage" id="stageFcDims" tabindex="0" aria-label="Размерности полносвязной нейросети от входа до градиентов">
   <div class="stage-figure">
-    <svg id="fcdg" viewBox="0 0 960 1230" role="img" aria-label="Схема размерностей полносвязной сети: x, W, b, z, a, s, p, дельты, градиенты и батч">
+    <svg id="fcdg" viewBox="0 0 960 1230" role="img" aria-label="Схема размерностей полносвязной сети: x, W, b, z, h, s, p, дельты, градиенты и батч">
       <style>
         #fcdg text { font-family: Helvetica, Arial, sans-serif; }
         #fcdg .ttl { font-size: 19px; font-weight: 800; fill: #111111; letter-spacing: -0.01em; }
@@ -1645,9 +1626,9 @@
   <div class="stage-notes">
     <div class="step-panel" data-on="fc-setup fc-x fc-w1" data-focus="fc-setup fc-x">
       <div class="step-kicker">Шаг 1 · что фиксируем</div>
-      <h4>Строка — это объект, столбец — это нейрон</h4>
+      <h4>Строка означает объект, столбец означает нейрон</h4>
       <div class="math-display" data-tex="\mathbf x\in\mathbb R^{1\times P},\qquad \mathbf W^{(1)}\in\mathbb R^{P\times H_1},\qquad \mathbf b^{(1)}\in\mathbb R^{1\times H_1}"></div>
-      <p>Ширина <span class="math-inline" data-tex="\mathbf x"></span> и высота <span class="math-inline" data-tex="\mathbf W^{(1)}"></span> — это одно и то же число <span class="math-inline" data-tex="P"></span>. Именно поэтому их можно перемножить. Столбец <span class="math-inline" data-tex="j"></span> матрицы <span class="math-inline" data-tex="\mathbf W^{(1)}"></span> — это веса одного скрытого нейрона.</p>
+      <p>Ширина <span class="math-inline" data-tex="\mathbf x"></span> и высота <span class="math-inline" data-tex="\mathbf W^{(1)}"></span> равны одному и тому же числу <span class="math-inline" data-tex="P"></span>, поэтому их можно перемножить. Столбец <span class="math-inline" data-tex="j"></span> матрицы <span class="math-inline" data-tex="\mathbf W^{(1)}"></span> содержит веса одного скрытого нейрона.</p>
     </div>
     <div class="step-panel" data-on="fc-x fc-w1 fc-z1" data-focus="fc-z1">
       <div class="step-kicker">Шаг 2 · линейная часть слоя</div>
@@ -1657,7 +1638,7 @@
     </div>
     <div class="step-panel" data-on="fc-z1 fc-a1 fc-a1b fc-w2 fc-z2 fc-a2" data-focus="fc-a1 fc-w2 fc-a2">
       <div class="step-kicker">Шаг 3 · ReLU и второй слой</div>
-      <h4>ReLU форму не меняет, а слой 2 — это тот же блок с другими числами</h4>
+      <h4>ReLU форму не меняет, а слой 2 это тот же блок с другими числами</h4>
       <div class="math-display" data-tex="\mathbf h^{(1)}=\operatorname{ReLU}(\mathbf z^{(1)})\in\mathbb R^{1\times H_1},\qquad \underbrace{[1,H_1]}_{\mathbf h^{(1)}}\underbrace{[H_1,H_2]}_{\mathbf W^{(2)}}\longrightarrow\underbrace{[1,H_2]}_{\mathbf z^{(2)}}"></div>
       <p>ReLU работает с каждым числом отдельно, поэтому форма остаётся прежней. Дальше схема повторяется: выход предыдущего слоя становится входом следующего, и высота <span class="math-inline" data-tex="\mathbf W^{(2)}"></span> обязана совпасть с <span class="math-inline" data-tex="H_1"></span>.</p>
     </div>
@@ -1677,13 +1658,13 @@
       <div class="step-kicker">Шаг 6 · градиенты последнего слоя</div>
       <h4>Столбец на строку даёт матрицу ровно формы W</h4>
       <div class="math-display" data-tex="d\mathbf W^{(3)}=(\mathbf h^{(2)})^\top\boldsymbol\delta^{(3)}:\qquad \underbrace{[H_2,1]}_{(\mathbf h^{(2)})^\top}\underbrace{[1,C]}_{\boldsymbol\delta^{(3)}}\longrightarrow\underbrace{[H_2,C]}_{d\mathbf W^{(3)}},\qquad d\mathbf b^{(3)}=\boldsymbol\delta^{(3)}"></div>
-      <p>Транспонирование разворачивает строку значений в столбец, и произведение столбца на строку заполняет всю матрицу: элемент <span class="math-inline" data-tex="(k,c)"></span> — это <span class="math-inline" data-tex="h^{(2)}_k\delta^{(3)}_c"></span>. Вход на сдвиг не умножается, поэтому <span class="math-inline" data-tex="d\mathbf b^{(3)}"></span> — это просто сам сигнал ошибки.</p>
+      <p>Транспонирование разворачивает строку значений в столбец, и произведение столбца на строку заполняет всю матрицу: элемент <span class="math-inline" data-tex="(k,c)"></span> равен <span class="math-inline" data-tex="h^{(2)}_k\delta^{(3)}_c"></span>. Вход на сдвиг не умножается, поэтому <span class="math-inline" data-tex="d\mathbf b^{(3)}"></span> совпадает с самим сигналом ошибки.</p>
     </div>
     <div class="step-panel" data-on="fc-d3 fc-da2 fc-d2 fc-gw2" data-focus="fc-da2 fc-d2 fc-gw2">
       <div class="step-kicker">Шаг 7 · один шаг назад</div>
       <h4>Транспонированный W возвращает сигнал в форму предыдущего слоя</h4>
       <div class="math-display" data-tex="\underbrace{[1,C]}_{\boldsymbol\delta^{(3)}}\underbrace{[C,H_2]}_{(\mathbf W^{(3)})^\top}\longrightarrow\underbrace{[1,H_2]}_{d\mathbf h^{(2)}},\qquad \boldsymbol\delta^{(2)}=d\mathbf h^{(2)}\odot\mathbb 1[\mathbf z^{(2)}>0]"></div>
-      <p>Вперёд шли через <span class="math-inline" data-tex="\mathbf W"></span>, назад идём через <span class="math-inline" data-tex="\mathbf W^\top"></span> — и форма автоматически возвращается к ширине предыдущего слоя. Маска ReLU поэлементная, поэтому <span class="math-inline" data-tex="\boldsymbol\delta^{(2)}"></span> остаётся <span class="math-inline" data-tex="[1,H_2]"></span>, а дальше повторяется тот же приём: <span class="math-inline" data-tex="d\mathbf W^{(2)}=(\mathbf h^{(1)})^\top\boldsymbol\delta^{(2)}"></span>.</p>
+      <p>Вперёд шли через <span class="math-inline" data-tex="\mathbf W"></span>, назад идём через <span class="math-inline" data-tex="\mathbf W^\top"></span>, и форма автоматически возвращается к ширине предыдущего слоя. Маска ReLU поэлементная, поэтому <span class="math-inline" data-tex="\boldsymbol\delta^{(2)}"></span> остаётся <span class="math-inline" data-tex="[1,H_2]"></span>, а дальше повторяется тот же приём: <span class="math-inline" data-tex="d\mathbf W^{(2)}=(\mathbf h^{(1)})^\top\boldsymbol\delta^{(2)}"></span>.</p>
     </div>
     <div class="step-panel" data-on="fc-gw3 fc-gw2 fc-batch fc-rule" data-focus="fc-batch fc-rule">
       <div class="step-kicker">Шаг 8 · батч и контроль</div>
@@ -1711,7 +1692,7 @@
     <div class="math-display" data-tex="[H_{l-1},1]\,[1,H_l]\to[H_{l-1},H_l]"></div>
   </div>
 </div>
-<p class="shape-note">Все три строки описывают умножение матриц, в котором соседние размерности обязаны совпасть. Вперёд перемножаются вход и веса, назад сигнал ошибки и транспонированные веса, в градиенте транспонированный вход и сигнал ошибки.</p>
+<p class="shape-note">Все три формулы описывают умножение матриц, в котором соседние размерности обязаны совпасть. Вперёд перемножаются вход и веса, назад сигнал ошибки и транспонированные веса, в градиенте транспонированный вход и сигнал ошибки.</p>
 
 ## Часть 9. От формул к коду: три версии одного и того же
 
@@ -1873,7 +1854,7 @@ print(round(criterion(net(Xt), yt).item(), 4))   # 0.0012</code></pre>
 ### Что важно уметь восстановить по памяти
 
 <ol class="end-list">
-  <li><strong>Полносвязный слой:</strong> <span class="math-inline" data-tex="\mathbf Z=\mathbf X\mathbf W+\mathbf b"></span>; каждый выход использует все входы предыдущего слоя.</li>
+  <li><strong>Полносвязный слой:</strong> <span class="math-inline" data-tex="\mathbf Z=\mathbf X\mathbf W+\mathbf b"></span>; каждый выход использует все значения предыдущего слоя.</li>
   <li><strong>Нелинейность обязательна:</strong> без неё несколько линейных слоёв схлопываются в один.</li>
   <li><strong>Forward:</strong> <span class="math-inline" data-tex="\text{Linear}\to\text{ReLU}\to\text{Linear}\to\text{ReLU}\to\text{Linear}\to\text{softmax}\to\text{loss}"></span>.</li>
   <li><strong>Softmax + cross-entropy:</strong> выходной градиент сокращается до <span class="math-inline" data-tex="(\mathbf P-\mathbf Y)/B"></span> для среднего loss.</li>
@@ -1881,7 +1862,7 @@ print(round(criterion(net(Xt), yt).item(), 4))   # 0.0012</code></pre>
   <li><strong>ReLU backward:</strong> градиент умножается на маску <span class="math-inline" data-tex="\mathbb1[Z>0]"></span>.</li>
   <li><strong>Батч:</strong> добавляет строки данным и промежуточным значениям, но не копирует параметры.</li>
   <li><strong>Backpropagation считает</strong> градиенты; <strong>gradient descent обновляет</strong> параметры.</li>
-  <li><strong>Проверка размерностей:</strong> форма <span class="math-inline" data-tex="dW^{(l)}"></span> совпадает с <span class="math-inline" data-tex="W^{(l)}"></span>, а форма <span class="math-inline" data-tex="db^{(l)}"></span> — с <span class="math-inline" data-tex="b^{(l)}"></span>.</li>
+  <li><strong>Проверка размерностей:</strong> форма <span class="math-inline" data-tex="dW^{(l)}"></span> совпадает с <span class="math-inline" data-tex="W^{(l)}"></span>, а форма <span class="math-inline" data-tex="db^{(l)}"></span> совпадает с <span class="math-inline" data-tex="b^{(l)}"></span>.</li>
 </ol>
 
 <p>

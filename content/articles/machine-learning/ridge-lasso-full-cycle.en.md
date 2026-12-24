@@ -276,6 +276,7 @@
 <p><b>Reference note: centering.</b></p>
 <p>Subtract from the feature its mean, and from the price its mean. A line through centered data passes through the origin, and the intercept disappears from the problem. After training it is restored: <span class="math-inline" data-tex="b = \bar y - w\bar x"></span>. sklearn does the same. This matters for regularization: only the weights are penalized, while the intercept sets the overall price level and there is no reason to shrink it.</p>
 </div>
+
 ### Working it out by hand: Ridge with one feature
 
 <p>Four houses from the linear regression article, one feature: the area. The mean area is <span class="math-inline" data-tex="\bar x = 7"></span>, the mean price is <span class="math-inline" data-tex="\bar y = 6.61"></span>.</p>
@@ -307,6 +308,7 @@
 <p><b>Reference note: the inverse of a 2×2 matrix.</b></p>
 <p>For <span class="math-inline" data-tex="\begin{bmatrix}a &amp; b\\ c &amp; d\end{bmatrix}"></span> the inverse is <span class="math-inline" data-tex="\frac{1}{ad - bc}\begin{bmatrix}d &amp; -b\\ -c &amp; a\end{bmatrix}"></span>: the diagonal elements swap places, the other two change sign, and everything is divided by the determinant <span class="math-inline" data-tex="ad - bc"></span>. Check: the product of the original matrix and its inverse is the identity matrix.</p>
 </div>
+
 ### Working it out by hand: Ridge with two features
 
 <p>The same four houses, with two features: area and age. The age is <span class="math-inline" data-tex="(2;\ 1;\ 4;\ 2)"></span>, its mean is 2.25, and centered it is <span class="math-inline" data-tex="(-0.25;\ -1.25;\ 1.75;\ -0.25)"></span>. For two features the Ridge solution is written the same way as in the one-dimensional case, only division is replaced by an inverse matrix:</p><div class="math-display" data-tex="\mathbf w = \bigl(X^\top X + N\lambda I\bigr)^{-1}X^\top\mathbf y"></div>
@@ -369,6 +371,7 @@
 <p><b>Reference note: the absolute value and its derivative.</b></p>
 <p><span class="math-inline" data-tex="|w| = w"></span> for <span class="math-inline" data-tex="w \ge 0"></span> and <span class="math-inline" data-tex="-w"></span> for <span class="math-inline" data-tex="w &lt; 0"></span>. The derivative is <span class="math-inline" data-tex="+1"></span> to the right of zero and <span class="math-inline" data-tex="-1"></span> to the left. At zero the graph has a corner and there is no derivative: any number from <span class="math-inline" data-tex="-1"></span> to <span class="math-inline" data-tex="1"></span> will do (a subgradient, as with hinge in the support vector machine article). This kink is what lets the minimum get stuck exactly at zero.</p>
 </div>
+
 ### Working it out by hand: Lasso with one feature
 
 <p>The same centered data: <span class="math-inline" data-tex="\sum xy = 19.18"></span>, <span class="math-inline" data-tex="\sum x^2 = 20"></span>, <span class="math-inline" data-tex="N = 4"></span>.</p>

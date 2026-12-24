@@ -684,10 +684,14 @@
       "slug": "softmax-regression-full-cycle",
       "category": "machine-learning",
       "title": {
-        "ru": "Softmax-регрессия: от трёх исходов до выходного слоя нейросети"
+        "ru": "Softmax-регрессия: от трёх исходов до выходного слоя нейросети",
+        "en": "Softmax regression: from three outcomes to a neural network’s output layer",
+        "kk": "Softmax-регрессия: үш нәтижеден нейрондық желінің шығыс қабатына дейін"
       },
       "description": {
-        "ru": "Многоклассовая классификация на тех же студентах, но с тремя исходами: не сдал, сдал, отлично. Почему не хватает трёх логистических регрессий (сумма сигмоид 1,2178, средний класс не отрезать одной прямой), softmax и сдвиг логитов, сигмоида как softmax на двух классах, кросс-энтропия из правдоподобия, модель как слой из трёх нейронов и в матрицах, прямой проход батча в числах, выпуклые области классов и границы между ними, якобиан softmax и вывод ŷ − y, обратный проход в матрицах, шаг и обучение на 150 студентах (130 из 150), численная устойчивость и log-sum-exp, код на NumPy, sklearn и PyTorch, мост к многослойной сети: шаблоны цифр 8 × 8 (96,2 % против 97,6 % у сети) и три кольца, где одного слоя не хватает. Интерактивы: логиты и температура, спуск с живыми областями классов."
+        "ru": "Многоклассовая классификация на тех же студентах, но с тремя исходами: не сдал, сдал, отлично. Почему не хватает трёх логистических регрессий (сумма сигмоид 1,2178, средний класс не отрезать одной прямой), softmax и сдвиг логитов, сигмоида как softmax на двух классах, кросс-энтропия из правдоподобия, модель как слой из трёх нейронов и в матрицах, прямой проход батча в числах, выпуклые области классов и границы между ними, якобиан softmax и вывод ŷ − y, обратный проход в матрицах, шаг и обучение на 150 студентах (130 из 150), численная устойчивость и log-sum-exp, код на NumPy, sklearn и PyTorch, мост к многослойной сети: шаблоны цифр 8 × 8 (96,2 % против 97,6 % у сети) и три кольца, где одного слоя не хватает. Интерактивы: логиты и температура, спуск с живыми областями классов.",
+        "en": "Multiclass classification on the same students, but with three outcomes: failed, passed, excellent. Why three logistic regressions are not enough (the sigmoids sum to 1,2178, one straight line cannot cut out the middle class), softmax and shifting the logits, the sigmoid as softmax with two classes, cross-entropy from the likelihood, the model as a layer of three neurons and in matrices, the forward pass of a batch in numbers, convex class regions and the boundaries between them, the softmax Jacobian and the derivation of ŷ − y, the backward pass in matrices, the step and training on 150 students (130 of 150), numerical stability and log-sum-exp, code in NumPy, sklearn and PyTorch, and a bridge to a multilayer network: templates of 8 × 8 digits (96,2 % against 97,6 % for the network) and three rings where one layer is not enough. Interactives: logits and temperature, descent with live class regions.",
+        "kk": "Сол студенттердегі көп класты классификация, бірақ нәтиже үшеу: тапсырмады, тапсырды, үздік. Үш логистикалық регрессия неге жетпейді (сигмоидалардың қосындысы 1,2178, ортаңғы класты бір түзумен қиып алу мүмкін емес), softmax және логиттерді жылжыту, екі кластағы softmax ретіндегі сигмоида, шындыққа ұқсастықтан шығатын кросс-энтропия, үш нейроннан тұратын қабат түріндегі және матрицалардағы модель, батчтың сандармен тура өтуі, кластардың дөңес аймақтары мен олардың шекаралары, softmax якобианы және ŷ − y айырмасын қорытып шығару, матрицалардағы кері өту, қадам және 150 студентте оқыту (150-дің 130-ы), сандық орнықтылық және log-sum-exp, NumPy, sklearn және PyTorch-тағы код, көпқабатты желіге көпір: 8 × 8 цифрлардың үлгілері (96,2 %, желіде 97,6 %) және бір қабат жетпейтін үш сақина. Интерактивтер: логиттер мен температура, кластардың аймақтары тірі өзгеретін түсу."
       },
       "date": "2026-11-29",
       "reading_time": 40,
@@ -696,7 +700,9 @@
       ],
       "draft": false,
       "content": {
-        "ru": "content/articles/machine-learning/softmax-regression-full-cycle.ru.md"
+        "ru": "content/articles/machine-learning/softmax-regression-full-cycle.ru.md",
+        "en": "content/articles/machine-learning/softmax-regression-full-cycle.en.md",
+        "kk": "content/articles/machine-learning/softmax-regression-full-cycle.kk.md"
       }
     },
     {
@@ -728,17 +734,23 @@
   "slug": "naive-bayes-full-cycle",
   "category": "machine-learning",
   "title": {
-    "ru": "Наивный Байес: от условной вероятности до фильтра спама"
+    "ru": "Наивный Байес: от условной вероятности до фильтра спама",
+    "en": "Naive Bayes: from conditional probability to a spam filter",
+    "kk": "Аңғал Байес: шартты ықтималдықтан спам сүзгісіне дейін"
   },
   "description": {
-    "ru": "Вероятность и условная вероятность на ящике из двадцати писем, правило произведения, теорема Байеса и формула полной вероятности, медицинский тест в естественных частотах (9 % вместо 90 %), независимость и условная независимость, наивный Байес на восьми сообщениях руками: мешок слов, проблема нуля, сглаживание Лапласа, логарифмы и вес каждого слова, связь с логистической регрессией через сигмоиду, 20 newsgroups (93,3 % против 88,9 % у логистической регрессии), гауссов наивный Байес на 150 студентах и код на NumPy и sklearn. Интерактивы: тест на тысяче человек и сборка сообщения из слов."
+    "ru": "Вероятность и условная вероятность на ящике из двадцати писем, правило произведения, теорема Байеса и формула полной вероятности, медицинский тест в естественных частотах (9 % вместо 90 %), независимость и условная независимость, наивный Байес на восьми сообщениях руками: мешок слов, проблема нуля, сглаживание Лапласа, логарифмы и вес каждого слова, связь с логистической регрессией через сигмоиду, 20 newsgroups (93,3 % против 88,9 % у логистической регрессии), гауссов наивный Байес на 150 студентах и код на NumPy и sklearn. Интерактивы: тест на тысяче человек и сборка сообщения из слов.",
+    "en": "Probability and conditional probability on a mailbox of twenty emails, the product rule, Bayes’ theorem and the law of total probability, a medical test in natural frequencies (9% instead of 90%), independence and conditional independence, naive Bayes by hand on eight messages: the bag of words, the zero problem, Laplace smoothing, logarithms and the weight of each word, the link to logistic regression through the sigmoid, 20 newsgroups (93,3% versus 88,9% for logistic regression), Gaussian naive Bayes on 150 students, and code in NumPy and sklearn. Interactives: a test on a thousand people and building a message from words.",
+    "kk": "Жиырма хаты бар жәшіктегі ықтималдық пен шартты ықтималдық, көбейту ережесі, Байес теоремасы және толық ықтималдық формуласы, табиғи жиіліктермен берілген медициналық тест (90 % орнына 9 %), тәуелсіздік және шартты тәуелсіздік, сегіз хабарламадағы аңғал Байесті қолмен есептеу: сөздер қапшығы, нөл мәселесі, Лаплас тегістеуі, логарифмдер және әр сөздің салмағы, сигмоида арқылы логистикалық регрессиямен байланысы, 20 newsgroups (93,3 %, логистикалық регрессияда 88,9 %), 150 студенттегі гаусстық аңғал Байес, NumPy мен sklearn-дегі код. Интерактивтер: мың адамдағы тест және сөздерден хабарлама құрау."
   },
   "date": "2026-11-29",
   "reading_time": 35,
   "tags": ["ml-basics"],
   "draft": false,
   "content": {
-    "ru": "content/articles/machine-learning/naive-bayes-full-cycle.ru.md"
+    "ru": "content/articles/machine-learning/naive-bayes-full-cycle.ru.md",
+    "en": "content/articles/machine-learning/naive-bayes-full-cycle.en.md",
+    "kk": "content/articles/machine-learning/naive-bayes-full-cycle.kk.md"
   }
 },
     {
@@ -929,10 +941,14 @@
   "slug": "pca-full-cycle",
   "category": "machine-learning",
   "title": {
-    "ru": "Метод главных компонент (PCA): от тени на прямой до собственных векторов"
+    "ru": "Метод главных компонент (PCA): от тени на прямой до собственных векторов",
+    "en": "Principal component analysis (PCA): from a shadow on a line to eigenvectors",
+    "kk": "Бас компоненттер әдісі (PCA): түзудегі көлеңкеден меншікті векторларға дейін"
   },
   "description": {
-    "ru": "PCA на оценках десяти студентов и рукописных цифрах: центрирование и проекция на направление, почему максимум разброса и минимум потерь дают одну прямую, ковариационная матрица и собственные векторы, новые оси и доли объяснённой дисперсии, масштаб признаков и стандартизация, пять предметов и две компоненты, восстановление по k компонентам, сколько компонент оставить, цифры на плоскости PC1–PC2, где PCA ошибается, код на numpy и sklearn."
+    "ru": "PCA на оценках десяти студентов и рукописных цифрах: центрирование и проекция на направление, почему максимум разброса и минимум потерь дают одну прямую, ковариационная матрица и собственные векторы, новые оси и доли объяснённой дисперсии, масштаб признаков и стандартизация, пять предметов и две компоненты, восстановление по k компонентам, сколько компонент оставить, цифры на плоскости PC1–PC2, где PCA ошибается, код на numpy и sklearn.",
+    "en": "PCA on the grades of ten students and on handwritten digits: centering and projection onto a direction, why maximum spread and minimum loss give the same line, the covariance matrix and eigenvectors, new axes and explained variance ratios, feature scale and standardization, five subjects and two components, reconstructing from k components, how many components to keep, digits on the PC1–PC2 plane, where PCA goes wrong, code in numpy and sklearn.",
+    "kk": "Он студенттің бағалары мен қолжазба цифрлардағы PCA: центрлеу және бағытқа проекциялау, ең үлкен шашырау мен ең аз шығын неге бір түзуді береді, ковариация матрицасы және меншікті векторлар, жаңа осьтер және түсіндірілген дисперсия үлестері, белгілердің масштабы және стандарттау, бес пән және екі компонент, k компонент бойынша қалпына келтіру, қанша компонент қалдыру керек, PC1–PC2 жазықтығындағы цифрлар, PCA қай жерде қателеседі, numpy мен sklearn-дегі код."
   },
   "date": "2026-11-27",
   "reading_time": 22,
@@ -941,17 +957,23 @@
   ],
   "draft": false,
   "content": {
-    "ru": "content/articles/machine-learning/pca-full-cycle.ru.md"
+    "ru": "content/articles/machine-learning/pca-full-cycle.ru.md",
+    "en": "content/articles/machine-learning/pca-full-cycle.en.md",
+    "kk": "content/articles/machine-learning/pca-full-cycle.kk.md"
   }
 },
     {
   "slug": "tsne-full-cycle",
   "category": "machine-learning",
   "title": {
-    "ru": "t-SNE: карта, на которой у каждой точки те же соседи"
+    "ru": "t-SNE: карта, на которой у каждой точки те же соседи",
+    "en": "t-SNE: a map where every point keeps its neighbors",
+    "kk": "t-SNE: әр нүктенің көршілері сақталатын карта"
   },
   "description": {
-    "ru": "t-SNE на двенадцати точках и рукописных цифрах: почему PCA смешивает группы, расстояния как вероятности соседства, σ каждой точки и перплексия, бинарный поиск, симметричные p, вероятности на карте по распределению Стьюдента, KL как мера несовпадения, градиент как притяжение и отталкивание, раннее преувеличение, проблема тесноты, t-SNE в браузере на 400 цифрах, как читать карту: размеры, расстояния, шум, запуски и перплексия, код на numpy и sklearn; каждая формула посчитана руками на двенадцати точках."
+    "ru": "t-SNE на двенадцати точках и рукописных цифрах: почему PCA смешивает группы, расстояния как вероятности соседства, σ каждой точки и перплексия, бинарный поиск, симметричные p, вероятности на карте по распределению Стьюдента, KL как мера несовпадения, градиент как притяжение и отталкивание, раннее преувеличение, проблема тесноты, t-SNE в браузере на 400 цифрах, как читать карту: размеры, расстояния, шум, запуски и перплексия, код на numpy и sklearn; каждая формула посчитана руками на двенадцати точках.",
+    "en": "t-SNE on twelve points and handwritten digits: why PCA mixes groups, distances as neighbor probabilities, a separate σ for each point and perplexity, binary search, symmetric p, map probabilities with the Student distribution, KL as a measure of mismatch, the gradient as attraction and repulsion, early exaggeration, the crowding problem, t-SNE in the browser on 400 digits, how to read the map: sizes, distances, noise, runs and perplexity, code in numpy and sklearn; every formula is worked out by hand on the twelve points.",
+    "kk": "Он екі нүкте мен қолжазба цифрлардағы t-SNE: PCA топтарды неге араластырады, қашықтықтар көршілік ықтималдықтары ретінде, әр нүктенің σ-сы және перплексия, бинарлық іздеу, симметриялы p, картадағы Стьюдент үлестірімі бойынша ықтималдықтар, сәйкессіздік өлшемі KL, градиент тартылыс және тебіліс ретінде, ерте күшейту, тарлық мәселесі, браузерде 400 цифрмен жұмыс істейтін t-SNE, картаны қалай оқу керек: өлшемдер, қашықтықтар, шу, іске қосулар және перплексия, numpy және sklearn коды; әр формула он екі нүктеде қолмен есептелген."
   },
   "date": "2026-11-27",
   "reading_time": 35,
@@ -960,17 +982,23 @@
   ],
   "draft": false,
   "content": {
-    "ru": "content/articles/machine-learning/tsne-full-cycle.ru.md"
+    "ru": "content/articles/machine-learning/tsne-full-cycle.ru.md",
+    "en": "content/articles/machine-learning/tsne-full-cycle.en.md",
+    "kk": "content/articles/machine-learning/tsne-full-cycle.kk.md"
   }
 },
     {
   "slug": "clustering-full-cycle",
   "category": "machine-learning",
   "title": {
-    "ru": "Кластеризация: k-means, иерархическая и DBSCAN"
+    "ru": "Кластеризация: k-means, иерархическая и DBSCAN",
+    "en": "Clustering: k-means, hierarchical and DBSCAN",
+    "kk": "Кластерлеу: k-means, иерархиялық және DBSCAN"
   },
   "description": {
-    "ru": "Кластеризация на двенадцати точках из статьи про t-SNE и на рукописных цифрах: k-means по шагам (назначение и обновление, сумма квадратов J), почему он останавливается и где застревает, k-means++ и n_init, выбор k по локтю и силуэту, где k-means ошибается (разный размер, вытянутые и невыпуклые группы, единицы признаков), иерархическая кластеризация и дендрограмма, single, complete, average и Уорд, DBSCAN: ядра, граничные точки и шум, сравнение методов на пяти наборах, кластеры цифр и ARI, кластеризация по карте t-SNE, код на numpy и sklearn; каждая формула посчитана руками."
+    "ru": "Кластеризация на двенадцати точках из статьи про t-SNE и на рукописных цифрах: k-means по шагам (назначение и обновление, сумма квадратов J), почему он останавливается и где застревает, k-means++ и n_init, выбор k по локтю и силуэту, где k-means ошибается (разный размер, вытянутые и невыпуклые группы, единицы признаков), иерархическая кластеризация и дендрограмма, single, complete, average и Уорд, DBSCAN: ядра, граничные точки и шум, сравнение методов на пяти наборах, кластеры цифр и ARI, кластеризация по карте t-SNE, код на numpy и sklearn; каждая формула посчитана руками.",
+    "en": "Clustering on the twelve points from the t-SNE article and on handwritten digits: k-means step by step (assignment and update, the sum of squares J), why it stops and where it gets stuck, k-means++ and n_init, choosing k by the elbow and the silhouette, where k-means goes wrong (different sizes, elongated and non-convex groups, feature units), hierarchical clustering and the dendrogram, single, complete, average and Ward, DBSCAN: core points, border points and noise, a comparison of the methods on five datasets, digit clusters and ARI, clustering a t-SNE map, code in numpy and sklearn; every formula is worked out by hand.",
+    "kk": "t-SNE мақаласындағы он екі нүкте мен қолжазба цифрларды кластерлеу: k-means қадамдап (тағайындау және жаңарту, квадраттар қосындысы J), ол неге тоқтайды және қай жерде тұрып қалады, k-means++ және n_init, k-ны шынтақ пен силуэт бойынша таңдау, k-means қай жерде қателеседі (өлшемі әртүрлі, созылған және дөңес емес топтар, белгілердің өлшем бірліктері), иерархиялық кластерлеу және дендрограмма, single, complete, average және Уорд, DBSCAN: негізгі нүктелер, шекаралық нүктелер және шу, бес жиында әдістерді салыстыру, цифр кластерлері және ARI, t-SNE картасы бойынша кластерлеу, numpy мен sklearn-дегі код; әр формула қолмен есептелген."
   },
   "date": "2026-11-28",
   "reading_time": 35,
@@ -979,7 +1007,9 @@
   ],
   "draft": false,
   "content": {
-    "ru": "content/articles/machine-learning/clustering-full-cycle.ru.md"
+    "ru": "content/articles/machine-learning/clustering-full-cycle.ru.md",
+    "en": "content/articles/machine-learning/clustering-full-cycle.en.md",
+    "kk": "content/articles/machine-learning/clustering-full-cycle.kk.md"
   }
 },
     {
@@ -1131,17 +1161,23 @@
   "slug": "mlp-full-cycle",
   "category": "deep-learning",
   "title": {
-    "ru": "Полносвязная нейросеть с нуля: forward и backpropagation по тем же правилам"
+    "ru": "Полносвязная нейросеть с нуля: forward и backpropagation по тем же правилам",
+    "en": "A fully connected neural network from scratch: forward and backpropagation by the same rules",
+    "kk": "Нөлден толық байланысқан нейрондық желі: сол ережелермен forward және backpropagation"
   },
   "description": {
-    "ru": "Полносвязная сеть как логистическая регрессия, повторённая несколько раз подряд с нелинейностью между слоями: полный forward, softmax и cross-entropy, backpropagation через все слои, батч и gradient descent на сквозном примере, карта размерностей от x до dW и db, три версии кода: NumPy, слои и PyTorch."
+    "ru": "Полносвязная сеть как логистическая регрессия, повторённая несколько раз подряд с нелинейностью между слоями: полный forward, softmax и cross-entropy, backpropagation через все слои, батч и gradient descent на сквозном примере, карта размерностей от x до dW и db, три версии кода: NumPy, слои и PyTorch.",
+    "en": "A fully connected network as logistic regression repeated several times in a row with a nonlinearity between the layers: the full forward pass, softmax and cross-entropy, backpropagation through all the layers, a batch and gradient descent on a running example, a map of dimensions from x to dW and db, and three versions of the code: NumPy, layers and PyTorch.",
+    "kk": "Толық байланысқан желі қабаттарының арасында бейсызық функция тұратын, бірнеше рет қатар қайталанған логистикалық регрессия сияқты: толық forward, softmax және cross-entropy, барлық қабат арқылы backpropagation, батч және бір мысалдағы gradient descent, x-тен dW мен db-ға дейінгі өлшемдер картасы, кодтың үш нұсқасы: NumPy, қабаттар және PyTorch."
   },
   "date": "2026-09-21",
   "reading_time": 32,
   "tags": ["ml-basics", "deep-learning"],
   "draft": false,
   "content": {
-    "ru": "content/articles/deep-learning/mlp-full-cycle.ru.md"
+    "ru": "content/articles/deep-learning/mlp-full-cycle.ru.md",
+    "en": "content/articles/deep-learning/mlp-full-cycle.en.md",
+    "kk": "content/articles/deep-learning/mlp-full-cycle.kk.md"
   }
 },
     {
