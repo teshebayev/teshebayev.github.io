@@ -629,7 +629,7 @@
 <div class="math-display" data-tex="F_\beta = \frac{(1 + \beta^2)\,P\,R}{\beta^2 P + R}"></div>
 
 <p>
-  With <span class="math-inline" data-tex="\beta = 2"></span> recall matters more, and for the forest <span class="math-inline" data-tex="F_2 \approx 0.769"></span>. With <span class="math-inline" data-tex="\beta = 0.5"></span> precision matters more, <span class="math-inline" data-tex="F_{0{,}5} \approx 0.690"></span>. The forest’s recall is higher than its precision, so its <span class="math-inline" data-tex="F_2"></span> is larger than its <span class="math-inline" data-tex="F_{0{,}5}"></span>. For the dean’s office from part 4, <span class="math-inline" data-tex="F_2"></span> would be a good fit.
+  With <span class="math-inline" data-tex="\beta = 2"></span> recall matters more, and for the forest <span class="math-inline" data-tex="F_2 \approx 0.769"></span>. With <span class="math-inline" data-tex="\beta = 0.5"></span> precision matters more, <span class="math-inline" data-tex="F_{0.5} \approx 0.690"></span>. The forest’s recall is higher than its precision, so its <span class="math-inline" data-tex="F_2"></span> is larger than its <span class="math-inline" data-tex="F_{0.5}"></span>. For the dean’s office from part 4, <span class="math-inline" data-tex="F_2"></span> would be a good fit.
 </p>
 
 
@@ -1168,7 +1168,7 @@
   <tr><th>Situation</th><th>What to look at</th></tr>
   <tr><td>classes are roughly equal, errors cost the same</td><td>accuracy</td></tr>
   <tr><td>a miss is expensive: struggling students, disease, fraud</td><td>recall at an acceptable precision, <span class="math-inline" data-tex="F_2"></span></td></tr>
-  <tr><td>a false alarm is expensive: barring from an exam, blocking a card, a spam filter</td><td>precision at an acceptable recall, <span class="math-inline" data-tex="F_{0{,}5}"></span></td></tr>
+  <tr><td>a false alarm is expensive: barring from an exam, blocking a card, a spam filter</td><td>precision at an acceptable recall, <span class="math-inline" data-tex="F_{0.5}"></span></td></tr>
   <tr><td>a ranking is needed, the threshold will be chosen later</td><td>ROC-AUC</td></tr>
   <tr><td>the positive class is rare and important</td><td>AP and the PR curve</td></tr>
   <tr><td>the probability is used as a number: planning, risk estimation</td><td>log loss, Brier score, calibration curve</td></tr>

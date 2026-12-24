@@ -1476,17 +1476,23 @@
   "slug": "cnn-from-zero",
   "category": "deep-learning",
   "title": {
-    "ru": "Свёрточная нейронная сеть с нуля: от рукописной цифры до полной архитектуры"
+    "ru": "Свёрточная нейронная сеть с нуля: от рукописной цифры до полной архитектуры",
+    "en": "A convolutional neural network from scratch: from a handwritten digit to the full architecture",
+    "kk": "Нөлден орама нейрондық желі: қолжазба цифрдан толық архитектураға дейін"
   },
   "description": {
-    "ru": "Полносвязный вес привязан к координате пикселя, и это ломает распознавание: обычный полносвязный классификатор рукописных цифр даёт 97%, но сдвиньте картинку на один пиксель — и точность падает до 39%. От одного веса на пиксель через шаблоны, свёртку, каналы, padding, stride, pooling и рецептивное поле — до forward и backward руками на сети, которую можно посчитать вручную, и того же кода на NumPy, в объектном виде и на PyTorch."
+    "ru": "Полносвязный вес привязан к координате пикселя, и это ломает распознавание: обычный полносвязный классификатор рукописных цифр даёт 97%, но после сдвига картинки на один пиксель точность падает до 39%. От одного веса на пиксель через шаблоны, свёртку, каналы, padding, stride, pooling и рецептивное поле до forward и backward руками на сети, которую можно посчитать вручную, и того же кода на NumPy, в объектном виде и на PyTorch.",
+    "en": "A fully connected weight is tied to a pixel coordinate, and that breaks recognition: an ordinary fully connected classifier of handwritten digits gives 97%, but after the image shifts by one pixel the accuracy drops to 39%. From one weight per pixel through templates, convolution, channels, padding, stride, pooling and the receptive field to forward and backward by hand on a network you can compute yourself, and the same code in NumPy, in object-oriented form and in PyTorch.",
+    "kk": "Толық байланысқан салмақ пиксель координатасына байланған, тануды осы бұзады: қолжазба цифрлардың кәдімгі толық байланысқан классификаторы 97% береді, бірақ суретті бір пиксельге жылжытқанда дәлдік 39%-ға түседі. Әр пиксельге бір салмақтан бастап үлгілер, орама, арналар, padding, stride, pooling және рецептивті өріс арқылы қолмен есептеуге болатын желідегі forward пен backward-қа дейін, сондай-ақ сол код NumPy-де, объектілік түрде және PyTorch-та."
   },
   "date": "2026-09-21",
   "reading_time": 30,
   "tags": ["ml-basics", "deep-learning"],
   "draft": false,
   "content": {
-    "ru": "content/articles/deep-learning/cnn-from-zero.ru.md"
+    "ru": "content/articles/deep-learning/cnn-from-zero.ru.md",
+    "en": "content/articles/deep-learning/cnn-from-zero.en.md",
+    "kk": "content/articles/deep-learning/cnn-from-zero.kk.md"
   }
 },
     {
@@ -1767,10 +1773,14 @@
       "slug": "bert-pretraining-finetuning",
       "category": "llm",
       "title": {
-        "ru": "BERT: двунаправленный энкодер, MLM, NSP и дообучение"
+        "ru": "BERT: двунаправленный энкодер, MLM, NSP и дообучение",
+        "en": "BERT: a bidirectional encoder, MLM, NSP and fine-tuning",
+        "kk": "BERT: екі бағытты энкодер, MLM, NSP және қосымша оқыту"
       },
       "description": {
-        "ru": "BERT на крошечной модели из 2078 параметров, обученной на том же игрушечном языке, что GPT: почему энкодер (на «я [MASK] люблю кофе» GPT даёт «не» 0,3952, BERT 0,9983), задача MLM и допущение о независимых масках (произведение двух распределений отдаёт 0,2562 несуществующим фразам), почему прятать вход, а не веса внимания (модель с маской во внимании доводит потерю до 0,0002 и просто копирует вход), потеря по отобранным позициям и схема 80/10/10 с опытом (подменённое слово восстанавливается в 89,4 % случаев против 37,6 % у модели «всегда [MASK]»), NSP с [CLS], [SEP] и суммой трёх эмбеддингов в числах, предобучение с разогревом шага, откуда у BERT-base 109 482 240 параметров (сверено с transformers), заморозка против дообучения на двух задачах, вопрос-ответ двумя векторами S и E (5 из 6 проверочных вопросов), SpanBERT, RoBERTa, ALBERT, дистилляция и ELECTRA, код на NumPy и PyTorch; виджеты: испорченное слово у двух моделей, счётчик параметров, вопрос-ответ на всех фразах."
+        "ru": "BERT на крошечной модели из 2078 параметров, обученной на том же игрушечном языке, что GPT: почему энкодер (на «я [MASK] люблю кофе» GPT даёт «не» 0,3952, BERT 0,9983), задача MLM и допущение о независимых масках (произведение двух распределений отдаёт 0,2562 несуществующим фразам), почему прятать вход, а не веса внимания (модель с маской во внимании доводит потерю до 0,0002 и просто копирует вход), потеря по отобранным позициям и схема 80/10/10 с опытом (подменённое слово восстанавливается в 89,4 % случаев против 37,6 % у модели «всегда [MASK]»), NSP с [CLS], [SEP] и суммой трёх эмбеддингов в числах, предобучение с разогревом шага, откуда у BERT-base 109 482 240 параметров (сверено с transformers), заморозка против дообучения на двух задачах, вопрос-ответ двумя векторами S и E (5 из 6 проверочных вопросов), SpanBERT, RoBERTa, ALBERT, дистилляция и ELECTRA, код на NumPy и PyTorch; виджеты: испорченное слово у двух моделей, счётчик параметров, вопрос-ответ на всех фразах.",
+        "en": "BERT on a tiny model with 2078 parameters, trained on the same toy language as GPT: why an encoder (on “I [MASK] like coffee” GPT gives “don't” 0,3952, BERT 0,9983), the MLM task and the assumption of independent masks (the product of two distributions gives 0,2562 to nonexistent sentences), why the input is hidden and not the attention weights (a model with a mask in attention brings the loss down to 0,0002 and simply copies the input), the loss over selected positions and the 80/10/10 scheme with an experiment (a replaced word is restored in 89,4 % of cases against 37,6 % for the “always [MASK]” model), NSP with [CLS], [SEP], and the sum of three embeddings in numbers, pre-training with learning rate warmup, where the 109 482 240 parameters of BERT-base come from (checked against transformers), freezing versus fine-tuning on two tasks, question answering with two vectors S and E (5 of 6 test questions), SpanBERT, RoBERTa, ALBERT, distillation, and ELECTRA, code in NumPy and PyTorch; widgets: a corrupted word in two models, a parameter counter, question answering on all sentences.",
+        "kk": "GPT сияқты сол ойыншық тілде оқытылған, 2078 параметрлі кішкентай модельдегі BERT: неге энкодер («менің [MASK] сусыным кофе» сөйлемінде GPT «сүймес» сөзіне 0,3952, BERT 0,9983 береді), MLM тапсырмасы және маскалар тәуелсіз деген болжам (екі үлестірімнің көбейтіндісі жоқ сөйлемдерге 0,2562 береді), неге зейін салмақтарын емес, кірісті жасырады (зейінінде маска бар модель шығынды 0,0002-ге дейін түсіріп, кірісті көшіре салады), таңдалған позициялар бойынша шығын және тәжірибесімен 80/10/10 схемасы (алмастырылған сөз 89,4 % жағдайда қалпына келеді, «әрқашан [MASK]» моделінде 37,6 %), [CLS], [SEP] және үш эмбеддинг қосындысы бар NSP сандармен, оқыту жылдамдығын қыздырумен алдын ала оқыту, BERT-base-тегі 109 482 240 параметр қайдан шығады (transformers-пен салыстырылған), екі тапсырмада қатыру мен қосымша оқыту, S және E векторларымен сұрақ-жауап (6 тексеру сұрағының 5-еуі), SpanBERT, RoBERTa, ALBERT, дистилляция және ELECTRA, NumPy мен PyTorch коды; виджеттер: екі модельдегі бүлдірілген сөз, параметр санағыш, барлық сөйлемдегі сұрақ-жауап."
       },
       "date": "2026-12-04",
       "reading_time": 45,
@@ -1779,7 +1789,9 @@
       ],
       "draft": false,
       "content": {
-        "ru": "content/articles/llm/bert-pretraining-finetuning.ru.md"
+        "ru": "content/articles/llm/bert-pretraining-finetuning.ru.md",
+        "en": "content/articles/llm/bert-pretraining-finetuning.en.md",
+        "kk": "content/articles/llm/bert-pretraining-finetuning.kk.md"
       }
     },
     {
