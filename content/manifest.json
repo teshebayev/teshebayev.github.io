@@ -1295,10 +1295,14 @@
       "slug": "print-function",
       "category": "python",
       "title": {
-        "ru": "print(): как текст из кода попадает на экран"
+        "ru": "print(): как текст из кода попадает на экран",
+        "en": "print(): how text from code gets to the screen",
+        "kk": "print(): кодтағы мәтін экранға қалай шығады"
       },
       "description": {
-        "ru": "Первая программа на Python и функция print для новичков. Как строка print(\"Сәлем, әлем!\") попадает в терминал (21 символ в коде, 12 на экране), почему кавычки не печатаются, что меняют пробелы снаружи и внутри кавычек, как читать SyntaxError снизу вверх и почему из-за одной ошибки в 11-й строке не печатается ни одна, как напечатать кавычки внутри текста, что делает запятая между аргументами и откуда берётся перенос строки (end и \\n). Семь пошаговых сцен, подсчёты символов, учебный терминал с примерами и пять заданий с ответами."
+        "ru": "Первая программа на Python и функция print для новичков. Как строка print(\"Сәлем, әлем!\") попадает в терминал (21 символ в коде, 12 на экране), почему кавычки не печатаются, что меняют пробелы снаружи и внутри кавычек, как читать SyntaxError снизу вверх и почему из-за одной ошибки в 11-й строке не печатается ни одна, как напечатать кавычки внутри текста, что делает запятая между аргументами и откуда берётся перенос строки (end и \\n). Семь пошаговых сцен, подсчёты символов, учебный терминал с примерами и пять заданий с ответами.",
+        "en": "A first Python program and the print function for beginners. How the line print(\"Salem, alem!\") gets to the terminal (21 characters in the code, 12 on the screen), why the quotes are not printed, what spaces outside and inside the quotes change, how to read a SyntaxError from the bottom up and why one error in line 11 keeps every line from being printed, how to print quotes inside the text, what the comma between arguments does, and where the new line comes from (end and \\n). Seven step-by-step scenes, character counts, a practice terminal with examples, and five tasks with answers.",
+        "kk": "Жаңадан бастаушыларға арналған алғашқы Python бағдарламасы және print функциясы. print(\"Сәлем, әлем!\") жолы терминалға қалай жетеді (кодта 21 таңба, экранда 12), тырнақшалар неге шықпайды, тырнақша сыртындағы және ішіндегі бос орындар нені өзгертеді, SyntaxError қатесін төменнен жоғары қалай оқу керек және 11-жолдағы бір қатеден неге бір де бір жол шықпайды, мәтін ішінде тырнақшаны қалай шығаруға болады, аргументтер арасындағы үтір не істейді және жаңа жол қайдан пайда болады (end және \\n). Қадамдап ашылатын жеті көрініс, таңбаларды санау, мысалдары бар оқу терминалы және жауаптарымен бес тапсырма."
       },
       "date": "2026-12-10",
       "reading_time": 25,
@@ -1308,7 +1312,9 @@
       ],
       "draft": false,
       "content": {
-        "ru": "content/articles/python/print-function.ru.md"
+        "ru": "content/articles/python/print-function.ru.md",
+        "en": "content/articles/python/print-function.en.md",
+        "kk": "content/articles/python/print-function.kk.md"
       }
     },
     {
