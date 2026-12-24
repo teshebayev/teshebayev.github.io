@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Энкодер трансформера — карта</title>
+<title>Карта энкодера трансформера</title>
 <style>
 :root{
   --bg:#FFFFFF; --panel:#F4F5F7; --ink:#111111; --muted:#5E5850; --line:#D8D5CF; --grid:#BDB8B0; --dot:#E4E2DD;
@@ -111,7 +111,7 @@ button:focus-visible,input:focus-visible,#map:focus-visible{outline:2.5px solid 
     <svg id="map" tabindex="0" aria-label="Карта энкодера трансформера" viewBox="0 0 2200 2150" preserveAspectRatio="xMidYMid meet"></svg>
     <div id="tip"></div>
     <button id="recenter" class="ghost">Вернуть камеру к шагу</button>
-    <div class="hint">Тяни — двигать, колесо — масштаб, наведи на клетку — значение</div>
+    <div class="hint">Тяни, чтобы двигать, колесо меняет масштаб, наведи на клетку, чтобы увидеть значение</div>
   </div>
   <aside>
     <div class="progress" id="progress"></div>
@@ -126,7 +126,7 @@ button:focus-visible,input:focus-visible,#map:focus-visible{outline:2.5px solid 
       <div class="crow"><span class="k">Голова</span><div class="heads" id="heads"></div></div>
       <div class="crow">
         <label class="tog"><input type="checkbox" id="optMask" checked> маска паддинга</label>
-        <label class="tog"><input type="checkbox" id="optScale" checked> делить на √d<sub>k</sub></label>
+        <label class="tog"><input type="checkbox" id="optScale" checked> делить на √dₖ</label>
       </div>
       <div class="crow"><button class="ghost" id="reseed">Новые случайные веса</button><span class="k" id="seedl"></span></div>
     </div>
@@ -280,7 +280,7 @@ function build(){
   const my=y0+132+72;
   t=`<text class="lbl-l" x="60" y="${my+15}" style="fill:var(--red);font-weight:700">маска m</text>`;
   REAL.forEach((r,j)=>{t+=`<rect x="${160+j*22}" y="${my}" width="22" height="22" style="fill:${r?'var(--bg)':'var(--red)'};fill-opacity:${r?1:.9};stroke:var(--grid)"/><text class="idt" x="${171+j*22}" y="${my+11.5}" style="fill:${r?'var(--ink)':'#fff'}">${r?'0':'−∞'}</text>`;});
-  t+=`<rect class="frame" x="160" y="${my}" width="132" height="22"/><text class="lbl-l" x="160" y="${my+42}">0 — слово, −∞ (на деле −1e9) — PAD</text>`;
+  t+=`<rect class="frame" x="160" y="${my}" width="132" height="22"/><text class="lbl-l" x="160" y="${my+42}">0: слово, −∞ (на деле −1e9): PAD</text>`;
   if(!state.mask)t+=`<line x1="156" y1="${my+11}" x2="296" y2="${my+11}" style="stroke:var(--ink);stroke-width:2"/>`;
   s+=g('mask',t);
   s+=g('emb',arrow(204,y0+66,294,'E[id]'));
@@ -372,7 +372,7 @@ function build(){
   s+=mat('r2','R2',d.R2,1628,ey,{name:'Z + FFN(Z)',hue:flat('var(--blue)'),rowTok:1,label:'Z + FFN(Z)'});
   s+=g('out',arrow(1810,ey+66,1880,'LayerNorm'));
   s+=mat('out','Out',d.Out,1888,ey,{name:'X′',hue:flat('var(--green)'),rowTok:1,label:'выход слоя X′'});
-  s+=g('next',`<text class="lbl-l" x="1888" y="${ey+170}" style="fill:var(--green);font-weight:700;font-size:15px">→ вход следующего слоя (×N)</text><text class="lbl-l" x="1888" y="${ey+190}">после последнего — в декодер</text>`);
+  s+=g('next',`<text class="lbl-l" x="1888" y="${ey+170}" style="fill:var(--green);font-weight:700;font-size:15px">→ вход следующего слоя (×N)</text><text class="lbl-l" x="1888" y="${ey+190}">после последнего слоя в декодер</text>`);
 
   svg.innerHTML=s;
 }
@@ -389,11 +389,7 @@ const STEPS=[
  {t:'Один слой энкодера целиком',cam:null,focus:[],
   text:()=>`Карта показывает весь путь фразы через один слой энкодера на игрушечном примере: 4 слова, <b>seq_len = 6</b>, <b>d_model = 8</b>, <b>4 головы</b> по <b>d<sub>k</sub> = 2</b>. Все числа посчитаны прямо в браузере.
   <div class="legend">
-   <span class="sw ramp"></span><span>насыщенность цвета — модуль значения</span>
-   <span class="sw" style="background:var(--neg)"></span><span>серый — отрицательные значения</span>
-   <span class="sw" style="background:var(--yellow)"></span><span>жёлтый — преобразования (PE, FFN)</span>
-   <span class="sw" style="background:var(--red)"></span><span>красный — маска паддинга</span>
-   <span class="sw" style="background:var(--green)"></span><span>зелёный — выход слоя</span>
+   <span class="sw ramp"></span><span>насыщенность цвета: модуль значения</span> <span class="sw" style="background:var(--neg)"></span><span>серый: отрицательные значения</span> <span class="sw" style="background:var(--yellow)"></span><span>жёлтый: преобразования (PE, FFN)</span> <span class="sw" style="background:var(--red)"></span><span>красный: маска паддинга</span> <span class="sw" style="background:var(--green)"></span><span>зелёный: выход слоя</span>
   </div>
   Четыре головы окрашены в свои цвета везде, где встречаются. Наведи на клетку любой матрицы, привязанной к токенам: строка этого токена подсветится по всей карте.`,
   formula:()=>'',live:()=>`Слова, id и веса условные (случайная инициализация, seed ${state.seed}): это иллюстрация механики, а не обученная модель.`},
@@ -401,26 +397,26 @@ const STEPS=[
   text:()=>`Фраза разбивается на токены, и каждый получает <b>id</b> из словаря. В батче все последовательности должны быть одной длины, поэтому короткую фразу добивают служебным токеном <b>&lt;PAD&gt;</b> с id 0 до <b>seq_len = 6</b>.`,
   formula:()=>'',live:()=>`4 настоящих токена + 2 PAD = 6 позиций.`},
  {t:'Маска паддинга',cam:['sent','tok','ids','mask'],focus:['tok','mask'],
-  text:()=>`Маска — вектор длины seq_len: <b>0</b> для настоящих токенов и <b style="color:var(--red)">−∞</b> (на практике −1e9) для PAD. Она строится один раз и потом прибавляется к оценкам внимания <b>в каждой голове</b>, чтобы никто не смотрел на пустые позиции.`,
+  text:()=>`Маска хранит seq_len чисел: <b>0</b> для настоящих токенов и <b style="color:var(--red)">−∞</b> (на практике −1e9) для PAD. Она строится один раз и потом прибавляется к оценкам внимания <b>в каждой голове</b>, чтобы никто не смотрел на пустые позиции.`,
   formula:()=>`m<sub>j</sub> = 0, если токен j настоящий; &nbsp;m<sub>j</sub> = −∞, если PAD`,live:()=>''},
  {t:'Эмбеддинги',cam:['tok','ids','emb'],focus:['tok','ids','emb'],
   text:()=>`Каждый id выбирает свою строку из обучаемой таблицы <b>E</b> размера vocab × d_model. Получаем матрицу 6 × 8: по вектору на позицию. Оба PAD дают одну и ту же строку, потому что у них один id.`,
-  formula:()=>`X<sub>emb</sub>[i] = E[id<sub>i</sub>]<span class="note">В оригинальной статье эмбеддинг ещё умножают на √d_model — здесь опущено.</span>`,live:()=>''},
+  formula:()=>`X<sub>emb</sub>[i] = E[id<sub>i</sub>]<span class="note">В оригинальной статье эмбеддинг ещё умножают на √d_model, здесь это опущено.</span>`,live:()=>''},
  {t:'Позиционное кодирование',cam:['emb','pe','x'],focus:['pe'],
-  text:()=>`Внимание само по себе не знает порядок слов: перестановка токенов переставит строки результата, и только. Поэтому к каждой позиции прибавляют фиксированный вектор из синусов и косинусов разной частоты. Левые столбцы меняются от строки к строке быстро, правые — медленно.`,
+  text:()=>`Внимание само по себе не знает порядок слов: перестановка токенов переставит строки результата, и только. Поэтому к каждой позиции прибавляют фиксированный вектор из синусов и косинусов разной частоты. Левые столбцы меняются от строки к строке быстро, правые медленно.`,
   formula:()=>`PE<sub>(pos, 2i)</sub> = sin(pos / 10000<sup>2i/d</sup>)<br>PE<sub>(pos, 2i+1)</sub> = cos(pos / 10000<sup>2i/d</sup>)`,
-  live:()=>`У позиции 0 все синусы равны 0, а косинусы 1 — видно в первой строке PE.`},
+  live:()=>`У позиции 0 все синусы равны 0, а косинусы 1, это видно в первой строке PE.`},
  {t:'Вход слоя X',cam:['emb','pe','x'],focus:['emb','pe','x'],
-  text:()=>`Складываем поэлементно: смысл токена плюс его позиция. Матрица <b>X</b> размера 6 × 8 — вход, который пройдёт через N одинаковых слоёв энкодера. Дальше на карте разобран один такой слой.`,
+  text:()=>`Складываем поэлементно: смысл токена плюс его позиция. Матрица <b>X</b> размера 6 × 8 служит входом, который пройдёт через N одинаковых слоёв энкодера. Дальше на карте разобран один такой слой.`,
   formula:()=>`X = X<sub>emb</sub> + PE`,live:()=>''},
  {t:'Три проекции из одного X',cam:['x','w-0','p-0','w-1','p-1','w-2','p-2'],focus:['x','c-xb','w-0','p-0','w-1','p-1','w-2','p-2'],
-  text:()=>`В self-attention запросы, ключи и значения строятся из одного и того же X, но тремя разными обучаемыми матрицами. <b>Q</b> — что токен ищет, <b>K</b> — по чему его находят, <b>V</b> — что он отдаёт, когда его нашли.`,
+  text:()=>`В self-attention запросы, ключи и значения строятся из одного и того же X, но тремя разными обучаемыми матрицами. <b>Q</b>: что токен ищет, <b>K</b>: по чему его находят, <b>V</b>: что он отдаёт, когда его нашли.`,
   formula:()=>`Q = XW<sup>Q</sup>, &nbsp;K = XW<sup>K</sup>, &nbsp;V = XW<sup>V</sup><span class="note">(6 × 8) · (8 × 8) = 6 × 8</span>`,live:()=>''},
  {t:'Разрез на головы',cam:['w-0','p-0','sp-0','w-2','sp-2'],focus:['w-0','w-1','w-2','p-0','p-1','p-2','sp-0','sp-1','sp-2'],
-  text:()=>`Каждая голова получает свою полосу из <b>d<sub>k</sub> = d_model / h = 2</b> столбцов. Резать готовую проекцию 8 × 8 по столбцам — то же самое, что держать для каждой головы свою матрицу 8 × 2. Цвет столбца в W показывает, какой голове он принадлежит.`,
+  text:()=>`Каждая голова получает свою полосу из <b>d<sub>k</sub> = d_model / h = 2</b> столбцов. Разрезать готовую проекцию 8 × 8 по столбцам значит то же самое, что держать для каждой головы свою матрицу 8 × 2. Цвет столбца в W показывает, какой голове он принадлежит.`,
   formula:()=>`Q<sub>i</sub> = XW<sub>i</sub><sup>Q</sup>, &nbsp;W<sub>i</sub><sup>Q</sup> ∈ ℝ<sup>8×2</sup>`,live:()=>''},
  {t:'Оценки QKᵀ',head:1,cam:()=>['L'+state.head,'L'+state.head+'-q','L'+state.head+'-kt','L'+state.head+'-s'],focus:()=>['L'+state.head,'L'+state.head+'-q','L'+state.head+'-kt','L'+state.head+'-s'],
-  text:()=>`Дальше смотрим одну голову — ${hsw(state.head)}, переключается внизу. Клетка <b>(i, j)</b> — скалярное произведение запроса токена i и ключа токена j: насколько токену i «интересен» токен j.`,
+  text:()=>`Дальше смотрим одну голову: ${hsw(state.head)}, переключается внизу. В клетке <b>(i, j)</b> стоит скалярное произведение запроса токена i и ключа токена j: насколько токену i «интересен» токен j.`,
   formula:()=>`S = Q<sub>i</sub>K<sub>i</sub><sup>T</sup><span class="note">(6 × 2) · (2 × 6) = 6 × 6</span>`,
   live:()=>{const S=state.d.heads[state.head].S;let b=[-1e9,0,0];for(let i=0;i<4;i++)for(let j=0;j<4;j++)if(S[i][j]>b[0])b=[S[i][j],i,j];return `Самая высокая оценка среди слов: ${q(TOK[b[1]])} → ${q(TOK[b[2]])} = ${f2(b[0])}.`;}},
  {t:'Масштабирование на √dₖ',head:1,cam:()=>['L'+state.head+'-s','L'+state.head+'-ss'],focus:()=>['L'+state.head+'-s','L'+state.head+'-ss'],
@@ -428,34 +424,34 @@ const STEPS=[
   formula:()=>`<span class="frac"><span>QK<sup>T</sup></span><span>√d<sub>k</sub></span></span> <span class="note">здесь √2 ≈ 1.41</span>`,
   live:()=>{const h=state.d.heads[state.head],r=h.S[0].slice(0,4),r1=h.S1[0].slice(0,4);const rg=a=>f2(Math.max(...a)-Math.min(...a));return state.scale?`Размах строки ${q('кошка')}: ${rg(r)} → ${rg(r1)}.`:`Деление выключено: оценки идут в softmax как есть.`;}},
  {t:'Маска перед softmax',head:1,cam:()=>['L'+state.head+'-ss','L'+state.head+'-sm'],focus:()=>['L'+state.head+'-ss','L'+state.head+'-sm','maskline'],
-  text:()=>`Прибавляем маску m к каждой строке: столбцы PAD превращаются в −∞. Красная линия идёт от одного вектора ко всем четырём головам — маска общая. Маскируются именно <b>столбцы</b> (ключи): на PAD нельзя смотреть. Строки PAD считаются, но потом просто игнорируются.`,
+  text:()=>`Прибавляем маску m к каждой строке: столбцы PAD превращаются в −∞. Красная линия идёт от одного вектора ко всем четырём головам: маска общая. Маскируются именно <b>столбцы</b> (ключи): на PAD нельзя смотреть. Строки PAD считаются, но потом просто игнорируются.`,
   formula:()=>`S′ = <span class="frac"><span>QK<sup>T</sup></span><span>√d<sub>k</sub></span></span> + m`,
-  live:()=>{if(state.mask)return 'Маска включена: после softmax на PAD уйдёт ровно 0 внимания.';const A=state.d.heads[state.head].A;const leak=mean([0,1,2,3].map(i=>A[i][4]+A[i][5]));return `Маска выключена: слова отдают PAD в среднем ${(leak*100).toFixed(0)}% своего внимания — это шум.`;}},
+  live:()=>{if(state.mask)return 'Маска включена: после softmax на PAD уйдёт ровно 0 внимания.';const A=state.d.heads[state.head].A;const leak=mean([0,1,2,3].map(i=>A[i][4]+A[i][5]));return `Маска выключена: слова отдают PAD в среднем ${(leak*100).toFixed(0)}% своего внимания, это шум.`;}},
  {t:'Softmax по строкам',head:1,cam:()=>['L'+state.head+'-sm','L'+state.head+'-a'],focus:()=>['L'+state.head+'-sm','L'+state.head+'-a'],
-  text:()=>`Softmax превращает каждую строку в распределение: все веса неотрицательны, сумма по строке равна 1 (Σ справа). Строка i матрицы <b>A</b> — это ответ на вопрос «куда смотрит токен i».`,
+  text:()=>`Softmax превращает каждую строку в распределение: все веса неотрицательны, сумма по строке равна 1 (Σ справа). Строка i матрицы <b>A</b> отвечает на вопрос «куда смотрит токен i».`,
   formula:()=>`A<sub>ij</sub> = <span class="frac"><span>exp(S′<sub>ij</sub>)</span><span>Σ<sub>j′</sub> exp(S′<sub>ij′</sub>)</span></span>`,
   live:()=>{const a=state.d.heads[state.head].A[0];return `${q('кошка')} в ${HN()}: `+TOK.map((w,j)=>`${esc(w)} ${a[j].toFixed(2)}`).join(', ')+'.';}},
  {t:'Взвешенная сумма V',head:1,cam:()=>['L'+state.head+'-a','L'+state.head+'-v','L'+state.head+'-o'],focus:()=>['L'+state.head+'-a','L'+state.head+'-v','L'+state.head+'-o'],
-  text:()=>`Каждый токен получает смесь векторов значений всех токенов с весами из своей строки A. Выход головы — снова по вектору на позицию, но теперь в нём есть информация о соседях.`,
+  text:()=>`Каждый токен получает смесь векторов значений всех токенов с весами из своей строки A. Выход головы снова содержит по вектору на позицию, но теперь в нём есть информация о соседях.`,
   formula:()=>`head<sub>i</sub> = A V<sub>i</sub><span class="note">(6 × 6) · (6 × 2) = 6 × 2</span>`,
   live:()=>{const o=state.d.heads[state.head].O[0];return `head${state.head+1}[${q('кошка')}] = [${o.map(f2).join(', ')}]`;}},
  {t:'Четыре головы параллельно',cam:allLanes,focus:()=>[...allLanes(),'bus','maskline'],
-  text:()=>`Все головы делают одно и то же, но со своими весами — и замечают разные связи. Слева к каждой полосе подходит её кусок Q, K, V, сверху — общая маска. Головы не зависят друг от друга, поэтому считаются одновременно.`,
+  text:()=>`Все головы делают одно и то же, но со своими весами, и замечают разные связи. Слева к каждой полосе подходит её кусок Q, K, V, сверху общая маска. Головы не зависят друг от друга, поэтому считаются одновременно.`,
   formula:()=>`head<sub>i</sub> = Attention(XW<sub>i</sub><sup>Q</sup>, XW<sub>i</sub><sup>K</sup>, XW<sub>i</sub><sup>V</sup>)`,
   live:()=>`Куда сильнее всего смотрит ${q('кошка')}: `+state.d.heads.map((hd,h)=>{const a=hd.A[0];const j=a.indexOf(Math.max(...a));return `<b style="color:${HC[h]}">${h+1}</b> → ${q(TOK[j])}`;}).join(', ')+'.'},
  {t:'Склейка и Wᴼ',cam:['L0-o','L3-o','concat','wo','mha'],focus:['L0-o','L1-o','L2-o','L3-o','c-oc','concat','wo','mha'],
-  text:()=>`Выходы голов (по 6 × 2) склеиваются обратно в 6 × 8 — цвет столбцов показывает, откуда каждый. Матрица <b>W<sup>O</sup></b> смешивает их, чтобы результат голов мог влиять на все измерения.`,
+  text:()=>`Выходы голов (по 6 × 2) склеиваются обратно в 6 × 8, цвет столбцов показывает, откуда каждый. Матрица <b>W<sup>O</sup></b> смешивает их, чтобы результат голов мог влиять на все измерения.`,
   formula:()=>`MultiHead(X) = Concat(head<sub>1</sub>, …, head<sub>4</sub>) W<sup>O</sup>`,live:()=>''},
  {t:'Residual и LayerNorm',cam:['r1','ln1','w1'],focus:['r1','ln1','skip1','c-mr'],
-  text:()=>`К выходу внимания прибавляется сам вход X — остаточная связь (пунктир через всю карту). Потом каждая строка нормируется: среднее 0, дисперсия 1, дальше обучаемые γ и β (здесь γ = 1, β = 0). Dropout перед сложением работает только при обучении. Это post-LN, как в оригинальной статье; в большинстве современных моделей LayerNorm стоит перед вниманием (pre-LN).`,
+  text:()=>`К выходу внимания прибавляется сам вход X, это остаточная связь (пунктир через всю карту). Потом каждая строка нормируется: среднее 0, дисперсия 1, дальше обучаемые γ и β (здесь γ = 1, β = 0). Dropout перед сложением работает только при обучении. Это post-LN, как в оригинальной статье; в большинстве современных моделей LayerNorm стоит перед вниманием (pre-LN).`,
   formula:()=>`Z = LayerNorm(X + MultiHead(X))`,
   live:()=>{const a=state.d.R1[0],b=state.d.Z[0];return `Строка ${q('кошка')}: среднее ${f2(mean(a))} → ${f2(mean(b))}, σ ${f2(std(a))} → ${f2(std(b))}.`;}},
  {t:'Feed-forward',cam:['ln1','w1','h','w2','f'],focus:['ln1','w1','h','w2','f'],
-  text:()=>`Два Dense-слоя, которые применяются к каждой позиции отдельно и одинаково: расширение 8 → 16 с ReLU, затем сжатие 16 → 8. Здесь токены уже не общаются — это «обдумывание» каждого вектора по отдельности. Бледные нули в H — работа ReLU.`,
+  text:()=>`Два Dense-слоя, которые применяются к каждой позиции отдельно и одинаково: расширение 8 → 16 с ReLU, затем сжатие 16 → 8. Здесь токены уже не обмениваются информацией, каждый вектор обрабатывается отдельно. Бледные нули в H поставил ReLU.`,
   formula:()=>`FFN(z) = max(0, zW<sub>1</sub> + b<sub>1</sub>) W<sub>2</sub> + b<sub>2</sub><span class="note">(6×8)(8×16) → 6×16 → (6×16)(16×8) → 6×8; здесь b = 0</span>`,
   live:()=>{const z=state.d.H.flat().filter(v=>v===0).length;return `ReLU обнулил ${z} из ${L*DFF} значений H.`;}},
  {t:'Выход слоя',cam:['f','r2','out','next'],focus:['f','r2','out','skip2','next'],
-  text:()=>`Вторая остаточная связь и второй LayerNorm. Форма выхода та же, что у входа — <b>6 × 8</b>, поэтому слои можно ставить друг за другом N раз. Выход последнего слоя идёт в декодер как K и V для cross-attention.`,
+  text:()=>`Вторая остаточная связь и второй LayerNorm. Форма выхода та же, что у входа, <b>6 × 8</b>, поэтому слои можно ставить друг за другом N раз. Выход последнего слоя идёт в декодер как K и V для cross-attention.`,
   formula:()=>`X′ = LayerNorm(Z + FFN(Z))`,live:()=>`Нажми ↻, чтобы вернуться к общей карте.`}
 ];
 const N=STEPS.length;
@@ -569,7 +565,7 @@ svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
 /* Встроенная в статью карта не должна перехватывать прокрутку страницы:
    масштаб там только с Ctrl/⌘ (щипок на тачпаде тоже приходит с ctrlKey). */
 const embedded=window.self!==window.top;
-if(embedded)document.querySelector('.hint').textContent='Тяни — двигать, Ctrl + колесо — масштаб, наведи на клетку — значение';
+if(embedded)document.querySelector('.hint').textContent='Тяни, чтобы двигать, Ctrl + колесо меняет масштаб, наведи на клетку, чтобы увидеть значение';
 svg.addEventListener('wheel',e=>{
   if(embedded&&!e.ctrlKey&&!e.metaKey)return;
   e.preventDefault();if(anim)cancelAnimationFrame(anim);

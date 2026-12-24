@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Рекуррентная сеть — карта</title>
+<title>Карта рекуррентной сети</title>
 <style>
 :root{
   --bg:#FFFFFF; --panel:#F4F5F7; --ink:#111111; --muted:#5E5850; --line:#D8D5CF; --grid:#BDB8B0; --dot:#E4E2DD;
@@ -118,7 +118,7 @@ button:focus-visible,input:focus-visible,#map:focus-visible{outline:2.5px solid 
     <svg id="map" tabindex="0" aria-label="Карта рекуррентной сети: прямой проход, обратный проход во времени и шаг обучения" viewBox="0 0 2600 1700" preserveAspectRatio="xMidYMid meet"></svg>
     <div id="tip"></div>
     <button id="recenter" class="ghost">Вернуть камеру к шагу</button>
-    <div class="hint">Тяни — двигать, колесо — масштаб, наведи на клетку — её шаг времени и нейрон</div>
+    <div class="hint">Тяни, чтобы двигать, колесо меняет масштаб, наведи на клетку, чтобы увидеть её шаг времени и нейрон</div>
   </div>
   <aside>
     <div class="progress" id="progress"></div>
@@ -319,7 +319,7 @@ function build(){
   s+=g('gF',t);
   t='';
   const h0=Array(HN).fill(0);
-  t+=mname(GX(-1),GY.h-10,'h_0')+grid('G_h0',[h0],GX(-1)-66,GY.h,{hue:BL,max:1,label:'h₀',desc:()=>'начальное состояние — нули',h:()=>[kst(0)]});
+  t+=mname(GX(-1),GY.h-10,'h_0')+grid('G_h0',[h0],GX(-1)-66,GY.h,{hue:BL,max:1,label:'h₀',desc:()=>'начальное состояние: нули',h:()=>[kst(0)]});
   for(let k=0;k<T;k++){
     const cx=GX(k);
     t+=`<text class="lbl" x="${cx}" y="${GY.p-30}" style="fill:var(--ink);font-size:14px">цель «${OUT[k]}»</text>`;
@@ -333,11 +333,11 @@ function build(){
     t+=`<line x1="${GX(k-1)+70}" y1="${GY.h+11}" x2="${cx-72}" y2="${GY.h+11}" class="conn" style="stroke:var(--yellow)" marker-end="url(#ar-yellow)"/>`;
     t+=`<text class="opl" x="${(GX(k-1)+cx)/2}" y="${GY.h}" style="fill:var(--yellow)">W_hh</text>`;
   }
-  t+=`<text class="lbl-l" x="${GX(0)-66}" y="${GY.x+96}">W_xh ↑, W_hh →, W_hy ↑ — одни и те же матрицы на всех пяти шагах</text>`;
+  t+=`<text class="lbl-l" x="${GX(0)-66}" y="${GY.x+96}">W_xh ↑, W_hh →, W_hy ↑: одни и те же матрицы на всех пяти шагах</text>`;
   s+=g('gU',t);
 
   /* ===== F. Прямой проход ===== */
-  s+=g('titleF',`<text class="rtitle" x="60" y="${YF-220}">Прямой проход</text><text class="sent" x="60" y="${YF-186}">все шаги времени — строки матриц</text>`);
+  s+=g('titleF',`<text class="rtitle" x="60" y="${YF-220}">Прямой проход</text><text class="sent" x="60" y="${YF-186}">в каждой строке матрицы один шаг времени</text>`);
   let ch='';IN.forEach((c,k)=>{ch+=`<rect class="chip" x="${LAY.ch.x}" y="${YF-half(T)+k*C+2}" width="40" height="18" rx="5" style="fill:var(--bg);stroke:var(--grid)" data-h="${kt(k)}" data-t="${kt(k)}"/><text class="chipt" x="${LAY.ch.c}" y="${YF-half(T)+k*C+11.5}">${c}</text>`;});
   s+=g('ch',`<text class="lbl" x="${LAY.ch.c}" y="${YF-half(T)-10}">t</text>`+ch);
   const rowT=(i,j)=>[kt(i)];
@@ -345,7 +345,7 @@ function build(){
   s+=g('wxh',op(mid('x','wxh'),YF,'·'));
   s+=mat('wxh','Wxh',P.Wxh,LAY.wxh.x,YF,{name:'W_{xh}',hue:YE,label:'W_xh',desc:(c,j)=>`${dV(c)} → ${dN(j)}`,h:(c,j)=>[kv(c),kh(j)]});
   s+=g('hp',op(mid('wxh','hp'),YF,'+'));
-  s+=mat('hp','Hp',d.Hp,LAY.hp.x,YF,{name:'H_{prev}',hue:BL,max:1,label:'H_prev (h₀…h₄)',desc:(k,j)=>`h${'₀₁₂₃₄'[k]} — вход шага ${k+1}, ${dN(j)}`,h:(k,j)=>[kt(k),kst(k),kh(j)]});
+  s+=mat('hp','Hp',d.Hp,LAY.hp.x,YF,{name:'H_{prev}',hue:BL,max:1,label:'H_prev (h₀…h₄)',desc:(k,j)=>`h${'₀₁₂₃₄'[k]}, вход шага ${k+1}, ${dN(j)}`,h:(k,j)=>[kt(k),kst(k),kh(j)]});
   s+=g('whh',op(mid('hp','whh'),YF,'·'));
   s+=mat('whh','Whh',P.Whh,LAY.whh.x,YF,{name:'W_{hh}',hue:YE,label:'W_hh',desc:(i,j)=>`${dN(i)} в момент t−1 → ${dN(j)} в момент t`,h:(i,j)=>[kh(i),kh(j)]});
   s+=g('bh',op(mid('whh','bh'),YF,'+'));
@@ -375,7 +375,7 @@ function build(){
 
   /* ===== B. Обратный проход во времени ===== */
   s+=g('titleB',`<text class="rtitle" x="60" y="${YB-230}" style="fill:var(--red)">Обратный проход во времени</text><text class="sent" x="60" y="${YB-196}">BPTT: от последнего шага к первому</text>`);
-  s+=g('nodx',`<text class="lbl" x="${LAY.x.c}" y="${YB-10}">dX не нужен:</text><text class="lbl" x="${LAY.x.c}" y="${YB+8}">буквы — данные</text>`);
+  s+=g('nodx',`<text class="lbl" x="${LAY.x.c}" y="${YB-10}">dX не нужен:</text><text class="lbl" x="${LAY.x.c}" y="${YB+8}">буквы это данные</text>`);
   s+=mat('start','ONE',[[1]],LAY.L.x,YB,{name:'∂L/∂L',int:1,noShape:1,hue:RE,label:'∂L/∂L',desc:()=>'старт обратного прохода'});
   s+=g('pmy',path(`M${LAY.L.x-6},${YB} H${LAY.p.r+8}`,RE)+`<text class="opl" x="${(LAY.L.x+LAY.p.r)/2}" y="${YB-10}" style="fill:var(--red)">softmax + CE</text>`);
   s+=mat('pmy','PmY',d.PmY,LAY.p.x,YB,{name:'P − Y',hue:RE,colHead:V,label:'P − Y',desc:dTC,h:hTC});
@@ -385,7 +385,7 @@ function build(){
   s+=mat('dby','dby',d.G.by,LAY.by.x,YB,{name:'db_y',hue:RE,label:'db_y',desc:(i,c)=>dV(c)+' · сумма по 5 шагам',h:(i,c)=>[kv(c)]});
   s+=g('r-dwhy',path(`M${LAY.z.x},${YB+40} H${LAY.why.r+8}`,RE)+`<text class="opl" x="${LAY.by.c}" y="${YB+60}" style="fill:var(--red)">Hᵀ · dZ</text>`);
   s+=mat('dwhy','dWhy',d.G.Why,LAY.why.x,YB,{name:'dW_{hy}',hue:RE,label:'dW_hy',desc:(j,c)=>`${dN(j)} → ${dV(c)} · сумма по 5 шагам`,h:(j,c)=>[kh(j),kv(c)]});
-  s+=g('r-dh',path(`M${LAY.z.x+12},${YB+half(T)} V${YB+140} H${LAY.h.c} V${YB+half(T)+22}`,RE)+`<text class="opl" x="${(LAY.z.x+LAY.h.c)/2}" y="${YB+158}" style="fill:var(--red)">dZ · W_hyᵀ — из выхода</text>`);
+  s+=g('r-dh',path(`M${LAY.z.x+12},${YB+half(T)} V${YB+140} H${LAY.h.c} V${YB+half(T)+22}`,RE)+`<text class="opl" x="${(LAY.z.x+LAY.h.c)/2}" y="${YB+158}" style="fill:var(--red)">dZ · W_hyᵀ, из выхода</text>`);
   s+=mat('dh','dH',d.dH,LAY.h.x,YB,{name:'dH',hue:RE,label:'dH',desc:(k,j)=>`h${'₁₂₃₄₅'[k]}, ${dN(j)}: из выхода ${f3(d.dHo[k][j])} + из будущего ${f3(d.dHf[k][j])}`,h:(k,j)=>[kt(k),kst(k+1),kh(j)]});
   {const tx=LAY.a.r+50;
    s+=g('tp',op((LAY.a.r+tx)/2,YB,'=')+op((tx+132+LAY.h.x)/2,YB,'⊙'));
@@ -398,7 +398,7 @@ function build(){
   s+=g('r-dhp',path(`M${LAY.a.x+12},${YB+half(T)} V${YB+140} H${LAY.hp.c} V${YB+half(T)+22}`,RE)+`<text class="opl" x="${(LAY.a.x+LAY.hp.c)/2}" y="${YB+158}" style="fill:var(--red)">dA · W_hhᵀ</text>`);
   s+=mat('dhp','dHp',d.dHp,LAY.hp.x,YB,{name:'dH_{prev}',hue:RE,label:'dH_prev',desc:(k,j)=>`градиент по h${'₀₁₂₃₄'[k]} от шага ${k+1}, ${dN(j)}`,h:(k,j)=>[kt(k),kst(k),kh(j)]});
   s+=g('loopB',path(`M${LAY.hp.c},${YB-half(T)-30} V${YB-130} H${LAY.h.c} V${YB-half(T)-26}`,RE)+
-    `<text class="opl" x="${(LAY.hp.c+LAY.h.c)/2}" y="${YB-140}" style="fill:var(--red)">сдвиг обратно: строка t из dH_prev добавляется в строку t−1 из dH — «из будущего»</text>`);
+    `<text class="opl" x="${(LAY.hp.c+LAY.h.c)/2}" y="${YB-140}" style="fill:var(--red)">сдвиг обратно: строка t из dH_prev добавляется в строку t−1 из dH («из будущего»)</text>`);
   s+=g('r-dwxh',path(`M${LAY.a.x+34},${YB+half(T)} V${YB+190} H${LAY.wxh.c} V${YB+half(NV)+22}`,RE)+`<text class="opl" x="${(LAY.a.x+LAY.wxh.c)/2}" y="${YB+208}" style="fill:var(--red)">Xᵀ · dA</text>`);
   s+=mat('dwxh','dWxh',d.G.Wxh,LAY.wxh.x,YB,{name:'dW_{xh}',hue:RE,label:'dW_xh',desc:(c,j)=>`${dV(c)} → ${dN(j)} · сумма по шагам с этой буквой`,h:(c,j)=>[kv(c),kh(j)]});
 
@@ -419,7 +419,7 @@ function build(){
   const px=i=>cx0+(H.length<2?0:i/(H.length-1))*(cx1-cx0),py=v=>cy1-v/ymax*(cy1-cy0);
   let chs=`<text class="mname" x="${cx0}" y="${cy0-24}" style="text-anchor:start">L по итерациям</text>`;
   chs+=`<line class="axis" x1="${cx0}" y1="${cy1}" x2="${cx1}" y2="${cy1}"/><line class="axis" x1="${cx0}" y1="${cy0}" x2="${cx0}" y2="${cy1}"/>`;
-  chs+=`<line x1="${cx0}" y1="${py(Math.log(4))}" x2="${cx1}" y2="${py(Math.log(4))}" style="stroke:var(--muted);stroke-dasharray:4 4"/><text class="lbl-l" x="${cx1}" y="${py(Math.log(4))-6}" text-anchor="end">ln 4 — угадывание наугад</text>`;
+  chs+=`<line x1="${cx0}" y1="${py(Math.log(4))}" x2="${cx1}" y2="${py(Math.log(4))}" style="stroke:var(--muted);stroke-dasharray:4 4"/><text class="lbl-l" x="${cx1}" y="${py(Math.log(4))-6}" text-anchor="end">ln 4: угадывание наугад</text>`;
   chs+=`<text class="lbl-l" x="${cx0-6}" y="${cy1}" text-anchor="end">0</text><text class="lbl-l" x="${cx0-6}" y="${cy0+10}" text-anchor="end">${ymax.toFixed(1)}</text>`;
   chs+=`<text class="lbl-l" x="${cx1}" y="${cy1+18}" text-anchor="end">итерация ${state.iter}</text>`;
   chs+=`<polyline points="${H.map((v,i)=>px(i).toFixed(1)+','+py(v).toFixed(1)).join(' ')}" style="fill:none;stroke:var(--red);stroke-width:2.2"/>`;
@@ -451,7 +451,7 @@ function timeLive(){
     return `Шаг ${t+1}: читаем «${IN[t]}». Нейрон 1: x·W_xh = ${f2(xw)} (строка «${IN[t]}» из W_xh) + h${'₀₁₂₃₄'[t]}·W_hh = ${f2(hw)}${t===0?' (h₀ = 0)':''} + b = ${f2(d.P.bh[0][j])} → a = ${f2(d.A[t][j])} → h = tanh(a) = <b>${f2(d.H[t][j])}</b>. Сеть ставит на «${OUT[t]}» ${(d.Pr[t][TGT[t]]*100).toFixed(0)}%.`;
   }
   const j=0;
-  return `Шаг ${t+1} (идём назад): dh${'₁₂₃₄₅'[t]} нейрона 1 = из выхода ${f3(d.dHo[t][j])} + из будущего ${f3(d.dHf[t][j])}${t===T-1?' (будущего нет)':''} = <b>${f3(d.dH[t][j])}</b>; после tanh′ это ${f3(d.dA[t][j])}, и через W_hhᵀ градиент уходит в h${'₀₁₂₃₄'[t]}${t===0?' — это h₀, дальше некуда':''}.`;
+  return `Шаг ${t+1} (идём назад): dh${'₁₂₃₄₅'[t]} нейрона 1 = из выхода ${f3(d.dHo[t][j])} + из будущего ${f3(d.dHf[t][j])}${t===T-1?' (будущего нет)':''} = <b>${f3(d.dH[t][j])}</b>; после tanh′ это ${f3(d.dA[t][j])}, и через W_hhᵀ градиент уходит в h${'₀₁₂₃₄'[t]}${t===0?' (это h₀, дальше некуда)':''}.`;
 }
 
 /* ---------- steps ---------- */
@@ -462,36 +462,30 @@ const UPD=['ua-wxh','ua-whh','ua-bh','ua-why','ua-by','u-wxh','u-whh','u-bh','u-
 const FWDR=['ch','x','wxh','hp','whh','bh','a','th','h','loopF'];
 const STEPS=[
  {t:'Рекуррентная сеть целиком',cam:null,focus:[],
-  text:()=>`Карта показывает один шаг обучения простой рекуррентной сети (RNN Элмана). Сеть читает слово «молоко» по одной букве и на каждом шаге угадывает следующую. Сверху — та же сеть, развёрнутая во времени. Ниже три ряда: прямой проход, обратный проход во времени (BPTT) и обновление весов. <b>Строка любой матрицы — один шаг времени</b>, каждый градиент стоит под своей переменной.
+  text:()=>`Карта показывает один шаг обучения простой рекуррентной сети (RNN Элмана). Сеть читает слово «молоко» по одной букве и на каждом шаге угадывает следующую. Сверху та же сеть, развёрнутая во времени. Ниже три ряда: прямой проход, обратный проход во времени (BPTT) и обновление весов. <b>В каждой строке матрицы записан один шаг времени</b>, каждый градиент стоит под своей переменной.
   <div class="legend">
-   <span class="sw ramp"></span><span>насыщенность цвета — модуль значения</span>
-   <span class="sw" style="background:var(--blue)"></span><span>синий — входы и скрытые состояния</span>
-   <span class="sw" style="background:var(--yellow)"></span><span>жёлтый — веса, смещения и операции</span>
-   <span class="sw" style="background:var(--green)"></span><span>зелёный — вероятности и обновлённые веса</span>
-   <span class="sw" style="background:var(--red)"></span><span>красный — потеря и градиенты</span>
-   <span class="sw" style="background:var(--violet)"></span><span>фиолетовый — правильные ответы</span>
-   <span class="sw" style="background:var(--neg)"></span><span>серый — отрицательные значения</span>
+   <span class="sw ramp"></span><span>насыщенность цвета: модуль значения</span> <span class="sw" style="background:var(--blue)"></span><span>синий: входы и скрытые состояния</span> <span class="sw" style="background:var(--yellow)"></span><span>жёлтый: веса, смещения и операции</span> <span class="sw" style="background:var(--green)"></span><span>зелёный: вероятности и обновлённые веса</span> <span class="sw" style="background:var(--red)"></span><span>красный: потеря и градиенты</span> <span class="sw" style="background:var(--violet)"></span><span>фиолетовый: правильные ответы</span> <span class="sw" style="background:var(--neg)"></span><span>серый: отрицательные значения</span>
   </div>
-  Наведи на клетку — подсветятся её шаг времени (строка) и её нейрон или буква (столбец).`,
+  Наведи на клетку: подсветятся её шаг времени (строка) и её нейрон или буква (столбец).`,
   formula:()=>'',live:()=>`Веса случайные (seed ${state.seed}). Сейчас сеть предсказывает «${predStr()}» вместо «олоко».`},
  {t:'Задача: следующая буква',cam:['gU','ch','x','p','y'],focus:['gU','ch','x','y'],
-  text:()=>`Вход — «молок», цель — то же слово со сдвигом на букву: «олоко». Букв всего 4, каждая кодируется one-hot: вектор из нулей с единицей на месте буквы. Главная трудность в двух «о»: после первой идёт «л», после второй — «к». По одной текущей букве их не различить. Сеть должна <b>помнить</b>, что было раньше.`,
-  formula:()=>`x<sub>t</sub> ∈ {0, 1}<sup>4</sup>, &nbsp; словарь: м, о, л, к<span class="note">X — 5 шагов × 4 буквы, Y — то же для целей</span>`,
+  text:()=>`На вход идёт «молок», цель: то же слово со сдвигом на букву, «олоко». Разных букв всего 4, каждая кодируется one-hot: вектор из нулей с единицей на месте буквы. Главная трудность в двух «о»: после первой идёт «л», после второй «к». По одной текущей букве их не различить. Сеть должна <b>помнить</b>, что было раньше.`,
+  formula:()=>`x<sub>t</sub> ∈ {0, 1}<sup>4</sup>, &nbsp; словарь: м, о, л, к<span class="note">X: 5 шагов × 4 буквы, Y: то же для целей</span>`,
   live:()=>`Шаг 2: «о» → «л». Шаг 4: «о» → «к». Одинаковый вход, разные ответы.`},
  {t:'Одна ячейка, развёрнутая во времени',cam:['gF','gU'],focus:['gF','gU'],
-  text:()=>`Слева — свёрнутый вид: одна ячейка с петлёй. Справа — та же ячейка, развёрнутая на 5 шагов. На каждом шаге она получает новую букву и своё же предыдущее состояние h<sub>t−1</sub>. <b>Веса на всех шагах одни и те же</b>: это одна сеть, применённая 5 раз, а не 5 разных слоёв. Вектор h — это память: всё, что сеть успела понять о прочитанном.`,
+  text:()=>`Слева свёрнутый вид: одна ячейка с петлёй. Справа та же ячейка, развёрнутая на 5 шагов. На каждом шаге она получает новую букву и своё же предыдущее состояние h<sub>t−1</sub>. <b>Веса на всех шагах одни и те же</b>: это одна сеть, применённая 5 раз, а не 5 разных слоёв. Вектор h служит памятью: в нём хранится то, что сеть успела понять о прочитанном.`,
   formula:()=>`h<sub>t</sub> = tanh(x<sub>t</sub>W<sub>xh</sub> + h<sub>t−1</sub>W<sub>hh</sub> + b<sub>h</sub>), &nbsp; h<sub>0</sub> = 0<br>p<sub>t</sub> = softmax(h<sub>t</sub>W<sub>hy</sub> + b<sub>y</sub>)`,
-  live:()=>`Параметров: W_xh 4·6 + W_hh 6·6 + b_h 6 + W_hy 6·4 + b_y 4 = 94 — и столько же на любую длину слова.`},
+  live:()=>`Параметров: W_xh 4·6 + W_hh 6·6 + b_h 6 + W_hy 6·4 + b_y 4 = 94, и столько же для слова любой длины.`},
  {t:'Вход: one-hot выбирает строку',cam:['ch','x','wxh'],focus:['ch','x','wxh'],
-  text:()=>`Умножение one-hot вектора на W<sub>xh</sub> просто достаёт строку этой буквы. Каждая буква получает свой вектор из 6 чисел — по сути, эмбеддинг. Эту часть можно посчитать для всех шагов сразу, одним умножением.`,
+  text:()=>`Умножение one-hot вектора на W<sub>xh</sub> просто достаёт строку этой буквы. Каждая буква получает свой вектор из 6 чисел, то есть эмбеддинг. Эту часть можно посчитать для всех шагов сразу, одним умножением.`,
   formula:()=>`XW<sub>xh</sub>: &nbsp;(5 × 4) · (4 × 6) = 5 × 6`,
-  live:()=>`Строки 2 и 4 у XW_xh одинаковые: обе — «о». Различить их сможет только вторая часть формулы.`},
+  live:()=>`Строки 2 и 4 у XW_xh одинаковые: обе для буквы «о». Различить их сможет только вторая часть формулы.`},
  {t:'Память: предыдущее состояние',cam:['hp','whh','h','loopF'],focus:['hp','whh','h','loopF'],
-  text:()=>`H<sub>prev</sub> — это H, сдвинутая на строку вниз: на шаге t нужно состояние с шага t−1. Первая строка — h<sub>0</sub> = 0, до начала слова сеть ничего не знает. Синяя петля и есть та самая стрелка из свёрнутой картинки. Умножение на W<sub>hh</sub> решает, что из прошлого передать дальше.`,
+  text:()=>`H<sub>prev</sub> получается сдвигом H на строку вниз: на шаге t нужно состояние с шага t−1. Первая строка равна h<sub>0</sub> = 0, до начала слова сеть ничего не знает. Синяя петля и есть та самая стрелка из свёрнутой картинки. Умножение на W<sub>hh</sub> решает, что из прошлого передать дальше.`,
   formula:()=>`H<sub>prev</sub>[t] = H[t − 1], &nbsp; H<sub>prev</sub>[1] = h<sub>0</sub> = 0`,
-  live:()=>`Наведи на клетку H — подсветится та же строка, «переехавшая» в H_prev.`},
+  live:()=>`Наведи на клетку H: подсветится та же строка, «переехавшая» в H_prev.`},
  {t:'Шаг за шагом',time:'f',cam:FWDR,focus:[...FWDR,'z','sm','p'],
-  text:()=>`Вот где RNN отличается от MLP. XW<sub>xh</sub> считается сразу для всех шагов, а строку t матрицы A нельзя посчитать, пока нет строки t−1 матрицы H. Поэтому шаги идут строго по очереди. Рамка показывает текущий шаг, пунктир — состояние, пришедшее из прошлого шага. Управлять временем можно кнопками внизу.`,
+  text:()=>`Здесь RNN отличается от MLP. XW<sub>xh</sub> считается сразу для всех шагов, а строку t матрицы A нельзя посчитать, пока нет строки t−1 матрицы H. Поэтому шаги идут строго по очереди. Сплошная рамка показывает текущий шаг, пунктирная отмечает состояние, пришедшее из прошлого шага. Управлять временем можно кнопками внизу.`,
   formula:()=>`a<sub>t</sub> = x<sub>t</sub>W<sub>xh</sub> + h<sub>t−1</sub>W<sub>hh</sub> + b<sub>h</sub>, &nbsp; h<sub>t</sub> = tanh(a<sub>t</sub>)`,
   live:timeLive},
  {t:'tanh держит состояние в рамках',cam:['a','th','h'],focus:['a','th','h'],
@@ -499,22 +493,22 @@ const STEPS=[
   formula:()=>`tanh(a) = <span class="frac"><span>e<sup>a</sup> − e<sup>−a</sup></span><span>e<sup>a</sup> + e<sup>−a</sup></span></span> ∈ (−1, 1)`,
   live:()=>{const A=state.d.A.flat(),H=state.d.H.flat();return `A от ${f2(Math.min(...A))} до ${f2(Math.max(...A))} → H от ${f2(Math.min(...H))} до ${f2(Math.max(...H))}.`;}},
  {t:'Выход на каждом шаге',cam:['h','why','by','z','sm','p'],focus:['h','why','by','z','sm','p'],
-  text:()=>`Из каждого состояния h<sub>t</sub> обычный полносвязный слой делает 4 логита — по одному на букву. Softmax превращает их в вероятности следующей буквы. Этот слой тоже общий для всех шагов.`,
+  text:()=>`Из каждого состояния h<sub>t</sub> обычный полносвязный слой делает 4 логита, по одному на букву. Softmax превращает их в вероятности следующей буквы. Этот слой тоже общий для всех шагов.`,
   formula:()=>`Z = HW<sub>hy</sub> + b<sub>y</sub>, &nbsp; P = softmax(Z)<span class="note">(5 × 6) · (6 × 4) = 5 × 4</span>`,
-  live:()=>{const P=state.d.Pr;return `После первой «о» сеть ставит на «л» ${(P[1][2]*100).toFixed(0)}%, после второй на «к» — ${(P[3][3]*100).toFixed(0)}%.`;}},
+  live:()=>{const P=state.d.Pr;return `После первой «о» сеть ставит на «л» ${(P[1][2]*100).toFixed(0)}%, после второй на «к» ${(P[3][3]*100).toFixed(0)}%.`;}},
  {t:'Потеря',cam:['p','y','ce','l','mean','L'],focus:['p','y','ce','l','mean','L'],
-  text:()=>`На каждом шаге — кросс-энтропия с правильной буквой, затем среднее по 5 шагам. Одна потеря L на всё слово: её градиент будет учитывать ошибки всех шагов сразу.`,
+  text:()=>`На каждом шаге считаем кросс-энтропию с правильной буквой, затем берём среднее по 5 шагам. Получается одна потеря L на всё слово: её градиент будет учитывать ошибки всех шагов сразу.`,
   formula:()=>`ℓ<sub>t</sub> = −log P[t, y<sub>t</sub>], &nbsp; L = <span class="frac"><span>1</span><span>T</span></span> Σ<sub>t</sub> ℓ<sub>t</sub>`,
   live:()=>`L = <b>${f3(state.d.L)}</b>; наугад было бы ln 4 ≈ 1.386. Сейчас сеть говорит «${predStr()}».`},
  {t:'Обратный проход во времени',cam:BWD,focus:BWD,
-  text:()=>`BPTT — это обычный обратный проход по развёрнутой сети. Особенность одна: веса общие для всех шагов, а состояние h<sub>t</sub> влияет на потерю двумя путями — через свой выход p<sub>t</sub> и через все следующие шаги. Поэтому градиент идёт от последнего шага к первому, в обратном времени.`,
-  formula:()=>`<span class="frac"><span>∂L</span><span>∂L</span></span> = 1 &nbsp;— старт в правом конце`,live:()=>''},
+  text:()=>`BPTT это обычный обратный проход по развёрнутой сети. Особенность одна: веса общие для всех шагов, а состояние h<sub>t</sub> влияет на потерю двумя путями: через свой выход p<sub>t</sub> и через все следующие шаги. Поэтому градиент идёт от последнего шага к первому, в обратном времени.`,
+  formula:()=>`<span class="frac"><span>∂L</span><span>∂L</span></span> = 1 &nbsp; (старт в правом конце)`,live:()=>''},
  {t:'Выходной слой',cam:['start','pmy','dz','dby','r-dwhy','dwhy'],focus:['start','pmy','dz','dby','r-dwhy','dwhy'],
-  text:()=>`Как в MLP: dZ = (P − Y)/T. Выходной слой применялся на всех 5 шагах, поэтому его градиенты — <b>сумма по шагам</b>: dW<sub>hy</sub> = Hᵀ dZ, db<sub>y</sub> — сумма строк dZ.`,
+  text:()=>`Как в MLP: dZ = (P − Y)/T. Выходной слой применялся на всех 5 шагах, поэтому его градиенты равны <b>сумме по шагам</b>: dW<sub>hy</sub> = Hᵀ dZ, а db<sub>y</sub> равен сумме строк dZ.`,
   formula:()=>`dZ = <span class="frac"><span>1</span><span>T</span></span>(P − Y), &nbsp; dW<sub>hy</sub> = H<sup>T</sup>dZ, &nbsp; db<sub>y</sub> = Σ<sub>t</sub> dZ[t, :]`,
   live:()=>`Шаг 4 («о» → «к»): P − Y = [${state.d.PmY[3].map(f2).join(', ')}].`},
  {t:'Градиент состояния: два источника',time:'b',cam:['r-dh','dh','loopB','dhp','dz'],focus:['r-dh','dh','loopB','dhp','dz'],
-  text:()=>`В h<sub>t</sub> градиент приходит с двух сторон. Первый источник — <b>из выхода</b>: dZ<sub>t</sub>W<sub>hy</sub>ᵀ. Второй — <b>из будущего</b>: состояние h<sub>t</sub> было входом шага t+1, и оттуда вернулась его доля градиента. Поэтому считаем с конца. У шага 5 будущего нет, у шага 4 оно уже посчитано, и так далее. Красная петля — зеркало синей.`,
+  text:()=>`В h<sub>t</sub> градиент приходит с двух сторон. Первый источник: <b>из выхода</b>, dZ<sub>t</sub>W<sub>hy</sub>ᵀ. Второй: <b>из будущего</b>. Состояние h<sub>t</sub> было входом шага t+1, и оттуда вернулась его доля градиента. Поэтому считаем с конца. У шага 5 будущего нет, у шага 4 оно уже посчитано, и так далее. Красная петля проходит путь синей в обратную сторону.`,
   formula:()=>`dh<sub>t</sub> = dz<sub>t</sub>W<sub>hy</sub><sup>T</sup> + da<sub>t+1</sub>W<sub>hh</sub><sup>T</sup>, &nbsp; dh<sub>T</sub> = dz<sub>T</sub>W<sub>hy</sub><sup>T</sup>`,
   live:timeLive},
  {t:'Через tanh',cam:['a','h','da','tp','dh'],focus:['da','tp','dh','h'],
@@ -522,23 +516,23 @@ const STEPS=[
   formula:()=>`dA = dH ⊙ (1 − H<sup>2</sup>)`,
   live:()=>{const T_=state.d.Tp.flat();return `Множители 1 − H²: от ${f2(Math.min(...T_))} до ${f2(Math.max(...T_))}.`;}},
  {t:'В прошлое',time:'b',cam:['dhp','dwhh','r-dhp','da','loopB'],focus:['whh','dhp','r-dhp','da','loopB'],
-  text:()=>`dA · W<sub>hh</sub>ᵀ — градиент по h<sub>t−1</sub>, который получился на шаге t. Строка t матрицы dH<sub>prev</sub> уезжает по красной петле в строку t−1 матрицы dH и там складывается с градиентом из выхода. Первая строка dH<sub>prev</sub> — градиент по h<sub>0</sub>. Он никуда не идёт, потому что h<sub>0</sub> = 0 не обучается.`,
+  text:()=>`dA · W<sub>hh</sub>ᵀ даёт градиент по h<sub>t−1</sub>, который получился на шаге t. Строка t матрицы dH<sub>prev</sub> уходит по красной петле в строку t−1 матрицы dH и там складывается с градиентом из выхода. В первой строке dH<sub>prev</sub> стоит градиент по h<sub>0</sub>. Он никуда не идёт, потому что h<sub>0</sub> = 0 не обучается.`,
   formula:()=>`dH<sub>prev</sub> = dA W<sub>hh</sub><sup>T</sup><span class="note">(5 × 6) · (6 × 6) = 5 × 6</span>`,
   live:timeLive},
- {t:'Градиенты общих весов — сумма по времени',cam:['x','wxh','hp','whh','bh','dwxh','dwhh','dbh','r-dwhh','r-dwxh','da'],focus:['x','hp','dwxh','dwhh','dbh','r-dwhh','r-dwxh','da'],
-  text:()=>`W<sub>hh</sub> работал на всех 5 шагах, поэтому его градиент — сумма 5 вкладов «h<sub>t−1</sub> × da<sub>t</sub>». Это ровно H<sub>prev</sub>ᵀ dA. С W<sub>xh</sub> то же самое, но one-hot вход делает картину наглядной: строка буквы «о» в dW<sub>xh</sub> собрала вклады шагов 2 и 4, а строки «м», «л» и «к» — по одному шагу. Похоже на CNN, где вес ядра собирал градиенты со всех позиций.`,
+ {t:'Градиенты общих весов: сумма по времени',cam:['x','wxh','hp','whh','bh','dwxh','dwhh','dbh','r-dwhh','r-dwxh','da'],focus:['x','hp','dwxh','dwhh','dbh','r-dwhh','r-dwxh','da'],
+  text:()=>`W<sub>hh</sub> работал на всех 5 шагах, поэтому его градиент равен сумме 5 вкладов «h<sub>t−1</sub> × da<sub>t</sub>». Это ровно H<sub>prev</sub>ᵀ dA. С W<sub>xh</sub> то же самое, но one-hot вход делает картину наглядной: строка буквы «о» в dW<sub>xh</sub> собрала вклады шагов 2 и 4, а строки «м», «л» и «к» получили вклад только одного шага. Похоже на CNN, где вес ядра собирал градиенты со всех позиций.`,
   formula:()=>`dW<sub>hh</sub> = H<sub>prev</sub><sup>T</sup>dA, &nbsp; dW<sub>xh</sub> = X<sup>T</sup>dA, &nbsp; db<sub>h</sub> = Σ<sub>t</sub> dA[t, :]`,
   live:()=>{const d=state.d;return `Строка «о» в dW_xh = dA шага 2 + dA шага 4: [${d.G.Wxh[1].map(f2).join(', ')}] = [${d.dA[1].map((v,j)=>f2(v+d.dA[3][j])).join(', ')}].`;}},
  {t:'Почему RNN забывает',cam:['dh','loopB','dhp','whh'],focus:['dh','loopB','dhp','whh'],
-  text:()=>`Возьмём ошибку только последнего шага и проследим, сколько её доходит до ранних состояний. На каждом шаге назад градиент умножается на W<sub>hh</sub>ᵀ и на 1 − h². Если эти множители в среднем меньше 1, градиент <b>затухает</b> экспоненциально — сеть не может выучить далёкие зависимости. Если больше 1 — <b>взрывается</b>, и его обрезают (gradient clipping). Именно это решают LSTM и GRU.`,
+  text:()=>`Возьмём ошибку только последнего шага и проследим, сколько её доходит до ранних состояний. На каждом шаге назад градиент умножается на W<sub>hh</sub>ᵀ и на 1 − h². Если эти множители в среднем меньше 1, градиент <b>затухает</b> экспоненциально, и сеть не может выучить далёкие зависимости. Если больше 1, он <b>взрывается</b>, и его обрезают (gradient clipping). Именно это решают LSTM и GRU.`,
   formula:()=>`<span class="frac"><span>∂ℓ<sub>T</sub></span><span>∂h<sub>t</sub></span></span> = <span class="frac"><span>∂ℓ<sub>T</sub></span><span>∂h<sub>T</sub></span></span> ∏<sub>k=t+1</sub><sup>T</sup> diag(1 − h<sub>k</sub><sup>2</sup>) W<sub>hh</sub><sup>T</sup>`,
   live:()=>`‖∂ℓ₅/∂h_t‖ для t = 5, 4, 3, 2, 1: `+[...state.d.decay].reverse().map(f3).join(' → ')+'.'},
  {t:'Шаг градиентного спуска',cam:['whh','dwhh','u-whh','ua-whh','bh','dbh','u-bh'],focus:['whh','bh','dwxh','dwhh','dbh','dwhy','dby',...UPD],
-  text:()=>`Крупно — W<sub>hh</sub>: сверху сами веса, под ними градиент, ниже новые веса, клетка в клетку. Одновременно обновляются все 94 параметра. Поскольку веса общие, одно обновление улучшает сеть сразу на всех шагах времени.`,
+  text:()=>`Крупно показана W<sub>hh</sub>: сверху сами веса, под ними градиент, ниже новые веса, клетка под клеткой. Одновременно обновляются все 94 параметра. Поскольку веса общие, одно обновление улучшает сеть сразу на всех шагах времени.`,
   formula:()=>`W ← W − η·dW`,
-  live:()=>{const d=state.d;return `С η = ${state.eta.toFixed(2)} потеря после шага: ${f3(d.L)} → <b>${f3(d.Lnext)}</b>${d.Lnext>d.L?' — выросла: шаг слишком большой':''}.`;}},
- {t:'Обучение — это повторение',cam:['z','p','y','chart','gU'],focus:['chart','p','y','gU'],
-  text:()=>`Нажимай «Шаг обучения» или «×10» и смотри на верхнюю картинку. Сначала сеть выучит простое: после «м» и «л» идёт «о». Потом — трудное: две одинаковые «о» должны давать разные ответы. Сделать это можно только через состояние h, в котором сеть помнит, сколько «о» уже было.`,
+  live:()=>{const d=state.d;return `С η = ${state.eta.toFixed(2)} потеря после шага: ${f3(d.L)} → <b>${f3(d.Lnext)}</b>${d.Lnext>d.L?' (выросла: шаг слишком большой)':''}.`;}},
+ {t:'Обучение повторяет этот шаг',cam:['z','p','y','chart','gU'],focus:['chart','p','y','gU'],
+  text:()=>`Нажимай «Шаг обучения» или «×10» и смотри на верхнюю картинку. Сначала сеть выучит простое: после «м» и «л» идёт «о». Потом трудное: две одинаковые «о» должны давать разные ответы. Сделать это можно только через состояние h, в котором сеть помнит, сколько «о» уже было.`,
   formula:()=>`прямой проход → L → BPTT → W ← W − η·dW<span class="note">и так по кругу, пока L падает</span>`,
   live:()=>{const P=state.d.Pr;return `Итерация ${state.iter}: L = <b>${f3(state.d.L)}</b>, сеть говорит «${predStr()}» (цель «олоко»). После первой «о»: «л» ${(P[1][2]*100).toFixed(0)}%, после второй: «к» ${(P[3][3]*100).toFixed(0)}%. Нажми ↻, чтобы вернуться к общей карте.`;}}
 ];

@@ -1748,34 +1748,46 @@
   "slug": "transformer-encoder-map",
   "category": "interactive-maps",
   "title": {
-    "ru": "Карта энкодера трансформера"
+    "ru": "Карта энкодера трансформера",
+    "en": "Map of a transformer encoder",
+    "kk": "Трансформер энкодерінің картасы"
   },
   "description": {
-    "ru": "Один слой энкодера целиком на одном холсте: фраза «кошка спит на окне» с паддингом проходит через эмбеддинги, позиционное кодирование, Q/K/V, четыре головы внимания, маску, softmax, residual, LayerNorm и feed-forward. Восемнадцать шагов; любое число можно навести и посмотреть, маску и деление на √dₖ — выключить, веса — перегенерировать."
+    "ru": "Один слой энкодера целиком на одном холсте: фраза «кошка спит на окне» с паддингом проходит через эмбеддинги, позиционное кодирование, Q/K/V, четыре головы внимания, маску, softmax, residual, LayerNorm и feed-forward. Восемнадцать шагов; на любое число можно навести курсор и увидеть его точное значение, маску и деление на √dₖ можно выключить, веса сгенерировать заново.",
+    "en": "One whole encoder layer on a single canvas: the padded sentence “cats sleep by windows” goes through embeddings, positional encoding, Q/K/V, four attention heads, the mask, softmax, residual, LayerNorm and feed-forward. Eighteen steps; you can hover over any number to see its exact value, turn off the mask and the division by √dₖ, and generate new weights.",
+    "kk": "Энкодердің бір қабаты тұтасымен бір кенепте: паддингі бар «мысық терезе алдында ұйықтайды» сөйлемі эмбеддингтерден, позициялық кодтаудан, Q/K/V-дан, төрт зейін басынан, маскадан, softmax-тан, residual-дан, LayerNorm-нан және feed-forward-тан өтеді. Он сегіз қадам; кез келген санға меңзерді апарып, дәл мәнін көруге, масканы және √dₖ-ға бөлуді өшіруге, салмақтарды қайта генерациялауға болады."
   },
   "date": "2026-09-25",
   "reading_time": 15,
   "tags": ["deep-learning", "llm"],
   "draft": false,
   "content": {
-    "ru": "content/articles/interactive-maps/transformer-encoder-map.ru.md"
+    "ru": "content/articles/interactive-maps/transformer-encoder-map.ru.md",
+    "en": "content/articles/interactive-maps/transformer-encoder-map.en.md",
+    "kk": "content/articles/interactive-maps/transformer-encoder-map.kk.md"
   }
 },
     {
   "slug": "gpt-map",
   "category": "interactive-maps",
   "title": {
-    "ru": "Карта мини-GPT"
+    "ru": "Карта мини-GPT",
+    "en": "Map of a mini-GPT",
+    "kk": "Мини-GPT картасы"
   },
   "description": {
-    "ru": "Обученная посимвольная GPT на одном холсте: два блока, четыре головы внимания, 104 704 параметра, корпус — Пушкин. Символ становится номером и вектором, Q и K дают матрицу оценок, маска закрывает будущее, softmax даёт веса, внимание и MLP прибавляют поправки к потоку, в конце — вероятности следующего символа с температурой и top-k/top-p. Восемнадцать шагов; начало фразы можно вписать своё, а сеть — заставить дописывать его символ за символом."
+    "ru": "Обученная посимвольная GPT на одном холсте: два блока, четыре головы внимания, 104 704 параметра, корпус из текстов Пушкина. Символ становится номером и вектором, Q и K дают матрицу оценок, маска закрывает будущее, softmax даёт веса, внимание и MLP прибавляют поправки к потоку, в конце получаются вероятности следующего символа с температурой и top-k/top-p. Восемнадцать шагов; начало фразы можно вписать своё, а сеть заставить дописывать его символ за символом.",
+    "en": "A trained character-level GPT on a single canvas: two blocks, four attention heads, 104 704 parameters, a corpus of Pushkin’s texts. A character becomes a number and a vector, Q and K give the score matrix, the mask hides the future, softmax gives the weights, attention and the MLP add corrections to the stream, and at the end come the probabilities of the next character with temperature and top-k/top-p. Eighteen steps; you can type your own beginning of a phrase and make the network continue it character by character.",
+    "kk": "Оқытылған таңбалық GPT бір кенепте: екі блок, төрт зейін басы, 104 704 параметр, Пушкин мәтіндерінен жиналған корпус. Таңба нөмірге және векторға айналады, Q мен K бағалар матрицасын береді, маска болашақты жабады, softmax салмақтарды береді, зейін мен MLP ағынға түзетулер қосады, соңында температура және top-k/top-p арқылы келесі таңбаның ықтималдықтары шығады. Он сегіз қадам; сөйлемнің басын өзіңіз жазып, желіге оны таңбалап жалғастыртуға болады."
   },
   "date": "2026-10-08",
   "reading_time": 12,
   "tags": ["deep-learning", "llm"],
   "draft": false,
   "content": {
-    "ru": "content/articles/interactive-maps/gpt-map.ru.md"
+    "ru": "content/articles/interactive-maps/gpt-map.ru.md",
+    "en": "content/articles/interactive-maps/gpt-map.en.md",
+    "kk": "content/articles/interactive-maps/gpt-map.kk.md"
   }
 },
     {
@@ -1805,17 +1817,23 @@
   "slug": "mnist-mlp-map",
   "category": "interactive-maps",
   "title": {
-    "ru": "Карта полносвязной сети на MNIST"
+    "ru": "Карта полносвязной сети на MNIST",
+    "en": "Map of a fully connected network on MNIST",
+    "kk": "MNIST-тегі толық байланысқан желінің картасы"
   },
   "description": {
-    "ru": "Обученная сеть 784 → 16 → 16 → 10 на рукописных цифрах, на одном холсте: вход как 784 пикселя, нейрон первого слоя как шаблон 28 × 28, ReLU, выключающий часть сети, второй слой, softmax и потеря, градиент ответа по пикселям и то, как слой за слоем расходятся классы. Девять шагов; цифру можно взять из MNIST или нарисовать самому, любой нейрон — открыть и увидеть его веса, вклады и самые сильно возбуждающие его цифры."
+    "ru": "Обученная сеть 784 → 16 → 16 → 10 на рукописных цифрах, на одном холсте: вход как 784 пикселя, нейрон первого слоя как шаблон 28 × 28, ReLU, выключающий часть сети, второй слой, softmax и потеря, градиент ответа по пикселям и то, как слой за слоем расходятся классы. Девять шагов; цифру можно взять из MNIST или нарисовать самому, любой нейрон можно открыть и увидеть его веса, вклады и самые сильно возбуждающие его цифры.",
+    "en": "A trained 784 → 16 → 16 → 10 network on handwritten digits, on a single canvas: the input as 784 pixels, a first-layer neuron as a 28 × 28 template, ReLU switching off part of the network, the second layer, softmax and loss, the gradient of the answer with respect to the pixels, and how the classes separate layer by layer. Nine steps; you can take a digit from MNIST or draw your own, and open any neuron to see its weights, its contributions and the digits that activate it most strongly.",
+    "kk": "Қолжазба цифрларда оқытылған 784 → 16 → 16 → 10 желісі бір кенепте: кіріс 784 пиксель ретінде, бірінші қабаттың нейроны 28 × 28 үлгі ретінде, желінің бір бөлігін өшіретін ReLU, екінші қабат, softmax пен шығын, жауаптың пиксельдер бойынша градиенті және кластардың қабат сайын қалай ажырайтыны. Тоғыз қадам; цифрды MNIST-тен алуға немесе өзіңіз салуға, кез келген нейронды ашып, оның салмақтарын, үлестерін және оны ең күшті қоздыратын цифрларды көруге болады."
   },
   "date": "2026-09-29",
   "reading_time": 10,
   "tags": ["deep-learning", "computer-vision"],
   "draft": false,
   "content": {
-    "ru": "content/articles/interactive-maps/mnist-mlp-map.ru.md"
+    "ru": "content/articles/interactive-maps/mnist-mlp-map.ru.md",
+    "en": "content/articles/interactive-maps/mnist-mlp-map.en.md",
+    "kk": "content/articles/interactive-maps/mnist-mlp-map.kk.md"
   }
 },
     {
@@ -1845,17 +1863,23 @@
   "slug": "rnn-map",
   "category": "interactive-maps",
   "title": {
-    "ru": "Карта рекуррентной сети"
+    "ru": "Карта рекуррентной сети",
+    "en": "Map of a recurrent network",
+    "kk": "Рекуррентті желінің картасы"
   },
   "description": {
-    "ru": "Один полный шаг обучения RNN Элмана на слове «молоко», на одном холсте: сеть читает букву за буквой и угадывает следующую, ячейка развёрнута во времени, one-hot вход, память через предыдущее состояние, tanh и потеря на каждом шаге, затем обратный проход во времени (BPTT), градиенты общих весов как сумма по времени и почему RNN забывает. Восемнадцать шагов; время можно прокручивать, любую клетку — навести, а обучение — прогнать вперёд."
+    "ru": "Один полный шаг обучения RNN Элмана на слове «молоко», на одном холсте: сеть читает букву за буквой и угадывает следующую, ячейка развёрнута во времени, one-hot вход, память через предыдущее состояние, tanh и потеря на каждом шаге, затем обратный проход во времени (BPTT), градиенты общих весов как сумма по времени и почему RNN забывает. Восемнадцать шагов; время можно прокручивать, на любую клетку навести курсор, а обучение прогнать вперёд.",
+    "en": "One full training step of an Elman RNN on the word “severe”, on a single canvas: the network reads letter by letter and guesses the next one, the cell is unrolled in time, with one-hot input, memory through the previous state, tanh and a loss at every step, then backpropagation through time (BPTT), gradients of the shared weights as a sum over time, and why an RNN forgets. Eighteen steps; you can scroll through time, hover over any cell, and run training forward.",
+    "kk": "Элман RNN-ін «мереке» сөзінде оқытудың бір толық қадамы бір кенепте: желі әріптерді бірінен соң бірін оқып, келесісін болжайды, ұяшық уақыт бойынша жайылған, one-hot кіріс, алдыңғы күй арқылы жұмыс істейтін жад, tanh және әр қадамдағы шығын, содан кейін уақыт бойымен кері өту (BPTT), уақыт бойынша қосынды болатын ортақ салмақтардың градиенттері және RNN неге ұмытатыны. Он сегіз қадам; уақытты жылжытуға, кез келген ұяшыққа меңзерді апаруға, оқытуды алға жүргізуге болады."
   },
   "date": "2026-09-25",
   "reading_time": 15,
   "tags": ["deep-learning"],
   "draft": false,
   "content": {
-    "ru": "content/articles/interactive-maps/rnn-map.ru.md"
+    "ru": "content/articles/interactive-maps/rnn-map.ru.md",
+    "en": "content/articles/interactive-maps/rnn-map.en.md",
+    "kk": "content/articles/interactive-maps/rnn-map.kk.md"
   }
 },
     
