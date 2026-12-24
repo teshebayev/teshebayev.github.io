@@ -570,17 +570,23 @@
   "slug": "vhod-model-vyhod",
   "category": "machine-learning",
   "title": {
-    "ru": "Вход → Модель → Выход: смотрим на ML-модель как на чёрную коробку"
+    "ru": "Вход → Модель → Выход: смотрим на ML-модель как на чёрную коробку",
+    "en": "Input → Model → Output: an ML model as a black box",
+    "kk": "Кіріс → Модель → Шығыс: ML-модель қара жәшік ретінде"
   },
   "description": {
-    "ru": "Любую ML-задачу можно разложить по двум осям: что подаём на вход и что хотим на выходе. Разбираем, как таблицы, картинки и текст превращаются в числа, и почему тип выхода определяет задачу — через 8 интерактивных визуализаций."
+    "ru": "Любую ML-задачу можно разложить по двум осям: что подаём на вход и что хотим на выходе. Разбираем, как таблицы, картинки и текст превращаются в числа, и почему тип выхода определяет задачу, на интерактивных визуализациях.",
+    "en": "Any ML task can be laid out along two axes: what we feed in and what we want to get out. We look at how tables, images, and text turn into numbers and why the output type defines the task, using interactive visualizations.",
+    "kk": "Кез келген ML есебін екі ось бойынша жіктеуге болады: кіріске не береміз және шығыста не алғымыз келеді. Кестелер, суреттер және мәтін сандарға қалай айналатынын, шығыс түрі есепті неге анықтайтынын интерактивті визуализациялармен талдаймыз."
   },
   "date": "2026-06-08",
   "reading_time": 18,
   "tags": ["ml-basics", "intro"],
   "draft": false,
   "content": {
-    "ru": "content/articles/machine-learning/vhod-model-vyhod.ru.md"
+    "ru": "content/articles/machine-learning/vhod-model-vyhod.ru.md",
+    "en": "content/articles/machine-learning/vhod-model-vyhod.en.md",
+    "kk": "content/articles/machine-learning/vhod-model-vyhod.kk.md"
   }
 },
     {
@@ -2112,17 +2118,23 @@
   "slug": "language-models-intro",
   "category": "llm",
   "title": {
-    "ru": "Языковые модели: от понятия модели до генерации текста"
+    "ru": "Языковые модели: от понятия модели до генерации текста",
+    "en": "Language models: from the idea of a model to text generation",
+    "kk": "Тілдік модельдер: модель ұғымынан мәтін генерациясына дейін"
   },
   "description": {
-    "ru": "Что именно моделирует языковая модель и как из предсказания одного слова получается чат-бот: распределение по словарю, текстовая обёртка ассистента, обучение на следующем слове, параметры и обратный проход, объём вычислений, предобучение и RLHF, трансформер на GPU и авторегрессионный вывод — 13 пошаговых интерактивов."
+    "ru": "Что именно моделирует языковая модель и как из предсказания одного слова получается чат-бот: распределение по словарю, текстовая обёртка ассистента, обучение на следующем слове, параметры и обратный проход, объём вычислений, предобучение и RLHF, трансформер на GPU и авторегрессионный вывод. 13 пошаговых интерактивов.",
+    "en": "What exactly a language model models and how predicting one word turns into a chatbot: the distribution over the vocabulary, the assistant’s text wrapper, training on the next word, parameters and the backward pass, the amount of computation, pretraining and RLHF, the transformer on GPUs, and autoregressive inference. 13 step-by-step interactives.",
+    "kk": "Тілдік модель нақты нені модельдейді және бір сөзді болжаудан чат-бот қалай шығады: сөздік бойынша үлестірім, ассистенттің мәтіндік қаптамасы, келесі сөзбен оқыту, параметрлер мен кері өту, есептеу көлемі, алдын ала оқыту және RLHF, GPU-дағы трансформер және авторегрессиялық генерация. 13 қадамдық интерактив."
   },
   "date": "2026-09-25",
   "reading_time": 30,
   "tags": ["intro", "llm"],
   "draft": false,
   "content": {
-    "ru": "content/articles/llm/language-models-intro.ru.md"
+    "ru": "content/articles/llm/language-models-intro.ru.md",
+    "en": "content/articles/llm/language-models-intro.en.md",
+    "kk": "content/articles/llm/language-models-intro.kk.md"
   }
 }
   ]
